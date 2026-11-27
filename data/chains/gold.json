@@ -1,0 +1,181 @@
+{
+  "version": 2,
+  "industry": "gold",
+  "name": "黄金",
+  "asof": "2026-11-22",
+  "keywords": [
+    "黄金",
+    "黄金产业链",
+    "金矿",
+    "矿产金",
+    "黄金开采",
+    "黄金冶炼",
+    "金饰"
+  ],
+  "status": "template",
+  "meta": {
+    "needs_calibration": true,
+    "scope": "分别组织矿产金、再生金和珠宝零售，保留各自业务敞口。",
+    "watch": "联看矿产金产量、单位成本、零售金饰销量及毛利。",
+    "falsifier": "金价上涨时，零售销量或矿山成本变化可使利润反向变动。"
+  },
+  "nodes": [
+    {
+      "id": "exploration",
+      "name": "金矿勘查与开发",
+      "segment": "research",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "mining",
+      "name": "金矿采选与矿产金",
+      "segment": "production",
+      "basis": "industry-consensus",
+      "aliases": [
+        "矿产金",
+        "金矿开采"
+      ]
+    },
+    {
+      "id": "recycling",
+      "name": "再生金供给",
+      "segment": "materials",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "refining",
+      "name": "黄金冶炼与精炼",
+      "segment": "manufacturing",
+      "basis": "industry-consensus",
+      "aliases": [
+        "黄金冶炼"
+      ]
+    },
+    {
+      "id": "jewelry",
+      "name": "黄金珠宝设计与加工",
+      "segment": "manufacturing",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "retail",
+      "name": "黄金珠宝零售",
+      "segment": "services",
+      "basis": "industry-consensus",
+      "aliases": [
+        "金饰零售"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "exploration",
+      "to": "mining",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "行业协会专题｜世界黄金协会 Gold Mining Lifecycle，勘探、开发和生产",
+      "source_url": "https://www.gold.org/gold-supply/gold-mining-lifecycle",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "mining",
+      "to": "refining",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "行业协会供给统计口径｜世界黄金协会 Gold supply，原生矿金与再生金",
+      "source_url": "https://www.gold.org/gold-supply",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "recycling",
+      "to": "refining",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "行业协会供给统计口径｜世界黄金协会 Gold supply，原生矿金与再生金",
+      "source_url": "https://www.gold.org/gold-supply",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "refining",
+      "to": "jewelry",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "公司公开披露｜菜百股份定期报告，黄金珠宝采购、设计和零售",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225249398.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "jewelry",
+      "to": "retail",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "公司公开披露｜菜百股份定期报告，黄金珠宝采购、设计和零售",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225249398.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    }
+  ],
+  "instruments": [
+    {
+      "ticker": "600489.SH",
+      "name": "中金黄金",
+      "market": "CN",
+      "node": "exploration",
+      "mapping": "example"
+    },
+    {
+      "ticker": "601069.SH",
+      "name": "西部黄金",
+      "market": "CN",
+      "node": "exploration",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600547.SH",
+      "name": "山东黄金",
+      "market": "CN",
+      "node": "mining",
+      "mapping": "example"
+    },
+    {
+      "ticker": "601899.SH",
+      "name": "紫金矿业",
+      "market": "CN",
+      "node": "mining",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600612.SH",
+      "name": "老凤祥",
+      "market": "CN",
+      "node": "jewelry",
+      "mapping": "example"
+    },
+    {
+      "ticker": "605599.SH",
+      "name": "菜百股份",
+      "market": "CN",
+      "node": "jewelry",
+      "mapping": "example"
+    }
+  ]
+}

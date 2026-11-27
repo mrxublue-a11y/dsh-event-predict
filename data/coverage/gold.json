@@ -1,0 +1,655 @@
+{
+  "version": 1,
+  "industry": "gold",
+  "asof": "2026-11-22",
+  "source": {
+    "standard": "公司官方信息披露",
+    "use": "iFinD 筛选候选，环节归属逐条核对发行人公开披露的原页；A/H 按同一发行人去重。"
+  },
+  "segments": [
+    {
+      "nodeId": "exploration",
+      "criterion": "披露金矿勘探、开发或矿权项目进展。",
+      "tickers": [
+        {
+          "ticker": "600489.SH",
+          "name": "中金黄金",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225232651.PDF",
+            "document": "中金黄金 2025年年度报告摘要",
+            "publishedAt": "2026-04-29",
+            "sha256": "0508dfdc815a7b06e1dcca44dc3c8ab4489f56b32bf050204927faf42ae66b62",
+            "companyTicker": "600489.SH",
+            "page": 4,
+            "locator": "黄金、有色金属的地质勘查、采选、冶炼的投资与管理"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "601069.SH",
+          "name": "西部黄金",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-08/1225082584.PDF",
+            "document": "西部黄金 2025年年度报告摘要",
+            "publishedAt": "2026-04-08",
+            "sha256": "a28b157908586119f6cafa375b35e40e3714103e62b9c085f896f13ad70d5c53",
+            "companyTicker": "601069.SH",
+            "page": 3,
+            "locator": "黄金采选及冶炼作为公司的主营业务之一,公司拥有矿山勘探、开采、选矿、冶炼、精炼、销售于一体的完整产业链"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "000975.SZ",
+          "name": "山金国际",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "山金国际:2026年半年度报告",
+            "publishedAt": "2026-08-20",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608191828164026_1.pdf",
+            "companyTicker": "000975.SZ",
+            "page": 14,
+            "locator": "吉林板庙子、青海大柴旦、黑河洛克、华盛金矿及金诚盛鑫共持有10宗金矿探矿权证,探矿权的勘探范围达193.13平方公里",
+            "sha256": "beb81e4d06b468c8b0791fd02dc68101c2cdf417e1214d08faf5a1e98b7edf50"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "mining",
+      "criterion": "有实际金矿开采或矿产金生产，采购金另列。",
+      "tickers": [
+        {
+          "ticker": "600489.SH",
+          "name": "中金黄金",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225232651.PDF",
+            "document": "中金黄金 2025年年度报告摘要",
+            "publishedAt": "2026-04-29",
+            "sha256": "0508dfdc815a7b06e1dcca44dc3c8ab4489f56b32bf050204927faf42ae66b62",
+            "companyTicker": "600489.SH",
+            "page": 4,
+            "locator": "黄金、有色金属的地质勘查、采选、冶炼的投资与管理"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "601069.SH",
+          "name": "西部黄金",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-08/1225082584.PDF",
+            "document": "西部黄金 2025年年度报告摘要",
+            "publishedAt": "2026-04-08",
+            "sha256": "a28b157908586119f6cafa375b35e40e3714103e62b9c085f896f13ad70d5c53",
+            "companyTicker": "601069.SH",
+            "page": 3,
+            "locator": "黄金采选及冶炼作为公司的主营业务之一,公司拥有矿山勘探、开采、选矿、冶炼、精炼、销售于一体的完整产业链"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "600547.SH",
+          "name": "山东黄金",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225035639.PDF",
+            "document": "山东黄金 2025年年度报告",
+            "publishedAt": "2026-03-27",
+            "sha256": "04eeb819d5f8798fd8b5a11472af096347a4dd7ede832910fb1688082e2e344a",
+            "companyTicker": "600547.SH",
+            "page": 11,
+            "locator": "公司是中国领先的黄金生产商之一,黄金资源储量丰富。公司积极开展探矿增储"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "01787.HK",
+          "name": "山东黄金（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225035639.PDF",
+            "document": "山东黄金 2025年年度报告",
+            "publishedAt": "2026-03-27",
+            "sha256": "04eeb819d5f8798fd8b5a11472af096347a4dd7ede832910fb1688082e2e344a",
+            "companyTicker": "01787.HK",
+            "page": 11,
+            "locator": "公司是中国领先的黄金生产商之一,黄金资源储量丰富。公司积极开展探矿增储"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "600547.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225035639.PDF",
+            "sha256": "04eeb819d5f8798fd8b5a11472af096347a4dd7ede832910fb1688082e2e344a",
+            "publishedAt": "2026-03-27",
+            "page": 6,
+            "locator": "A股上海证券交易所山东黄金600547无H股香港联合交易所山东黄金1787"
+          }
+        },
+        {
+          "ticker": "601899.SH",
+          "name": "紫金矿业",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-21/1225550242.PDF",
+            "document": "紫金矿业集团股份有限公司2025年年度报告",
+            "publishedAt": "2026-03-21",
+            "sha256": "01819e1c7daad939d1779a8aa729f50f02151192e609cb28c2c405634a8f343d",
+            "companyTicker": "601899.SH",
+            "page": 11,
+            "locator": "佩吉铜金矿和博尔铜矿持续稳定贡献黄金产量"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "NEM",
+          "name": "纽蒙特",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://s24.q4cdn.com/382246808/files/doc_financials/2025/ar/Newmont_Annual-Report_web-PDF_26-4060-1_client.pdf",
+            "document": "2025 年度报告（含 Form 10-K）",
+            "publishedAt": "2026-03-26",
+            "sha256": "adb1f5f3ef90a9d4d304ef8aab09925c6bb38a1592f89ddbe67bce6ca6a5fe43",
+            "companyTicker": "NEM",
+            "page": 14,
+            "locator": "is primarily a gold producer with significant operations"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1,
+          "role": "overseas-peer",
+          "shareType": "ordinary-us",
+          "listingEvidence": {
+            "url": "https://s24.q4cdn.com/382246808/files/doc_financials/2025/ar/Newmont_Annual-Report_web-PDF_26-4060-1_client.pdf",
+            "publishedAt": "2026-03-26",
+            "sha256": "adb1f5f3ef90a9d4d304ef8aab09925c6bb38a1592f89ddbe67bce6ca6a5fe43",
+            "page": 7,
+            "locator": "Common stock, par value $1.60 per share NEM",
+            "jurisdiction": "Delaware, United States",
+            "jurisdictionPage": 7,
+            "jurisdictionLocator": "Delaware 84-1611629"
+          }
+        },
+        {
+          "ticker": "000975.SZ",
+          "name": "山金国际",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "山金国际:2026年半年度报告",
+            "publishedAt": "2026-08-20",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608191828164026_1.pdf",
+            "companyTicker": "000975.SZ",
+            "page": 70,
+            "locator": "1销售商品收入本公司从事矿产金、铅精矿(含银)及锌精矿(含银)的开采",
+            "sha256": "beb81e4d06b468c8b0791fd02dc68101c2cdf417e1214d08faf5a1e98b7edf50"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002155.SZ",
+          "name": "湖南黄金",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "湖南黄金:2026年半年度报告",
+            "publishedAt": "2026-08-21",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608201828210339_1.pdf",
+            "companyTicker": "002155.SZ",
+            "page": 18,
+            "locator": "036.66黄金洞矿业子公司金矿采选",
+            "sha256": "fd59edbafc67faed33bf2da24b6b3cfbf65f24eb59e82c316b4e77437a1e690b"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "001337.SZ",
+          "name": "四川黄金",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "四川黄金:2026年半年度报告",
+            "publishedAt": "2026-08-21",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608201828205695_1.pdf",
+            "companyTicker": "001337.SZ",
+            "page": 10,
+            "locator": "已成为国内主要的金矿采选企业之一,为中国黄金协会理事单位、四川省重点黄金生产企业",
+            "sha256": "d4b9c80e5c2896bd600d53bb484ebaeb12bf2e9d760d9c03b0b973b545ab7df8"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000506.SZ",
+          "name": "招金黄金",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-18",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-18/1225476780.PDF",
+            "companyTicker": "000506.SZ",
+            "page": 18,
+            "locator": "625.35斐济瓦图科拉金矿有限公司子公司金矿采选4,000,000.00斐济元1",
+            "sha256": "71cfd74b8a20959053e7cbc8812a15e680f9dad47743996930c0d448e6c23123"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "recycling",
+      "criterion": "明确经营含金材料回收或再生金生产。",
+      "tickers": [
+        {
+          "ticker": "600916.SH",
+          "name": "中国黄金",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中国黄金集团黄金珠宝股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-31",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225534323.PDF",
+            "companyTicker": "600916.SH",
+            "page": 11,
+            "locator": "公司依托线上及线下渠道开展的标准化实物黄金回收服务,回购黄金经提纯加工后向上海黄金交易所销售标准金锭",
+            "sha256": "28341d26d57ac639c5a2de2c7bf1352d273a8a1f427b7727129499779fe3f457"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "605599.SH",
+          "name": "菜百股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "北京菜市口百货股份有限公司2025年年度报告",
+            "publishedAt": "2026-04-29",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225249338.PDF",
+            "companyTicker": "605599.SH",
+            "page": 21,
+            "locator": "主要系公司代理黄金回购业务增长所致",
+            "sha256": "5b45642f923ed0fa1457f23dd7b3a2806f2150925f103eed5d25bcc64d96729c"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "refining",
+      "criterion": "披露黄金冶炼、精炼或标准金生产。",
+      "tickers": [
+        {
+          "ticker": "600489.SH",
+          "name": "中金黄金",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225232651.PDF",
+            "document": "中金黄金 2025年年度报告摘要",
+            "publishedAt": "2026-04-29",
+            "sha256": "0508dfdc815a7b06e1dcca44dc3c8ab4489f56b32bf050204927faf42ae66b62",
+            "companyTicker": "600489.SH",
+            "page": 4,
+            "locator": "黄金、有色金属的地质勘查、采选、冶炼的投资与管理"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "601069.SH",
+          "name": "西部黄金",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-08/1225082584.PDF",
+            "document": "西部黄金 2025年年度报告摘要",
+            "publishedAt": "2026-04-08",
+            "sha256": "a28b157908586119f6cafa375b35e40e3714103e62b9c085f896f13ad70d5c53",
+            "companyTicker": "601069.SH",
+            "page": 3,
+            "locator": "黄金采选及冶炼作为公司的主营业务之一,公司拥有矿山勘探、开采、选矿、冶炼、精炼、销售于一体的完整产业链"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "002237.SZ",
+          "name": "恒邦股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "恒邦股份:2026年半年度报告",
+            "publishedAt": "2026-08-21",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608201828206860_1.pdf",
+            "companyTicker": "002237.SZ",
+            "page": 11,
+            "locator": "核心竞争力分析1.技术优势公司自建厂之初就定位于专业黄金冶炼企业,经过多年的研发攻关,公司的黄金生产技术尤其是处理多元素复杂金精矿的技术已达到国际先进、国内领先水平",
+            "sha256": "72bd2cdeecf8d61d353483616a5d13a59fe8af13b46e1b9abaa121bd8512ff2e"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002155.SZ",
+          "name": "湖南黄金",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "湖南黄金:2026年半年度报告",
+            "publishedAt": "2026-08-21",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608201828210339_1.pdf",
+            "companyTicker": "002155.SZ",
+            "page": 9,
+            "locator": "(二)主要产品及其用途公司主要产品为标准金锭、精锑、氧化锑、乙二醇锑、塑料阻燃母粒等,还有部分金精矿、含量锑和钨精矿直接对外销售",
+            "sha256": "fd59edbafc67faed33bf2da24b6b3cfbf65f24eb59e82c316b4e77437a1e690b"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601168.SH",
+          "name": "西部矿业",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "西部矿业 西部矿业2026年半年度报告",
+            "publishedAt": "2026-07-30",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-07-30/1225446414.PDF",
+            "companyTicker": "601168.SH",
+            "page": 14,
+            "locator": "报告期内,生产冶炼铅7.18万吨、金锭2.55吨、银锭111.68吨,副产硫酸11万吨",
+            "sha256": "158be38751f92954354fc79e9b03232a147c7fe86df1b0449b63108ee1058758"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600362.SH",
+          "name": "江西铜业",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "江西铜业 江西铜业股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225505938.PDF",
+            "companyTicker": "600362.SH",
+            "page": 4,
+            "locator": "恒邦股份指江西铜业拥有的一家黄金冶炼公司,位于山东省烟台市,也指山东恒邦冶炼股份有限公司",
+            "sha256": "9c9b7c9efe8f51b16d52c1872bd770a44f0a5107998d648db63cd9633ba6d4eb"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600531.SH",
+          "name": "豫光金铅",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "豫光金铅:河南豫光金铅股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608261828486946_1.pdf",
+            "companyTicker": "600531.SH",
+            "page": 10,
+            "locator": "铜产品以阴极铜为主,黄金产品主要为金锭,白银产品主要为银锭,锌产品以氧化锌(包括副产品氧化锌",
+            "sha256": "e1f875d790177c76d24c248c0ddfe05bf9ffcabd6e221c221db5daa99240c989"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "00358.HK",
+          "name": "江西铜业股份（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "江西铜业 江西铜业股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225505938.PDF",
+            "companyTicker": "00358.HK",
+            "page": 4,
+            "locator": "恒邦股份指江西铜业拥有的一家黄金冶炼公司,位于山东省烟台市,也指山东恒邦冶炼股份有限公司",
+            "sha256": "9c9b7c9efe8f51b16d52c1872bd770a44f0a5107998d648db63cd9633ba6d4eb"
+          },
+          "newName": "江西铜业股份（H股）",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "600362.SH",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225505938.PDF",
+            "publishedAt": "2026-08-26",
+            "sha256": "9c9b7c9efe8f51b16d52c1872bd770a44f0a5107998d648db63cd9633ba6d4eb",
+            "page": 5,
+            "locator": "A股上海证券交易所江西铜业600362-H股香港联合交易所有限公司江西铜业股份0358"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "jewelry",
+      "criterion": "披露黄金首饰生产、设计或加工。",
+      "tickers": [
+        {
+          "ticker": "600612.SH",
+          "name": "老凤祥",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225164725.PDF",
+            "document": "老凤祥 2025年年度报告摘要",
+            "publishedAt": "2026-04-24",
+            "sha256": "0598d05974efeee9bed0882bfccf062c6dbc36ca12f85caef511a84cc9d356c8",
+            "companyTicker": "600612.SH",
+            "page": 3,
+            "locator": "公司主要从事黄金珠宝首饰、工艺美术品、笔类文具和文教用品的生产经营及销售"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "605599.SH",
+          "name": "菜百股份",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225249398.PDF",
+            "document": "菜百股份 2025年年度报告摘要",
+            "publishedAt": "2026-04-29",
+            "sha256": "cdb14be7af98f69517ebebde0fec337e06a213038f7c099a279888ca88592fce",
+            "companyTicker": "605599.SH",
+            "page": 3,
+            "locator": "公司主营业务聚焦于黄金珠宝商品的原料采购、款式设计、连锁销售以及品牌运营"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "600987.SH",
+          "name": "航民股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "航民股份:航民股份2026年半年度报告",
+            "publishedAt": "2026-08-19",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608181828108084_1.pdf",
+            "companyTicker": "600987.SH",
+            "page": 10,
+            "locator": "培育了一批黄金珠宝首饰行业龙头企业,如公司的黄金首饰加工量位居华东地区第一、全国前三名",
+            "sha256": "afc49a970e7e5feab548d6aa94a7c0f16a77c04693d1a12f81159de021731bd3"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "retail",
+      "criterion": "明确销售黄金珠宝或经营珠宝零售渠道。",
+      "tickers": [
+        {
+          "ticker": "600612.SH",
+          "name": "老凤祥",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225164725.PDF",
+            "document": "老凤祥 2025年年度报告摘要",
+            "publishedAt": "2026-04-24",
+            "sha256": "0598d05974efeee9bed0882bfccf062c6dbc36ca12f85caef511a84cc9d356c8",
+            "companyTicker": "600612.SH",
+            "page": 3,
+            "locator": "公司主要从事黄金珠宝首饰、工艺美术品、笔类文具和文教用品的生产经营及销售"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "605599.SH",
+          "name": "菜百股份",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225249398.PDF",
+            "document": "菜百股份 2025年年度报告摘要",
+            "publishedAt": "2026-04-29",
+            "sha256": "cdb14be7af98f69517ebebde0fec337e06a213038f7c099a279888ca88592fce",
+            "companyTicker": "605599.SH",
+            "page": 3,
+            "locator": "公司主营业务聚焦于黄金珠宝商品的原料采购、款式设计、连锁销售以及品牌运营"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "002721.SZ",
+          "name": "金一文化",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "金一文化:2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608280006757680_1.pdf",
+            "companyTicker": "002721.SZ",
+            "page": 9,
+            "locator": "公司黄金珠宝零售板块的主要业务为黄金珠宝的设计研发及销售",
+            "sha256": "ed5c884e3104a89acde863d30bc56b9bc3fa4164af28fb41779cccb28af6e409"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "301177.SZ",
+          "name": "迪阿股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "迪阿股份:2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608260006751486_1.pdf",
+            "companyTicker": "301177.SZ",
+            "page": 44,
+            "locator": "6、子公司宫廷(深圳)珠宝主要从事珠宝零售业务,报告期内实现净利润-379.69万元,为本期新增控股子公司,无上年同期数同比",
+            "sha256": "ab9dc62f0b5623d52e413aa13b5b938e99077189ea0c450280d618f612cc5813"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    }
+  ],
+  "corrections": []
+}

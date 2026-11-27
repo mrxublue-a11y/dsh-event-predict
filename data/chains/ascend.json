@@ -1,0 +1,161 @@
+{
+  "version": 2,
+  "industry": "ascend",
+  "name": "昇腾",
+  "asof": "2026-11-22",
+  "keywords": [
+    "昇腾",
+    "昇腾产业链",
+    "华为昇腾",
+    "昇腾950",
+    "Ascend",
+    "Atlas昇腾",
+    "鲲鹏昇腾",
+    "昇腾 950"
+  ],
+  "status": "template",
+  "meta": {
+    "needs_calibration": true,
+    "scope": "华为昇腾计算生态。逐项区分整机产品、软件适配与行业部署。",
+    "watch": "核对厂商兼容清单、具体服务器型号及项目验收披露。",
+    "falsifier": "仅完成适配或发布样机时，无法据此确认客户订单和收入。"
+  },
+  "nodes": [
+    {
+      "id": "processor",
+      "name": "昇腾计算处理器",
+      "segment": "components",
+      "basis": "industry-consensus",
+      "aliases": [
+        "昇腾950",
+        "昇腾 950",
+        "昇腾910",
+        "昇腾 910"
+      ]
+    },
+    {
+      "id": "compute",
+      "name": "昇腾服务器与计算系统",
+      "segment": "manufacturing",
+      "basis": "industry-consensus",
+      "aliases": [
+        "昇腾服务器",
+        "昇腾超节点"
+      ]
+    },
+    {
+      "id": "runtime",
+      "name": "计算架构与运行软件",
+      "segment": "software",
+      "basis": "industry-consensus",
+      "aliases": [
+        "CANN"
+      ]
+    },
+    {
+      "id": "adaptation",
+      "name": "软件迁移与生态适配",
+      "segment": "software",
+      "basis": "industry-consensus",
+      "aliases": [
+        "昇腾适配"
+      ]
+    },
+    {
+      "id": "deployment",
+      "name": "行业应用与项目部署",
+      "segment": "services",
+      "basis": "industry-consensus"
+    }
+  ],
+  "edges": [
+    {
+      "from": "processor",
+      "to": "compute",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "厂商产品文档｜华为昇腾产品文档，Atlas硬件、CANN及应用开发目录",
+      "source_url": "https://www.hiascend.com/document?tab=document",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "processor",
+      "to": "runtime",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "厂商产品文档｜华为昇腾产品文档，Atlas硬件、CANN及应用开发目录",
+      "source_url": "https://www.hiascend.com/document?tab=document",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "runtime",
+      "to": "adaptation",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "厂商产品文档｜华为昇腾产品文档，Atlas硬件、CANN及应用开发目录",
+      "source_url": "https://www.hiascend.com/document?tab=document",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "compute",
+      "to": "deployment",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "厂商方案｜华为昇腾基础大模型解决方案，训练与推理平台",
+      "source_url": "https://www.hiascend.com/solutions/Foundation-Model",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "adaptation",
+      "to": "deployment",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "厂商方案｜华为昇腾基础大模型解决方案，训练与推理平台",
+      "source_url": "https://www.hiascend.com/solutions/Foundation-Model",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    }
+  ],
+  "instruments": [
+    {
+      "ticker": "000034.SZ",
+      "name": "神州数码",
+      "market": "CN",
+      "node": "compute",
+      "mapping": "example"
+    },
+    {
+      "ticker": "301236.SZ",
+      "name": "软通动力",
+      "market": "CN",
+      "node": "compute",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300339.SZ",
+      "name": "润和软件",
+      "market": "CN",
+      "node": "adaptation",
+      "mapping": "example"
+    }
+  ]
+}

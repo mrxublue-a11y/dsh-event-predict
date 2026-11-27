@@ -1,0 +1,744 @@
+{
+  "version": 1,
+  "industry": "ascend",
+  "asof": "2026-11-27",
+  "source": {
+    "standard": "公司官方信息披露",
+    "use": "iFinD 筛选候选，环节归属逐条核对发行人公开披露的原页；A/H 按同一发行人去重。"
+  },
+  "segments": [
+    {
+      "nodeId": "processor",
+      "criterion": "仅限昇腾处理器本身的官方开发主体。",
+      "tickers": []
+    },
+    {
+      "nodeId": "compute",
+      "criterion": "公司产品公开具名支持昇腾或已推出相应计算系统。",
+      "tickers": [
+        {
+          "ticker": "000034.SZ",
+          "name": "神州数码",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225531857.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "sha256": "7f89a5730d74cf782efd4939f2bf62e0e349e11d6ca81aa659ecd4d0ea065d1b",
+            "companyTicker": "000034.SZ",
+            "page": 11,
+            "locator": "依托“鲲鹏+昇腾”技术路线和灵衢总线推出KunTaiA989I3超节点服务器"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "301236.SZ",
+          "name": "软通动力",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225506928.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "sha256": "aa549d9bf5be136c025210f52eb90bcc3b8515c81119d565dd58f6fad265801f",
+            "companyTicker": "301236.SZ",
+            "page": 11,
+            "locator": "软通华方超强A860A5智算服务器,支持昇腾950PR等多国产加速芯片"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "002261.SZ",
+          "name": "拓维信息",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-10/1225464000.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-10",
+            "sha256": "780e84fcbd71b16eec5949f3aa59e03d11e9c614a6907560962bbb4b2b01189c",
+            "companyTicker": "002261.SZ",
+            "page": 11,
+            "locator": "提供华为昇腾系列AI算力产品,面向大模型训练、推理及智算场景"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "300541.SZ",
+          "name": "先进数通",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "先进数通:2026年半年度报告",
+            "publishedAt": "2026-08-14",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608131827945992_1.pdf",
+            "companyTicker": "300541.SZ",
+            "page": 10,
+            "locator": "公司与头部厂商达成大模型一体机战略合作,基于昇腾软硬件平台底座,正式推出基于自主技术的先进数通品牌大模型一体机产品",
+            "sha256": "ad3f11325dc7248d5f4069f11dc17f87c68c4fee179d57ab658430fa5a7fb342"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300663.SZ",
+          "name": "科蓝软件",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225529660.PDF",
+            "companyTicker": "300663.SZ",
+            "page": 24,
+            "locator": "在AI算力基础设施方面,公司推出训推一体机产品,完成与华为昇腾、中昊芯英TPU等国产算力芯片的集成适配",
+            "sha256": "6392e15e5febbc7cf6d8092cdc9e4f7dae68cfae01b2a76f235ab5413e2b3591"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "688629.SH",
+          "name": "华丰科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "四川华丰科技股份有限公司2025年度向特定对象发行A股股票申请文件的审核问询函的回复（豁免版）",
+            "companyTicker": "688629.SH",
+            "url": "https://static.sse.com.cn/stock/disclosure/announcement/c/202512/688629_20251204_T49D.pdf",
+            "publishedAt": "2025-12-04",
+            "page": 103,
+            "locator": "支撑单通道112Gbps传输，可无缝适配昇腾AI芯片集群，产品性能获得华为认可。",
+            "sha256": "496bde7e6a37dab42e05e75cf541288ae98d9c8b6ead2c2f1454d54f139cbc33"
+          },
+          "productRole": "集群高速互连（高速线模组）",
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 6
+        },
+        {
+          "ticker": "002152.SZ",
+          "name": "广电运通",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603271820806357_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-28",
+            "sha256": "c1493017efb0e1910ca51836acf5bd7fbe6e18d7e4c7675adc8d6b99aad99d30",
+            "companyTicker": "002152.SZ",
+            "page": 15,
+            "locator": "解决方案，符合国家信创产业对核心技术自主可控的要求，已与华为昇腾、沐曦曦云、百度昆仑芯、阿里平头哥等主流"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "001339.SZ",
+          "name": "智微智能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604231821517209_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-24",
+            "sha256": "5f97c8e7e6756b29af251057e07402c9ecdc37efa922ad5df11a69816aa3e5d1",
+            "companyTicker": "001339.SZ",
+            "page": 29,
+            "locator": "开发双路支持 4 张标准双宽 GPU 的鲲鹏服务器产品来满足硬件搭配"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688327.SH",
+          "name": "云从科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604221821456107_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-23",
+            "sha256": "c3bfd257853a6fe2de27d0dece2b49040b4884d62ac11facc523263354e3daea",
+            "companyTicker": "688327.SH",
+            "page": 46,
+            "locator": "报告期内，公司坚定深化与华为等国产算力领军企业的战略合作，全面适配昇腾基础软硬件"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "000062.SZ",
+          "name": "深圳华强",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603261820771483_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-27",
+            "sha256": "f703aae999f413842bd767a5fd0ddf2b7494ce9ec5c911b56f1e3f5f7acf6c9a",
+            "companyTicker": "000062.SZ",
+            "page": 18,
+            "locator": "①成为昇腾合作伙伴，积极建设昇腾生态。公司成功获得昇腾 APN“金牌部件伙伴”认证，并已初步构建从算力器件、"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002065.SZ",
+          "name": "东华软件",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604091821098367_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-10",
+            "sha256": "ce7551602315f373a564679e385d0199ba3f539546c3be382708c5401c2d5109",
+            "companyTicker": "002065.SZ",
+            "page": 11,
+            "locator": "景为例，推动医疗大模型与临床场景深度融合，获得华为“昇腾+DeepSeek”生态认证，并联合发布了智慧医疗一体化解决"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002236.SZ",
+          "name": "大华股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202610261830903928_1.pdf",
+            "document": "2026年10月24日投资者关系活动记录表",
+            "publishedAt": "2026-10-25",
+            "sha256": "04106d697670c31151a8f94cf218f1e9312af0277607a34f048334aae13abf07",
+            "companyTicker": "002236.SZ",
+            "page": 7,
+            "locator": "同时，公司也是华为昇腾、鲲鹏服务器授权厂商，依托规模化交付经验与可靠的技术能力，"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300339.SZ",
+          "name": "润和软件",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604211821394753_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-22",
+            "sha256": "6008cb3ea5fdb698f39692ea55c5797b74bd88fad3026cff9219b63f355d0aad",
+            "companyTicker": "300339.SZ",
+            "page": 29,
+            "locator": "应商合作，已经成功集成了基于昇腾、鲲鹏等架构的硬件，优"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002173.SZ",
+          "name": "创新医疗",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604241821556176_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-25",
+            "sha256": "76b72219453af5b96d34fa8db3323ad7a7bba9abc481f91b76411582f2a40409",
+            "companyTicker": "002173.SZ",
+            "page": 26,
+            "locator": "2025 年 3 月：全诊医学与华为昇腾共同发布了新一代“全诊昇腾 DeepSeek 模型算力一"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "runtime",
+      "criterion": "实际提供昇腾计算架构、运行库或底层开发平台。",
+      "tickers": []
+    },
+    {
+      "nodeId": "adaptation",
+      "criterion": "公司披露具体软件、工程或模型已对昇腾开展适配。",
+      "tickers": [
+        {
+          "ticker": "300339.SZ",
+          "name": "润和软件",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225496420.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "sha256": "662e0e34637d3777ac41e9d78af843a841b0d3acee2a962d42eaa8d2da0f5ea6",
+            "companyTicker": "300339.SZ",
+            "page": 17,
+            "locator": "深度适配鲲鹏、海光、飞腾、昇腾、平头哥、寒武纪"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "002777.SZ",
+          "name": "久远银海",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "久远银海:2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608240006746269_1.pdf",
+            "companyTicker": "002777.SZ",
+            "page": 25,
+            "locator": "为各行业及区域项目的产品选型、技术适配和项目实施提供支撑。在AI算力方面,公司围绕昇腾910C、海光新一代DCU等国产算力平台,开展主流AI框架适配和医疗行业典型场景验证,已完成初步测试验证,验",
+            "sha256": "7ddcdd048c2e285d6bdafe0d5984e8be80cd2f66378bba00d90b952d068bf6ee"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300663.SZ",
+          "name": "科蓝软件",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225529660.PDF",
+            "companyTicker": "300663.SZ",
+            "page": 24,
+            "locator": "在AI算力基础设施方面,公司推出训推一体机产品,完成与华为昇腾、中昊芯英TPU等国产算力芯片的集成适配,并与魔聚平台深度协同,构建集模型训练",
+            "sha256": "6392e15e5febbc7cf6d8092cdc9e4f7dae68cfae01b2a76f235ab5413e2b3591"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300229.SZ",
+          "name": "拓尔思",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225523925.PDF",
+            "companyTicker": "300229.SZ",
+            "page": 11,
+            "locator": "国产化适配稳步推进。拓天大模型已完成华为昇腾910B、910B3、910B4等多款国产算力芯片适配与发布",
+            "sha256": "31a4a612a33ac17d609b7e86208cbbf073e30d0d1382d6cb7d71a776f975fd19"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "603496.SH",
+          "name": "恒为科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "恒为科技:投资者关系活动记录表-2026年第三季度业绩说明会",
+            "companyTicker": "603496.SH",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202611191831857456_1.pdf",
+            "publishedAt": "2026-11-19",
+            "page": 3,
+            "locator": "完成40余个模型在昇腾集群的迁移优化",
+            "sha256": "859890539b8cce21023102cbcdacca20ceea7e8b32e73a3c5727d0eed6dd1221"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 6
+        },
+        {
+          "ticker": "688327.SH",
+          "name": "云从科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604221821456107_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-23",
+            "sha256": "c3bfd257853a6fe2de27d0dece2b49040b4884d62ac11facc523263354e3daea",
+            "companyTicker": "688327.SH",
+            "page": 52,
+            "locator": "报告期内，公司基于昇腾硬件底座、昇腾异构计算架构（CANN）、昇思 MindSpore AI 框架以"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "000158.SZ",
+          "name": "常山北明",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604021820990110_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-03",
+            "sha256": "9ff8fe848e2850e144b8ef503048c936a36e092e384208c4928331d3a2ed5aa6",
+            "companyTicker": "000158.SZ",
+            "page": 15,
+            "locator": "在技术生态共建上，北明软件深度绑定华为鲲鹏、昇腾、大模型、鸿蒙四大核心体系，合力打造百余项联合解决方"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688039.SH",
+          "name": "当虹科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604211821386133_1.pdf",
+            "document": "杭州当虹科技股份有限公司2025年年度报告",
+            "publishedAt": "2026-04-22",
+            "sha256": "55f0976d65d3b875e7a15cfd2f738bde012637b4aa806476413d67ad59eba4d3",
+            "companyTicker": "688039.SH",
+            "page": 28,
+            "locator": "2025 年 7 月至 9 月，BlackEye 大模型通过华为昇腾认证，车载 AI 模型的国产算力兼容性进"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002642.SZ",
+          "name": "荣联科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603271820809082_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-28",
+            "sha256": "91429037bcd84b85cbe6b5bcdf0263de0c8cda533e9d907c8791ca4748f3cba9",
+            "companyTicker": "002642.SZ",
+            "page": 14,
+            "locator": "过华为昇腾 AI 技术认证后，2025 年进一步完成华为鲲鹏双项技术认证，成为同时适配华为鲲鹏＆昇腾全栈体系的生态"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688292.SH",
+          "name": "浩瀚深度",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604281821675535_1.pdf",
+            "document": "北京浩瀚深度信息技术股份有限公司2025年年度报告",
+            "publishedAt": "2026-04-29",
+            "sha256": "548a121ab92cb53c3edce25bed0608a54a2979a66e3843dfe86bfba8b9187d88",
+            "companyTicker": "688292.SH",
+            "page": 34,
+            "locator": "方面局限性问题；浩瀚晨星大模型系列产品荣获了华为昇腾技术认证、2025 人工智能赋能金融创"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002253.SZ",
+          "name": "川大智胜",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604271821641990_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "0aee7b485725311aaf8d57bdbf3d117062a1d401b4cc8fb585d91c9783776e86",
+            "companyTicker": "002253.SZ",
+            "page": 11,
+            "locator": "2025年，公司新产品“身心健康大模型 V1.0 ”通过了基于昇腾 AI 基础软"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300047.SZ",
+          "name": "天源迪科",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603301820868673_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "sha256": "3f5c28f4f77371fad1a83985e4b9eae6a5b6b9fa13582d3dea3f41207dad667a",
+            "companyTicker": "300047.SZ",
+            "page": 31,
+            "locator": "实现 20 多款主流开源大模型与昇腾 GPU 的适配，并研发一站式"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "000409.SZ",
+          "name": "云鼎科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604081821068237_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-09",
+            "sha256": "7873f0485c01bdfd29ed24343318bf7f868a8b7fc5147bbb8377d8f9db1aea17",
+            "companyTicker": "000409.SZ",
+            "page": 23,
+            "locator": "响应国家能源安全战略，通过适配华为昇腾及海思国产芯片，构"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "920953.BJ",
+          "name": "国子软件",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604211821393717_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-21",
+            "sha256": "f9f96c5c80b634abfbc51404784da7fe62a3a78c97979afc8b5878eb69c476b3",
+            "companyTicker": "920953.BJ",
+            "page": 15,
+            "locator": "主研发训练垂直领域大模型锦，先后完成与华为技术有限公司昇腾 AI 基础软硬件平台完成并通过昇腾"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688788.SH",
+          "name": "科思科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604091821097659_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-10",
+            "sha256": "5a7dbf8d6cd1d0df814a68391fb8599af92ed77db5fd31ae03faf4d57f270c14",
+            "companyTicker": "688788.SH",
+            "page": 24,
+            "locator": "过认证，获得华为昇腾技术认证证书及鲲鹏技术认证证书，产品适配能力与技术成熟度得到权威"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688228.SH",
+          "name": "开普云",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604231821516789_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-24",
+            "sha256": "e0d19e2f19deb5ddc76fb854faacc30b6bfe70f6ae70cb8e0d2cd4cca384a42b",
+            "companyTicker": "688228.SH",
+            "page": 49,
+            "locator": "支持全面信创和安全可控。开悟智能体中台能够全面适配昇腾等国产算力和国产操作系统，"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "deployment",
+      "criterion": "正式披露列出采用昇腾的具体应用或交付场景。",
+      "tickers": [
+        {
+          "ticker": "000158.SZ",
+          "name": "常山北明",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225529719.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "sha256": "f7b7324b5240cc82462e73e5bb7438d2875a2e0d4e81b33c4b2870fc45a05898",
+            "companyTicker": "000158.SZ",
+            "page": 12,
+            "locator": "公司深度融入华为昇腾生态,通过TOCC平台构建路网负荷动态评估"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "000034.SZ",
+          "name": "神州数码",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202606121823514897_1.pdf",
+            "document": "2025年年度报告(更正后)",
+            "publishedAt": "2026-06-13",
+            "sha256": "fc8aa56254ad482fce6631b74b3d2d0b239c9c6cf07ca8fa5129362269956cf2",
+            "companyTicker": "000034.SZ",
+            "page": 18,
+            "locator": "应用场景，推出多款 AI 智算产品及行业一体机，产品覆盖场景广度与市场竞争力实现同步提升。依托鲲鹏与昇腾处理器，"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002230.SZ",
+          "name": "科大讯飞",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604281821687442_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-29",
+            "sha256": "8504042c6e77ea787ad43a88e0b3a35b9a57992fd6cf3be51a59fde2fe498ade",
+            "companyTicker": "002230.SZ",
+            "page": 30,
+            "locator": "算法的厂商。目前科大讯飞已在昇腾 910B 上完成了 DSA 等方案的深度适配和中小尺寸模型的训练落地，4"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300687.SZ",
+          "name": "赛意信息",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604281821695864_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-29",
+            "sha256": "b39356a982c65940be511c1d4e317270769b2b67b4d43b83b7526a574461755f",
+            "companyTicker": "300687.SZ",
+            "page": 41,
+            "locator": "工具链深度协同。加快完善 AI 算力基础设施，整合昇腾等国产算力资源，构建“算力底座+AI 中台+行"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300047.SZ",
+          "name": "天源迪科",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603301820868673_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "sha256": "3f5c28f4f77371fad1a83985e4b9eae6a5b6b9fa13582d3dea3f41207dad667a",
+            "companyTicker": "300047.SZ",
+            "page": 19,
+            "locator": "公司一直努力扩大生态合作，报告期内的重点方向是推进国产化信创布局，先后获得昇腾 Atlas 人"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "000409.SZ",
+          "name": "云鼎科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604081821068237_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-09",
+            "sha256": "7873f0485c01bdfd29ed24343318bf7f868a8b7fc5147bbb8377d8f9db1aea17",
+            "companyTicker": "000409.SZ",
+            "page": 23,
+            "locator": "响应国家能源安全战略，通过适配华为昇腾及海思国产芯片，构"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688788.SH",
+          "name": "科思科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604091821097659_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-10",
+            "sha256": "5a7dbf8d6cd1d0df814a68391fb8599af92ed77db5fd31ae03faf4d57f270c14",
+            "companyTicker": "688788.SH",
+            "page": 23,
+            "locator": "录，自主研发的无人集群系统获得华为昇腾技术认证书。公司深度融合人工智能模型、虚拟现实、"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    }
+  ],
+  "corrections": []
+}

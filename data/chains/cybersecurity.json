@@ -1,0 +1,169 @@
+{
+  "version": 2,
+  "industry": "cybersecurity",
+  "name": "网络安全",
+  "asof": "2026-11-22",
+  "keywords": [
+    "网络安全",
+    "网络安全产业链",
+    "网络防护",
+    "网络安全运营",
+    "数据安全",
+    "防火墙",
+    "安全托管"
+  ],
+  "status": "template",
+  "meta": {
+    "needs_calibration": true,
+    "scope": "只覆盖组织的防护、监测、响应与恢复服务。",
+    "watch": "核对防护产品订阅续约、托管客户和安全服务确认收入。",
+    "falsifier": "合规要求发布后，若采购或续约未落地，收入判断仍待证实。"
+  },
+  "nodes": [
+    {
+      "id": "governance",
+      "name": "安全治理与风险评估",
+      "segment": "services",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "protection",
+      "name": "网络与终端防护产品",
+      "segment": "products",
+      "basis": "industry-consensus",
+      "aliases": [
+        "防火墙",
+        "终端防护"
+      ]
+    },
+    {
+      "id": "monitoring",
+      "name": "安全检测与监测",
+      "segment": "software",
+      "basis": "industry-consensus",
+      "aliases": [
+        "网络安全监测"
+      ]
+    },
+    {
+      "id": "managed",
+      "name": "托管安全运营",
+      "segment": "services",
+      "basis": "industry-consensus",
+      "aliases": [
+        "安全托管",
+        "托管安全运营"
+      ]
+    },
+    {
+      "id": "recovery",
+      "name": "事件响应与恢复服务",
+      "segment": "services",
+      "basis": "industry-consensus"
+    }
+  ],
+  "edges": [
+    {
+      "from": "governance",
+      "to": "protection",
+      "relation": "informs",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "公开框架｜NIST Cybersecurity Framework 2.0，治理、保护、检测、响应及恢复功能",
+      "source_url": "https://www.nist.gov/publications/nist-cybersecurity-framework-csf-20",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "governance",
+      "to": "monitoring",
+      "relation": "informs",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "公开框架｜NIST Cybersecurity Framework 2.0，治理、保护、检测、响应及恢复功能",
+      "source_url": "https://www.nist.gov/publications/nist-cybersecurity-framework-csf-20",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "protection",
+      "to": "managed",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "公司公开披露｜安恒信息定期报告，安全产品、安全服务及安全运营",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225507507.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "monitoring",
+      "to": "managed",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "公司公开披露｜安恒信息定期报告，安全产品、安全服务及安全运营",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225507507.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "managed",
+      "to": "recovery",
+      "relation": "serves",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "公开框架｜NIST Cybersecurity Framework 2.0，治理、保护、检测、响应及恢复功能",
+      "source_url": "https://www.nist.gov/publications/nist-cybersecurity-framework-csf-20",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    }
+  ],
+  "instruments": [
+    {
+      "ticker": "300454.SZ",
+      "name": "深信服",
+      "market": "CN",
+      "node": "governance",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688561.SH",
+      "name": "奇安信",
+      "market": "CN",
+      "node": "protection",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688023.SH",
+      "name": "安恒信息",
+      "market": "CN",
+      "node": "protection",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002212.SZ",
+      "name": "天融信",
+      "market": "CN",
+      "node": "monitoring",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002439.SZ",
+      "name": "启明星辰",
+      "market": "CN",
+      "node": "managed",
+      "mapping": "example"
+    }
+  ]
+}

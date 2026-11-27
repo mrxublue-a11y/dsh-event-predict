@@ -1,0 +1,882 @@
+{
+  "version": 1,
+  "industry": "container-shipping",
+  "asof": "2026-11-22",
+  "source": {
+    "standard": "公司官方信息披露",
+    "use": "按经营环节核对发行人业务披露和页码；港美证券另核上市身份。"
+  },
+  "segments": [
+    {
+      "nodeId": "boxes",
+      "criterion": "披露集装箱箱体生产业务；船舶制造和港机制造另归类。",
+      "tickers": [
+        {
+          "ticker": "000039.SZ",
+          "name": "中集集团",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://investor.cimc.com/media/5xybcyf0/2025-annual-report.pdf",
+            "publishedAt": "2026-03-27",
+            "document": "中集集团截至 2025 年底业绩公告（2025 年年度报告摘要，英文）",
+            "sha256": "c286e3f63c2910f892a3a951a01e8fde6a56fb4a732b8c35dc008c4cc37c247b",
+            "companyTicker": "000039.SZ",
+            "page": 12,
+            "locator": "standard dry containers, reefer containers and special-purpose containers"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "02039.HK",
+          "name": "中集集团（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://investor.cimc.com/media/5xybcyf0/2025-annual-report.pdf",
+            "publishedAt": "2026-03-27",
+            "document": "中集集团截至 2025 年底业绩公告（2025 年年度报告摘要，英文）",
+            "sha256": "c286e3f63c2910f892a3a951a01e8fde6a56fb4a732b8c35dc008c4cc37c247b",
+            "companyTicker": "02039.HK",
+            "page": 12,
+            "locator": "standard dry containers, reefer containers and special-purpose containers"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "000039.SZ",
+          "listingEvidence": {
+            "url": "https://investor.cimc.com/media/5xybcyf0/2025-annual-report.pdf",
+            "publishedAt": "2026-03-27",
+            "sha256": "c286e3f63c2910f892a3a951a01e8fde6a56fb4a732b8c35dc008c4cc37c247b",
+            "page": 1,
+            "locator": "(H Share Stock Code: 02039) (A Share Stock Code: 000039)"
+          }
+        },
+        {
+          "ticker": "601866.SH",
+          "name": "中远海发",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "601866.SH",
+            "document": "中远海发 中远海发2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225530436.PDF",
+            "publishedAt": "2026-08-29",
+            "sha256": "a833a41a94208d4840af31945ef30967b59055a03820cd588a0e67d6357e066f",
+            "page": 7,
+            "locator": "集装箱制造业务从事国际标准干货箱、冷藏箱、特种集装箱的研究开发和生产销售"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "02866.HK",
+          "name": "中远海发（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "02866.HK",
+            "document": "中远海发 中远海发2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225530436.PDF",
+            "publishedAt": "2026-08-29",
+            "sha256": "a833a41a94208d4840af31945ef30967b59055a03820cd588a0e67d6357e066f",
+            "page": 7,
+            "locator": "集装箱制造业务从事国际标准干货箱、冷藏箱、特种集装箱的研究开发和生产销售"
+          },
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "601866.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225530436.PDF",
+            "sha256": "a833a41a94208d4840af31945ef30967b59055a03820cd588a0e67d6357e066f",
+            "publishedAt": "2026-08-29",
+            "document": "中远海发 中远海发2026年半年度报告",
+            "page": 5,
+            "locator": "A股上海证券交易所中远海发601866中海集运H股香港联合交易所中远海发2866中海集运"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        }
+      ]
+    },
+    {
+      "nodeId": "terminal",
+      "criterion": "运营集装箱码头并披露集装箱装卸或吞吐，不以港口名称归类。",
+      "tickers": [
+        {
+          "ticker": "601298.SH",
+          "name": "青岛港",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225524260.PDF",
+            "publishedAt": "2026-08-29",
+            "document": "青岛港国际股份有限公司2026年半年度报告",
+            "sha256": "5c77641ad0f3d472efedf7cd0324b45f61418dfc526aaca50ccc22a36f8e1c29",
+            "companyTicker": "601298.SH",
+            "page": 9,
+            "locator": "主要从事集装箱、金属矿石、煤炭、原油等各类货物的装卸及配套服务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "06198.HK",
+          "name": "青岛港（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225524260.PDF",
+            "publishedAt": "2026-08-29",
+            "document": "青岛港国际股份有限公司2026年半年度报告",
+            "sha256": "5c77641ad0f3d472efedf7cd0324b45f61418dfc526aaca50ccc22a36f8e1c29",
+            "companyTicker": "06198.HK",
+            "page": 9,
+            "locator": "主要从事集装箱、金属矿石、煤炭、原油等各类货物的装卸及配套服务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "601298.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225524260.PDF",
+            "publishedAt": "2026-08-29",
+            "sha256": "5c77641ad0f3d472efedf7cd0324b45f61418dfc526aaca50ccc22a36f8e1c29",
+            "page": 6,
+            "locator": "A股上海证券交易所青岛港601298.SH不适用H股香港联合交易所有限公司青岛港06198.HK"
+          }
+        },
+        {
+          "ticker": "600018.SH",
+          "name": "上港集团",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225518698.PDF",
+            "publishedAt": "2026-08-28",
+            "document": "上海国际港务（集团）股份有限公司2026年半年度报告",
+            "sha256": "d0867c2994f79519c6c60ae1cd590e5adb336d9021789691d4f5751896f7bef0",
+            "companyTicker": "600018.SH",
+            "page": 9,
+            "locator": "主营业务分为:集装箱板块、散杂货板块、港口物流板块和港口服务板块"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "601018.SH",
+          "name": "宁波港",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225520175.PDF",
+            "publishedAt": "2026-08-28",
+            "document": "宁波舟山港股份有限公司2026年半年度报告",
+            "sha256": "94b8c7ae756c9b2f4957e505f7b909934f06415a9f4eeff40cb6be291005f6e2",
+            "companyTicker": "601018.SH",
+            "page": 10,
+            "locator": "集装箱装卸及相关业务板块业务量增加"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "001872.SZ",
+          "name": "招商港口",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-08-29/1c0f252e-4cf8-4f50-b931-517f648438a2.pdf",
+            "publishedAt": "2026-08-29",
+            "document": "招商局港口集团股份有限公司 2026 年半年度报告",
+            "sha256": "63d110c44d14fece70913c2620015fd28c282c8f1c0b7befd4877cefae00e085",
+            "companyTicker": "001872.SZ",
+            "page": 11,
+            "locator": "港口运营集装箱:为船公司提供靠泊及装卸船服务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "601228.SH",
+          "name": "广州港",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "601228.SH",
+            "document": "广州港 广州港股份有限公司2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225497434.PDF",
+            "publishedAt": "2026-08-25",
+            "sha256": "b42df4dfe99c22f72f07609e9a6a64ed9989c4f4bd4d1fbf879d0d025d4c594e",
+            "page": 7,
+            "locator": "上半年,公司完成货物吞吐量2.94亿吨,集装箱吞吐量1392.3万标箱"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "601880.SH",
+          "name": "辽港股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "601880.SH",
+            "document": "辽港股份 辽宁港口股份有限公司2026年半年度报告全文",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225534990.PDF",
+            "publishedAt": "2026-08-31",
+            "sha256": "a77873577b6effa6f726aa3440fbef9111f8617677e9bb2ce18d2d35f37ef0c6",
+            "page": 11,
+            "locator": "本集团共完成集装箱吞吐量576.2万TEU"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "02880.HK",
+          "name": "辽港股份（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "02880.HK",
+            "document": "辽港股份 辽宁港口股份有限公司2026年半年度报告全文",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225534990.PDF",
+            "publishedAt": "2026-08-31",
+            "sha256": "a77873577b6effa6f726aa3440fbef9111f8617677e9bb2ce18d2d35f37ef0c6",
+            "page": 11,
+            "locator": "本集团共完成集装箱吞吐量576.2万TEU"
+          },
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "601880.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225534990.PDF",
+            "sha256": "a77873577b6effa6f726aa3440fbef9111f8617677e9bb2ce18d2d35f37ef0c6",
+            "publishedAt": "2026-08-31",
+            "document": "辽港股份 辽宁港口股份有限公司2026年半年度报告全文",
+            "page": 5,
+            "locator": "A股上海证券交易所辽港股份601880大连港H股香港联合交易所有限公司辽港股份2880大连港"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "600717.SH",
+          "name": "天津港",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600717.SH",
+            "document": "天津港 天津港股份有限公司2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225488539.PDF",
+            "publishedAt": "2026-08-22",
+            "sha256": "a9111f52e04c29340aa16927d07a57dedb4a490636f8f2a32553066410d5e9c7",
+            "page": 7,
+            "locator": "集装箱吞吐量1121.36万TEU,同比增长5.75%,完成年度计划2179万TEU的51.46%"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "002040.SZ",
+          "name": "南京港",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "南京港:2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608261828491031_1.pdf",
+            "companyTicker": "002040.SZ",
+            "page": 14,
+            "locator": "公司类型主要业务注册资本总资产净资产营业收入营业利润净利润龙集公司子公司港口开发与建设、集装箱装卸堆存1,544,961,839.003",
+            "sha256": "2aa9aea5f406085deddec7a57c8a0e37b310b91d25ae4e9844ed63417405ee3e"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000582.SZ",
+          "name": "北部湾港",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-18",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-18/1225478369.PDF",
+            "companyTicker": "000582.SZ",
+            "page": 9,
+            "locator": "业务内容主要经营模式集装箱装卸:为船公司提供靠泊及装卸船服务、为船公司及货主提供集装箱堆存服务、为拖车公司提供吊箱服务等",
+            "sha256": "68fc5bcfe6cad1dd39979356eb79bf0b5d9e798a1c2a10a4a121632ebec0ee97"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600279.SH",
+          "name": "重庆港",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "重庆港:重庆港2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608241828362000_1.pdf",
+            "companyTicker": "600279.SH",
+            "page": 13,
+            "locator": "有限公司重庆港九万州港务港口服务票据式经营易制爆:硫磺,为船舶提供码头等设施,提供集装箱装卸、货物装卸、堆放、仓储、拼装箱,仓储服务,铁路专用线运输服务等",
+            "sha256": "52d2deba748d3249a0445773ee7433cdd3f363b75ee6cfbaaea5801910647bc6"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600017.SH",
+          "name": "日照港",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "日照港:日照港股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608261828489732_1.pdf",
+            "companyTicker": "600017.SH",
+            "page": 14,
+            "locator": "不适用公司名称公司类型主要业务注册资本总资产净资产集发公司子公司金属矿石、煤炭及其制品、集装箱装卸及堆存、木材、钢铁等大宗散杂货的港口装卸",
+            "sha256": "1df9f61017aae056473fee75911a7f686a658439935d27515d84aee9eb0b450b"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000905.SZ",
+          "name": "厦门港务",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "厦门港务:2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828426359_1.pdf",
+            "companyTicker": "000905.SZ",
+            "page": 11,
+            "locator": "与去年同期持平,其中集装箱吞吐量479.7万标箱,同比增长0.1%,散杂货吞吐量1745万吨,同比下降2%,主要系煤炭作业需求下降",
+            "sha256": "f0a5c7af74fb5110736888e3ad4fd3e9cc0c0a9cafa737840803a34482488e0e"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "liner",
+      "criterion": "以船舶承运集装箱货物，披露集装箱海运、班轮或海运费。",
+      "tickers": [
+        {
+          "ticker": "601919.SH",
+          "name": "中远海控",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225531118.PDF",
+            "publishedAt": "2026-08-29",
+            "document": "中远海运控股股份有限公司2026年半年度报告",
+            "sha256": "0265a4ca61fb24ff15e14b53b258d7febc03bdb7349f379e42e2c28476dd2ff1",
+            "companyTicker": "601919.SH",
+            "page": 12,
+            "locator": "本集团集装箱航运业务属于全球承运"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "01919.HK",
+          "name": "中远海控（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225531118.PDF",
+            "publishedAt": "2026-08-29",
+            "document": "中远海运控股股份有限公司2026年半年度报告",
+            "sha256": "0265a4ca61fb24ff15e14b53b258d7febc03bdb7349f379e42e2c28476dd2ff1",
+            "companyTicker": "01919.HK",
+            "page": 12,
+            "locator": "本集团集装箱航运业务属于全球承运"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "601919.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225531118.PDF",
+            "publishedAt": "2026-08-29",
+            "sha256": "0265a4ca61fb24ff15e14b53b258d7febc03bdb7349f379e42e2c28476dd2ff1",
+            "page": 5,
+            "locator": "A股上海证券交易所中远海控601919中国远洋H股香港联合交易所有限公司中远海控01919"
+          }
+        },
+        {
+          "ticker": "603565.SH",
+          "name": "中谷物流",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225512412.PDF",
+            "publishedAt": "2026-08-27",
+            "document": "上海中谷物流股份有限公司2026年半年度报告",
+            "sha256": "f1ca28515a7f6faaffcc3866f21a323376c2e6ea8e5fee2dfaeecfa3e53758a7",
+            "companyTicker": "603565.SH",
+            "page": 7,
+            "locator": "公司主要业务为集装箱物流航运服务,对于内贸集运,整合全国范围内的铁路及公路资源"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "601083.SH",
+          "name": "锦江航运",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-01/1225067909.PDF",
+            "publishedAt": "2026-04-01",
+            "document": "上海锦江航运（集团）股份有限公司2025年年度报告",
+            "sha256": "b2623b11594ba5ad4343a3615ff23eb40ce55ab422ac70ae570f8f8e3a3a62df",
+            "companyTicker": "601083.SH",
+            "page": 11,
+            "locator": "主要从事国际、国内海上集装箱运输业务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "601022.SH",
+          "name": "宁波远洋",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "601022.SH",
+            "document": "宁波远洋 宁波远洋运输股份有限公司2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225508688.PDF",
+            "publishedAt": "2026-08-27",
+            "sha256": "ad821517d75f814786eaa57f24e8d93d7de7252b7ec84be926fde77933d02486",
+            "page": 9,
+            "locator": "公司经营集装箱船舶共计109艘,提供近洋、跨洋、内贸、内支集装箱航线运输服务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "01308.HK",
+          "name": "海丰国际",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "role": "overseas-peer",
+          "shareType": "ordinary-foreign",
+          "alsoListedA": false,
+          "aPlusH": false,
+          "listingEvidence": {
+            "url": "https://www.sitc.com/upfile/202603/2026032474566545.pdf",
+            "sha256": "190897552bbecaae0131ac1a13bfd559af1352ab8713402610d1e7e81f94e699",
+            "publishedAt": "2026-03-24",
+            "document": "海豐國際控股有限公司2025年年報",
+            "page": 1,
+            "locator": "股份代號:1308",
+            "jurisdiction": "Cayman Islands",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "於開曼群島註冊成立的有限公司",
+            "ordinaryShareEvidence": {
+              "standard": "公司官方信息披露",
+              "companyTicker": "01308.HK",
+              "document": "海豐國際控股有限公司2025年年報",
+              "url": "https://www.sitc.com/upfile/202603/2026032474566545.pdf",
+              "publishedAt": "2026-03-24",
+              "sha256": "190897552bbecaae0131ac1a13bfd559af1352ab8713402610d1e7e81f94e699",
+              "page": 23,
+              "locator": "本公司股東名冊的本公司股東派付末期股息每股普通股"
+            }
+          },
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "01308.HK",
+            "document": "海豐國際控股有限公司2025年年報",
+            "url": "https://www.sitc.com/upfile/202603/2026032474566545.pdf",
+            "publishedAt": "2026-03-24",
+            "sha256": "190897552bbecaae0131ac1a13bfd559af1352ab8713402610d1e7e81f94e699",
+            "page": 4,
+            "locator": "我們的業務涵蓋綜合航運物流服務,如提供集裝箱運輸、貨運代理、船舶代理"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        }
+      ]
+    },
+    {
+      "nodeId": "intermodal",
+      "criterion": "提供集装箱公铁水联运、海铁接驳或相应服务。",
+      "tickers": [
+        {
+          "ticker": "603565.SH",
+          "name": "中谷物流",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225512412.PDF",
+            "publishedAt": "2026-08-27",
+            "document": "上海中谷物流股份有限公司2026年半年度报告",
+            "sha256": "f1ca28515a7f6faaffcc3866f21a323376c2e6ea8e5fee2dfaeecfa3e53758a7",
+            "companyTicker": "603565.SH",
+            "page": 7,
+            "locator": "公司主要业务为集装箱物流航运服务,对于内贸集运,整合全国范围内的铁路及公路资源"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "601919.SH",
+          "name": "中远海控",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225531118.PDF",
+            "publishedAt": "2026-08-29",
+            "document": "中远海运控股股份有限公司2026年半年度报告",
+            "sha256": "0265a4ca61fb24ff15e14b53b258d7febc03bdb7349f379e42e2c28476dd2ff1",
+            "companyTicker": "601919.SH",
+            "page": 11,
+            "locator": "公司迭代升级中欧陆海快线伊比利亚海铁联运体系、西部陆海新通道海铁联运线路"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "01919.HK",
+          "name": "中远海控（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225531118.PDF",
+            "publishedAt": "2026-08-29",
+            "document": "中远海运控股股份有限公司2026年半年度报告",
+            "sha256": "0265a4ca61fb24ff15e14b53b258d7febc03bdb7349f379e42e2c28476dd2ff1",
+            "companyTicker": "01919.HK",
+            "page": 11,
+            "locator": "公司迭代升级中欧陆海快线伊比利亚海铁联运体系、西部陆海新通道海铁联运线路"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "601919.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225531118.PDF",
+            "publishedAt": "2026-08-29",
+            "sha256": "0265a4ca61fb24ff15e14b53b258d7febc03bdb7349f379e42e2c28476dd2ff1",
+            "page": 5,
+            "locator": "A股上海证券交易所中远海控601919中国远洋H股香港联合交易所有限公司中远海控01919"
+          }
+        },
+        {
+          "ticker": "CSX",
+          "name": "CSX运输",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://s2.q4cdn.com/859568992/files/doc_financials/2025/q4/CSX-12-31-2025-10K.pdf",
+            "publishedAt": "2026-02-12",
+            "document": "CSX Corporation 2025 Form 10-K",
+            "sha256": "d506e8457a8234330f7c86703a9fffa8a20b58c5576d6e9d8027b0e706556d8c",
+            "companyTicker": "CSX",
+            "page": 30,
+            "locator": "international shipments driven by higher port volumes and growth with key customers"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2,
+          "role": "overseas-peer",
+          "shareType": "ordinary-us",
+          "listingEvidence": {
+            "url": "https://s2.q4cdn.com/859568992/files/doc_financials/2025/q4/CSX-12-31-2025-10K.pdf",
+            "publishedAt": "2026-02-12",
+            "sha256": "d506e8457a8234330f7c86703a9fffa8a20b58c5576d6e9d8027b0e706556d8c",
+            "page": 1,
+            "locator": "Common Stock, $1 Par Value CSX Nasdaq Global Select Market",
+            "jurisdiction": "Virginia, United States",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "Virginia 62-1051971"
+          }
+        },
+        {
+          "ticker": "601228.SH",
+          "name": "广州港",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "601228.SH",
+            "document": "广州港 广州港股份有限公司2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225497434.PDF",
+            "publishedAt": "2026-08-25",
+            "sha256": "b42df4dfe99c22f72f07609e9a6a64ed9989c4f4bd4d1fbf879d0d025d4c594e",
+            "page": 8,
+            "locator": "上半年,公司完成海铁联运量28.6万标箱,其中南沙港铁路完成24.2万标箱"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "000905.SZ",
+          "name": "厦门港务",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "厦门港务:2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828426359_1.pdf",
+            "companyTicker": "000905.SZ",
+            "page": 11,
+            "locator": "报告期内,公司海铁联运业务量达8.7万标箱,同比增长30.1%",
+            "sha256": "f0a5c7af74fb5110736888e3ad4fd3e9cc0c0a9cafa737840803a34482488e0e"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000088.SZ",
+          "name": "盐田港",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225498733.PDF",
+            "companyTicker": "000088.SZ",
+            "page": 11,
+            "locator": "近年来,盐田港不断完善内陆港布局,加快组合港建设,加速拓展海铁联运网络,报告期内,已开通35个内陆港",
+            "sha256": "c3478e1f47964ba52c97296d0ed49549b974e99ea6c913a26f15eddd848ddec4"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000582.SZ",
+          "name": "北部湾港",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-18",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-18/1225478369.PDF",
+            "companyTicker": "000582.SZ",
+            "page": 10,
+            "locator": "对内发展上,北部湾港紧密对接中欧班列、中亚班列,西部陆海新通道海铁联运班列服务范围已辐射18省(区、市)76市166站点,实现西部地区全覆盖",
+            "sha256": "68fc5bcfe6cad1dd39979356eb79bf0b5d9e798a1c2a10a4a121632ebec0ee97"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601008.SH",
+          "name": "连云港",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "连云港:江苏连云港港口股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608241828370166_1.pdf",
+            "companyTicker": "601008.SH",
+            "page": 8,
+            "locator": "海铁联运方面,徐州通道顺利完成“徐州—连云港—雅加达”联动接卸项目,实现“一次申报、一单贯通、全程联动”",
+            "sha256": "858014869d3218a430169932f2e37f59b80428a09831cf4707028a36ef0feb83"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600017.SH",
+          "name": "日照港",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "日照港:日照港股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608261828489732_1.pdf",
+            "companyTicker": "600017.SH",
+            "page": 9,
+            "locator": "聚力市场开发,新开发集装箱航线3条,新增铁路发运流向7条,海铁联运箱量同比增长11.2%",
+            "sha256": "1df9f61017aae056473fee75911a7f686a658439935d27515d84aee9eb0b450b"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601598.SH",
+          "name": "中国外运",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中国外运:2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828422138_1.pdf",
+            "companyTicker": "601598.SH",
+            "page": 13,
+            "locator": "国际铁路代理服务(含过境铁路代理服务)以及海铁联运在内的全程供应链服务",
+            "sha256": "81bb45642191535db0cddb300915472f1b89f8468415127149b3fd75d579231f"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "603329.SH",
+          "name": "上海雅仕",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "上海雅仕:2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828416661_1.pdf",
+            "companyTicker": "603329.SH",
+            "page": 11,
+            "locator": "建立并延伸发展了多条集装箱多式联运路线,在现有网络节点的基础上",
+            "sha256": "746f2f92da9057cbe9a4a9cf423eb1b06f0d141ae9d2b422e4ddb9b5ab158b1f"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601880.SH",
+          "name": "辽港股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "辽港股份:辽宁港口股份有限公司关于新开“营口—太仓”内贸集装箱航线的公告",
+            "companyTicker": "601880.SH",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202611201831894865_1.pdf",
+            "publishedAt": "2026-11-21",
+            "page": 1,
+            "locator": "营口港区海铁联运体系成熟，依托哈大铁路、中欧班列等通道，东北腹地货源可通过铁路集港",
+            "sha256": "411e017b8042cd64420863a948866e60e6224b6a999ddffc72ed9874334fb215"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 6
+        },
+        {
+          "ticker": "02880.HK",
+          "name": "辽港股份（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "aPlusH": true,
+          "alsoListedA": true,
+          "duplicateOf": "601880.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225534990.PDF",
+            "sha256": "a77873577b6effa6f726aa3440fbef9111f8617677e9bb2ce18d2d35f37ef0c6",
+            "publishedAt": "2026-08-31",
+            "document": "辽港股份 辽宁港口股份有限公司2026年半年度报告全文",
+            "page": 5,
+            "locator": "A股上海证券交易所辽港股份601880大连港H股香港联合交易所有限公司辽港股份2880大连港"
+          },
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "辽港股份:辽宁港口股份有限公司关于新开“营口—太仓”内贸集装箱航线的公告",
+            "companyTicker": "02880.HK",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202611201831894865_1.pdf",
+            "publishedAt": "2026-11-21",
+            "page": 1,
+            "locator": "营口港区海铁联运体系成熟，依托哈大铁路、中欧班列等通道，东北腹地货源可通过铁路集港",
+            "sha256": "411e017b8042cd64420863a948866e60e6224b6a999ddffc72ed9874334fb215"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 6
+        }
+      ]
+    }
+  ],
+  "corrections": []
+}

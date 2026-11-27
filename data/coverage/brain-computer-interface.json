@@ -1,0 +1,650 @@
+{
+  "version": 1,
+  "industry": "brain-computer-interface",
+  "asof": "2026-11-27",
+  "source": {
+    "standard": "公司官方信息披露",
+    "use": "iFinD 筛选候选，环节归属逐条核对发行人公开披露的原页；A/H 按同一发行人去重。"
+  },
+  "segments": [
+    {
+      "nodeId": "signal",
+      "criterion": "明确用于脑机交互的采集设备或传感器。",
+      "tickers": [
+        {
+          "ticker": "688273.SH",
+          "name": "麦澜德",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "麦澜德:2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828645566_1.pdf",
+            "companyTicker": "688273.SH",
+            "page": 25,
+            "locator": "2.自研脑电+近红外双模态采集系统:通过高抗扰度、高分辨率",
+            "sha256": "cda3d0d6ff9bea1c85d34d55004d41653e82216c4d89a003d27fab44ec574330"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "688626.SH",
+          "name": "翔宇医疗",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "翔宇医疗:翔宇医疗2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828643647_1.pdf",
+            "companyTicker": "688626.SH",
+            "page": 22,
+            "locator": "已取得多款非侵入式脑电诱发设备的医疗器械注册证,助力公司构建脑机接口康复中心整体解决方案",
+            "sha256": "fdbda3c2bdcc84e5dd07ce8d77be645c485f84df10f663bef0d1bb6f25a98a84"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "920199.BJ",
+          "name": "倍益康",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604151821247007_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-15",
+            "sha256": "f5bc859e3b29f27f442559f6104584571dc554d25f2a45321d48196d06490e68",
+            "companyTicker": "920199.BJ",
+            "page": 29,
+            "locator": "经颅微电流睡眠仪围绕脑电信号采集、解码与康复设备协同，为相关"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300430.SZ",
+          "name": "诚益通",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604301821788543_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-30",
+            "sha256": "9fc7afb74ec4f476c7822dbca1c42a7d8b5e9713a9449987d7be9816ec9c08c5",
+            "companyTicker": "300430.SZ",
+            "page": 37,
+            "locator": "整合高通量脑电信号采集、多模态生理参数融合及机器学习建模技术，实"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300753.SZ",
+          "name": "爱朋医疗",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604241821564908_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-25",
+            "sha256": "d86c0a59c2c6314f4eacef431a4ee9c417130dad9234bb86ea164961f2555eef",
+            "companyTicker": "300753.SZ",
+            "page": 30,
+            "locator": "技术平台方面，公司是国内少数掌握无创脑电信号采集、处理以及 AI 算法构建的企"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300884.SZ",
+          "name": "狄耐克",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604271821640552_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "6d4a2e52dfac736cca2eea2b91d2948304e29229321b5b7830eda89cd4c40607",
+            "companyTicker": "300884.SZ",
+            "page": 33,
+            "locator": "厦门狄耐克智能科技股份有限公司 2025 年年度报告全文4、脑电波交互技术"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "software",
+      "criterion": "明确参与脑机接口的信号解码或交互软件开发。",
+      "tickers": [
+        {
+          "ticker": "688273.SH",
+          "name": "麦澜德",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "麦澜德:2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828645566_1.pdf",
+            "companyTicker": "688273.SH",
+            "page": 14,
+            "locator": "通过集成脑电—近红外多模态脑机接口设备,实现意图实时解码,达成脑生理信号与磁刺激、手功能康复设备间的毫秒级闭环锁时协同",
+            "sha256": "cda3d0d6ff9bea1c85d34d55004d41653e82216c4d89a003d27fab44ec574330"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002195.SZ",
+          "name": "岩山科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "岩山科技:2026年半年度报告(更正后)",
+            "publishedAt": "2026-09-12",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202609111829278762_1.pdf",
+            "companyTicker": "002195.SZ",
+            "page": 12,
+            "locator": "开展脑机接口解码算法与系统、非器质性脑疾病的诊断和评估、大脑内在状态调控等方向的科学研究和产品开发",
+            "sha256": "0fc63cf0736d9651804917348aaadb58155ffc0cac8b09e979264e12f7c27f38"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300430.SZ",
+          "name": "诚益通",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604301821788543_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-30",
+            "sha256": "9fc7afb74ec4f476c7822dbca1c42a7d8b5e9713a9449987d7be9816ec9c08c5",
+            "companyTicker": "300430.SZ",
+            "page": 36,
+            "locator": "现产品定型并推向市场。数字脑电图机开发高端数字脑电图机，瞄准医院神"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688626.SH",
+          "name": "翔宇医疗",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604231821513670_1.pdf",
+            "document": "翔宇医疗2025年年度报告",
+            "publishedAt": "2026-04-24",
+            "sha256": "0d99d7a6b729ad04a530d7ff812daffadc8779b341d7b17b2ed465aeb79a20eb",
+            "companyTicker": "688626.SH",
+            "page": 23,
+            "locator": "非侵入式脑机接口编解码关键技术体系”项目获天津市技术发明奖一等奖，"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688580.SH",
+          "name": "伟思医疗",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604271821623687_1.pdf",
+            "document": "南京伟思医疗科技股份有限公司2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "9f51f7b8eeee1c13c3a8e2dfdefe3f612e0dbf984e7eb19d657c1a95a3b64149",
+            "companyTicker": "688580.SH",
+            "page": 26,
+            "locator": "4）脑电联动的闭环康复板块：依托脑电信号高精度采集、神经特征提取及机器学习解码等核"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300753.SZ",
+          "name": "爱朋医疗",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604241821564908_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-25",
+            "sha256": "d86c0a59c2c6314f4eacef431a4ee9c417130dad9234bb86ea164961f2555eef",
+            "companyTicker": "300753.SZ",
+            "page": 30,
+            "locator": "技术平台方面，公司是国内少数掌握无创脑电信号采集、处理以及 AI 算法构建的企"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300884.SZ",
+          "name": "狄耐克",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604271821640552_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "6d4a2e52dfac736cca2eea2b91d2948304e29229321b5b7830eda89cd4c40607",
+            "companyTicker": "300884.SZ",
+            "page": 84,
+            "locator": "变革趋势，主动布局新兴技术、创新赛道与商业模式，将脑电波交互技术作为核心战略发展方向，聚焦睡眠健康、专注"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "device",
+      "criterion": "披露具名脑机接口产品或以脑机交互驱动的康复设备。",
+      "tickers": [
+        {
+          "ticker": "002173.SZ",
+          "name": "创新医疗",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-15/1225473292.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-15",
+            "sha256": "314021dfdd25738533e75a6b37b68f610cf1306dd0c9f5df4c1bd4117a10dde2",
+            "companyTicker": "002173.SZ",
+            "page": 12,
+            "locator": "博灵脑机研发的赛博灵科系列主动康复训练设备"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "688626.SH",
+          "name": "翔宇医疗",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225170233.PDF",
+            "document": "翔宇医疗 2025年年度报告摘要",
+            "publishedAt": "2026-04-24",
+            "sha256": "5bccbd37e2a65b091726f370eb415763878663ef120c82ebe2afc486d3d32c9e",
+            "companyTicker": "688626.SH",
+            "page": 7,
+            "locator": "全科脑机接口系列产品通过在大脑与外部设备之间创建信息通道,实现两者之间直接信息交互"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "688273.SH",
+          "name": "麦澜德",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "麦澜德:2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828645566_1.pdf",
+            "companyTicker": "688273.SH",
+            "page": 17,
+            "locator": "在被动脑机接口应用方向,公司目前已经和市面主流的脑机接口设备开展协同系统开发,形成了基于运动想象和视觉反馈的脑机接口-手功能康复装备",
+            "sha256": "cda3d0d6ff9bea1c85d34d55004d41653e82216c4d89a003d27fab44ec574330"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300003.SZ",
+          "name": "乐普医疗",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604221821464827_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-23",
+            "sha256": "99be5781291ff63632ada95fb33c8db7496d079a7b4e41f2c3d4eae2278687fc",
+            "companyTicker": "300003.SZ",
+            "page": 17,
+            "locator": "2.转型创新业务：神经调控与脑机接口，抢占医疗器械创新高地"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300753.SZ",
+          "name": "爱朋医疗",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604241821564908_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-25",
+            "sha256": "d86c0a59c2c6314f4eacef431a4ee9c417130dad9234bb86ea164961f2555eef",
+            "companyTicker": "300753.SZ",
+            "page": 30,
+            "locator": "技术平台方面，公司是国内少数掌握无创脑电信号采集、处理以及 AI 算法构建的企"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002925.SZ",
+          "name": "盈趣科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604101821125707_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-11",
+            "sha256": "8fd72aaf066e55ef9eabd3c94eb85fdb0c4980d63100c3b2a0107eec1ff5b593",
+            "companyTicker": "002925.SZ",
+            "page": 45,
+            "locator": "多模态数据融合采集能力的便携式脑机接口设备结"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300884.SZ",
+          "name": "狄耐克",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604271821640552_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "6d4a2e52dfac736cca2eea2b91d2948304e29229321b5b7830eda89cd4c40607",
+            "companyTicker": "300884.SZ",
+            "page": 80,
+            "locator": "究及产业化》项目荣获福建省工业和信息化厅颁发的“福建省技术创新重点攻关及产业化项目”等荣誉。脑电波交互产"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "evaluation",
+      "criterion": "具名脑机设备或系统的临床研究或应用验证。",
+      "tickers": [
+        {
+          "ticker": "688626.SH",
+          "name": "翔宇医疗",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "翔宇医疗:翔宇医疗2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828643647_1.pdf",
+            "companyTicker": "688626.SH",
+            "page": 22,
+            "locator": "助力多家三甲医院建立脑机接口研究型病房、脑机接口临床研究与转化创新中心等,开展临床验证与应用推广",
+            "sha256": "fdbda3c2bdcc84e5dd07ce8d77be645c485f84df10f663bef0d1bb6f25a98a84"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300430.SZ",
+          "name": "诚益通",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604301821788543_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-30",
+            "sha256": "9fc7afb74ec4f476c7822dbca1c42a7d8b5e9713a9449987d7be9816ec9c08c5",
+            "companyTicker": "300430.SZ",
+            "page": 36,
+            "locator": "产品已完成送检 获得国内医疗器械注册证脑机接口康复平台"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688580.SH",
+          "name": "伟思医疗",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604271821623687_1.pdf",
+            "document": "南京伟思医疗科技股份有限公司2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "9f51f7b8eeee1c13c3a8e2dfdefe3f612e0dbf984e7eb19d657c1a95a3b64149",
+            "companyTicker": "688580.SH",
+            "page": 26,
+            "locator": "值测定，大幅提升神经调控疗效。后续在研的三大产品持续深化闭环布局：脑机融合认知功能训"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688273.SH",
+          "name": "麦澜德",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604151821245537_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-16",
+            "sha256": "e92a29e44b10a97bf1272355630bd3e1d2c44c2e61c06d6f5853bbb2f5083f9e",
+            "companyTicker": "688273.SH",
+            "page": 20,
+            "locator": "外周神经康复及中枢-外周协同的多模态脑机接口闭环一体化智能康复整体系统。"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300003.SZ",
+          "name": "乐普医疗",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604221821464827_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-23",
+            "sha256": "99be5781291ff63632ada95fb33c8db7496d079a7b4e41f2c3d4eae2278687fc",
+            "companyTicker": "300003.SZ",
+            "page": 2,
+            "locator": "二、攻坚神经调控与脑机接口，抢占器械创新高地神经调控领域，技术上已实现关键突破，成功获得植入式脑深部神经刺激器系统（DBS）注册证，目"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300884.SZ",
+          "name": "狄耐克",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604271821640552_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "6d4a2e52dfac736cca2eea2b91d2948304e29229321b5b7830eda89cd4c40607",
+            "companyTicker": "300884.SZ",
+            "page": 80,
+            "locator": "业，公司《多模态脑机接口在睡眠健康与认知康复中的应用》项目被纳入《福建省未来产业典型应用场景成果汇编》。"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "care",
+      "criterion": "明确开展脑机康复应用并披露实际服务场景。",
+      "tickers": [
+        {
+          "ticker": "300430.SZ",
+          "name": "诚益通",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604301821788543_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-30",
+            "sha256": "9fc7afb74ec4f476c7822dbca1c42a7d8b5e9713a9449987d7be9816ec9c08c5",
+            "companyTicker": "300430.SZ",
+            "page": 13,
+            "locator": "术，持续驱动产业升级；康复医疗板块立足社会大众健康需求，以“让大众更健康”为追求，构建覆盖三级康复诊疗体系"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002173.SZ",
+          "name": "创新医疗",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604241821556176_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-25",
+            "sha256": "76b72219453af5b96d34fa8db3323ad7a7bba9abc481f91b76411582f2a40409",
+            "companyTicker": "002173.SZ",
+            "page": 15,
+            "locator": "中风偏瘫患者的肢体运动功能康复，本质上是对中枢神经系统的功能重塑。神经康复的"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688580.SH",
+          "name": "伟思医疗",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604271821623687_1.pdf",
+            "document": "南京伟思医疗科技股份有限公司2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "9f51f7b8eeee1c13c3a8e2dfdefe3f612e0dbf984e7eb19d657c1a95a3b64149",
+            "companyTicker": "688580.SH",
+            "page": 13,
+            "locator": "公司为康复医学提供高品质产品和解决方案，以盆底及产后康复、精神心理康复、神经康复、"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688273.SH",
+          "name": "麦澜德",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604151821245537_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-16",
+            "sha256": "e92a29e44b10a97bf1272355630bd3e1d2c44c2e61c06d6f5853bbb2f5083f9e",
+            "companyTicker": "688273.SH",
+            "page": 50,
+            "locator": "脑机接口（BCI）技术正成为神经康复的核心突破方向，通过非侵入式脑电采集与运动意图"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002219.SZ",
+          "name": "新里程",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604211821395594_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-22",
+            "sha256": "7524eecd9a83c227d6b1dfaa94d79c9cdf34453a8c6ab23fa7fce0b1af539113",
+            "companyTicker": "002219.SZ",
+            "page": 23,
+            "locator": "“医疗+AI”行业典范。布局人工智能驱动的 AI 医院，将瓦三医院康复中心作为脑机接口基地试点打造。"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300884.SZ",
+          "name": "狄耐克",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604271821640552_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "6d4a2e52dfac736cca2eea2b91d2948304e29229321b5b7830eda89cd4c40607",
+            "companyTicker": "300884.SZ",
+            "page": 34,
+            "locator": "的干预与延缓方案。方案旨在提供无创无损、轻量化的早期风险评估与个性化干预，可适配家庭、养老院、康复中心及"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    }
+  ],
+  "corrections": []
+}

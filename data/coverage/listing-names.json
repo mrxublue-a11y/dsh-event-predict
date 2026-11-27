@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "asof": "2026-11-20",
+  "updates": {
+    "688347.SH": {
+      "name": "华虹宏力",
+      "former": "华虹公司",
+      "source": {
+        "standard": "公司官方信息披露",
+        "companyTicker": "688347.SH",
+        "document": "2026年半年度报告",
+        "publishedAt": "2026-08-27",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225514149.PDF",
+        "sha256": "b1e82d737dfef7a6cdbc51622fb0ca4d17374d09dbe8912b59a1df95a58bdd84",
+        "page": 7,
+        "locator": "A股上交所科创板华虹宏力688347华虹公司"
+      }
+    },
+    "01347.HK": {
+      "name": "华虹宏力",
+      "former": "华虹半导体",
+      "source": {
+        "standard": "公司官方信息披露",
+        "companyTicker": "01347.HK",
+        "document": "2026年半年度报告",
+        "publishedAt": "2026-08-27",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225514149.PDF",
+        "sha256": "b1e82d737dfef7a6cdbc51622fb0ca4d17374d09dbe8912b59a1df95a58bdd84",
+        "page": 7,
+        "locator": "港股香港联交所主板华虹宏力01347华虹半导体"
+      }
+    }
+  }
+}

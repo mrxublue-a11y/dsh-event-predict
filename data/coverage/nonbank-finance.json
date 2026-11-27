@@ -1,0 +1,1221 @@
+{
+  "version": 1,
+  "industry": "nonbank-finance",
+  "asof": "2026-11-22",
+  "source": {
+    "standard": "公司官方信息披露",
+    "use": "iFinD 筛选候选，环节归属逐条核对发行人公开披露的原页；A/H 按同一发行人去重。"
+  },
+  "segments": [
+    {
+      "nodeId": "brokerage",
+      "criterion": "明确提供证券经纪、财富管理或投资顾问业务。",
+      "tickers": [
+        {
+          "ticker": "600030.SH",
+          "name": "中信证券",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225036048.PDF",
+            "document": "中信证券 2025年年度报告摘要",
+            "publishedAt": "2026-03-27",
+            "sha256": "de1ab47bb2854b1c344f7e6d157bf5e9ac1ea95f4f2d73afb64e1f017dbfd8b9",
+            "companyTicker": "600030.SH",
+            "page": 11,
+            "locator": "财富管理业务主要从事证券及期货经纪业务、代销金融产品、投资顾问服务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "06030.HK",
+          "name": "中信证券（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225036048.PDF",
+            "document": "中信证券 2025年年度报告摘要",
+            "publishedAt": "2026-03-27",
+            "sha256": "de1ab47bb2854b1c344f7e6d157bf5e9ac1ea95f4f2d73afb64e1f017dbfd8b9",
+            "companyTicker": "06030.HK",
+            "page": 11,
+            "locator": "财富管理业务主要从事证券及期货经纪业务、代销金融产品、投资顾问服务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "600030.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225036048.PDF",
+            "sha256": "de1ab47bb2854b1c344f7e6d157bf5e9ac1ea95f4f2d73afb64e1f017dbfd8b9",
+            "publishedAt": "2026-03-27",
+            "page": 2,
+            "locator": "A股上交所中信证券600030.SH不适用H股香港联交所中信证券6030.HK"
+          }
+        },
+        {
+          "ticker": "002736.SZ",
+          "name": "国信证券",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-18/1225120972.PDF",
+            "document": "国信证券 2025年年度报告摘要",
+            "publishedAt": "2026-04-18",
+            "sha256": "b751d90a14a99daa06b3196816695ec74f6bcd168cad4326299c6ab75f3dd266",
+            "companyTicker": "002736.SZ",
+            "page": 4,
+            "locator": "串联起财富管理、资产管理、投资银行等服务链条"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "601995.SH",
+          "name": "中金公司",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225061794.PDF",
+            "document": "中金公司 2025年年度报告摘要",
+            "publishedAt": "2026-03-31",
+            "sha256": "59ce7006a0b77cf832d225982b1fc7ff1d0511cb4177aaadd579883a14c42e28",
+            "companyTicker": "601995.SH",
+            "page": 8,
+            "locator": "财富管理业务坚定买方投顾战略不动摇,依托资产配置服务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "03908.HK",
+          "name": "中金公司（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225061794.PDF",
+            "document": "中金公司 2025年年度报告摘要",
+            "publishedAt": "2026-03-31",
+            "sha256": "59ce7006a0b77cf832d225982b1fc7ff1d0511cb4177aaadd579883a14c42e28",
+            "companyTicker": "03908.HK",
+            "page": 8,
+            "locator": "财富管理业务坚定买方投顾战略不动摇,依托资产配置服务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "601995.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225061794.PDF",
+            "sha256": "59ce7006a0b77cf832d225982b1fc7ff1d0511cb4177aaadd579883a14c42e28",
+            "publishedAt": "2026-03-31",
+            "page": 2,
+            "locator": "A股上交所中金公司601995H股联交所中金公司03908"
+          }
+        },
+        {
+          "ticker": "002670.SZ",
+          "name": "国盛证券",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "国盛证券:2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608241828363884_1.pdf",
+            "companyTicker": "002670.SZ",
+            "page": 16,
+            "locator": "报告期内,公司主营业务的经营情况总结如下:1.经纪及财富管理业务2026年上半年,公司夯实“国盛财富”基本盘,实现客群与服务双提升",
+            "sha256": "e8b23b9463ea807c23b93b93a0246fe3a2c8c1de94938fab4eeabe876adf3b16"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000166.SZ",
+          "name": "申万宏源",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225522116.PDF",
+            "companyTicker": "000166.SZ",
+            "page": 29,
+            "locator": "第三节管理层讨论与分析(续)经营举措及业绩:公司主要通过申万宏源证券等子公司开展证券经纪业务",
+            "sha256": "e393ef5a4b56c474d0c5d8d6b3039865be41f9587ae419696fe95a2eb78c08e7"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000750.SZ",
+          "name": "国海证券",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "国海证券:2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608280006758686_1.pdf",
+            "companyTicker": "000750.SZ",
+            "page": 20,
+            "locator": "报告期内,公司证券经纪业务净收入行业排名第39位,受托客户资产管理业务净收入行业20",
+            "sha256": "ce853d5b5a8eb8acadff2af56bf012cac2c21d4b4e7df81b9e5462de87f3f97f"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000712.SZ",
+          "name": "锦龙股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-17",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-17/1225473413.PDF",
+            "companyTicker": "000712.SZ",
+            "page": 71,
+            "locator": "本公司的报告分部按照业务类型的不同,主要划分为:证券经纪业务分部、期货经纪业务分部、证券自营业务分部",
+            "sha256": "4a6b6bc4bb49be2d871515083bf034fcd61b498083b7dbccf579cb8a61470065"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000728.SZ",
+          "name": "国元证券",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225498822.PDF",
+            "companyTicker": "000728.SZ",
+            "page": 20,
+            "locator": "公司境内证券经纪业务主要为母公司开展的代理买卖证券、代理销售金融产品和席位租赁业务",
+            "sha256": "52ed04ef17c3209b185cb1b9ba1acbf442a415cf01e1bf3d34272e63587e70be"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "06806.HK",
+          "name": "申万宏源（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225522116.PDF",
+            "companyTicker": "06806.HK",
+            "page": 29,
+            "locator": "第三节管理层讨论与分析(续)经营举措及业绩:公司主要通过申万宏源证券等子公司开展证券经纪业务",
+            "sha256": "e393ef5a4b56c474d0c5d8d6b3039865be41f9587ae419696fe95a2eb78c08e7"
+          },
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "000166.SZ",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225522116.PDF",
+            "publishedAt": "2026-08-28",
+            "document": "2026年半年度报告",
+            "sha256": "e393ef5a4b56c474d0c5d8d6b3039865be41f9587ae419696fe95a2eb78c08e7",
+            "page": 1,
+            "locator": "A股股票代碼:000166H股股票代碼:6806"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "underwriting",
+      "criterion": "披露股权或债务融资、证券承销或并购顾问服务。",
+      "tickers": [
+        {
+          "ticker": "600030.SH",
+          "name": "中信证券",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225036048.PDF",
+            "document": "中信证券 2025年年度报告摘要",
+            "publishedAt": "2026-03-27",
+            "sha256": "de1ab47bb2854b1c344f7e6d157bf5e9ac1ea95f4f2d73afb64e1f017dbfd8b9",
+            "companyTicker": "600030.SH",
+            "page": 11,
+            "locator": "本集团的投资银行业务包括股权融资、债务融资和财务顾问业务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "06030.HK",
+          "name": "中信证券（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225036048.PDF",
+            "document": "中信证券 2025年年度报告摘要",
+            "publishedAt": "2026-03-27",
+            "sha256": "de1ab47bb2854b1c344f7e6d157bf5e9ac1ea95f4f2d73afb64e1f017dbfd8b9",
+            "companyTicker": "06030.HK",
+            "page": 11,
+            "locator": "本集团的投资银行业务包括股权融资、债务融资和财务顾问业务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "600030.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225036048.PDF",
+            "sha256": "de1ab47bb2854b1c344f7e6d157bf5e9ac1ea95f4f2d73afb64e1f017dbfd8b9",
+            "publishedAt": "2026-03-27",
+            "page": 2,
+            "locator": "A股上交所中信证券600030.SH不适用H股香港联交所中信证券6030.HK"
+          }
+        },
+        {
+          "ticker": "002736.SZ",
+          "name": "国信证券",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-18/1225120972.PDF",
+            "document": "国信证券 2025年年度报告摘要",
+            "publishedAt": "2026-04-18",
+            "sha256": "b751d90a14a99daa06b3196816695ec74f6bcd168cad4326299c6ab75f3dd266",
+            "companyTicker": "002736.SZ",
+            "page": 4,
+            "locator": "串联起财富管理、资产管理、投资银行等服务链条"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "000686.SZ",
+          "name": "东北证券",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-22",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225489701.PDF",
+            "companyTicker": "000686.SZ",
+            "page": 16,
+            "locator": "报告期内,公司债券承销立足新型投行定位,通过区域深耕",
+            "sha256": "98bb1658ac2498f5858b9d3c4f01a7a77e711f0c4a7b9fa74095a8b067c39a92"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000166.SZ",
+          "name": "申万宏源",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225522116.PDF",
+            "companyTicker": "000166.SZ",
+            "page": 26,
+            "locator": "a.股权融资方面境内股权融资业务方面,报告期内,公司股权承销总规模人民币102.43亿元,承销家数9家",
+            "sha256": "e393ef5a4b56c474d0c5d8d6b3039865be41f9587ae419696fe95a2eb78c08e7"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000776.SZ",
+          "name": "广发证券",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "广发证券:2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608280006758628_1.pdf",
+            "companyTicker": "000776.SZ",
+            "page": 16,
+            "locator": "报告期内,境内股权融资方面,公司完成A股股权融资项目6单,主承销金额35.78亿元",
+            "sha256": "b03eb887fc5574a4ce8eca5f2ed134d99a9dfa20fe7750f0868d2f3dabba979c"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000783.SZ",
+          "name": "长江证券",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "长江证券:2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608250006749089_1.pdf",
+            "companyTicker": "000783.SZ",
+            "page": 26,
+            "locator": "报告期内,公司全国范围内的债券承销规模为287.16亿元,同比增长超20%,行业排名同比上升5位",
+            "sha256": "8d595e17f14360841744cb77b3a624ef602a00bcf028bd3ec803278873ae24aa"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600958.SH",
+          "name": "东方证券",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "东方证券:东方证券股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828628235_1.pdf",
+            "companyTicker": "600958.SH",
+            "page": 26,
+            "locator": "报告期内,公司完成股权融资项目4单,主承销金额人民币13.44亿元",
+            "sha256": "c15948b39ff501afc5fbb92d874abcef934a2af16f139babf318458624bd1ce9"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601066.SH",
+          "name": "中信建投",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中信建投:中信建投证券股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-19",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608181828115155_1.pdf",
+            "companyTicker": "601066.SH",
+            "page": 14,
+            "locator": "境内业务方面,报告期内,公司完成A股股权融资项目16家,主承销金额人民币277.48亿元,分别位居行业第4名、第3名",
+            "sha256": "3eff0131479805625ea778f77e8f47ede4f28bc7b5b0ac9ff2b115434f2f19fa"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002500.SZ",
+          "name": "山西证券",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "山西证券:2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608271828555771_1.pdf",
+            "companyTicker": "002500.SZ",
+            "page": 47,
+            "locator": "报告期内,子公司中德证券作为主承销商,成功执行房县鑫茂水利发展集团有限公司2026年面向专业投资者非公开发行乡村振兴公司债券(第一期)",
+            "sha256": "f9feac2012284bebccfb84187d04992e54b2fb1f898e5e86375ed1fee86398e7"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "06806.HK",
+          "name": "申万宏源（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225522116.PDF",
+            "companyTicker": "06806.HK",
+            "page": 26,
+            "locator": "a.股权融资方面境内股权融资业务方面,报告期内,公司股权承销总规模人民币102.43亿元,承销家数9家",
+            "sha256": "e393ef5a4b56c474d0c5d8d6b3039865be41f9587ae419696fe95a2eb78c08e7"
+          },
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "000166.SZ",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225522116.PDF",
+            "publishedAt": "2026-08-28",
+            "document": "2026年半年度报告",
+            "sha256": "e393ef5a4b56c474d0c5d8d6b3039865be41f9587ae419696fe95a2eb78c08e7",
+            "page": 1,
+            "locator": "A股股票代碼:000166H股股票代碼:6806"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "01776.HK",
+          "name": "广发证券（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "广发证券:2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608280006758628_1.pdf",
+            "companyTicker": "01776.HK",
+            "page": 16,
+            "locator": "报告期内,境内股权融资方面,公司完成A股股权融资项目6单,主承销金额35.78亿元",
+            "sha256": "b03eb887fc5574a4ce8eca5f2ed134d99a9dfa20fe7750f0868d2f3dabba979c"
+          },
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "000776.SZ",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608280006758628_1.pdf",
+            "publishedAt": "2026-08-29",
+            "document": "广发证券:2026年半年度报告",
+            "sha256": "b03eb887fc5574a4ce8eca5f2ed134d99a9dfa20fe7750f0868d2f3dabba979c",
+            "page": 1,
+            "locator": "A股股票代码:000776H股股票代码:1776"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "06066.HK",
+          "name": "中信建投证券（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中信建投:中信建投证券股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-19",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608181828115155_1.pdf",
+            "companyTicker": "06066.HK",
+            "page": 14,
+            "locator": "境内业务方面,报告期内,公司完成A股股权融资项目16家,主承销金额人民币277.48亿元,分别位居行业第4名、第3名",
+            "sha256": "3eff0131479805625ea778f77e8f47ede4f28bc7b5b0ac9ff2b115434f2f19fa"
+          },
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "601066.SH",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608181828115155_1.pdf",
+            "publishedAt": "2026-08-19",
+            "document": "中信建投:中信建投证券股份有限公司2026年半年度报告",
+            "sha256": "3eff0131479805625ea778f77e8f47ede4f28bc7b5b0ac9ff2b115434f2f19fa",
+            "page": 9,
+            "locator": "A股上交所中信建投601066H股香港联交所中信建投证券6066"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "management",
+      "criterion": "明确受托管理资产或开展资管业务，代销另列。",
+      "tickers": [
+        {
+          "ticker": "600030.SH",
+          "name": "中信证券",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225036048.PDF",
+            "document": "中信证券 2025年年度报告摘要",
+            "publishedAt": "2026-03-27",
+            "sha256": "de1ab47bb2854b1c344f7e6d157bf5e9ac1ea95f4f2d73afb64e1f017dbfd8b9",
+            "companyTicker": "600030.SH",
+            "page": 11,
+            "locator": "资产管理业务包括集合资产管理、单一资产管理、专项资产管理、基金管理及其他投资账户管理"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "06030.HK",
+          "name": "中信证券（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225036048.PDF",
+            "document": "中信证券 2025年年度报告摘要",
+            "publishedAt": "2026-03-27",
+            "sha256": "de1ab47bb2854b1c344f7e6d157bf5e9ac1ea95f4f2d73afb64e1f017dbfd8b9",
+            "companyTicker": "06030.HK",
+            "page": 11,
+            "locator": "资产管理业务包括集合资产管理、单一资产管理、专项资产管理、基金管理及其他投资账户管理"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "600030.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225036048.PDF",
+            "sha256": "de1ab47bb2854b1c344f7e6d157bf5e9ac1ea95f4f2d73afb64e1f017dbfd8b9",
+            "publishedAt": "2026-03-27",
+            "page": 2,
+            "locator": "A股上交所中信证券600030.SH不适用H股香港联交所中信证券6030.HK"
+          }
+        },
+        {
+          "ticker": "002736.SZ",
+          "name": "国信证券",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-18/1225120972.PDF",
+            "document": "国信证券 2025年年度报告摘要",
+            "publishedAt": "2026-04-18",
+            "sha256": "b751d90a14a99daa06b3196816695ec74f6bcd168cad4326299c6ab75f3dd266",
+            "companyTicker": "002736.SZ",
+            "page": 4,
+            "locator": "串联起财富管理、资产管理、投资银行等服务链条"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "601995.SH",
+          "name": "中金公司",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225061794.PDF",
+            "document": "中金公司 2025年年度报告摘要",
+            "publishedAt": "2026-03-31",
+            "sha256": "59ce7006a0b77cf832d225982b1fc7ff1d0511cb4177aaadd579883a14c42e28",
+            "companyTicker": "601995.SH",
+            "page": 8,
+            "locator": "公募基金主要包括中金基金管理的公募证券投资基金及私募资产管理计划"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "03908.HK",
+          "name": "中金公司（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225061794.PDF",
+            "document": "中金公司 2025年年度报告摘要",
+            "publishedAt": "2026-03-31",
+            "sha256": "59ce7006a0b77cf832d225982b1fc7ff1d0511cb4177aaadd579883a14c42e28",
+            "companyTicker": "03908.HK",
+            "page": 8,
+            "locator": "公募基金主要包括中金基金管理的公募证券投资基金及私募资产管理计划"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "601995.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225061794.PDF",
+            "sha256": "59ce7006a0b77cf832d225982b1fc7ff1d0511cb4177aaadd579883a14c42e28",
+            "publishedAt": "2026-03-31",
+            "page": 2,
+            "locator": "A股上交所中金公司601995H股联交所中金公司03908"
+          }
+        },
+        {
+          "ticker": "BLK",
+          "name": "贝莱德",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://s24.q4cdn.com/856567660/files/doc_downloads/2026/Q4-25-10-K-Final.pdf",
+            "publishedAt": "2026-02-25",
+            "document": "BlackRock 截至2025年12月31日年度 Form 10-K",
+            "sha256": "db648009afc091281bd12811bbb07e54d6dee92d6355168f8ab498382e113d85",
+            "companyTicker": "BLK",
+            "page": 3,
+            "locator": "publicly traded investment management firm with $14.0 trillion of assets under management"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1,
+          "role": "overseas-peer",
+          "shareType": "ordinary-us",
+          "listingEvidence": {
+            "url": "https://s24.q4cdn.com/856567660/files/doc_downloads/2026/Q4-25-10-K-Final.pdf",
+            "publishedAt": "2026-02-25",
+            "sha256": "db648009afc091281bd12811bbb07e54d6dee92d6355168f8ab498382e113d85",
+            "page": 1,
+            "locator": "Common Stock, $.01 par value 3.750% Notes due 2035 BLK BLK 35 New York Stock Exchange",
+            "jurisdiction": "Delaware, United States",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "Delaware 99-1116001"
+          }
+        },
+        {
+          "ticker": "002673.SZ",
+          "name": "西部证券",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "西部证券:2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608260006751829_1.pdf",
+            "companyTicker": "002673.SZ",
+            "page": 21,
+            "locator": "截至6月末,公司资产管理业务实现营业收入8,328.12万元,资产管理总规模399.03亿元",
+            "sha256": "a5770e743fb27ab7121ac430352b66b7bdeff3f2040f1318919b7aa9d64147e8"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601318.SH",
+          "name": "中国平安",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中国平安:中国平安2026年中期报告",
+            "publishedAt": "2026-08-21",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608201828216003_1.pdf",
+            "companyTicker": "601318.SH",
+            "page": 66,
+            "locator": "业绩综述资产管理业务资产管理业务概览本公司主要通过平安证券、平安信托、平安融资租赁和平安资产管理等公司经营资产管理业务",
+            "sha256": "f42140b5ad6ca7577d746dad57fd43a7bbc11ee0e360f61c2ed52bd7a4f4a54b"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601788.SH",
+          "name": "光大证券",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "光大证券:光大证券股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-20",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608191828162618_1.pdf",
+            "companyTicker": "601788.SH",
+            "page": 17,
+            "locator": "经营举措和业绩(1)资产管理业务公司主要通过全资子公司光证资管开展资产管理业务",
+            "sha256": "6e38b3743a51300c01abb189be81b9c802dfd3ec338bf8aaeee23351430e3fcc"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000728.SZ",
+          "name": "国元证券",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225498822.PDF",
+            "companyTicker": "000728.SZ",
+            "page": 22,
+            "locator": "报告期内,公司实现客户资产管理业务净收入11,789.57万元,同比增长114.53%",
+            "sha256": "52ed04ef17c3209b185cb1b9ba1acbf442a415cf01e1bf3d34272e63587e70be"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000166.SZ",
+          "name": "申万宏源",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225522116.PDF",
+            "companyTicker": "000166.SZ",
+            "page": 40,
+            "locator": "经营举措及业绩:公司主要通过申万宏源资管、申万菱信、申万期货、宏源期货开展资产管理业务",
+            "sha256": "e393ef5a4b56c474d0c5d8d6b3039865be41f9587ae419696fe95a2eb78c08e7"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000776.SZ",
+          "name": "广发证券",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "广发证券:2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608280006758628_1.pdf",
+            "companyTicker": "000776.SZ",
+            "page": 22,
+            "locator": "本集团通过全资子公司广发资管、广发期货及间接全资持股的子公司广发资管(香港)开展资产管理业务",
+            "sha256": "b03eb887fc5574a4ce8eca5f2ed134d99a9dfa20fe7750f0868d2f3dabba979c"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000750.SZ",
+          "name": "国海证券",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "国海证券:2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608280006758686_1.pdf",
+            "companyTicker": "000750.SZ",
+            "page": 20,
+            "locator": "报告期内,公司证券经纪业务净收入行业排名第39位,受托客户资产管理业务净收入行业20",
+            "sha256": "ce853d5b5a8eb8acadff2af56bf012cac2c21d4b4e7df81b9e5462de87f3f97f"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000686.SZ",
+          "name": "东北证券",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-22",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225489701.PDF",
+            "companyTicker": "000686.SZ",
+            "page": 20,
+            "locator": "4.资产管理业务报告期内,公司证券资产管理业务产品布局日趋完善",
+            "sha256": "98bb1658ac2498f5858b9d3c4f01a7a77e711f0c4a7b9fa74095a8b067c39a92"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600999.SH",
+          "name": "招商证券",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "招商证券:招商证券股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828426872_1.pdf",
+            "companyTicker": "600999.SH",
+            "page": 41,
+            "locator": "类型主要业务注册资本总资产净资产营业收入营业利润净利润招商证券资产管理有限公司子公司证券资产管理业务、公开募集证券投资基金管理业务",
+            "sha256": "82defb15fb8b6e1d373318d30d042076c76959998dc3eb26bf824c9f76c59670"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601066.SH",
+          "name": "中信建投",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中信建投:中信建投证券股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-19",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608181828115155_1.pdf",
+            "companyTicker": "601066.SH",
+            "page": 22,
+            "locator": "信建投证券股份有限公司21(四)资产管理业务板块本集团的资产管理业务板块主要包括证券公司资产管理业务、基金管理业务及私募股权投资业务",
+            "sha256": "3eff0131479805625ea778f77e8f47ede4f28bc7b5b0ac9ff2b115434f2f19fa"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600109.SH",
+          "name": "国金证券",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "国金证券:国金证券股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608261828482132_1.pdf",
+            "companyTicker": "600109.SH",
+            "page": 26,
+            "locator": "2、2026年上半年经营举措及业绩(1)证券公司资产管理业务国金资管在严格控制风险的前提下稳健开展各项业务",
+            "sha256": "4b7c2e916cdc84019a811b34967f743b7c44384e3bafce9963eac9970fcd37c8"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601881.SH",
+          "name": "中国银河",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中国银河:2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828622871_1.pdf",
+            "companyTicker": "601881.SH",
+            "page": 12,
+            "locator": "资产管理业务主要通过子公司银河金汇开展资产管理相关业务",
+            "sha256": "32190d2fc587ba959d4924933b064b2a36c96c7664a12588bed213e403b9340c"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "06178.HK",
+          "name": "光大证券（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "光大证券:光大证券股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-20",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608191828162618_1.pdf",
+            "companyTicker": "06178.HK",
+            "page": 17,
+            "locator": "经营举措和业绩(1)资产管理业务公司主要通过全资子公司光证资管开展资产管理业务",
+            "sha256": "6e38b3743a51300c01abb189be81b9c802dfd3ec338bf8aaeee23351430e3fcc"
+          },
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "601788.SH",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608191828162618_1.pdf",
+            "publishedAt": "2026-08-20",
+            "document": "光大证券:光大证券股份有限公司2026年半年度报告",
+            "sha256": "6e38b3743a51300c01abb189be81b9c802dfd3ec338bf8aaeee23351430e3fcc",
+            "page": 5,
+            "locator": "A股上海证券交易所光大证券601788不适用H股香港联合交易所有限公司光大证券6178"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "06806.HK",
+          "name": "申万宏源（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225522116.PDF",
+            "companyTicker": "06806.HK",
+            "page": 40,
+            "locator": "经营举措及业绩:公司主要通过申万宏源资管、申万菱信、申万期货、宏源期货开展资产管理业务",
+            "sha256": "e393ef5a4b56c474d0c5d8d6b3039865be41f9587ae419696fe95a2eb78c08e7"
+          },
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "000166.SZ",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225522116.PDF",
+            "publishedAt": "2026-08-28",
+            "document": "2026年半年度报告",
+            "sha256": "e393ef5a4b56c474d0c5d8d6b3039865be41f9587ae419696fe95a2eb78c08e7",
+            "page": 1,
+            "locator": "A股股票代碼:000166H股股票代碼:6806"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "01776.HK",
+          "name": "广发证券（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "广发证券:2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608280006758628_1.pdf",
+            "companyTicker": "01776.HK",
+            "page": 22,
+            "locator": "本集团通过全资子公司广发资管、广发期货及间接全资持股的子公司广发资管(香港)开展资产管理业务",
+            "sha256": "b03eb887fc5574a4ce8eca5f2ed134d99a9dfa20fe7750f0868d2f3dabba979c"
+          },
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "000776.SZ",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608280006758628_1.pdf",
+            "publishedAt": "2026-08-29",
+            "document": "广发证券:2026年半年度报告",
+            "sha256": "b03eb887fc5574a4ce8eca5f2ed134d99a9dfa20fe7750f0868d2f3dabba979c",
+            "page": 1,
+            "locator": "A股股票代码:000776H股股票代码:1776"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "06099.HK",
+          "name": "招商证券（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "招商证券:招商证券股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828426872_1.pdf",
+            "companyTicker": "06099.HK",
+            "page": 41,
+            "locator": "类型主要业务注册资本总资产净资产营业收入营业利润净利润招商证券资产管理有限公司子公司证券资产管理业务、公开募集证券投资基金管理业务",
+            "sha256": "82defb15fb8b6e1d373318d30d042076c76959998dc3eb26bf824c9f76c59670"
+          },
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "600999.SH",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828426872_1.pdf",
+            "publishedAt": "2026-08-26",
+            "document": "招商证券:招商证券股份有限公司2026年半年度报告",
+            "sha256": "82defb15fb8b6e1d373318d30d042076c76959998dc3eb26bf824c9f76c59670",
+            "page": 11,
+            "locator": "A股指本公司普通股股本中每股面值为人民币1.00元的内资股,于上海证券交易所上市(股票代码:600999)H股指本公司普通股股本中每股面值为人民币1.00元的境外上市外资股,于香港联合交易所有限公司上市(股份代号:06099"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "06066.HK",
+          "name": "中信建投证券（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中信建投:中信建投证券股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-19",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608181828115155_1.pdf",
+            "companyTicker": "06066.HK",
+            "page": 22,
+            "locator": "信建投证券股份有限公司21(四)资产管理业务板块本集团的资产管理业务板块主要包括证券公司资产管理业务、基金管理业务及私募股权投资业务",
+            "sha256": "3eff0131479805625ea778f77e8f47ede4f28bc7b5b0ac9ff2b115434f2f19fa"
+          },
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "601066.SH",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608181828115155_1.pdf",
+            "publishedAt": "2026-08-19",
+            "document": "中信建投:中信建投证券股份有限公司2026年半年度报告",
+            "sha256": "3eff0131479805625ea778f77e8f47ede4f28bc7b5b0ac9ff2b115434f2f19fa",
+            "page": 9,
+            "locator": "A股上交所中信建投601066H股香港联交所中信建投证券6066"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "insurance",
+      "criterion": "由承保主体实际开展保险承保业务。",
+      "tickers": [
+        {
+          "ticker": "601601.SH",
+          "name": "中国太保",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225035506.PDF",
+            "document": "中国太保 2025年年度报告摘要",
+            "publishedAt": "2026-03-27",
+            "sha256": "f3ac9018376dfeb515b8c14db627eb066076c6f2dc53320241e754296a1eb67f",
+            "companyTicker": "601601.SH",
+            "page": 20,
+            "locator": "太保产险坚持效益优先理念,以精准施策驱动提质增效,业务结构持续优化,承保盈利有效改善"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "02601.HK",
+          "name": "中国太保（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225035506.PDF",
+            "document": "中国太保 2025年年度报告摘要",
+            "publishedAt": "2026-03-27",
+            "sha256": "f3ac9018376dfeb515b8c14db627eb066076c6f2dc53320241e754296a1eb67f",
+            "companyTicker": "02601.HK",
+            "page": 20,
+            "locator": "太保产险坚持效益优先理念,以精准施策驱动提质增效,业务结构持续优化,承保盈利有效改善"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "601601.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225035506.PDF",
+            "sha256": "f3ac9018376dfeb515b8c14db627eb066076c6f2dc53320241e754296a1eb67f",
+            "publishedAt": "2026-03-27",
+            "page": 3,
+            "locator": "A股上海证券交易所中国太保601601H股香港联合交易所有限公司中国太保02601"
+          }
+        },
+        {
+          "ticker": "601336.SH",
+          "name": "新华保险",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "新华保险:新华保险2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608261828487984_1.pdf",
+            "companyTicker": "601336.SH",
+            "page": 15,
+            "locator": "寿险主业2026年上半年,公司寿险业务保持稳健发展态势,规模、价值同步提升,实现原保险保费收入1,295.70亿元,同比增长6.9%",
+            "sha256": "7adf89e1281573651a73de198828d0b3db9e1e3f95f6e22d040f41156849e972"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601318.SH",
+          "name": "中国平安",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中国平安:中国平安2026年中期报告",
+            "publishedAt": "2026-08-21",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608201828216003_1.pdf",
+            "companyTicker": "601318.SH",
+            "page": 13,
+            "locator": "2026年上半年,绿色保险原保险保费收入413.46亿元,通过“三村工程”提供乡村产业帮扶资金303.83亿元",
+            "sha256": "f42140b5ad6ca7577d746dad57fd43a7bbc11ee0e360f61c2ed52bd7a4f4a54b"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "issuers",
+      "criterion": "披露作为融资服务对象的企业，业务关系须另证。",
+      "tickers": []
+    },
+    {
+      "nodeId": "investors",
+      "criterion": "面向投资者的经纪、理财或受托投资服务。",
+      "tickers": []
+    },
+    {
+      "nodeId": "policyholders",
+      "criterion": "接受保险保障的投保主体。",
+      "tickers": []
+    }
+  ],
+  "corrections": []
+}

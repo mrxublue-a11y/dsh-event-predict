@@ -1,0 +1,150 @@
+{
+  "version": 2,
+  "industry": "gaming",
+  "name": "游戏",
+  "asof": "2026-11-22",
+  "keywords": [
+    "游戏",
+    "游戏产业链",
+    "网络游戏",
+    "游戏发行",
+    "手游",
+    "游戏版号",
+    "游戏研发"
+  ],
+  "status": "template",
+  "meta": {
+    "needs_calibration": true,
+    "scope": "覆盖网络游戏开发、出版审批、发行与运营。国内审批仅对应适用的产品。",
+    "watch": "按产品核对版号公示、实际上线时间、流水与收入确认。",
+    "falsifier": "获批后延迟上线或留存不足，不能直接推定利润增长。"
+  },
+  "nodes": [
+    {
+      "id": "development",
+      "name": "游戏研发",
+      "segment": "production",
+      "basis": "industry-consensus",
+      "aliases": [
+        "游戏研发"
+      ]
+    },
+    {
+      "id": "approval",
+      "name": "境内游戏出版审批",
+      "segment": "validation",
+      "basis": "industry-consensus",
+      "aliases": [
+        "游戏版号"
+      ]
+    },
+    {
+      "id": "publishing",
+      "name": "游戏发行",
+      "segment": "services",
+      "basis": "industry-consensus",
+      "aliases": [
+        "游戏发行"
+      ]
+    },
+    {
+      "id": "operation",
+      "name": "游戏运营",
+      "segment": "services",
+      "basis": "industry-consensus",
+      "aliases": [
+        "游戏运营"
+      ]
+    },
+    {
+      "id": "players",
+      "name": "玩家与付费渠道",
+      "segment": "demand",
+      "basis": "industry-consensus"
+    }
+  ],
+  "edges": [
+    {
+      "from": "development",
+      "to": "publishing",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "公司公开披露｜掌趣科技年度报告，移动游戏开发、发行和运营",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225211057.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "approval",
+      "to": "operation",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "出版监管公示｜国家新闻出版署国产网络游戏审批信息，出版、运营单位与产品对应",
+      "source_url": "https://www.nppa.gov.cn/bsfw/jggs/yxspjg/gcwlyxspxx/",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "publishing",
+      "to": "operation",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "公司公开披露｜掌趣科技年度报告，移动游戏开发、发行和运营",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225211057.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "operation",
+      "to": "players",
+      "relation": "serves",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "公司公开披露｜掌趣科技年度报告，移动游戏开发、发行和运营",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225211057.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    }
+  ],
+  "instruments": [
+    {
+      "ticker": "002555.SZ",
+      "name": "三七互娱",
+      "market": "CN",
+      "node": "development",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300315.SZ",
+      "name": "掌趣科技",
+      "market": "CN",
+      "node": "development",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002517.SZ",
+      "name": "恺英网络",
+      "market": "CN",
+      "node": "development",
+      "mapping": "example"
+    },
+    {
+      "ticker": "603444.SH",
+      "name": "吉比特",
+      "market": "CN",
+      "node": "development",
+      "mapping": "example"
+    }
+  ]
+}

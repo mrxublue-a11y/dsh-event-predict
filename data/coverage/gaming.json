@@ -1,0 +1,869 @@
+{
+  "version": 1,
+  "industry": "gaming",
+  "asof": "2026-11-22",
+  "source": {
+    "standard": "公司官方信息披露",
+    "use": "iFinD 筛选候选，环节归属逐条核对发行人公开披露的原页；A/H 按同一发行人去重。"
+  },
+  "segments": [
+    {
+      "nodeId": "development",
+      "criterion": "披露自研游戏产品、研发团队或游戏开发业务。",
+      "tickers": [
+        {
+          "ticker": "002555.SZ",
+          "name": "三七互娱",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-17/1225109788.PDF",
+            "document": "三七互娱 2025年年度报告全文",
+            "publishedAt": "2026-04-17",
+            "sha256": "4a9903f261df820edca25d92793fd936465c15db3be494031903586b7b251626",
+            "companyTicker": "002555.SZ",
+            "page": 12,
+            "locator": "公司业务布局涵盖全球网络游戏的研发与发行"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "300315.SZ",
+          "name": "掌趣科技",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225211057.PDF",
+            "document": "掌趣科技 2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "e00fd2e9fce6e91e25a9392c80def7f01ab1209635d4a3d54a771762d50b38c4",
+            "companyTicker": "300315.SZ",
+            "page": 11,
+            "locator": "公司专注于网络游戏尤其是移动游戏产品的开发、发行和运营"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "002517.SZ",
+          "name": "恺英网络",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225225837.PDF",
+            "document": "恺英网络 2025年年度报告摘要",
+            "publishedAt": "2026-04-29",
+            "sha256": "749648969cc2125d11717158f85b9d89070564d1a808739780a7fc186ba194fc",
+            "companyTicker": "002517.SZ",
+            "page": 7,
+            "locator": "项目由恺英网络核心研发团队自主研发"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "603444.SH",
+          "name": "吉比特",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225034661.PDF",
+            "document": "吉比特 2025年年度报告摘要",
+            "publishedAt": "2026-03-27",
+            "sha256": "fd4edb849895dc3de922e5f1cfcf5287b7893b6efc861273fc4fe272796fc0e8",
+            "companyTicker": "603444.SH",
+            "page": 5,
+            "locator": "公司自主研发的《问道》端游、《问道手游》《一念逍遥》等产品在报告期内持续长线运营"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "TTWO",
+          "name": "Take-Two Interactive",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://ir.take2games.com/static-files/31b9a69d-016e-4d72-9d91-b911f1313bed",
+            "document": "截至 2026 年 3 月 31 日财年 Form 10-K",
+            "publishedAt": "2026-05-22",
+            "sha256": "77718d941c82753184029e05d9042afc89fff4933a08a357617b8c430741317b",
+            "companyTicker": "TTWO",
+            "page": 3,
+            "locator": "We are a leading developer, publisher, and marketer of interactive entertainment"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1,
+          "role": "overseas-peer",
+          "shareType": "ordinary-us",
+          "listingEvidence": {
+            "url": "https://ir.take2games.com/static-files/31b9a69d-016e-4d72-9d91-b911f1313bed",
+            "publishedAt": "2026-05-22",
+            "sha256": "77718d941c82753184029e05d9042afc89fff4933a08a357617b8c430741317b",
+            "page": 1,
+            "locator": "Common Stock, $0.01 par value TTWO NASDAQ Global Select Market",
+            "jurisdiction": "Delaware, United States",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "Delaware 51-0350842"
+          }
+        },
+        {
+          "ticker": "603258.SH",
+          "name": "电魂网络",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "电魂网络:2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608271828539045_1.pdf",
+            "companyTicker": "603258.SH",
+            "page": 10,
+            "locator": "报告期内公司所属行业及主营业务情况说明(一)主要业务公司的主营业务为网络游戏研发运营及游戏动漫IP衍生品开发销售",
+            "sha256": "43be3243d74b4437d9b00d66db48bcbb211c736efdab55f2b2e3a8dd56875e1b"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002174.SZ",
+          "name": "游族网络",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "游族网络:2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608270006755010_1.pdf",
+            "companyTicker": "002174.SZ",
+            "page": 10,
+            "locator": "报告期内公司从事的主要业务游族网络是一家专注于网络游戏研发、发行及运营的全球化研运一体的互动娱乐科技公司",
+            "sha256": "bdce7a6826274abbd7e9e97f538d06f2de8f2b128dc4f8957b370cee73aacfbc"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002624.SZ",
+          "name": "完美世界",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "完美世界:2026年半年度报告",
+            "publishedAt": "2026-08-20",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608191828161637_1.pdf",
+            "companyTicker": "002624.SZ",
+            "page": 9,
+            "locator": "完美世界游戏业务前身创立于1997年,公司早期依托自主研发的3D游戏引擎,成功推出了《完美世界经典版》《完美世界国际版》《诛仙》等多款大型MMORPG端游",
+            "sha256": "284af037c8a319c67a13ce6ecf0b17fceb29e0c96e902c06b4107b9e605c7691"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300533.SZ",
+          "name": "冰川网络",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "冰川网络:2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608270006754283_1.pdf",
+            "companyTicker": "300533.SZ",
+            "page": 18,
+            "locator": "(2)授权运营授权经营是公司将自主研发的游戏授权给其他游戏运营企业在一定区域范围内运营本公司游戏",
+            "sha256": "2e17e3fdbf687250cb067fb80435c1bdd24b6a933e1fbd0fda5cbe041027bea5"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002425.SZ",
+          "name": "凯撒文化",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "凯撒文化:2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828625905_1.pdf",
+            "companyTicker": "002425.SZ",
+            "page": 9,
+            "locator": "目前公司主营业务主要为文化娱乐业务,文化娱乐业务具体包含网络游戏研发与运营、版权运营等业务",
+            "sha256": "605250c79b7bd0d9e2049eec6a82aed3ee5cbdafe20a94c800b0882c9a918bd3"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600892.SH",
+          "name": "大晟文化",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "大晟文化:2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608261828491051_1.pdf",
+            "companyTicker": "600892.SH",
+            "page": 54,
+            "locator": "(2)企业的行业性质本公司及各子公司主要从事网络游戏研发及运营、影视文化行业",
+            "sha256": "0daddbeb16a51c6b66e244e3b8f43d11967247aad54088dcc18d8f7b09a24e14"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002602.SZ",
+          "name": "世纪华通",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "世纪华通:2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608270006755305_1.pdf",
+            "companyTicker": "002602.SZ",
+            "page": 13,
+            "locator": "公司旗下盛趣游戏拥有超过25年的游戏研发运营经验,是中国网络游戏产业的开创者",
+            "sha256": "571de07f5766eba8a321b4aad033fbbdc9025f4aa966731c7a606a6060bb3bd3"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "approval",
+      "criterion": "按国家新闻出版署公示核对具体产品及申报主体。",
+      "tickers": [
+        {
+          "ticker": "300533.SZ",
+          "name": "冰川网络",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "冰川网络:2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608270006754283_1.pdf",
+            "companyTicker": "300533.SZ",
+            "page": 1,
+            "locator": "深圳冰川网络股份有限公司2026年半年度报告",
+            "sha256": "2e17e3fdbf687250cb067fb80435c1bdd24b6a933e1fbd0fda5cbe041027bea5"
+          },
+          "publicRegister": {
+            "url": "https://www.nppa.gov.cn/bsfw/jggs/yxspjg/gcwlyxspxx/202610/t20261029_1015044.html",
+            "entry": "国新出审〔2026〕2662号",
+            "publishedAt": "2026-10-29"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "publishing",
+      "criterion": "实际进行游戏发行、代理或海外发行。",
+      "tickers": [
+        {
+          "ticker": "002555.SZ",
+          "name": "三七互娱",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-17/1225109788.PDF",
+            "document": "三七互娱 2025年年度报告全文",
+            "publishedAt": "2026-04-17",
+            "sha256": "4a9903f261df820edca25d92793fd936465c15db3be494031903586b7b251626",
+            "companyTicker": "002555.SZ",
+            "page": 12,
+            "locator": "公司业务布局涵盖全球网络游戏的研发与发行"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "300315.SZ",
+          "name": "掌趣科技",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225211057.PDF",
+            "document": "掌趣科技 2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "e00fd2e9fce6e91e25a9392c80def7f01ab1209635d4a3d54a771762d50b38c4",
+            "companyTicker": "300315.SZ",
+            "page": 11,
+            "locator": "公司专注于网络游戏尤其是移动游戏产品的开发、发行和运营"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "TTWO",
+          "name": "Take-Two Interactive",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://ir.take2games.com/static-files/31b9a69d-016e-4d72-9d91-b911f1313bed",
+            "document": "截至 2026 年 3 月 31 日财年 Form 10-K",
+            "publishedAt": "2026-05-22",
+            "sha256": "77718d941c82753184029e05d9042afc89fff4933a08a357617b8c430741317b",
+            "companyTicker": "TTWO",
+            "page": 3,
+            "locator": "We are a leading developer, publisher, and marketer of interactive entertainment"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1,
+          "role": "overseas-peer",
+          "shareType": "ordinary-us",
+          "listingEvidence": {
+            "url": "https://ir.take2games.com/static-files/31b9a69d-016e-4d72-9d91-b911f1313bed",
+            "publishedAt": "2026-05-22",
+            "sha256": "77718d941c82753184029e05d9042afc89fff4933a08a357617b8c430741317b",
+            "page": 1,
+            "locator": "Common Stock, $0.01 par value TTWO NASDAQ Global Select Market",
+            "jurisdiction": "Delaware, United States",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "Delaware 51-0350842"
+          }
+        },
+        {
+          "ticker": "002602.SZ",
+          "name": "世纪华通",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "世纪华通:2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608270006755305_1.pdf",
+            "companyTicker": "002602.SZ",
+            "page": 13,
+            "locator": "公司旗下CenturyGames不仅有逾十年的游戏海外发行运营经验,自主研发能力也在近年不断积累",
+            "sha256": "571de07f5766eba8a321b4aad033fbbdc9025f4aa966731c7a606a6060bb3bd3"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300031.SZ",
+          "name": "宝通科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "宝通科技:2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608280006758135_1.pdf",
+            "companyTicker": "300031.SZ",
+            "page": 14,
+            "locator": "另一方面,随着公司多款游戏在海外发行和运营取得成功,市场份额和行业地位不断提高,越来越多的游戏开发商主动向公司提供新游戏的产品资料,以寻求合作机会",
+            "sha256": "834c42b60cbec41b78bbe6ae1c86eaa14913436d89a89afccb247b811a66a9f2"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600892.SH",
+          "name": "大晟文化",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "大晟文化:2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608261828491051_1.pdf",
+            "companyTicker": "600892.SH",
+            "page": 9,
+            "locator": "目前已形成以自主研发为基础,国内与海外发行、运营的双轮驱动的格局",
+            "sha256": "0daddbeb16a51c6b66e244e3b8f43d11967247aad54088dcc18d8f7b09a24e14"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300459.SZ",
+          "name": "汤姆猫",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "汤姆猫:2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608260006751675_1.pdf",
+            "companyTicker": "300459.SZ",
+            "page": 81,
+            "locator": "2移动互联网文化业务1)移动休闲游戏发行和运营,公司根据服务商提供的对账数据确认收入",
+            "sha256": "0b77505da1e121dee2d737c7019cb782cfb9300b4ad15d3a9de6be351a9495d5"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002624.SZ",
+          "name": "完美世界",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "完美世界:2026年半年度报告",
+            "publishedAt": "2026-08-20",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608191828161637_1.pdf",
+            "companyTicker": "002624.SZ",
+            "page": 11,
+            "locator": "2026年4月公测的《异环》海外发行进一步升级,包括日韩、欧美等在内的绝大部分区域均由公司自主发行",
+            "sha256": "284af037c8a319c67a13ce6ecf0b17fceb29e0c96e902c06b4107b9e605c7691"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300148.SZ",
+          "name": "天舟文化",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "天舟文化:2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828421384_1.pdf",
+            "companyTicker": "300148.SZ",
+            "page": 69,
+            "locator": "该模式下公司主要承担游戏发行和推广责任,发行和推广包括自有平台和其他合作渠道平台资源进行代理游戏的推广",
+            "sha256": "b53b4e1a10cb65a875bf3290b5586fe1b74d0b21002acda589b295281e33824c"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002174.SZ",
+          "name": "游族网络",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "游族网络:2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608270006755010_1.pdf",
+            "companyTicker": "002174.SZ",
+            "page": 13,
+            "locator": "联合运营模式是指公司以合作分成的方式将产品与其他游戏运营商共同联合运营,共同开展游戏发行及推广的模式",
+            "sha256": "bdce7a6826274abbd7e9e97f538d06f2de8f2b128dc4f8957b370cee73aacfbc"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300043.SZ",
+          "name": "星辉娱乐",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "星辉娱乐:2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608280006757584_1.pdf",
+            "companyTicker": "300043.SZ",
+            "page": 12,
+            "locator": "借助自身在游戏行业的全产业链优势,建立了完善的游戏发行业务体系,除了中国大陆和中国港澳台",
+            "sha256": "94685f31c84fda480486f3ab8f92bd0cd7517a4e32328cfeedcf4d42bdd039dd"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "603444.SH",
+          "name": "吉比特",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "吉比特:厦门吉比特网络技术股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-14",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608131827941664_1.pdf",
+            "companyTicker": "603444.SH",
+            "page": 18,
+            "locator": "模2雷霆游戏为公司自主运营平台(官网地址:www.leiting.com),主要负责境内游戏发行,境外游戏发行则通过其旗下品牌LTGames和BOLTRAY开展",
+            "sha256": "fe1efb2738df94ab48990a5c4995870d91cd422980e118053841c7bc3e3a39db"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "operation",
+      "criterion": "公司明确开展网络游戏上线运营、持续内容或用户服务。",
+      "tickers": [
+        {
+          "ticker": "300315.SZ",
+          "name": "掌趣科技",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225211057.PDF",
+            "document": "掌趣科技 2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "e00fd2e9fce6e91e25a9392c80def7f01ab1209635d4a3d54a771762d50b38c4",
+            "companyTicker": "300315.SZ",
+            "page": 11,
+            "locator": "公司专注于网络游戏尤其是移动游戏产品的开发、发行和运营"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "603444.SH",
+          "name": "吉比特",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225034661.PDF",
+            "document": "吉比特 2025年年度报告摘要",
+            "publishedAt": "2026-03-27",
+            "sha256": "fd4edb849895dc3de922e5f1cfcf5287b7893b6efc861273fc4fe272796fc0e8",
+            "companyTicker": "603444.SH",
+            "page": 5,
+            "locator": "公司自主研发的《问道》端游、《问道手游》《一念逍遥》等产品在报告期内持续长线运营"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "002624.SZ",
+          "name": "完美世界",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "完美世界:2026年半年度报告",
+            "publishedAt": "2026-08-20",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608191828161637_1.pdf",
+            "companyTicker": "002624.SZ",
+            "page": 75,
+            "locator": "本公司主要通过游戏玩家在网络游戏中购买虚拟游戏道具取得在线网络游戏运营收入",
+            "sha256": "284af037c8a319c67a13ce6ecf0b17fceb29e0c96e902c06b4107b9e605c7691"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300148.SZ",
+          "name": "天舟文化",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "天舟文化:2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828421384_1.pdf",
+            "companyTicker": "300148.SZ",
+            "page": 68,
+            "locator": "公司的运营模式分为自主运营、与游戏运营商合作运营(包括:联合运营、授权运营、代理运营)及受托开发游戏业务",
+            "sha256": "b53b4e1a10cb65a875bf3290b5586fe1b74d0b21002acda589b295281e33824c"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "603258.SH",
+          "name": "电魂网络",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "电魂网络:2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608271828539045_1.pdf",
+            "companyTicker": "603258.SH",
+            "page": 10,
+            "locator": "公司承担游戏运营成本,并通过向部分玩家提供道具销售等增值服务的方式获取运营收入",
+            "sha256": "43be3243d74b4437d9b00d66db48bcbb211c736efdab55f2b2e3a8dd56875e1b"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002174.SZ",
+          "name": "游族网络",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "游族网络:2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608270006755010_1.pdf",
+            "companyTicker": "002174.SZ",
+            "page": 13,
+            "locator": "公司网络游戏运营业务按不同运营方式分为自主运营、授权运营和联合运营三种模式",
+            "sha256": "bdce7a6826274abbd7e9e97f538d06f2de8f2b128dc4f8957b370cee73aacfbc"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600892.SH",
+          "name": "大晟文化",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "大晟文化:2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608261828491051_1.pdf",
+            "companyTicker": "600892.SH",
+            "page": 76,
+            "locator": "2公司网络游戏收入具体确认方法:公司游戏运营模式主要包括自主平台运营、授权联合运营、代理联合运营",
+            "sha256": "0daddbeb16a51c6b66e244e3b8f43d11967247aad54088dcc18d8f7b09a24e14"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300002.SZ",
+          "name": "神州泰岳",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225521331.PDF",
+            "companyTicker": "300002.SZ",
+            "page": 11,
+            "locator": "业板行业信息披露》中的“互联网游戏业务”的披露要求报告期末运营的游戏产品4款,公司发行及运营的游戏类型为SLG",
+            "sha256": "8acbcc210eb8e14879a6352b8b6b6f383c2b647dcad355544abe866f736afebf"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300043.SZ",
+          "name": "星辉娱乐",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "星辉娱乐:2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608280006757584_1.pdf",
+            "companyTicker": "300043.SZ",
+            "page": 12,
+            "locator": "(2)游戏业务公司游戏业务已发展成为研运一体的综合性网络游戏运营商,在细分领域形成了古风策略类及放置类两个优势产品群",
+            "sha256": "94685f31c84fda480486f3ab8f92bd0cd7517a4e32328cfeedcf4d42bdd039dd"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300052.SZ",
+          "name": "中青宝",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中青宝:2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608270006754671_1.pdf",
+            "companyTicker": "300052.SZ",
+            "page": 13,
+            "locator": "报告期末,公司共运营游戏合计13款,无新增,部分IAA游戏停运",
+            "sha256": "e958d78b1b368c79b8dbe4a72ec1d21c8ff65e00853678565c42364617748770"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002517.SZ",
+          "name": "恺英网络",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "恺英网络:2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608260006751386_1.pdf",
+            "companyTicker": "002517.SZ",
+            "page": 11,
+            "locator": "公司旗下XY发行平台(XY.COM)是国内知名精品游戏运营平台,上线运营至今累计推出精品游戏逾百款",
+            "sha256": "dc39c17abff2e39fe10ad8ab72fbd405d0d3aab3e8563a99e21f26ecce5e3936"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "players",
+      "criterion": "实际游戏玩家服务、付费或发行渠道须有具名披露。",
+      "tickers": [
+        {
+          "ticker": "002425.SZ",
+          "name": "凯撒文化",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "凯撒文化:2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828625905_1.pdf",
+            "companyTicker": "002425.SZ",
+            "page": 9,
+            "locator": "游戏业务盈利模式方面,对于自有渠道,游戏玩家主要通过线上支付渠道对游戏账户进行充值,公司将游戏玩家实际充值的金额扣除相关渠道费用后,确认营业收入",
+            "sha256": "605250c79b7bd0d9e2049eec6a82aed3ee5cbdafe20a94c800b0882c9a918bd3"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002624.SZ",
+          "name": "完美世界",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "完美世界:2026年半年度报告",
+            "publishedAt": "2026-08-20",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608191828161637_1.pdf",
+            "companyTicker": "002624.SZ",
+            "page": 75,
+            "locator": "本公司主要通过游戏玩家在网络游戏中购买虚拟游戏道具取得在线网络游戏运营收入",
+            "sha256": "284af037c8a319c67a13ce6ecf0b17fceb29e0c96e902c06b4107b9e605c7691"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300148.SZ",
+          "name": "天舟文化",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "天舟文化:2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828421384_1.pdf",
+            "companyTicker": "300148.SZ",
+            "page": 69,
+            "locator": "玩家在进行游戏时,直接通过公司所提供的充值渠道进行充值获得游戏内的虚拟货币,公司在游戏玩家实际充值并消费时确认为营业收入",
+            "sha256": "b53b4e1a10cb65a875bf3290b5586fe1b74d0b21002acda589b295281e33824c"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002558.SZ",
+          "name": "巨人网络",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "巨人网络:2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608260006751955_1.pdf",
+            "companyTicker": "002558.SZ",
+            "page": 65,
+            "locator": "(2)不同游戏运营模式下收入主要责任方和代理方的确定本集团自主运营游戏模式下,游戏玩家可以从本集团的游戏点卡经销商处购得游戏点卡并兑换游戏点数",
+            "sha256": "66cce719b2bc0635f0419e9144ffcdf32337eb2f3363afd83c512a3b68866c1d"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300494.SZ",
+          "name": "盛天网络",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "盛天网络:2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608260006752038_1.pdf",
+            "companyTicker": "300494.SZ",
+            "page": 16,
+            "locator": "共同运营游戏,玩家为游戏充值之后,公司按照约定的比例获得分成",
+            "sha256": "85acb49a16ac176fcd49e889b68a720875e2dae925f73c34df8c53d508ffcdc0"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600892.SH",
+          "name": "大晟文化",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "大晟文化:2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608261828491051_1.pdf",
+            "companyTicker": "600892.SH",
+            "page": 77,
+            "locator": "游戏玩家直接在公司游戏运营平台注册并进入游戏,通过对游戏充值获得游戏内的虚拟货币,使用虚拟货币进行游戏道具的购买",
+            "sha256": "0daddbeb16a51c6b66e244e3b8f43d11967247aad54088dcc18d8f7b09a24e14"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    }
+  ],
+  "corrections": []
+}

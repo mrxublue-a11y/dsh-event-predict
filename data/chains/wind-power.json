@@ -1,0 +1,232 @@
+{
+  "version": 2,
+  "industry": "wind-power",
+  "name": "风电装备与风场运营",
+  "asof": "2026-11-22",
+  "keywords": [
+    "风电装备与风场运营",
+    "风电装备与风场运营产业链",
+    "风电产业链",
+    "风力发电",
+    "风电铸件",
+    "风机整机",
+    "海上风电",
+    "海上风电基础",
+    "风电海缆",
+    "风电并网",
+    "风场利用小时",
+    "风机招标"
+  ],
+  "status": "template",
+  "meta": {
+    "scope": "区分部件和整机交付、海上基础与送出海缆建设、风场并网运行。",
+    "watch": "分别追踪在手订单转交付、吊装并网进度、风场利用小时和实际上网电价。",
+    "falsifier": "若海缆送出受阻或并网延期，整机交付增加也不能单独证明发电收入增加。",
+    "needs_calibration": true,
+    "exampleEvent": {
+      "text": "若风电海缆交付延期，先核对哪些里程碑",
+      "nodeId": "cable"
+    }
+  },
+  "nodes": [
+    {
+      "id": "components",
+      "name": "风电关键铸件",
+      "segment": "manufacturing",
+      "basis": "industry-consensus",
+      "aliases": [
+        "风电铸件"
+      ]
+    },
+    {
+      "id": "turbine",
+      "name": "风力发电整机",
+      "segment": "manufacturing",
+      "basis": "industry-consensus",
+      "aliases": [
+        "风机招标",
+        "风机整机",
+        "风电机组"
+      ]
+    },
+    {
+      "id": "foundation",
+      "name": "海上风电基础结构",
+      "segment": "equipment",
+      "basis": "industry-consensus",
+      "aliases": [
+        "海上风电基础",
+        "风电单桩"
+      ]
+    },
+    {
+      "id": "cable",
+      "name": "海上风电阵列与送出海缆",
+      "segment": "equipment",
+      "basis": "industry-consensus",
+      "aliases": [
+        "风电海缆",
+        "送出海缆"
+      ]
+    },
+    {
+      "id": "installation",
+      "name": "风电安装与并网建设",
+      "segment": "services",
+      "basis": "industry-consensus",
+      "aliases": [
+        "风电并网",
+        "风机吊装"
+      ]
+    },
+    {
+      "id": "operation",
+      "name": "风场运营与电力销售",
+      "segment": "operations",
+      "basis": "industry-consensus",
+      "aliases": [
+        "风场利用小时",
+        "风电发电量"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "components",
+      "to": "turbine",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "政府产业研究｜美国能源部《Wind Manufacturing and Supply Chain》风机部件与总装",
+      "source_url": "https://www.energy.gov/cmei/systems/wind-manufacturing-and-supply-chain",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "turbine",
+      "to": "installation",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "政府产业研究｜美国能源部《Wind Manufacturing and Supply Chain》风机部件与总装",
+      "source_url": "https://www.energy.gov/cmei/systems/wind-manufacturing-and-supply-chain",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "foundation",
+      "to": "installation",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "政府产业研究｜美国能源部《Pathways to Commercial Liftoff: Offshore Wind》海上基础、安装及电缆",
+      "source_url": "https://www.energy.gov/sites/default/files/2025-07/LIFTOFF_DOE_Offshore-Wind.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "cable",
+      "to": "installation",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "政府产业研究｜美国能源部《Pathways to Commercial Liftoff: Offshore Wind》海上基础、安装及电缆",
+      "source_url": "https://www.energy.gov/sites/default/files/2025-07/LIFTOFF_DOE_Offshore-Wind.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "installation",
+      "to": "operation",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "发行人披露｜中节能风力发电股份有限公司2026年半年度报告，第16页 风场开发建设运营与供电",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225517112.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    }
+  ],
+  "instruments": [
+    {
+      "ticker": "603218.SH",
+      "name": "日月股份",
+      "market": "CN",
+      "node": "components",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002202.SZ",
+      "name": "金风科技",
+      "market": "CN",
+      "node": "turbine",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300772.SZ",
+      "name": "运达股份",
+      "market": "CN",
+      "node": "turbine",
+      "mapping": "example"
+    },
+    {
+      "ticker": "601615.SH",
+      "name": "明阳智能",
+      "market": "CN",
+      "node": "turbine",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688349.SH",
+      "name": "三一重能",
+      "market": "CN",
+      "node": "turbine",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002531.SZ",
+      "name": "天顺风能",
+      "market": "CN",
+      "node": "foundation",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002487.SZ",
+      "name": "大金重工",
+      "market": "CN",
+      "node": "foundation",
+      "mapping": "example"
+    },
+    {
+      "ticker": "603606.SH",
+      "name": "东方电缆",
+      "market": "CN",
+      "node": "cable",
+      "mapping": "example"
+    },
+    {
+      "ticker": "601016.SH",
+      "name": "节能风电",
+      "market": "CN",
+      "node": "operation",
+      "mapping": "example"
+    },
+    {
+      "ticker": "001289.SZ",
+      "name": "龙源电力",
+      "market": "CN",
+      "node": "operation",
+      "mapping": "example"
+    }
+  ]
+}

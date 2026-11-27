@@ -1,0 +1,163 @@
+{
+  "version": 2,
+  "industry": "civil-drones",
+  "name": "民用无人机",
+  "asof": "2026-11-22",
+  "keywords": [
+    "无人机",
+    "无人机产业链",
+    "民用无人机",
+    "工业无人机",
+    "无人机巡检",
+    "无人机测绘",
+    "植保无人机"
+  ],
+  "status": "template",
+  "meta": {
+    "needs_calibration": true,
+    "scope": "限民用工业、测绘、巡检和作业服务，分列系统、试飞与实际运营。",
+    "watch": "核对具名机型、试飞、交付、实际作业或验收。",
+    "falsifier": "巡检试飞和样机展示无法单独证明持续商业运营。"
+  },
+  "nodes": [
+    {
+      "id": "airframe",
+      "name": "民用工业无人机整机",
+      "segment": "manufacturing",
+      "basis": "industry-consensus",
+      "aliases": [
+        "工业无人机整机"
+      ]
+    },
+    {
+      "id": "integration",
+      "name": "民用无人机作业系统",
+      "segment": "services",
+      "basis": "industry-consensus",
+      "aliases": [
+        "无人机巡检系统"
+      ]
+    },
+    {
+      "id": "trial",
+      "name": "民用无人机试飞验证",
+      "segment": "validation",
+      "basis": "industry-consensus",
+      "aliases": [
+        "无人机试飞",
+        "巡检试飞"
+      ]
+    },
+    {
+      "id": "survey",
+      "name": "无人机测绘与巡检服务",
+      "segment": "services",
+      "basis": "industry-consensus",
+      "aliases": [
+        "无人机测绘服务"
+      ]
+    },
+    {
+      "id": "agri-use",
+      "name": "无人机农林作业",
+      "segment": "services",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "logistics",
+      "name": "无人机物流服务",
+      "segment": "services",
+      "basis": "industry-consensus"
+    }
+  ],
+  "edges": [
+    {
+      "from": "airframe",
+      "to": "integration",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "部门行动方案｜《通用航空装备创新应用实施方案（2024—2030年）》，民用装备和应用场景",
+      "source_url": "https://www.gov.cn/zhengce/zhengceku/202403/P020240328724691408759.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "airframe",
+      "to": "trial",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "民航规章｜《民用无人驾驶航空器运行安全管理规则》，民用运行和相关主体职责",
+      "source_url": "https://xxgk.mot.gov.cn/2020/gz/202401/t20240103_3980656.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "integration",
+      "to": "survey",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "部门行动方案｜《通用航空装备创新应用实施方案（2024—2030年）》，民用装备和应用场景",
+      "source_url": "https://www.gov.cn/zhengce/zhengceku/202403/P020240328724691408759.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "integration",
+      "to": "agri-use",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "部门行动方案｜《通用航空装备创新应用实施方案（2024—2030年）》，民用装备和应用场景",
+      "source_url": "https://www.gov.cn/zhengce/zhengceku/202403/P020240328724691408759.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "integration",
+      "to": "logistics",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "部门行动方案｜《通用航空装备创新应用实施方案（2024—2030年）》，民用装备和应用场景",
+      "source_url": "https://www.gov.cn/zhengce/zhengceku/202403/P020240328724691408759.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    }
+  ],
+  "instruments": [
+    {
+      "ticker": "688070.SH",
+      "name": "纵横股份",
+      "market": "CN",
+      "node": "airframe",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688191.SH",
+      "name": "智洋创新",
+      "market": "CN",
+      "node": "integration",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300853.SZ",
+      "name": "申昊科技",
+      "market": "CN",
+      "node": "integration",
+      "mapping": "example"
+    }
+  ]
+}

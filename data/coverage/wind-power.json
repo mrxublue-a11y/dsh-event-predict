@@ -1,0 +1,752 @@
+{
+  "version": 1,
+  "industry": "wind-power",
+  "asof": "2026-11-22",
+  "source": {
+    "standard": "公司官方信息披露",
+    "use": "按经营环节核对发行人业务披露和页码；港美证券另核上市身份。"
+  },
+  "segments": [
+    {
+      "nodeId": "components",
+      "criterion": "披露风机用铸件实际制造或销售。",
+      "tickers": [
+        {
+          "ticker": "603218.SH",
+          "name": "日月股份",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-09-17/1225568707.PDF",
+            "publishedAt": "2026-09-17",
+            "document": "日月重工股份有限公司2026年半年度报告（图文版）",
+            "sha256": "291d4c71b8250e75c8dd1577f7b23efcbe434c84eab2a2ef21e92d4629de1b38",
+            "companyTicker": "603218.SH",
+            "page": 13,
+            "locator": "致力于大型重工装备铸件的研发、生产及销售,产品包括风电铸件"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "601218.SH",
+          "name": "吉鑫科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "601218.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225496478.PDF",
+            "document": "江苏吉鑫风能科技股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "sha256": "f085e6f66fdadc4e6133882c1cd6ad3d595c80ed6753ec63750511854ed5bb7d",
+            "page": 7,
+            "locator": "具有陆上、海上风电铸件从工艺设计、模具设计制造、毛坯制造、机加工、表面处理到部件装配的全流程一站式生产能力"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "688186.SH",
+          "name": "广大特材",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "688186.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225494960.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "sha256": "aac2bb4bf1997e04440a0fef87c2cdf928728eb477958f77fe0e8d9345600f4e",
+            "page": 13,
+            "locator": "如皋生产基地深耕专业化生产赛道,集中发力风电铸件、风电主轴、模具钢等铸锻件产品"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "300443.SZ",
+          "name": "金雷股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225494838.PDF",
+            "companyTicker": "300443.SZ",
+            "page": 10,
+            "locator": "风电铸造业务:报告期内,公司紧抓海上风电及大型化发展机遇",
+            "sha256": "a3f571a013ae1f49dd82becd4129ecb3b99e6ed1bb17931589946078f4dbea48"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "turbine",
+      "criterion": "发行人生产、销售风电机组或经营整机业务。",
+      "tickers": [
+        {
+          "ticker": "002202.SZ",
+          "name": "金风科技",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225504212.PDF",
+            "publishedAt": "2026-08-26",
+            "document": "2026年半年度报告",
+            "sha256": "ff189ddd13345489596cc503bb1b69002b4a22f1f2262e6d1fbb8dd0e41b602e",
+            "companyTicker": "002202.SZ",
+            "page": 9,
+            "locator": "公司拥有风机制造、风电服务、风电场投资与开发三大主营业务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "02208.HK",
+          "name": "金风科技（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225504212.PDF",
+            "publishedAt": "2026-08-26",
+            "document": "2026年半年度报告",
+            "sha256": "ff189ddd13345489596cc503bb1b69002b4a22f1f2262e6d1fbb8dd0e41b602e",
+            "companyTicker": "02208.HK",
+            "page": 9,
+            "locator": "公司拥有风机制造、风电服务、风电场投资与开发三大主营业务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "002202.SZ",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225504212.PDF",
+            "publishedAt": "2026-08-26",
+            "sha256": "ff189ddd13345489596cc503bb1b69002b4a22f1f2262e6d1fbb8dd0e41b602e",
+            "page": 6,
+            "locator": "股票代码002202、02208股票上市证券交易所深圳证券交易所、香港联合交易所有限公司",
+            "ordinaryShareEvidence": {
+              "standard": "公司官方信息披露",
+              "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225504212.PDF",
+              "publishedAt": "2026-08-26",
+              "document": "2026年半年度报告",
+              "sha256": "ff189ddd13345489596cc503bb1b69002b4a22f1f2262e6d1fbb8dd0e41b602e",
+              "companyTicker": "02208.HK",
+              "page": 6,
+              "locator": "2026年第二次H股类别股东会议"
+            }
+          }
+        },
+        {
+          "ticker": "300772.SZ",
+          "name": "运达股份",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225518646.PDF",
+            "publishedAt": "2026-08-28",
+            "document": "2026年半年度报告",
+            "sha256": "7ca4ede234a74959de32e726b728867fd58de590e7b336c05272897c56d612d2",
+            "companyTicker": "300772.SZ",
+            "page": 15,
+            "locator": "公司实现风电机组销售收入125.42亿元"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "601615.SH",
+          "name": "明阳智能",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225532454.PDF",
+            "publishedAt": "2026-08-29",
+            "document": "2026年半年度报告",
+            "sha256": "1130954a17831ced822b4bbd7d6eab2a4fb15d4e1f8db98122cee776833d3e1e",
+            "companyTicker": "601615.SH",
+            "page": 12,
+            "locator": "推动公司业务围绕风机制造、新能源电站开发运营全面发展"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "688349.SH",
+          "name": "三一重能",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225521107.PDF",
+            "publishedAt": "2026-08-28",
+            "document": "三一重能2026年半年度报告",
+            "sha256": "588586903ee6e7996cc86f0fb2e570219335c4c6d156e57feeb69b7594fed757",
+            "companyTicker": "688349.SH",
+            "page": 12,
+            "locator": "公司主营业务涵盖风电机组的研发、制造、销售"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "GEV",
+          "name": "GE Vernova",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://s203.q4cdn.com/220048624/files/doc_downloads/2026/GEV-2025-Form-10-K.pdf",
+            "document": "2025 财年发行人年度报告（Form 10-K 业务章节）",
+            "publishedAt": "2026-01-29",
+            "sha256": "b1e4226fa23432305482756e51bc7a91fd1526055b512e8cebaea0632a5443a4",
+            "companyTicker": "GEV",
+            "page": 5,
+            "locator": "offshore wind turbines and blades"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2,
+          "role": "overseas-peer",
+          "shareType": "ordinary-us",
+          "listingEvidence": {
+            "url": "https://s203.q4cdn.com/220048624/files/doc_downloads/2026/GEV-2025-Form-10-K.pdf",
+            "publishedAt": "2026-01-29",
+            "sha256": "b1e4226fa23432305482756e51bc7a91fd1526055b512e8cebaea0632a5443a4",
+            "page": 1,
+            "locator": "Common stock, par value $0.01 per share GEV New York Stock Exchange",
+            "jurisdiction": "Delaware, United States",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "Delaware 92-2646542"
+          }
+        },
+        {
+          "ticker": "688660.SH",
+          "name": "电气风电",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-18",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-18/1225476620.PDF",
+            "companyTicker": "688660.SH",
+            "page": 11,
+            "locator": "三)主要经营模式公司经营模式与主要业绩驱动因素在报告期内没有发生重大变化,具体如下:1、风力发电机组整机业务公司主要通过招投标获取项目订单",
+            "sha256": "b59fa7f3835fe16ee6dad5dcdb27d7f22fa658e002c1db778847343347da38fc"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600875.SH",
+          "name": "东方电气",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225505169.PDF",
+            "companyTicker": "600875.SH",
+            "page": 7,
+            "locator": "具备研制各功率等级的水轮发电机组、风力发电机组、核电机组、煤电机组、燃气发电机组、太阳能电站设备等的能力",
+            "sha256": "da92adb537f4d9a00c741f818376dbfecd5dfb23e6139c83e72b44efb834939e"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "foundation",
+      "criterion": "实际制造或交付风电单桩、导管架等基础结构。",
+      "tickers": [
+        {
+          "ticker": "002531.SZ",
+          "name": "天顺风能",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225533345.PDF",
+            "publishedAt": "2026-08-31",
+            "document": "天顺风能（苏州）股份有限公司2026年半年度报告全文",
+            "sha256": "f5dd45122bc4d7eb3d19d744db643840d952f450f6d0bfb36e3cd0984cb58080",
+            "companyTicker": "002531.SZ",
+            "page": 10,
+            "locator": "一是风电海工装备,已建立起以单桩基础为基础产品、导管架基础为核心产品"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "002487.SZ",
+          "name": "大金重工",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225489611.PDF",
+            "publishedAt": "2026-08-22",
+            "document": "2026年半年度报告",
+            "sha256": "701996f63a1a518111882726ef5ac44b498431ad2b23e42489621c0f3adb81fc",
+            "companyTicker": "002487.SZ",
+            "page": 13,
+            "locator": "风电单桩基础及少部分海塔,单桩基础的交付全部采用DAP模式"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "301155.SZ",
+          "name": "海力风电",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "301155.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225524904.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "sha256": "4772826b9b5d1f2668893ca31996642df3b71910c3b6dc335b07ca71adc2f739",
+            "page": 11,
+            "locator": "主营业务聚焦海上风电设备零部件的研发、生产和销售,主要产品为风电塔筒、桩基、导管架及升压站等"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "300129.SZ",
+          "name": "泰胜风能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "300129.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225490440.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-22",
+            "sha256": "3ca91ad5994554e463831024cf7eaade58840d5c5ea5503c352f80a486b282db",
+            "page": 9,
+            "locator": "海上风电及海洋工程装备,包括海上塔筒、导管架、管桩、升压站平台及相关辅件、零件"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "002483.SZ",
+          "name": "润邦股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "润邦股份:2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608241828361555_1.pdf",
+            "companyTicker": "002483.SZ",
+            "page": 10,
+            "locator": "目前公司具备了为市场每年提供30万吨海上风电基础桩和导管架的产能规模,已跻身该领域领先企业序列",
+            "sha256": "3cd6641486511ee48bef19b54337bd8ff8db17dec3718704daea01d133b1a02a"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "cable",
+      "criterion": "披露风电项目用的阵列或送出海底电缆产品或交付。",
+      "tickers": [
+        {
+          "ticker": "603606.SH",
+          "name": "东方电缆",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-05/1225457907.PDF",
+            "publishedAt": "2026-08-05",
+            "document": "东方电缆2026年半年度报告",
+            "sha256": "d086d73f4c3a1f5b4f40cfeb88aa72da39a64d131b94fa0ce1e51e39999dc657",
+            "companyTicker": "603606.SH",
+            "page": 20,
+            "locator": "公司承制的阳江三山岛海上风电柔直输电工程核心装备——±500kV柔性直流海底电缆,已全面完成生产与测试,顺利交付"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "600487.SH",
+          "name": "亨通光电",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600487.SH",
+            "document": "亨通光电 亨通光电2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225513678.PDF",
+            "publishedAt": "2026-08-27",
+            "sha256": "5aedeab8557a889f69b4b6c04695ef5955db8e60aaf26153c470eee0409c245f",
+            "page": 37,
+            "locator": "从海底电缆研发制造、敷设、风机基础施工、风机安装到风场运维的海上风电场运营完整产业链"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "600522.SH",
+          "name": "中天科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600522.SH",
+            "document": "中天科技 江苏中天科技股份有限公司2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225518230.PDF",
+            "publishedAt": "2026-08-28",
+            "sha256": "720f4b9f9ee422e6371dbc5236a75be2293b4525dab54b42645aa2e5d16a1ede",
+            "page": 13,
+            "locator": "1000m水深500kV三芯光纤复合海缆攻克千米级超深水高压输电技术难题,适配深远海大容量海上风电开发需求"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        }
+      ]
+    },
+    {
+      "nodeId": "installation",
+      "criterion": "承担风场安装、并网工程，需项目或工程业务披露。",
+      "tickers": [
+        {
+          "ticker": "688349.SH",
+          "name": "三一重能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225521107.PDF",
+            "publishedAt": "2026-08-28",
+            "document": "三一重能2026年半年度报告",
+            "sha256": "588586903ee6e7996cc86f0fb2e570219335c4c6d156e57feeb69b7594fed757",
+            "companyTicker": "688349.SH",
+            "page": 12,
+            "locator": "提供风电场设计、建设及运营管理一体化服务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "600487.SH",
+          "name": "亨通光电",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600487.SH",
+            "document": "亨通光电 亨通光电2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225513678.PDF",
+            "publishedAt": "2026-08-27",
+            "sha256": "5aedeab8557a889f69b4b6c04695ef5955db8e60aaf26153c470eee0409c245f",
+            "page": 37,
+            "locator": "形成了从海底电缆研发制造、敷设、风机基础施工、风机安装到风场运维的海上风电场运营完整产业链"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "603507.SH",
+          "name": "振江股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "振江股份2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225506358.PDF",
+            "companyTicker": "603507.SH",
+            "page": 9,
+            "locator": "公司海上风电安装平台目前主要是以租赁的形式出租给风电安装总包方,配合其完成业主方新建海上风场的安装服务",
+            "sha256": "ca692f9e7470ffa6de6e697156204b02827f8918c736f8d21cda9ee9602e104d"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "operation",
+      "criterion": "实际运营发电资产并披露风电发电量、售电或运营收入。",
+      "tickers": [
+        {
+          "ticker": "601016.SH",
+          "name": "节能风电",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225517112.PDF",
+            "publishedAt": "2026-08-28",
+            "document": "中节能风力发电股份有限公司2026年半年度报告",
+            "sha256": "d050d0694f62b48deb40cab0c39eb0675052f735832896d4c65086cf551b7067",
+            "companyTicker": "601016.SH",
+            "page": 16,
+            "locator": "为风力发电的项目开发、建设及运营"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "001289.SZ",
+          "name": "龙源电力",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-01/1225067209.PDF",
+            "publishedAt": "2026-04-01",
+            "document": "龙源电力2025年年度报告摘要",
+            "sha256": "98718eda7854c5c863a5df6c8ef818ed304678d8d256f278fabc4500cfc27c1c",
+            "companyTicker": "001289.SZ",
+            "page": 2,
+            "locator": "其中风电发电量63,086,188兆瓦时"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "601218.SH",
+          "name": "吉鑫科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "601218.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225496478.PDF",
+            "document": "江苏吉鑫风能科技股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "sha256": "f085e6f66fdadc4e6133882c1cd6ad3d595c80ed6753ec63750511854ed5bb7d",
+            "page": 7,
+            "locator": "公司已建成并投产运营的宏润发电盐山宣惠河风电项目(一期)和盐山县宏润宣北干沟50MW风电项目(二期)"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "600905.SH",
+          "name": "三峡能源",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600905.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225519317.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "sha256": "b85c256d1b872ac035ea40c79b917881ab8e8c9a2f38f161689a995674d2f2a4",
+            "page": 12,
+            "locator": "其中风电发电量下降主要受项目所在区域平均风速同比下降以及部分地区消纳形势变化影响"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "600956.SH",
+          "name": "新天绿能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "新天绿能:新天绿能2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828422056_1.pdf",
+            "companyTicker": "600956.SH",
+            "page": 12,
+            "locator": "(2)项目建设扎实推进报告期内,本集团新增风电控股装机容量619.69兆瓦,新增管理装机容量961.69兆瓦",
+            "sha256": "9ea16f30645f7c90ca309ca87ae902d24cdd0bbe8a637430e0ba455c936b02ba"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "603693.SH",
+          "name": "江苏新能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "江苏新能:江苏新能2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608261828475547_1.pdf",
+            "companyTicker": "603693.SH",
+            "page": 13,
+            "locator": "光伏发电累计装机容量(万千瓦)报告期末,公司控股风电装机容量占江苏省风电装机的5.34%,省内太阳能发电装机容量占江苏省太阳能发电装机的0.27%",
+            "sha256": "747c47eb6b378712411d2caf223081e6eaf25c96da1f308370fd7bc49f12e5fa"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601985.SH",
+          "name": "中国核电",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中国核能电力股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225531682.PDF",
+            "companyTicker": "601985.SH",
+            "page": 10,
+            "locator": "同比下降1.00%,其中:风力发电量96.01亿千瓦时,同比下降6.09%",
+            "sha256": "c38c95eb4dba0c3cedf37df55f6407e9e9d281c01d0bee568a77df66713f416b"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "00956.HK",
+          "name": "新天绿色能源（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "新天绿能:新天绿能2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828422056_1.pdf",
+            "companyTicker": "00956.HK",
+            "page": 12,
+            "locator": "(2)项目建设扎实推进报告期内,本集团新增风电控股装机容量619.69兆瓦,新增管理装机容量961.69兆瓦",
+            "sha256": "9ea16f30645f7c90ca309ca87ae902d24cdd0bbe8a637430e0ba455c936b02ba"
+          },
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "600956.SH",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828422056_1.pdf",
+            "publishedAt": "2026-08-26",
+            "document": "新天绿能:新天绿能2026年半年度报告",
+            "sha256": "9ea16f30645f7c90ca309ca87ae902d24cdd0bbe8a637430e0ba455c936b02ba",
+            "page": 4,
+            "locator": "A股在上交所主板上市(股份代号:600956),H股于香港联交所主板上市(股份代号:00956"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "01798.HK",
+          "name": "大唐新能源",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "大唐新能源：2026年10月發電量",
+            "companyTicker": "01798.HK",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1112/2026111201411_c.pdf",
+            "publishedAt": "2026-11-12",
+            "page": 1,
+            "locator": "完成風電發電量2,613,070兆瓦時",
+            "sha256": "9dc5e8d639cc83326446aa977c6187ef2b77aea26255a9cf346477cb376b6513"
+          },
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "aPlusH": false,
+          "alsoListedA": false,
+          "listingEvidence": {
+            "document": "大唐新能源 10 月证券变动月报",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1103/2026110301022.pdf",
+            "publishedAt": "2026-11-03",
+            "page": 1,
+            "locator": "Stock code (if listed) 01798",
+            "sha256": "4c368dfc9b256822eaa70a9009c0ac60fca6def92232b2c8ff6d1ccd3d4e5af8",
+            "jurisdiction": "中国内地",
+            "jurisdictionPage": 2,
+            "jurisdictionLocator": "The Company is a joint stock company incorporated in the People’s Republic of China with limited liability"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 6
+        },
+        {
+          "ticker": "01811.HK",
+          "name": "中广核新能源",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中廣核新能源：營運業績最新情況，2026年10月發電量",
+            "companyTicker": "01811.HK",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1109/2026110900309_c.pdf",
+            "publishedAt": "2026-11-09",
+            "page": 1,
+            "locator": "中國風電項目增加1.9%",
+            "sha256": "5f32498374055d19415a03ad0065d0b2e17ee80799e96537efc5a0e64de39f6e"
+          },
+          "role": "overseas-peer",
+          "shareType": "ordinary-foreign",
+          "aPlusH": false,
+          "alsoListedA": false,
+          "listingEvidence": {
+            "document": "中广核新能源 10 月证券变动月报",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1105/2026110500754.pdf",
+            "publishedAt": "2026-11-05",
+            "page": 1,
+            "locator": "Stock code (if listed) 01811",
+            "sha256": "e3fc03269210c20d3ed5a7c5aca566e24a97ca2e73379e368c0fce60c7a32d00",
+            "jurisdiction": "百慕大",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "incorporated in Bermuda with limited liability"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 6
+        }
+      ]
+    }
+  ],
+  "corrections": []
+}

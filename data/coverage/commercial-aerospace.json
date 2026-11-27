@@ -1,0 +1,1663 @@
+{
+  "version": 1,
+  "industry": "commercial-aerospace",
+  "asof": "2026-11-27",
+  "source": {
+    "standard": "公司官方信息披露",
+    "use": "iFinD 筛选候选，环节归属逐条核对发行人公开披露的原页；A/H 按同一发行人去重。"
+  },
+  "segments": [
+    {
+      "nodeId": "aero-materials",
+      "criterion": "披露航天用特种材料、高温合金、碳纤维复材或液体火箭推进剂业务。",
+      "tickers": [
+        {
+          "ticker": "605090.SH",
+          "name": "九丰能源",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604231821499859_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-24",
+            "sha256": "a85a9b4e2e2b8224f16a0404d63991e65a9f45122570e0dea8691da7cbfd1d19",
+            "companyTicker": "605090.SH",
+            "page": 36,
+            "locator": "尤其是航空航天特气获得差异化竞争优势；另一方面，清洁能源业务中的 LNG 通过纯化装置加工可获得高"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "003009.SZ",
+          "name": "中天火箭",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603301820873459_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "sha256": "d64270eed148cbe85476868cc145376ebd1d9ce425d872e511a6d3b24d58cf5e",
+            "companyTicker": "003009.SZ",
+            "page": 14,
+            "locator": "组件等炭/炭复合材料业务（以上统称“小型固体火箭发动机核心材料及延伸业务”）；以固体火箭发动机多参量动态测"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688523.SH",
+          "name": "航天环宇",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604241821561317_1.pdf",
+            "document": "航天环宇2025年年度报告",
+            "publishedAt": "2026-04-25",
+            "sha256": "4c13543768858d7aba60d995bab2c5eb7c70187862a5e5997009ab424e7906c4",
+            "companyTicker": "688523.SH",
+            "page": 14,
+            "locator": "。公司的主营业务属于航空航天领域的航空航天零部件、航空航天碳纤维复合材料、"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300034.SZ",
+          "name": "钢研高纳",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603191820650760_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-20",
+            "sha256": "856757e01b888f1c2f058eda200c7ac90fcd9735fc32743e3e35be53a723a2ac",
+            "companyTicker": "300034.SZ",
+            "page": 9,
+            "locator": "公司及控股子公司河北德凯、西安高纳，全资子公司四川高纳、辽宁高纳、涿州高纳的主要产品包括高温合金、铝"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "600399.SH",
+          "name": "抚顺特钢",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603301820862873_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "sha256": "6275ce9ea763efeb7bc42d62fec998b5102037b7cc3e84ca388d07166dd4d534",
+            "companyTicker": "600399.SH",
+            "page": 12,
+            "locator": "的高温合金、特种冶炼不锈钢等。目前，我国主要特钢企业生产设备以转炉为主，电炉及特种冶"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688231.SH",
+          "name": "隆达股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604221821446981_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-23",
+            "sha256": "b5aa56d2b355bc3feb0e7f7d4c93edf377eafbd322692b5adacbed1a3f14be59",
+            "companyTicker": "688231.SH",
+            "page": 13,
+            "locator": "报告期内，公司主营业务未发生重大变化。公司是专注于高温合金、合金材料研"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300777.SZ",
+          "name": "中简科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202607021826663761_1.pdf",
+            "document": "2025年年度报告(更正后)",
+            "publishedAt": "2026-07-02",
+            "sha256": "5f861008465aa0856006b32d6fb5af2d3b9c48ef6c715e5e0293333bae2ed6bf",
+            "companyTicker": "300777.SZ",
+            "page": 11,
+            "locator": "报告期内，公司始终聚焦航空航天高端碳纤维及复合材料领域，依托十数年如一日的技术深耕、自主可控的工程化"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688563.SH",
+          "name": "航材股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603311820923039_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-01",
+            "sha256": "07c02ae058df40361fdc1e66b31b350a12d4d07e60146064f4133ba5b3ca3014",
+            "companyTicker": "688563.SH",
+            "page": 15,
+            "locator": "公司是一家主要从事航空航天用部件及材料研发、生产和销售的高新技术企业，下设钛合金"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "605589.SH",
+          "name": "圣泉集团",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604241821557452_1.pdf",
+            "document": "圣泉集团2025年年度报告",
+            "publishedAt": "2026-04-25",
+            "sha256": "33cda1ac846a1c6b116e272dc57a4972cc32895b6a1241aee0300c48ab5e6c40",
+            "companyTicker": "605589.SH",
+            "page": 10,
+            "locator": "脂、高频高速材料、先进封装材料以及航空航天用高强度酚醛预浸料、高强低密度酚醛 SMC、阻"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "600549.SH",
+          "name": "厦门钨业",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604231821508158_1.pdf",
+            "document": "厦门钨业2025年年度报告",
+            "publishedAt": "2026-04-24",
+            "sha256": "a4da1a158da5958d24264526fa32cc012c0734b17ed1a98356fe619cc6cc1c8d",
+            "companyTicker": "600549.SH",
+            "page": 13,
+            "locator": "化工、高温合金、航空航天、半导体、机械加工、耐磨件喷涂和电光源等领域，钼酸铵、钼粉、"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "rocket-parts",
+      "criterion": "披露运载火箭结构件、航天发动机部件、阀门、伺服或发射系统配套业务。",
+      "tickers": [
+        {
+          "ticker": "301005.SZ",
+          "name": "超捷股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604201821341720_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-21",
+            "sha256": "fbe62e73d7d8f4d13264aea659758c2265159750d406baca202931589992845d",
+            "companyTicker": "301005.SZ",
+            "page": 10,
+            "locator": "务为飞机零部件产品的生产和组装、表面处理；在商业航天领域，目前业务主要为商业火箭箭体结构件制造，包括箭体"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "003009.SZ",
+          "name": "中天火箭",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603301820873459_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "sha256": "d64270eed148cbe85476868cc145376ebd1d9ce425d872e511a6d3b24d58cf5e",
+            "companyTicker": "003009.SZ",
+            "page": 20,
+            "locator": "国内多个型号的固体火箭产品成功配套，并为多个军工集团、民用商业航天企业提供了发动机耐烧蚀组件的研发生产服"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688539.SH",
+          "name": "高华科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604241821551470_1.pdf",
+            "document": "高华科技2025年年度报告",
+            "publishedAt": "2026-04-25",
+            "sha256": "250dc3bf451fa7fd5ec9f0118afeaf22964a4cb8ae34c561a26ec926740ef797",
+            "companyTicker": "688539.SH",
+            "page": 18,
+            "locator": "保障发动机稳定、可靠运行，适合在运载火箭、飞行器、车辆、船舶等各种发"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688102.SH",
+          "name": "斯瑞新材",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604271821631617_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "1f0f0b7572ff57fb1afafb74545ef878c0336f116bdcaebe2cc2bc98fabc6ead",
+            "companyTicker": "688102.SH",
+            "page": 27,
+            "locator": "(1)铜铬锆、铜铬铌材料研发制造技术 2021-2023 已经小批量供货，产能建设液体火箭发"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "603308.SH",
+          "name": "应流股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604231821493661_1.pdf",
+            "document": "应流股份2025年年度报告",
+            "publishedAt": "2026-04-24",
+            "sha256": "e6485926f335722db1442b8f41ce044511640a82bf94f41db234f284e5f443c4",
+            "companyTicker": "603308.SH",
+            "page": 9,
+            "locator": "效的交付能力，荣获客户优质供应商表彰。公司为蓝箭航天朱雀三号遥一火箭提供的相关产品和"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "600399.SH",
+          "name": "抚顺特钢",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603301820862873_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "sha256": "6275ce9ea763efeb7bc42d62fec998b5102037b7cc3e84ca388d07166dd4d534",
+            "companyTicker": "600399.SH",
+            "page": 13,
+            "locator": "承受高应力的重要构件，大量应用于火箭发动机外壳、飞机起落架、防弹钢板等性能有特殊要求"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "000901.SZ",
+          "name": "航天科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604281821680406_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-29",
+            "sha256": "ec2e5fbca1e0980e0f502a0cfafd993ae1a45e1f923e544d0a1624f479b7fb25",
+            "companyTicker": "000901.SZ",
+            "page": 12,
+            "locator": "部件制造生产工艺的设计，测试转台、伺服机构的结构设计、电气设计以及非标机"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688270.SH",
+          "name": "ST臻镭",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604221821464316_1.pdf",
+            "document": "浙江臻镭科技股份有限公司2025年年度报告",
+            "publishedAt": "2026-04-23",
+            "sha256": "4f763763599d1d6bba743b0de277020a6f43accc8cdbd0260055ea8dce7470d7",
+            "companyTicker": "688270.SH",
+            "page": 18,
+            "locator": "以上，具备技术和成本上的核心竞争力，三大类电源模块产品广泛应用于卫星、火箭、无人机、"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688563.SH",
+          "name": "航材股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603311820923039_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-01",
+            "sha256": "07c02ae058df40361fdc1e66b31b350a12d4d07e60146064f4133ba5b3ca3014",
+            "companyTicker": "688563.SH",
+            "page": 15,
+            "locator": "连接件、垂尾助力支架，航天用发动机进气道、油箱结构件、尾喷零件，商业航天火箭发动机壳"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "301517.SZ",
+          "name": "陕西华达",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604271821644392_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "d91e679c4e7b3b74bd97299afb490f0f06b9a71f5e9c320d1cb3481853e0e1e6",
+            "companyTicker": "301517.SZ",
+            "page": 12,
+            "locator": "统”“天问火星探测系统”“天宫空间站”“长征系列运载火箭”“高分遥感卫星系列”等重点工程，产品应用范围覆盖了各类高"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688311.SH",
+          "name": "盟升电子",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604211821385766_1.pdf",
+            "document": "2025年年度报告全文",
+            "publishedAt": "2026-04-22",
+            "sha256": "738ef64ba4c6c816b17e0ea0a5873d4a828a4e3a0163a1af1f6d038b684023f2",
+            "companyTicker": "688311.SH",
+            "page": 19,
+            "locator": "商业航天领域的应用，公司为多型商业航天火箭提供高精度卫星导航设备，主要包含天线、"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002471.SZ",
+          "name": "中超控股",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603301820860274_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "sha256": "fac8719284d685b8baecf2482c8a9d507f6253c4eb0233efcac48ef9953efc11",
+            "companyTicker": "002471.SZ",
+            "page": 13,
+            "locator": "主机厂的供应商体系。在航天火箭发动机领域，江苏精铸已进入航天科工火箭技术有限公司等国内火箭发动机主机厂商"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "603809.SH",
+          "name": "豪能股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604221821455846_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-23",
+            "sha256": "0c016bfbcf403187486e1a18973e1172c58c2a1e94bab7550c7cda3b4de448d4",
+            "companyTicker": "603809.SH",
+            "page": 8,
+            "locator": "司航天零部件业务主要包括航天高端特种阀门、钣金等。（三）机器人零部件业务"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002651.SZ",
+          "name": "利君股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604261821588268_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-27",
+            "sha256": "20ccd3a4217bccf2e6056eae5b78a1592995e60ce9b17d662d30ecbdc3281a18",
+            "companyTicker": "002651.SZ",
+            "page": 13,
+            "locator": "C909、C919，波音、空客多种机型，中国航天运载火箭的主要零部件外包加工。近年来，公司持续"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002046.SZ",
+          "name": "国机精工",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604131821157921_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-14",
+            "sha256": "043e7e6246d3d5929ee57b186389249ab8f18c043de6a17489e41aa03561d606",
+            "companyTicker": "002046.SZ",
+            "page": 14,
+            "locator": "B.轴承类产品，在卫星及其运载火箭上的专用轴承领域，公司在国内市场占有绝对优势。"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688568.SH",
+          "name": "中科星图",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604141821199765_1.pdf",
+            "document": "中科星图股份有限公司2025年年度报告",
+            "publishedAt": "2026-04-15",
+            "sha256": "3012932a1f9bc524d0479f4523089bfd456d4f779a04af8ddddaffe0c8f23bd0",
+            "companyTicker": "688568.SH",
+            "page": 17,
+            "locator": "航天电子装备方面。公司研制了“天箭”系列火箭电子系统和“天星”系列卫星电子系统。"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688239.SH",
+          "name": "航宇科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604291821747442_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-30",
+            "sha256": "7bd4195d6c45e263ac2ec4712535b8b59c9ac06cb50ce73896e2d4ee4ed139bc",
+            "companyTicker": "688239.SH",
+            "page": 12,
+            "locator": "公司航天锻件主要运用于商业航天运载火箭壳体及火箭发动机动力及涡轮部分。"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688636.SH",
+          "name": "智明达",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603251820746647_1.pdf",
+            "document": "成都智明达电子股份有限公司2025年年度报告",
+            "publishedAt": "2026-03-26",
+            "sha256": "d86b3b97da76519a4aac94d7757828347f50a38c357683d59b8f93d316254f91",
+            "companyTicker": "688636.SH",
+            "page": 24,
+            "locator": "备和运载火箭等多领域，为客户提供高性能、低成本、高可靠的嵌入式计算机产品，但目前低空"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "satellite-payload",
+      "criterion": "披露卫星用相控阵芯片、T/R组件、星载电子、电源或光学/通信载荷产品。",
+      "tickers": [
+        {
+          "ticker": "688387.SH",
+          "name": "信科移动",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604241821569598_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-25",
+            "sha256": "00d6810129a5e520e30330f9d6b1c03256db489c2499082c276a57fd53ac2571",
+            "companyTicker": "688387.SH",
+            "page": 18,
+            "locator": "用户终端等产品解决方案，全面布局星载基站、星载相控阵天线、核心网、网管、专用终端、仪"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "600118.SH",
+          "name": "中国卫星",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603301820863340_1.pdf",
+            "document": "中国卫星2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "sha256": "d417c2a85bfd1e9a21b9ec2a497a4197b011d9af283474087cbea60ac82cb6cb",
+            "companyTicker": "600118.SH",
+            "page": 10,
+            "locator": "重大工程任务顺利实施；以导航增强为代表的宇航产品在轨表现优异；安全组件、星载路由等产"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688568.SH",
+          "name": "中科星图",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604141821199765_1.pdf",
+            "document": "中科星图股份有限公司2025年年度报告",
+            "publishedAt": "2026-04-15",
+            "sha256": "3012932a1f9bc524d0479f4523089bfd456d4f779a04af8ddddaffe0c8f23bd0",
+            "companyTicker": "688568.SH",
+            "page": 27,
+            "locator": "核心器件到整机、从单机到系统、从箭载到星载的全链条能力升级。公司以环形网络测量系统、"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300593.SZ",
+          "name": "新雷能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604201821348881_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-21",
+            "sha256": "7387129c247d5c3850b4f893257ff5d17c0f0f9f18bdc27ea169d413f726bf4d",
+            "companyTicker": "300593.SZ",
+            "page": 31,
+            "locator": "低轨道互联网卫星 SC频段相控阵嵌入式DC/DC 电源"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "920116.BJ",
+          "name": "星图测控",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603201820674529_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-20",
+            "sha256": "0a254200b42078bbaaec97b988b535b2eba1dca0d9192a0c605a94c06ea6ebbe",
+            "companyTicker": "920116.BJ",
+            "page": 34,
+            "locator": "布局卫星测运控、航天工程、星载测控终端、地面测控"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002413.SZ",
+          "name": "雷科防务",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604171821301940_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-18",
+            "sha256": "851443f9787dd5c1a8cf6059d7705f0eb49f4f7fbf311b390fa4f1159fb6cb4a",
+            "companyTicker": "002413.SZ",
+            "page": 10,
+            "locator": "术。具备毫米波雷达、相控阵雷达、合成孔径雷达系统研发设计和生产能力，面向国防、交通、民航、"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "600879.SH",
+          "name": "航天电子",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603271820800494_1.pdf",
+            "document": "航天时代电子技术股份有限公司2025年年度报告",
+            "publishedAt": "2026-03-28",
+            "sha256": "a5ba27f1de4309530e9203c9f2b5673c7f9fe1e8813a4e02c9535ac588af7a57",
+            "companyTicker": "600879.SH",
+            "page": 12,
+            "locator": "技术，实现了星间激光链路从“建得上”到“建得快、建得稳”的跨越；高空大型无人机机载气"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688523.SH",
+          "name": "航天环宇",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604241821561317_1.pdf",
+            "document": "航天环宇2025年年度报告",
+            "publishedAt": "2026-04-25",
+            "sha256": "4c13543768858d7aba60d995bab2c5eb7c70187862a5e5997009ab424e7906c4",
+            "companyTicker": "688523.SH",
+            "page": 12,
+            "locator": "精密制造、装配集成到调试测试全过程的研制生产能力，特别是在高精密星载产品的研制、航空"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688818.SH",
+          "name": "电科蓝天",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604221821462124_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-23",
+            "sha256": "10ad94fe47f615043e877e99ebc9708dcea523c26fd66705f1f14583a5014d1d",
+            "companyTicker": "688818.SH",
+            "page": 14,
+            "locator": "衡管理器等多种单机，以及电推进、卫星载荷用二次电源。具备高功率密度、高精"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688002.SH",
+          "name": "睿创微纳",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604091821100871_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-10",
+            "sha256": "17fcc96673445338bcc20461c31e4a395f69ac1a3e0c259447cb99f471271148",
+            "companyTicker": "688002.SH",
+            "page": 17,
+            "locator": "71.87%的股权，布局 T/R 组件业务。上述两步为公司在微波领域的业务打开了发展通道，获得了"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300620.SZ",
+          "name": "光库科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603231820706148_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-24",
+            "sha256": "56c87800a667153637ac9f4811f8fd8ad73e9cdb35da6646c0db806ed2274567",
+            "companyTicker": "300620.SZ",
+            "page": 19,
+            "locator": "9)VOA Array 模块10)星载光纤放大器11)海底光纤放大器"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "600703.SH",
+          "name": "三安光电",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604241821565429_1.pdf",
+            "document": "三安光电股份有限公司2025年年度报告",
+            "publishedAt": "2026-04-25",
+            "sha256": "54d4635b2bb7da62fe178d2847a4cff65712cee2cb6b0e46db9db73637a0e070",
+            "companyTicker": "600703.SH",
+            "page": 20,
+            "locator": "靠性、产品集成度、量产良率等方面均处于国内领先地位，已在卫星载荷及地面收发终端中实现"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "600498.SH",
+          "name": "烽火通信",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604241821544865_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-25",
+            "sha256": "b2db3ba847b9a8fd8aa27afb8754add75949e41e0f302e9babe6dfb528917545",
+            "companyTicker": "600498.SH",
+            "page": 8,
+            "locator": "联合中国移动完成业界首个 1.6T 双载波、FlexO 大颗粒电交叉 OTN 原型系统验证；星载激光终"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688375.SH",
+          "name": "国博电子",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604091821098140_1.pdf",
+            "document": "南京国博电子股份有限公司2025年年度报告",
+            "publishedAt": "2026-04-10",
+            "sha256": "7c431220d2de3243232920b868ae3a6e7d2eb6c85582da967d7ef7cc61552349",
+            "companyTicker": "688375.SH",
+            "page": 12,
+            "locator": "国博电子主要从事有源相控阵 T/R 组件和射频集成电路相关产品的研发、生产和销售，是目"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002935.SZ",
+          "name": "天奥电子",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604241821561435_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-25",
+            "sha256": "744eff4ed07727e4b1f021982120560bd12ef757fd51ed4372a5fdf70657586b",
+            "companyTicker": "002935.SZ",
+            "page": 20,
+            "locator": "研究小型化冷原子钟、铯原子钟、小型化星载铷钟等的关键技术"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688270.SH",
+          "name": "ST臻镭",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604221821464316_1.pdf",
+            "document": "浙江臻镭科技股份有限公司2025年年度报告",
+            "publishedAt": "2026-04-23",
+            "sha256": "4f763763599d1d6bba743b0de277020a6f43accc8cdbd0260055ea8dce7470d7",
+            "companyTicker": "688270.SH",
+            "page": 17,
+            "locator": "具备完善的型谱化星用抗辐照电源芯片、电源套片及模块产品，是国内星用电源芯片型谱覆盖最"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "001270.SZ",
+          "name": "铖昌科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604161821272708_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-17",
+            "sha256": "e99d57bfb259c1245102ff87c92da06274d7b402c7a1e29d0ba57784817379ac",
+            "companyTicker": "001270.SZ",
+            "page": 10,
+            "locator": "公司产品已在星载、地面、机载相控阵雷达及低轨卫星通信等领域实现批量应用，并有力支撑了国家相"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300455.SZ",
+          "name": "航天智装",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603271820807789_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-28",
+            "sha256": "d2539104a8fcd7599f56149d57edc32af52644564f294de9fd46f7f92bc7b1f5",
+            "companyTicker": "300455.SZ",
+            "page": 12,
+            "locator": "品，目前在高可靠抗辐照加固设计方面具有较强优势，多款产品已经得到成功应用，在高等级抗辐照类处理器、存储器"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300102.SZ",
+          "name": "乾照光电",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603271820807164_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-28",
+            "sha256": "7ffc25ef43ec12c444f91ed0594bdd0e7949d17d3e1f969031ed9b125411a3b4",
+            "companyTicker": "300102.SZ",
+            "page": 15,
+            "locator": "场景，可延伸应用于商业航天核心元器件，亦可用于制造星载相控阵 T/R 组件、抗辐射射频芯片、航天级砷化镓太阳能"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "600990.SH",
+          "name": "四创电子",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604221821464363_1.pdf",
+            "document": "四创电子2025年年度报告",
+            "publishedAt": "2026-04-23",
+            "sha256": "27e9bf651c97706833abf306a40fcde7c0890129b68d8d54461869682e71045c",
+            "companyTicker": "600990.SH",
+            "page": 19,
+            "locator": "感知基础领域（做强基础）：中标某宇航多功能板、八通道微波组件、毫米波多功能板、功"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688311.SH",
+          "name": "盟升电子",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604211821385766_1.pdf",
+            "document": "2025年年度报告全文",
+            "publishedAt": "2026-04-22",
+            "sha256": "738ef64ba4c6c816b17e0ea0a5873d4a828a4e3a0163a1af1f6d038b684023f2",
+            "companyTicker": "688311.SH",
+            "page": 13,
+            "locator": "卫星通信产品卫星通信相控阵天线产品"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "301571.SZ",
+          "name": "国科天成",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604271821631146_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "8bb0cd918f6fc3b45a43ca60098a48816f9546856c196f69df840589e9b94929",
+            "companyTicker": "301571.SZ",
+            "page": 23,
+            "locator": "加营收来源航天星载线列长波红外探测器"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002214.SZ",
+          "name": "大立科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603261820775692_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-27",
+            "sha256": "3211e7ad4159eb1b31898f13f45b8e83976ee47229f3e33886b4f6a341027968",
+            "companyTicker": "002214.SZ",
+            "page": 13,
+            "locator": "某型高分辨率宇航级抗辐照探测器产品已成功应用于某导航卫星等重点工程；氧化钒技术路线定位高灵"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "920640.BJ",
+          "name": "富士达",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603271820806234_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-27",
+            "sha256": "a6ee8c4b28bcaf5602fd24f605a42a8dfdf51c1b53d0d6cc7fe5d498e7313094",
+            "companyTicker": "920640.BJ",
+            "page": 66,
+            "locator": "控阵雷达、卫星载荷等对布线密度和信号同步性要求极高的系统。"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300629.SZ",
+          "name": "新劲刚",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604271821641426_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "ed10e2f3fe1c7849fb9214bb26343753b4476b28a59caf5cbf4db7c524a7e30c",
+            "companyTicker": "300629.SZ",
+            "page": 29,
+            "locator": "超低相噪特性是相控阵雷达、星载通信载荷等装备系统性能的"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300285.SZ",
+          "name": "国瓷材料",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604201821343521_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-21",
+            "sha256": "5c449fecb7787989c7cfe70bbb5df931769ef9e3021dbc8e98d201f5e62e30b6",
+            "companyTicker": "300285.SZ",
+            "page": 27,
+            "locator": "为实现星载射频接收组件的小型化、集成化、工程化的最优方案，陶瓷管壳产品成为低轨"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002179.SZ",
+          "name": "中航光电",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603271820810705_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-28",
+            "sha256": "4174e45ed9b6cc394cd07bcc0fc7c5b52bdb5f794b0f540556961b79da802f76",
+            "companyTicker": "002179.SZ",
+            "page": 13,
+            "locator": "GF3J 系列商业宇航连接器及组件MCIO 系列内部高速连接器及组件"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688636.SH",
+          "name": "智明达",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603251820746647_1.pdf",
+            "document": "成都智明达电子股份有限公司2025年年度报告",
+            "publishedAt": "2026-03-26",
+            "sha256": "d86b3b97da76519a4aac94d7757828347f50a38c357683d59b8f93d316254f91",
+            "companyTicker": "688636.SH",
+            "page": 13,
+            "locator": "模块主要用于商业航天中卫星载荷、卫星地面设备和运载火箭等多领域"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "603678.SH",
+          "name": "火炬电子",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603301820864986_1.pdf",
+            "document": "火炬电子2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "sha256": "2a6a7945a351cea261a76981e9269be4197221d9cb1829a66e5a9fd2b16a7f59",
+            "companyTicker": "603678.SH",
+            "page": 19,
+            "locator": "公司作为首批通过宇航级产品认证的企业，承担多项国家特种科研任务，已与多数特种企事业"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "satellite-mfg",
+      "criterion": "披露卫星总体研制、卫星总装集成或商业航天发射及推进配套服务。",
+      "tickers": [
+        {
+          "ticker": "600118.SH",
+          "name": "中国卫星",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603301820863340_1.pdf",
+            "document": "中国卫星2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "sha256": "d417c2a85bfd1e9a21b9ec2a497a4197b011d9af283474087cbea60ac82cb6cb",
+            "companyTicker": "600118.SH",
+            "page": 13,
+            "locator": "在宇航制造方面，公司开发了覆盖完整序列的小卫星/微小卫星公用平台型谱，产品涉及光学"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688333.SH",
+          "name": "铂力特",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604291821774355_1.pdf",
+            "document": "西安铂力特增材技术股份有限公司2025年年度报告",
+            "publishedAt": "2026-04-30",
+            "sha256": "afa43181e515c72356aaf7c5f60c2105c4964eff2063d08d7d6384dcc4c4d8d9",
+            "companyTicker": "688333.SH",
+            "page": 19,
+            "locator": "实验卫星、商业通信卫星等；其中多个商业航天项目已进入批量生产阶段。公司将持续研判"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300065.SZ",
+          "name": "海兰信",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604211821393214_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-22",
+            "sha256": "dedbae7f0967de12023082bebc5b111156ee84f16b1cf94d916ee3e68bfd8fd4",
+            "companyTicker": "300065.SZ",
+            "page": 28,
+            "locator": "在商业航天与海洋工程深度融合的战略机遇期，公司创新性的切入火箭回收与商业航天赛道。继年"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "ground-tt-c",
+      "criterion": "披露卫星测控系统、地面信关站、卫星通信终端、导航/通导基带芯片或空天数字仿真服务。",
+      "tickers": [
+        {
+          "ticker": "600345.SH",
+          "name": "长江通信",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604271821622902_1.pdf",
+            "document": "长江通信2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "ed60c9db49bbd18dafb0ca0e2442e1ad3b616c9fa68eb1a84d93454df30691fe",
+            "companyTicker": "600345.SH",
+            "page": 11,
+            "locator": "一体化信关站作为天地融合网络关键枢纽，它完成地面网与卫星用户之间、卫星用户"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688387.SH",
+          "name": "信科移动",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604241821569598_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-25",
+            "sha256": "00d6810129a5e520e30330f9d6b1c03256db489c2499082c276a57fd53ac2571",
+            "companyTicker": "688387.SH",
+            "page": 17,
+            "locator": "协同、5G NTN 等关键技术，抢抓国内卫星互联网建设机遇，形成卫星载荷、信关站、终端、测试"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "600118.SH",
+          "name": "中国卫星",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603301820863340_1.pdf",
+            "document": "中国卫星2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "sha256": "d417c2a85bfd1e9a21b9ec2a497a4197b011d9af283474087cbea60ac82cb6cb",
+            "companyTicker": "600118.SH",
+            "page": 10,
+            "locator": "卫星通导遥终端产品制造：全年交付各类高通量终端产品数千台套，在轨运维的信关站和交"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688568.SH",
+          "name": "中科星图",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604141821199765_1.pdf",
+            "document": "中科星图股份有限公司2025年年度报告",
+            "publishedAt": "2026-04-15",
+            "sha256": "3012932a1f9bc524d0479f4523089bfd456d4f779a04af8ddddaffe0c8f23bd0",
+            "companyTicker": "688568.SH",
+            "page": 27,
+            "locator": "公司积极发展航天测运控业务，围绕航天器在轨管理及天地通信，构建多频段全功能地面站"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "920116.BJ",
+          "name": "星图测控",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603201820674529_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-20",
+            "sha256": "0a254200b42078bbaaec97b988b535b2eba1dca0d9192a0c605a94c06ea6ebbe",
+            "companyTicker": "920116.BJ",
+            "page": 18,
+            "locator": "础设施系统方案设计、地面站指标论证和建设、测控覆盖分析和链路计算、专用设备选型及适配、软硬"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002829.SZ",
+          "name": "星网宇达",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604231821517077_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-24",
+            "sha256": "6a5224b99b0083a70f1a99bf6ff2e8b21c55ea9fa461cedd09be914943be9d20",
+            "companyTicker": "002829.SZ",
+            "page": 10,
+            "locator": "卫星通信以卫星作为中继站转发无线电信号，在两个或者多个地面站之间实现信息传输、交换和分发。卫星通信的特"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688066.SH",
+          "name": "*ST航图",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604291821775712_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-30",
+            "sha256": "738f46a3715dff7991a3ee18055d4ed2dc3ef0e494e477172ed595d0ddb43b28",
+            "companyTicker": "688066.SH",
+            "page": 18,
+            "locator": "突等状况，启动整体编程摄影服务，生成卫星成像任务、地面站测控任务、星地数"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688523.SH",
+          "name": "航天环宇",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604241821561317_1.pdf",
+            "document": "航天环宇2025年年度报告",
+            "publishedAt": "2026-04-25",
+            "sha256": "4c13543768858d7aba60d995bab2c5eb7c70187862a5e5997009ab424e7906c4",
+            "companyTicker": "688523.SH",
+            "page": 19,
+            "locator": "馈电站、3.7 米车载站、4.5 米信关站、7.3 米固定站等产品批产交付。在航天测运控天线产品上，"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002025.SZ",
+          "name": "航天电器",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603301820865803_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "sha256": "9f1d91ef5bf36bf0f8d8bbf128389031dd6a1b89995cb897b92becc1fc9a0507",
+            "companyTicker": "002025.SZ",
+            "page": 9,
+            "locator": "承担并圆满完成载人航天、探月、北斗、火星探测等国家重大工程和重大专项配套任务。航天电器凭借技术、品牌、产"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688682.SH",
+          "name": "霍莱沃",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604141821197696_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-15",
+            "sha256": "902760e556d076dfba55d36c840bb30872ff8235f86cbf6f3a5316c18392a4e8",
+            "companyTicker": "688682.SH",
+            "page": 25,
+            "locator": "天线整器电性能仿真研发和中继卫星天线仿真研发的工作；2020 年，北斗三号全球卫星导航系统"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002935.SZ",
+          "name": "天奥电子",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604241821561435_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-25",
+            "sha256": "744eff4ed07727e4b1f021982120560bd12ef757fd51ed4372a5fdf70657586b",
+            "companyTicker": "002935.SZ",
+            "page": 10,
+            "locator": "公司主要从事时间频率、北斗卫星应用产品的研发、设计、生产和销售，拥有国家企业技术中心，"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "000901.SZ",
+          "name": "航天科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604281821680406_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-29",
+            "sha256": "ec2e5fbca1e0980e0f502a0cfafd993ae1a45e1f923e544d0a1624f479b7fb25",
+            "companyTicker": "000901.SZ",
+            "page": 12,
+            "locator": "设，收取开发费用。北斗车载终端产品销售主要是将车载终端销售给“两客一危”等营运车辆，收取设备费用。"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300045.SZ",
+          "name": "华力创通",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604211821389224_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-22",
+            "sha256": "2f63af53982977a0eb278e658370adb88efc9342177daa681cd5296858eb3b9b",
+            "companyTicker": "300045.SZ",
+            "page": 12,
+            "locator": "计算机、合成孔径雷达信号模拟器，积极参与了北斗卫星导航、天通卫星通信两大国家空"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002465.SZ",
+          "name": "海格通信",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603271820807424_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-28",
+            "sha256": "4fc6f0232d3b71325966f1bace4e02a62af73a09fad309da503a75c66f501c0b",
+            "companyTicker": "002465.SZ",
+            "page": 10,
+            "locator": "2、北斗导航领域：率先实现“芯片、模块、天线、终端、系统、运营”全产业链布局，是“北斗"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688311.SH",
+          "name": "盟升电子",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604211821385766_1.pdf",
+            "document": "2025年年度报告全文",
+            "publishedAt": "2026-04-22",
+            "sha256": "738ef64ba4c6c816b17e0ea0a5873d4a828a4e3a0163a1af1f6d038b684023f2",
+            "companyTicker": "688311.SH",
+            "page": 12,
+            "locator": "公司主营包括卫星导航、卫星通信、数据链、电子对抗等系列化产品，是集研发、制造、销"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "003007.SZ",
+          "name": "直真科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604281821703116_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-29",
+            "sha256": "0491cd468bed49a2dda6ae9b9708560207e176feb2d92a917c3d0e56494bec16",
+            "companyTicker": "003007.SZ",
+            "page": 11,
+            "locator": "围绕“天地一体化信息网络”国家发展战略，提供卫星星座、地面站网及核心承载网络的一"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688283.SH",
+          "name": "坤恒顺维",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604271821634122_1.pdf",
+            "document": "成都坤恒顺维科技股份有限公司2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "045879e2d10389a7c23ce8864d87cdec73173fb3ba5a53ef2c13ec0df237b1b7",
+            "companyTicker": "688283.SH",
+            "page": 13,
+            "locator": "设备、移动通信相控阵基站和手机、GPS/北斗导航设备、卫星通信等外场测试室内化提供了有效"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "satellite-ops",
+      "criterion": "披露卫星通信运营商服务、卫星遥感数据应用或空间信息服务业务。",
+      "tickers": [
+        {
+          "ticker": "600118.SH",
+          "name": "中国卫星",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603301820863340_1.pdf",
+            "document": "中国卫星2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "sha256": "d417c2a85bfd1e9a21b9ec2a497a4197b011d9af283474087cbea60ac82cb6cb",
+            "companyTicker": "600118.SH",
+            "page": 13,
+            "locator": "攻关、卫星及卫星应用装备制造等方面拥有较为雄厚的研究开发实力，研制与生产基地主要分布"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688568.SH",
+          "name": "中科星图",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604141821199765_1.pdf",
+            "document": "中科星图股份有限公司2025年年度报告",
+            "publishedAt": "2026-04-15",
+            "sha256": "3012932a1f9bc524d0479f4523089bfd456d4f779a04af8ddddaffe0c8f23bd0",
+            "companyTicker": "688568.SH",
+            "page": 29,
+            "locator": "卫星应用国家工程研究中心副理事长单位，重点开展遥感应用创新模式研究和产业共性开放平台"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "601698.SH",
+          "name": "中国卫通",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603311820921980_1.pdf",
+            "document": "中国卫通集团股份有限公司2025年年度报告",
+            "publishedAt": "2026-04-01",
+            "sha256": "e497baf9abdaa98b71e43662aaeea1448aa76243002e97f7921a640a5a79d1e3",
+            "companyTicker": "601698.SH",
+            "page": 10,
+            "locator": "业主管部门直接指挥调度的保障力量，能够为客户提供卫星运营服务、网络系统集成与服务、综"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688066.SH",
+          "name": "*ST航图",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604291821775712_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-30",
+            "sha256": "738f46a3715dff7991a3ee18055d4ed2dc3ef0e494e477172ed595d0ddb43b28",
+            "companyTicker": "688066.SH",
+            "page": 14,
+            "locator": "卫星运营与行业应用龙头企业，也是时空数据要素采集服务商，成功发射了“女娲星"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "600941.SH",
+          "name": "中国移动",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603261820773212_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-27",
+            "sha256": "8bde14d742b4869c344cc525ed892ec928d2eadf57757945c7e5a0e5bc3c7684",
+            "companyTicker": "600941.SH",
+            "page": 12,
+            "locator": "颁卫星移动通信业务经营许可，卫星通信迈入商业化运营阶段。2025 年通信服务收入完成"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "601728.SH",
+          "name": "中国电信",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603241820721508_1.pdf",
+            "document": "中国电信股份有限公司2025年年度报告",
+            "publishedAt": "2026-03-25",
+            "sha256": "49363fc60e3161a00ec5721555aa8100f7813d06223255458aa6adff5d569293",
+            "companyTicker": "601728.SH",
+            "page": 18,
+            "locator": "公司圆满完成神舟二十一号载人飞船发射、十五运会等重要活动的通信保障，运用卫星通信、"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "600050.SH",
+          "name": "中国联通",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603191820652914_1.pdf",
+            "document": "中国联合网络通信股份有限公司2025年年度报告",
+            "publishedAt": "2026-03-20",
+            "sha256": "f13c0ee26f35fa8d3486c0464f372dd6189c6f591e36dc38c3110c89d4638c4b",
+            "companyTicker": "600050.SH",
+            "page": 14,
+            "locator": "三是科技创新成果丰硕。自主创新稳步向前，工业互联网、物联网、卫星互联网、大数据、"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "000547.SZ",
+          "name": "航天发展",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604281821709738_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-29",
+            "sha256": "a2e61b193d00c1426f52ad390627d1eb6bac0363954209b4453e7273bc6b8320",
+            "companyTicker": "000547.SZ",
+            "page": 10,
+            "locator": "空间信息应用业务，主要从事商业低轨卫星运营及数据应用服务，提供大气温度、湿度、压力等数据以及电离层"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    }
+  ],
+  "corrections": []
+}

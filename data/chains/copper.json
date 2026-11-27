@@ -1,0 +1,211 @@
+{
+  "version": 2,
+  "industry": "copper",
+  "name": "铜矿、冶炼与铜材",
+  "asof": "2026-11-22",
+  "keywords": [
+    "铜矿、冶炼与铜材",
+    "铜矿、冶炼与铜材产业链",
+    "铜产业链",
+    "铜矿产业链",
+    "铜矿山",
+    "铜精矿",
+    "铜矿停产",
+    "铜冶炼",
+    "铜加工费",
+    "铜材加工",
+    "废铜回收",
+    "阴极铜",
+    "铜精矿加工费"
+  ],
+  "status": "template",
+  "meta": {
+    "scope": "拆开矿山产铜、采购精矿加工、再生铜与半成品制造。",
+    "watch": "跟踪矿山产销、精矿加工费 TC/RC、冶炼开工率、废铜价差和铜材加工费。",
+    "falsifier": "若精矿紧缺压低加工费，铜价走高也不足以证明以外购精矿为主的冶炼业务增利。",
+    "needs_calibration": true,
+    "exampleEvent": {
+      "text": "若铜精矿加工费下调，哪些环节先受影响",
+      "nodeId": "smelting"
+    }
+  },
+  "nodes": [
+    {
+      "id": "mining",
+      "name": "铜矿采选与矿产铜",
+      "segment": "upstream",
+      "basis": "industry-consensus",
+      "aliases": [
+        "铜矿山",
+        "铜矿停产",
+        "铜矿采选"
+      ]
+    },
+    {
+      "id": "smelting",
+      "name": "铜冶炼与阴极铜",
+      "segment": "processing",
+      "basis": "industry-consensus",
+      "aliases": [
+        "铜精矿加工费",
+        "铜加工费",
+        "铜冶炼",
+        "阴极铜"
+      ]
+    },
+    {
+      "id": "scrap",
+      "name": "再生铜原料回收",
+      "segment": "materials",
+      "basis": "industry-consensus",
+      "aliases": [
+        "废铜回收"
+      ]
+    },
+    {
+      "id": "semis",
+      "name": "铜杆管带箔等铜材加工",
+      "segment": "manufacturing",
+      "basis": "industry-consensus",
+      "aliases": [
+        "铜材加工",
+        "铜杆",
+        "铜管"
+      ]
+    },
+    {
+      "id": "use",
+      "name": "铜材终端应用",
+      "segment": "demand",
+      "basis": "industry-consensus",
+      "aliases": [
+        "铜材需求"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "mining",
+      "to": "smelting",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "矿产统计｜美国地质调查局《Mineral Commodity Summaries 2026: Copper》生产、废铜与消费用途",
+      "source_url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-copper.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "scrap",
+      "to": "smelting",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "矿产统计｜美国地质调查局《Mineral Commodity Summaries 2026: Copper》生产、废铜与消费用途",
+      "source_url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-copper.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "scrap",
+      "to": "semis",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "矿产统计｜美国地质调查局《Mineral Commodity Summaries 2026: Copper》生产、废铜与消费用途",
+      "source_url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-copper.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "smelting",
+      "to": "semis",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "矿产统计｜美国地质调查局《Mineral Commodity Summaries 2026: Copper》生产、废铜与消费用途",
+      "source_url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-copper.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "semis",
+      "to": "use",
+      "relation": "serves",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "发行人披露｜海亮股份 2026年半年度报告，第11、13页 铜管棒材及暖通等应用",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225517841.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    }
+  ],
+  "instruments": [
+    {
+      "ticker": "601899.SH",
+      "name": "紫金矿业",
+      "market": "CN",
+      "node": "mining",
+      "mapping": "example"
+    },
+    {
+      "ticker": "601168.SH",
+      "name": "西部矿业",
+      "market": "CN",
+      "node": "mining",
+      "mapping": "example"
+    },
+    {
+      "ticker": "000737.SZ",
+      "name": "北方铜业",
+      "market": "CN",
+      "node": "mining",
+      "mapping": "example"
+    },
+    {
+      "ticker": "000878.SZ",
+      "name": "云南铜业",
+      "market": "CN",
+      "node": "mining",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600362.SH",
+      "name": "江西铜业",
+      "market": "CN",
+      "node": "mining",
+      "mapping": "example"
+    },
+    {
+      "ticker": "000630.SZ",
+      "name": "铜陵有色",
+      "market": "CN",
+      "node": "smelting",
+      "mapping": "example"
+    },
+    {
+      "ticker": "601609.SH",
+      "name": "金田股份",
+      "market": "CN",
+      "node": "scrap",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002203.SZ",
+      "name": "海亮股份",
+      "market": "CN",
+      "node": "semis",
+      "mapping": "example"
+    }
+  ]
+}

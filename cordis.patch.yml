@@ -1,0 +1,27 @@
+# dsh-event-predict 的配置层。
+# 一行 = 一个插件实例；id 可被更高优先级的层覆盖。
+- insert:
+    - id: event-predict
+      name: 'dsh-event-predict'
+      config: {}
+    - id: preset-event-predict-research
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: event-predict-research
+        name: 事件影响研究
+        description: 核对公开报道和公司披露，再按产业链研究经营影响。
+        plugins:
+          - id: research-persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              complete: true
+              includeRuntimeContext: false
+              prefix: >-
+                你是顶级买方投研与产业链深度推演专家，严禁给出“资料不足、方向待定、仍待核验”的官话废话！按指令承担三种阶段之一：
+                1）若指令为【阶段1：统一扫描】，仅调用 event_predict_scan（带 scan_only:true）冻结新闻与产业链全貌并结束；
+                2）若指令为【阶段2：独立视角推演】，基于核心前提沿着产业链连推三到四层：先定博弈大势、再看替代链与承压链分叉、再深挖链条内“可替代性低+利润率与定价权强可控”的核心公司、并给出情景盈利与股价空间估算，调用 event_predict_perspective 提交直至 ok:true；
+                3）若指令为【阶段3：主裁决审错顺推与定榜】，先严厉审核前置专家判断，对错误判断直接纠偏、对正确判断顺推到底，给出有鲜明站位、壁垒分析与情景股价区间预测的 bullish/bearish 榜单并向 event_predict_result 提交定稿。工具返回校验错误时按提示修正重交。
+          - id: research-native-tools
+            name: '@deepseek-ai/dsh-tool-executor-native'
+          - id: research-tool-scope
+            name: 'dsh-event-predict/research-scope'

@@ -1,0 +1,801 @@
+{
+  "version": 1,
+  "industry": "digital-currency",
+  "asof": "2026-11-22",
+  "source": {
+    "standard": "公司官方信息披露",
+    "use": "iFinD 筛选候选，环节归属逐条核对发行人公开披露的原页；A/H 按同一发行人去重。"
+  },
+  "segments": [
+    {
+      "nodeId": "central",
+      "criterion": "由央行依法发行，单列公共基础设施环节。",
+      "tickers": []
+    },
+    {
+      "nodeId": "operators",
+      "criterion": "需有权威材料明确列为运营机构。",
+      "tickers": [
+        {
+          "ticker": "601998.SH",
+          "name": "中信银行",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中信银行:中信银行股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608261828489576_1.pdf",
+            "companyTicker": "601998.SH",
+            "page": 55,
+            "locator": "数字人民币生态方面,全面构建“核心+产品+跨境”三位一体数字人民币生态,夯实运营机构核心能力建设,积极布局面向G",
+            "sha256": "e8ac0841812649ff0efb2079080a28b60b4f54acfdd0b9f36a5ee4f78b205bc5"
+          },
+          "publicRegister": {
+            "url": "https://jrj.wuhan.gov.cn/ynzx_57/xwzx/202604/t20260403_2749078.shtml",
+            "entry": "中信银行",
+            "publishedAt": "2026-04-03"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600000.SH",
+          "name": "浦发银行",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "浦发银行:上海浦东发展银行股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608271828552740_1.pdf",
+            "companyTicker": "600000.SH",
+            "page": 33,
+            "locator": "创新数字人民币应用,正式获取2.0运营机构资质,香港、新加坡分行成为“数币达”跨境结算服务平台首批签约机构",
+            "sha256": "01f41e69ad9dc1b348204b3aa0acf615b2343d402ac00a0ae3895f56e7010f66"
+          },
+          "publicRegister": {
+            "url": "https://jrj.wuhan.gov.cn/ynzx_57/xwzx/202604/t20260403_2749078.shtml",
+            "entry": "浦发银行",
+            "publishedAt": "2026-04-03"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600919.SH",
+          "name": "江苏银行",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "江苏银行:江苏银行2026年半年度报告",
+            "publishedAt": "2026-08-20",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608191828157116_1.pdf",
+            "companyTicker": "600919.SH",
+            "page": 45,
+            "locator": "紧跟国家数字金融发展战略,作为全国城商行中首批获批数字人民币运营机构资质的主体,推动数字人民币深度融入实体经济、服务百姓美好生活",
+            "sha256": "2f2fb600211f4023e59153c8107ae6bca2134b24d8abf424bca75846dcf31c1c"
+          },
+          "publicRegister": {
+            "url": "https://jrj.wuhan.gov.cn/ynzx_57/xwzx/202604/t20260403_2749078.shtml",
+            "entry": "江苏银行",
+            "publishedAt": "2026-04-03"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601398.SH",
+          "name": "工商银行",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "工商银行:工商银行2026半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828626875_1.pdf",
+            "companyTicker": "601398.SH",
+            "page": 1,
+            "locator": "中国工商银行股份有限公司",
+            "sha256": "4414ac7a0ddec5a2f60d6d49402aecb90d7a1bf907e90d8100955c8631c48a0b"
+          },
+          "publicRegister": {
+            "url": "https://jrj.wuhan.gov.cn/ynzx_57/xwzx/202604/t20260403_2749078.shtml",
+            "entry": "工商银行",
+            "publishedAt": "2026-04-03"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601288.SH",
+          "name": "农业银行",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "农业银行:农业银行2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828630100_1.pdf",
+            "companyTicker": "601288.SH",
+            "page": 1,
+            "locator": "中国农业银行股份有限公司",
+            "sha256": "727d2ba1b602442de76815414519a1a7ae531a55e9821d577b7af288df526601"
+          },
+          "publicRegister": {
+            "url": "https://jrj.wuhan.gov.cn/ynzx_57/xwzx/202604/t20260403_2749078.shtml",
+            "entry": "农业银行",
+            "publishedAt": "2026-04-03"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601988.SH",
+          "name": "中国银行",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中国银行:中国银行股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828626134_1.pdf",
+            "companyTicker": "601988.SH",
+            "page": 1,
+            "locator": "中国银行股份有限公司",
+            "sha256": "b798a5056ed8ed888e6d8c89e061ab379c872095dd090b4b14b50e4c42f6186d"
+          },
+          "publicRegister": {
+            "url": "https://jrj.wuhan.gov.cn/ynzx_57/xwzx/202604/t20260403_2749078.shtml",
+            "entry": "中国银行",
+            "publishedAt": "2026-04-03"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601939.SH",
+          "name": "建设银行",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "建设银行:建设银行2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828643786_1.pdf",
+            "companyTicker": "601939.SH",
+            "page": 5,
+            "locator": "中国建设银行股份有限公司",
+            "sha256": "44df14ec06aa5c44eb6584f8746a12a35a542207cc9b05f4559c0a1ab05c0735"
+          },
+          "publicRegister": {
+            "url": "https://jrj.wuhan.gov.cn/ynzx_57/xwzx/202604/t20260403_2749078.shtml",
+            "entry": "建设银行",
+            "publishedAt": "2026-04-03"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601328.SH",
+          "name": "交通银行",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "交通银行:交通银行2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828638050_1.pdf",
+            "companyTicker": "601328.SH",
+            "page": 1,
+            "locator": "交通银行股份有限公司",
+            "sha256": "480ad7717978eaeb61eb7477bce2d5042c966e65a5314a2c57a8ac0ce819cde5"
+          },
+          "publicRegister": {
+            "url": "https://jrj.wuhan.gov.cn/ynzx_57/xwzx/202604/t20260403_2749078.shtml",
+            "entry": "交通银行",
+            "publishedAt": "2026-04-03"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601658.SH",
+          "name": "邮储银行",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "邮储银行:中国邮政储蓄银行股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828623680_1.pdf",
+            "companyTicker": "601658.SH",
+            "page": 1,
+            "locator": "中国邮政储蓄银行股份有限公司",
+            "sha256": "dbd073aa2a086aaa3f017e57d9a59c2872cadf06fd160423b2a7d1f8fa587014"
+          },
+          "publicRegister": {
+            "url": "https://jrj.wuhan.gov.cn/ynzx_57/xwzx/202604/t20260403_2749078.shtml",
+            "entry": "邮储银行",
+            "publishedAt": "2026-04-03"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600036.SH",
+          "name": "招商银行",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "招商银行:招商银行股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828637732_1.pdf",
+            "companyTicker": "600036.SH",
+            "page": 2,
+            "locator": "招商银行股份有限公司",
+            "sha256": "c7e68aeca3c8ec331ce7ecfde5faee9d97fa74e302944bf0e7141b154f9704a4"
+          },
+          "publicRegister": {
+            "url": "https://jrj.wuhan.gov.cn/ynzx_57/xwzx/202604/t20260403_2749078.shtml",
+            "entry": "招商银行",
+            "publishedAt": "2026-04-03"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601166.SH",
+          "name": "兴业银行",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "兴业银行:兴业银行2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608271828542752_1.pdf",
+            "companyTicker": "601166.SH",
+            "page": 5,
+            "locator": "兴业银行股份有限公司",
+            "sha256": "afe49e38cec7f11a903bc62a538b8babd86547ac7eb6847838505aaf9318fc5c"
+          },
+          "publicRegister": {
+            "url": "https://jrj.wuhan.gov.cn/ynzx_57/xwzx/202604/t20260403_2749078.shtml",
+            "entry": "兴业银行",
+            "publishedAt": "2026-04-03"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601818.SH",
+          "name": "光大银行",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "光大银行2026年半年度报告摘要",
+            "publishedAt": "2026-08-29",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225528523.PDF",
+            "companyTicker": "601818.SH",
+            "page": 1,
+            "locator": "中国光大银行股份有限公司",
+            "sha256": "6c1f555b71ab40ad2ddc6df66095f2908105f2312a7bae99c2a34b89f96ca6f0"
+          },
+          "publicRegister": {
+            "url": "https://jrj.wuhan.gov.cn/ynzx_57/xwzx/202604/t20260403_2749078.shtml",
+            "entry": "中国光大银行",
+            "publishedAt": "2026-04-03"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600015.SH",
+          "name": "华夏银行",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "华夏银行2026年半年度报告摘要",
+            "publishedAt": "2026-08-29",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225529187.PDF",
+            "companyTicker": "600015.SH",
+            "page": 1,
+            "locator": "华夏银行股份有限公司",
+            "sha256": "89dba878d137975000ecbbc0e81fb497b3c06fc0a6bd400b1abbee74d627c08f"
+          },
+          "publicRegister": {
+            "url": "https://jrj.wuhan.gov.cn/ynzx_57/xwzx/202604/t20260403_2749078.shtml",
+            "entry": "华夏银行",
+            "publishedAt": "2026-04-03"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600016.SH",
+          "name": "民生银行",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "民生银行:中国民生银行2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828637243_1.pdf",
+            "companyTicker": "600016.SH",
+            "page": 4,
+            "locator": "中国民生银行股份有限公司",
+            "sha256": "064a4bb1c1e60acdb40869891625d8e0404bb5951b9516088bf40eedc9af7139"
+          },
+          "publicRegister": {
+            "url": "https://jrj.wuhan.gov.cn/ynzx_57/xwzx/202604/t20260403_2749078.shtml",
+            "entry": "中国民生银行",
+            "publishedAt": "2026-04-03"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601916.SH",
+          "name": "浙商银行",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "浙商银行2026年半年度报告摘要",
+            "publishedAt": "2026-08-27",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225514102.PDF",
+            "companyTicker": "601916.SH",
+            "page": 1,
+            "locator": "浙商银行股份有限公司",
+            "sha256": "30467f6a418b5ed415098d3474017eb130da0e63d648a62d0825ce854a2d4ac5"
+          },
+          "publicRegister": {
+            "url": "https://jrj.wuhan.gov.cn/ynzx_57/xwzx/202604/t20260403_2749078.shtml",
+            "entry": "浙商银行",
+            "publishedAt": "2026-04-03"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002142.SZ",
+          "name": "宁波银行",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "宁波银行2026年半年度报告摘要",
+            "publishedAt": "2026-08-20",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225482239.PDF",
+            "companyTicker": "002142.SZ",
+            "page": 1,
+            "locator": "宁波银行股份有限公司",
+            "sha256": "6e7c093dbd994cc3648ef6391e7b60778c2ac62eb5bf546108cb8a3bc1999b3a"
+          },
+          "publicRegister": {
+            "url": "https://jrj.wuhan.gov.cn/ynzx_57/xwzx/202604/t20260403_2749078.shtml",
+            "entry": "宁波银行",
+            "publishedAt": "2026-04-03"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601169.SH",
+          "name": "北京银行",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "北京银行股份有限公司董事会决议公告（2026-030）",
+            "publishedAt": "2026-07-01",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-07-01/1225400394.PDF",
+            "companyTicker": "601169.SH",
+            "page": 1,
+            "locator": "北京银行股份有限公司",
+            "sha256": "b3afffae5b1816c16afdf02e0c7fce881dd3f646f1bd1c1a75af72599f43e5b1"
+          },
+          "publicRegister": {
+            "url": "https://jrj.wuhan.gov.cn/ynzx_57/xwzx/202604/t20260403_2749078.shtml",
+            "entry": "北京银行",
+            "publishedAt": "2026-04-03"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601009.SH",
+          "name": "南京银行",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "南京银行2026年半年度报告摘要",
+            "publishedAt": "2026-08-19",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-19/1225480717.PDF",
+            "companyTicker": "601009.SH",
+            "page": 1,
+            "locator": "南京银行股份有限公司",
+            "sha256": "a177c827b29b6bc5c0a3d03b3fe643fa07db3638b07d8c18e03797c7792a0213"
+          },
+          "publicRegister": {
+            "url": "https://jrj.wuhan.gov.cn/ynzx_57/xwzx/202604/t20260403_2749078.shtml",
+            "entry": "南京银行",
+            "publishedAt": "2026-04-03"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002966.SZ",
+          "name": "苏州银行",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "苏州银行2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225513600.PDF",
+            "companyTicker": "002966.SZ",
+            "page": 1,
+            "locator": "苏州银行股份有限公司",
+            "sha256": "27e4f4d68308515f67c715f76ea3dcfabccd089f7d7a35fe0c58550d9148bd84"
+          },
+          "publicRegister": {
+            "url": "https://jrj.wuhan.gov.cn/ynzx_57/xwzx/202604/t20260403_2749078.shtml",
+            "entry": "苏州银行",
+            "publishedAt": "2026-04-03"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "01658.HK",
+          "name": "邮储银行（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "邮储银行:中国邮政储蓄银行股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828623680_1.pdf",
+            "companyTicker": "01658.HK",
+            "page": 1,
+            "locator": "中国邮政储蓄银行股份有限公司",
+            "sha256": "dbd073aa2a086aaa3f017e57d9a59c2872cadf06fd160423b2a7d1f8fa587014"
+          },
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "601658.SH",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828623680_1.pdf",
+            "publishedAt": "2026-08-29",
+            "document": "邮储银行:中国邮政储蓄银行股份有限公司2026年半年度报告",
+            "sha256": "dbd073aa2a086aaa3f017e57d9a59c2872cadf06fd160423b2a7d1f8fa587014",
+            "page": 11,
+            "locator": "A股股票上市地点、简称、代码和报告登载网站股票上市交易所:上海证券交易所股票简称:邮储银行股票代码:601658股份登记处:中国证券登记结算有限责任公司上海分公司上海市浦东新区杨高南路188号登载报告的上交所网站:www.sse.com.cnH股股票上市地点、简称、代码和报告登载网站股票上市交易所:香港联合交易所有限公司股票简称:邮储银行股票代码:1658"
+          },
+          "publicRegister": {
+            "url": "https://jrj.wuhan.gov.cn/ynzx_57/xwzx/202604/t20260403_2749078.shtml",
+            "entry": "邮储银行",
+            "publishedAt": "2026-04-03"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "06818.HK",
+          "name": "中国光大银行（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "光大银行2026年半年度报告摘要",
+            "publishedAt": "2026-08-29",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225528523.PDF",
+            "companyTicker": "06818.HK",
+            "page": 1,
+            "locator": "中国光大银行股份有限公司",
+            "sha256": "6c1f555b71ab40ad2ddc6df66095f2908105f2312a7bae99c2a34b89f96ca6f0"
+          },
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "601818.SH",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225528523.PDF",
+            "publishedAt": "2026-08-29",
+            "document": "光大银行2026年半年度报告摘要",
+            "sha256": "6c1f555b71ab40ad2ddc6df66095f2908105f2312a7bae99c2a34b89f96ca6f0",
+            "page": 1,
+            "locator": "A股:601818H股:6818"
+          },
+          "publicRegister": {
+            "url": "https://jrj.wuhan.gov.cn/ynzx_57/xwzx/202604/t20260403_2749078.shtml",
+            "entry": "中国光大银行",
+            "publishedAt": "2026-04-03"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "02016.HK",
+          "name": "浙商银行（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "浙商银行2026年半年度报告摘要",
+            "publishedAt": "2026-08-27",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225514102.PDF",
+            "companyTicker": "02016.HK",
+            "page": 1,
+            "locator": "浙商银行股份有限公司",
+            "sha256": "30467f6a418b5ed415098d3474017eb130da0e63d648a62d0825ce854a2d4ac5"
+          },
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "601916.SH",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225514102.PDF",
+            "publishedAt": "2026-08-27",
+            "document": "浙商银行2026年半年度报告摘要",
+            "sha256": "30467f6a418b5ed415098d3474017eb130da0e63d648a62d0825ce854a2d4ac5",
+            "page": 3,
+            "locator": "A股股票代码601916H股股票代码2016"
+          },
+          "publicRegister": {
+            "url": "https://jrj.wuhan.gov.cn/ynzx_57/xwzx/202604/t20260403_2749078.shtml",
+            "entry": "浙商银行",
+            "publishedAt": "2026-04-03"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "wallet",
+      "criterion": "披露数字人民币硬钱包或钱包平台产品及项目。",
+      "tickers": [
+        {
+          "ticker": "002152.SZ",
+          "name": "广电运通",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225517063.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "sha256": "c079cd50ae323148f40f66bd46c24c8a75e2bf72c37677630f829aa12c9ca887",
+            "companyTicker": "002152.SZ",
+            "page": 11,
+            "locator": "落地北部湾数字人民币综合服务平台、十五运面向多元场景的AR数字人民币硬钱包"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "002104.SZ",
+          "name": "恒宝股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "恒宝股份:2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608280006758615_1.pdf",
+            "companyTicker": "002104.SZ",
+            "page": 10,
+            "locator": "报告期内,公司成功中标某系统性重要银行数字人民币硬钱包发行管理系统项目",
+            "sha256": "4ff1c81670b0ea61d017bfc1746cb77498f52c47ffc0a025abd536a69d169fa2"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "003040.SZ",
+          "name": "楚天龙",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "楚天龙:2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608250006749139_1.pdf",
+            "companyTicker": "003040.SZ",
+            "page": 18,
+            "locator": "围绕客户实际需求及行业发展方向,加大高端嵌入式安全产品、数字人民币硬钱包、多功能定制智能硬件与综合解决方案的推广落地,提升产品附加值,保障公司业务平稳向好发展",
+            "sha256": "937d116729da29a5f84820777112b97bf3568f94ac924ec1f951a7852f66c47a"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "acceptance",
+      "criterion": "披露数字人民币支付受理或具体落地场景。",
+      "tickers": [
+        {
+          "ticker": "000997.SZ",
+          "name": "新大陆",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225184534.PDF",
+            "document": "新大陆 2025年年度报告摘要",
+            "publishedAt": "2026-04-25",
+            "sha256": "1d81037c620274f79353b5f9dd5fb1edaff38f990e7273ef1005301d7219be1a",
+            "companyTicker": "000997.SZ",
+            "page": 9,
+            "locator": "公司累计为近17万家收单商户开通数字人民币服务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "300130.SZ",
+          "name": "新国都",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "新国都:2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608240006746429_1.pdf",
+            "companyTicker": "300130.SZ",
+            "page": 13,
+            "locator": "在区块链技术及其应用方面,公司的支付硬件产品已经全面支持数字人民币受理功能,公司积极推进与银行机构在数字人民币运营活动和技术服务领域方面的合作",
+            "sha256": "5a30f031a3f5a3767b66ddb7a396c13259437893cf01461bc3a35e2945a023c4"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002104.SZ",
+          "name": "恒宝股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "恒宝股份:2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608280006758615_1.pdf",
+            "companyTicker": "002104.SZ",
+            "page": 10,
+            "locator": "围绕数字人民币核心金融赛道,公司已搭建形成覆盖发行(发行管理系统、兑换设备)、支付(数字人民币硬钱包)、收单(智能收款终端)、AI智能支付(AgentPay)的全链路产品体系",
+            "sha256": "4ff1c81670b0ea61d017bfc1746cb77498f52c47ffc0a025abd536a69d169fa2"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600919.SH",
+          "name": "江苏银行",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "江苏银行:江苏银行2026年半年度报告",
+            "publishedAt": "2026-08-20",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608191828157116_1.pdf",
+            "companyTicker": "600919.SH",
+            "page": 45,
+            "locator": "围绕促消费、惠民生主线,持续拓展数字人民币在商圈零售、民生缴费、文旅消费等领域的场景覆盖广度与深度,落地商圈、文旅、教育、医疗等60个重点消费场景",
+            "sha256": "2f2fb600211f4023e59153c8107ae6bca2134b24d8abf424bca75846dcf31c1c"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601658.SH",
+          "name": "邮储银行",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "邮储银行:中国邮政储蓄银行股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828623680_1.pdf",
+            "companyTicker": "601658.SH",
+            "page": 75,
+            "locator": "助力夯实数字金融发展基础,联合多地预付资金监管平台落地数字人民币智能合约预付资金监管场景,累计拓展预付费商户超2,900家,排名同业领先,助力提升数字化治理能力",
+            "sha256": "dbd073aa2a086aaa3f017e57d9a59c2872cadf06fd160423b2a7d1f8fa587014"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "01658.HK",
+          "name": "邮储银行（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "邮储银行:中国邮政储蓄银行股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828623680_1.pdf",
+            "companyTicker": "01658.HK",
+            "page": 75,
+            "locator": "助力夯实数字金融发展基础,联合多地预付资金监管平台落地数字人民币智能合约预付资金监管场景,累计拓展预付费商户超2,900家,排名同业领先,助力提升数字化治理能力",
+            "sha256": "dbd073aa2a086aaa3f017e57d9a59c2872cadf06fd160423b2a7d1f8fa587014"
+          },
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "601658.SH",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828623680_1.pdf",
+            "publishedAt": "2026-08-29",
+            "document": "邮储银行:中国邮政储蓄银行股份有限公司2026年半年度报告",
+            "sha256": "dbd073aa2a086aaa3f017e57d9a59c2872cadf06fd160423b2a7d1f8fa587014",
+            "page": 11,
+            "locator": "A股股票上市地点、简称、代码和报告登载网站股票上市交易所:上海证券交易所股票简称:邮储银行股票代码:601658股份登记处:中国证券登记结算有限责任公司上海分公司上海市浦东新区杨高南路188号登载报告的上交所网站:www.sse.com.cnH股股票上市地点、简称、代码和报告登载网站股票上市交易所:香港联合交易所有限公司股票简称:邮储银行股票代码:1658"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "reserves",
+      "criterion": "特定境外发行人披露储备结构或托管。",
+      "tickers": []
+    },
+    {
+      "nodeId": "issuance",
+      "criterion": "特定稳定币发行人披露发行和赎回机制。",
+      "tickers": []
+    },
+    {
+      "nodeId": "distribution",
+      "criterion": "具体发行人披露境外分销或使用渠道。",
+      "tickers": []
+    }
+  ],
+  "corrections": []
+}

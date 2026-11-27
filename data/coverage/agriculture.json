@@ -1,0 +1,522 @@
+{
+  "version": 1,
+  "industry": "agriculture",
+  "asof": "2026-11-22",
+  "source": {
+    "standard": "公司官方信息披露",
+    "use": "iFinD 筛选候选，环节归属逐条核对发行人公开披露的原页；A/H 按同一发行人去重。"
+  },
+  "segments": [
+    {
+      "nodeId": "seeds",
+      "criterion": "具名披露农作物品种的选育、繁育或种子销售。",
+      "tickers": [
+        {
+          "ticker": "920087.BJ",
+          "name": "秋乐种业",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225514025.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "sha256": "07492bed9cdcdaa7f061c4e75a14357c33e0b08ab5a6abab3ce313e7fdd8913b",
+            "companyTicker": "920087.BJ",
+            "page": 9,
+            "locator": "公司主要从事玉米、小麦、油料等农作物种子的研发、繁育、加工、推广、销售和技术服务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "002041.SZ",
+          "name": "登海种业",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225508379.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "sha256": "aea957a81575cbc2b857c04a5daebc1a788c959419697a6d211e046fd72ad528",
+            "companyTicker": "002041.SZ",
+            "page": 10,
+            "locator": "主要从事农作物新品种选育、许可证规定经营范围内的农作物种子生产、分装、销售"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "000998.SZ",
+          "name": "隆平高科",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225486133.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-21",
+            "sha256": "0eb5b2f834947ddccbf172dd755deef8192609ccc20193cc7adb47b6f7d12c96",
+            "companyTicker": "000998.SZ",
+            "page": 10,
+            "locator": "水稻种子业务实现营业收入7.15亿元"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "600371.SH",
+          "name": "万向德农",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "万向德农:万向德农股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-12",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608111827859813_1.pdf",
+            "companyTicker": "600371.SH",
+            "page": 6,
+            "locator": "公司从事的主要业务仍为玉米杂交种子研发、生产、销售",
+            "sha256": "631757c0ef77e20187314f671ac273c7ddec8a83a0b8a43cfeb665ab6cdbc264"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600354.SH",
+          "name": "敦煌种业",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "敦煌种业:甘肃省敦煌种业集团股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608271828542592_1.pdf",
+            "companyTicker": "600354.SH",
+            "page": 10,
+            "locator": "公司类型主要业务注册资本总资产净资产营业收入营业利润净利润敦煌种业先锋良种有限公司子公司玉米种子的生产、加工、销售、研发及提供与此相关的服务800万美元91",
+            "sha256": "e4a090c80dbd513f66031e35ee59ebd4c7e65e581fb0294da10abc604f8244e8"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "inputs",
+      "criterion": "披露种植用化肥或植保产品的生产、分销。",
+      "tickers": [
+        {
+          "ticker": "002556.SZ",
+          "name": "辉隆股份",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-13/1225470819.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-13",
+            "sha256": "20b9165d0ae247fe70d51f0b570c23fc51602f9b0ad02ea280f7ebee94ca6ae3",
+            "companyTicker": "002556.SZ",
+            "page": 12,
+            "locator": "公司主要从事化肥、农药产品的内外贸分销业务,自主品牌复合肥、农药和精细化工产品的生产和销售"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "002588.SZ",
+          "name": "史丹利",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "史丹利:2026年半年度报告",
+            "publishedAt": "2026-08-20",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608191828161730_1.pdf",
+            "companyTicker": "002588.SZ",
+            "page": 19,
+            "locator": "司类型主要业务注册资本总资产净资产营业收入营业利润净利润史丹利化肥(平原)有限公司子公司复合肥、复混肥等肥料生产与销售100",
+            "sha256": "d8b70c12ab614e55666debcc02259a5089a1a1e88ba113e28ff3ccc34e40b2eb"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000902.SZ",
+          "name": "新洋丰",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "新洋丰:2026年半年度报告",
+            "publishedAt": "2026-08-18",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608171828059445_1.pdf",
+            "companyTicker": "000902.SZ",
+            "page": 11,
+            "locator": "报告期内公司从事的主要业务公司自成立以来一直专注于磷肥、复合肥的生产和销售,40余年来坚持以工匠精神夯实产品体系",
+            "sha256": "d85a15560fd63507044ef58c0e1afaca260d6558b5f3d4bc7deca1becc6e22f9"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600096.SH",
+          "name": "云天化",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "云天化:云天化2026年半年度报告",
+            "publishedAt": "2026-08-18",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608171828055557_1.pdf",
+            "companyTicker": "600096.SH",
+            "page": 14,
+            "locator": "报告期内,子公司合计生产各类复合肥119.88万吨",
+            "sha256": "52869de81393b6dfa77f9e9a6ca13b30a39b41a8fcbb23d6d794ff85384e344e"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "603970.SH",
+          "name": "中农立华",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中农立华:中农立华2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608261828476647_1.pdf",
+            "companyTicker": "603970.SH",
+            "page": 12,
+            "locator": "主要销售农药原药、制剂及相关产品,同时面向种植户提供作物健康解决方案,开展植保产品的使用技术指导、应用示范、加工和分装等服务",
+            "sha256": "337735c0e32c3dc476e7e45e024d651b08a171d95a7112f9bb0343d2aa3a2f0d"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "machinery",
+      "criterion": "明确生产或经营大田农业机械或装备。",
+      "tickers": [
+        {
+          "ticker": "300159.SZ",
+          "name": "新研股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "新研股份:2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608270006754617_1.pdf",
+            "companyTicker": "300159.SZ",
+            "page": 13,
+            "locator": "公司自主研发的系列玉米收获机械,该系列机型可收获鲜食玉米和种穗玉米",
+            "sha256": "961c5b52282492c6d53d43c385cb1c1a8cd99cd1447c16cd7007375d1e5aa9f3"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601038.SH",
+          "name": "一拖股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "一拖股份:一拖股份2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828415708_1.pdf",
+            "companyTicker": "601038.SH",
+            "page": 4,
+            "locator": "本公司农业机械业务主要是拖拉机产品及其配套零部件(不含柴油机)的生产、制造和销售",
+            "sha256": "2d2642b4b4ae5e6b949320c5c8b113492acd404871b484a9906befaf8b1a9d64"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300022.SZ",
+          "name": "吉峰科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "吉峰科技:2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608241828368551_1.pdf",
+            "companyTicker": "300022.SZ",
+            "page": 10,
+            "locator": "高端特色农机研发制造业务高端特色农机研发制造业务主要指控股子公司吉林康达,主要从事免耕播种机、深松整地机、圆盘耙地机等产品研发、生产、制造和销售",
+            "sha256": "3fb47fdce4611116f80afad6499dd596b562a11770adf7edf1548a031716125b"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600099.SH",
+          "name": "林海股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "林海股份:林海股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828423449_1.pdf",
+            "companyTicker": "600099.SH",
+            "page": 11,
+            "locator": "多元化市场布局成效显著,摩托车、电动ATV、插秧机、收割机等重点品类全面打开国际经营新局面,主要产品得到海外客户广泛认可",
+            "sha256": "83b11064c1fc0d083a402408fcf8e713f0c3bafeef3a2a8d55758e6d97133217"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000157.SZ",
+          "name": "中联重科",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225516512.PDF",
+            "companyTicker": "000157.SZ",
+            "page": 9,
+            "locator": "农业机械包括耕作机械、收获机械、烘干机械、农业机具等,主要为农业生产提供育种、整地、播种、田间管理、收割、烘干储存等生产全过程服务",
+            "sha256": "ad7f208b1fb194833d927ab9df18e78b6e46fc6f39b9fbef681ff0fe0c67d90a"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "AGCO",
+          "name": "AGCO",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "AGCO 2025 Annual Report，含 Form 10-K，Item 1 Business（ARS 申报日）",
+            "publishedAt": "2026-03-12",
+            "url": "https://www.agcocorp.com/content/dam/public/agco-corp-v2/en/annual-report/annual-report-2025/documents/AGCO%202025%20Annual%20Report.pdf",
+            "companyTicker": "AGCO",
+            "page": 11,
+            "locator": "AGCO is a global leader in agricultural machinery and precision agriculture technologies.",
+            "sha256": "ad1960514e89ba9bca25506c24f370503a67e38e5427026ea0016eb4f63aedac"
+          },
+          "shareType": "ordinary-us",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://www.agcocorp.com/content/dam/public/agco-corp-v2/en/annual-report/annual-report-2025/documents/AGCO%202025%20Annual%20Report.pdf",
+            "publishedAt": "2026-03-12",
+            "sha256": "ad1960514e89ba9bca25506c24f370503a67e38e5427026ea0016eb4f63aedac",
+            "page": 9,
+            "locator": "Common stock AGCO New York Stock Exchange",
+            "jurisdiction": "Delaware, United States",
+            "jurisdictionPage": 11,
+            "jurisdictionLocator": "AGCO Corporation was incorporated in Delaware in 1991."
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "DE",
+          "name": "Deere & Company",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "Deere & Company 2025 Annual Report，SEC Form ARS",
+            "publishedAt": "2026-01-14",
+            "url": "https://s22.q4cdn.com/253594569/files/doc_financials/2025/ar/2025-Deere-Company-Annual-Report.pdf",
+            "companyTicker": "DE",
+            "page": 5,
+            "locator": "four-wheel-drive (4WD)/track and row crop tractors, harvesters, cotton pickers, cotton strippers, sugarcane harvesters",
+            "sha256": "1bba60fc568296376a035e29d78933dbb03a4c27f4c14a43bff9caba03315c37"
+          },
+          "shareType": "ordinary-us",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://s22.q4cdn.com/253594569/files/doc_financials/2025/ar/2025-Deere-Company-Annual-Report.pdf",
+            "sha256": "1bba60fc568296376a035e29d78933dbb03a4c27f4c14a43bff9caba03315c37",
+            "publishedAt": "2026-01-14",
+            "page": 2,
+            "locator": "Common stock, $1 par value DE New York Stock Exchange",
+            "jurisdiction": "Delaware, United States",
+            "jurisdictionPage": 2,
+            "jurisdictionLocator": "Delaware 36-2382580 (State or other jurisdiction of incorporation or organization)"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "00038.HK",
+          "name": "第一拖拉机股份（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "一拖股份:一拖股份2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828415708_1.pdf",
+            "companyTicker": "00038.HK",
+            "page": 4,
+            "locator": "本公司农业机械业务主要是拖拉机产品及其配套零部件(不含柴油机)的生产、制造和销售",
+            "sha256": "2d2642b4b4ae5e6b949320c5c8b113492acd404871b484a9906befaf8b1a9d64"
+          },
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "601038.SH",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828415708_1.pdf",
+            "publishedAt": "2026-08-26",
+            "document": "一拖股份:一拖股份2026年半年度报告",
+            "sha256": "2d2642b4b4ae5e6b949320c5c8b113492acd404871b484a9906befaf8b1a9d64",
+            "page": 5,
+            "locator": "A股上交所一拖股份601038/H股联交所第一拖拉机股份00038"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "planting",
+      "criterion": "明确列示种植经营主体、作物或原粮生产。",
+      "tickers": [
+        {
+          "ticker": "601952.SH",
+          "name": "苏垦农发",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-19/1225479916.PDF",
+            "document": "苏垦农发2026年半年度报告",
+            "publishedAt": "2026-08-19",
+            "sha256": "37963782aa53690018b1dac50a4aa928b73712b3a365a86150bcb58c5b5b5f69",
+            "companyTicker": "601952.SH",
+            "page": 11,
+            "locator": "通过自主经营种植基地,从事稻麦等作物原粮(含商品粮和种子原粮)的种植"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "600598.SH",
+          "name": "北大荒",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225523355.PDF",
+            "document": "黑龙江北大荒农业股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "sha256": "cbbe058d56d0f3c413c2635518723c342941c17194c758e689501eab61f01d46",
+            "companyTicker": "600598.SH",
+            "page": 7,
+            "locator": "公司主要从事耕地发包经营;谷物、豆类、油料等作物的种植及销售"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        }
+      ]
+    },
+    {
+      "nodeId": "storage",
+      "criterion": "公司明确经营原粮收购、仓储或流通。",
+      "tickers": [
+        {
+          "ticker": "000019.SZ",
+          "name": "深粮控股",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225499535.PDF",
+            "companyTicker": "000019.SZ",
+            "page": 73,
+            "locator": "确认本公司之子公司深粮集团及其下属公司为深圳市承担粮食收储任务的国有粮食购销企业,销售的粮食按规定办理免税申报,享受免征增值税的优惠",
+            "sha256": "fe82cd3d82e816f524535144ae350a542bf1d9057cc56b7f8f590a6fb976d8c0"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600127.SH",
+          "name": "金健米业",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "金健米业:金健米业2026年半年度报告全文",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828628523_1.pdf",
+            "companyTicker": "600127.SH",
+            "page": 73,
+            "locator": "2026年度公司与粮食收储任务相关的粮食购销免缴增值税",
+            "sha256": "97f8cfce531ff16407f9d93be962726fb932e27207516d7713b249b9e308d782"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "milling",
+      "criterion": "公司明确披露大米、粮油或其他粮食加工产品。",
+      "tickers": [
+        {
+          "ticker": "601952.SH",
+          "name": "苏垦农发",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-19/1225479916.PDF",
+            "document": "苏垦农发2026年半年度报告",
+            "publishedAt": "2026-08-19",
+            "sha256": "37963782aa53690018b1dac50a4aa928b73712b3a365a86150bcb58c5b5b5f69",
+            "companyTicker": "601952.SH",
+            "page": 11,
+            "locator": "部分则进一步加工成种子、大米、麦芽等进行销售"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        }
+      ]
+    }
+  ],
+  "corrections": []
+}

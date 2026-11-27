@@ -1,0 +1,251 @@
+{
+  "version": 2,
+  "industry": "industrial-gases",
+  "name": "工业气体与电子气体",
+  "asof": "2026-11-22",
+  "keywords": [
+    "工业气体与电子气体",
+    "工业气体与电子气体产业链",
+    "工业气体",
+    "工业气体产业链",
+    "空分设备",
+    "现场供气",
+    "大宗气体零售",
+    "电子大宗气体",
+    "电子特气",
+    "工业尾气回收"
+  ],
+  "status": "template",
+  "meta": {
+    "scope": "区分空分和尾气回收两种生产来源、管道现场与零售两类供货，以及用于电子制造的不同气体。",
+    "watch": "核对空分装置负荷、现场供气投产、零售气体量价、电子级纯度认证及实际供货。",
+    "falsifier": "现场项目签约之后仍需验证投产和用气量；认证通过之后仍需核对实际交付。",
+    "needs_calibration": true,
+    "exampleEvent": {
+      "text": "若电子特气通过晶圆厂验证，何时才能确认收入",
+      "nodeId": "specialty"
+    }
+  },
+  "nodes": [
+    {
+      "id": "equipment",
+      "name": "空分成套设备",
+      "segment": "equipment",
+      "basis": "industry-consensus",
+      "aliases": [
+        "空分设备"
+      ]
+    },
+    {
+      "id": "separation",
+      "name": "空气分离制气",
+      "segment": "production",
+      "basis": "industry-consensus",
+      "aliases": [
+        "空气分离",
+        "空分制气"
+      ]
+    },
+    {
+      "id": "recovery",
+      "name": "工业尾气回收制气",
+      "segment": "production",
+      "basis": "industry-consensus",
+      "aliases": [
+        "工业尾气回收"
+      ]
+    },
+    {
+      "id": "onsite",
+      "name": "现场与管道供气",
+      "segment": "services",
+      "basis": "industry-consensus",
+      "aliases": [
+        "现场供气",
+        "管道供气"
+      ]
+    },
+    {
+      "id": "merchant",
+      "name": "液体散装与瓶装零售气",
+      "segment": "distribution",
+      "basis": "industry-consensus",
+      "aliases": [
+        "大宗气体零售",
+        "液体零售气"
+      ]
+    },
+    {
+      "id": "electronic-bulk",
+      "name": "电子大宗气体",
+      "segment": "materials",
+      "basis": "industry-consensus",
+      "aliases": [
+        "电子大宗气体"
+      ]
+    },
+    {
+      "id": "specialty",
+      "name": "电子特种气体",
+      "segment": "materials",
+      "basis": "industry-consensus",
+      "aliases": [
+        "电子特气",
+        "电子特种气体"
+      ]
+    },
+    {
+      "id": "fab",
+      "name": "电子制造用气",
+      "segment": "demand",
+      "basis": "industry-consensus",
+      "aliases": [
+        "电子制造用气"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "equipment",
+      "to": "separation",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "发行人披露｜杭氧股份 2026年半年度报告，第11页 空分设备与分离工艺",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225520603.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "separation",
+      "to": "onsite",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "发行人披露｜Linde plc 2025 Annual Report to Shareholders（含 Form 10-K），第10–11页 氧氮与现场生产",
+      "source_url": "https://assets.linde.com/-/media/global/corporate/corporate/documents/investors/full-year-financial-reports/2025-annual-report-to-shareholders.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "separation",
+      "to": "merchant",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "发行人披露｜Linde plc 2025 Annual Report to Shareholders（含 Form 10-K），第10–11页 大宗气与槽车配送",
+      "source_url": "https://assets.linde.com/-/media/global/corporate/corporate/documents/investors/full-year-financial-reports/2025-annual-report-to-shareholders.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "recovery",
+      "to": "merchant",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "发行人披露｜湖南凯美特气体股份有限公司2026年半年度报告，第9–10页 工业尾气回收及液态二氧化碳产品",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-07-30/1225446033.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "separation",
+      "to": "electronic-bulk",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "发行人披露｜广钢气体 2026年半年度报告，第14、18页 空气精馏制取电子级超高纯氮，仅限氮气路线",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225534202.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "electronic-bulk",
+      "to": "fab",
+      "relation": "serves",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "发行人披露｜广钢气体 2026年半年度报告，第12页 电子大宗气体业务及应用",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225534202.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "specialty",
+      "to": "fab",
+      "relation": "serves",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "发行人披露｜华特气体 广东华特气体股份有限公司2026年半年度报告，第8页 集成电路和显示面板用特种气体",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225501693.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    }
+  ],
+  "instruments": [
+    {
+      "ticker": "002430.SZ",
+      "name": "杭氧股份",
+      "market": "CN",
+      "node": "equipment",
+      "mapping": "example"
+    },
+    {
+      "ticker": "301286.SZ",
+      "name": "侨源股份",
+      "market": "CN",
+      "node": "separation",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002549.SZ",
+      "name": "凯美特气",
+      "market": "CN",
+      "node": "recovery",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002971.SZ",
+      "name": "和远气体",
+      "market": "CN",
+      "node": "onsite",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688548.SH",
+      "name": "广钢气体",
+      "market": "CN",
+      "node": "electronic-bulk",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688268.SH",
+      "name": "华特气体",
+      "market": "CN",
+      "node": "specialty",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688106.SH",
+      "name": "金宏气体",
+      "market": "CN",
+      "node": "specialty",
+      "mapping": "example"
+    }
+  ]
+}

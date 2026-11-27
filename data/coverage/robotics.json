@@ -1,0 +1,1830 @@
+{
+  "version": 1,
+  "industry": "robotics",
+  "asof": "2026-11-27",
+  "source": {
+    "standard": "公司官方信息披露",
+    "use": "iFinD 筛选候选，环节归属逐条核对发行人公开披露的原页；A/H 按同一发行人去重。"
+  },
+  "segments": [
+    {
+      "nodeId": "reducer",
+      "criterion": "生产机器人用谐波减速器或关节传动元件。",
+      "tickers": [
+        {
+          "ticker": "688017.SH",
+          "name": "绿的谐波",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225149960.PDF",
+            "document": "绿的谐波 2025年年度报告摘要",
+            "publishedAt": "2026-04-23",
+            "sha256": "20d04d4c0a4979a7272459c1b62c10ebd77145b14f4cafb0501177b831407617",
+            "companyTicker": "688017.SH",
+            "page": 3,
+            "locator": "公司主要产品分为谐波减速器、行星滚柱丝杠及精密零部件"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "000837.SZ",
+          "name": "秦川机床",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225529693.PDF",
+            "companyTicker": "000837.SZ",
+            "page": 14,
+            "locator": "(8)工业机器人关节减速器子公司高精传动工业机器人关节减速器,已形成6大系列、50多种规格、200多种速比,是国内规格最齐全、系列最丰富的生产制造商之一",
+            "sha256": "d2bf7021f2efb8f7462f8a61da6aabc4efd3d6d02ad8b829dcb6e973248e7d6b"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002472.SZ",
+          "name": "双环传动",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "双环传动:2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828422157_1.pdf",
+            "companyTicker": "002472.SZ",
+            "page": 10,
+            "locator": "智能执行机构、工业机器人减速器及其他产品,主要面向车辆的电驱动系统",
+            "sha256": "c9e9b536f67289db4de5967b955e495f3e760b035a9ca4fe07f9602541f3a493"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002164.SZ",
+          "name": "宁波东力",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "20261120宁波东力股份有限公司投资者关系活动记录表",
+            "companyTicker": "002164.SZ",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202611201831905618_1.pdf",
+            "publishedAt": "2026-11-20",
+            "page": 1,
+            "locator": "谐波减速器主要应用于机器人关节",
+            "sha256": "780c1c93c54957443cd5fdbdd95e0c00308440e727cc3e22263665ac9724de96"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 6
+        },
+        {
+          "ticker": "603809.SH",
+          "name": "豪能股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "豪能股份:关于2026年第三季度业绩说明会召开情况的公告",
+            "companyTicker": "603809.SH",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202611091831556318_1.pdf",
+            "publishedAt": "2026-11-10",
+            "page": 2,
+            "locator": "公司机器人减速器已实现小批量供货",
+            "sha256": "441c80ad7813ac5f65e872863d4cbc4c6a5d1a124691283cb12370de1faf968c"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 6
+        },
+        {
+          "ticker": "920510.BJ",
+          "name": "丰光精密",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "丰光精密:投资者关系活动记录表",
+            "companyTicker": "920510.BJ",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202611061831499216_1.pdf",
+            "publishedAt": "2026-11-06",
+            "page": 4,
+            "locator": "为下游客户提供相关零部件，包括伺服电机轴类产品、自动化配件类产品、机器人部品类产品、谐波减速器",
+            "sha256": "a7094b84f37cd066fbc5ce10177512fca95c4cbd711f90db7ef537b50950ab12"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 6
+        },
+        {
+          "ticker": "300503.SZ",
+          "name": "昊志机电",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "300503昊志机电投资者关系管理信息20261111",
+            "companyTicker": "300503.SZ",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202611111831633855_1.pdf",
+            "publishedAt": "2026-11-11",
+            "page": 3,
+            "locator": "目前谐波减速器已经和不少协作机器人头部客户建立稳定合作，也在和部分人形机器人头部厂商对接送样、小批量验证",
+            "sha256": "f6972b4d35be028b4af14fa5061ba01e853e217a894d4742c013a560fe57d0d3"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 6
+        },
+        {
+          "ticker": "603638.SH",
+          "name": "艾迪精密",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "艾迪精密:烟台艾迪精密机械股份有限公司投资者关系活动记录表(2026年11月17日)",
+            "companyTicker": "603638.SH",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202611191831857684_1.pdf",
+            "publishedAt": "2026-11-19",
+            "page": 1,
+            "locator": "工业机器人及RV减速机、精密传动丝杠导轨、非道路机械三电的研发生产销售",
+            "sha256": "97e429b4c12f194f0f327c60a2845507e692636e23525ae23add0bc45fb29b41"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 6
+        },
+        {
+          "ticker": "688836.SH",
+          "name": "宇树科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "productRole": "机器人关节传动模组与关节电机",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "688836.SH",
+            "document": "宇树科技股份有限公司首次公开发行股票并在科创板上市招股说明书",
+            "publishedAt": "2026-08-14",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-14/1225472621.PDF",
+            "sha256": "8d3202be6f4c4897a9d00c9a27a7c9db715efcf77bf6c5ea4f68116a45c35e83",
+            "page": 145,
+            "locator": "公司主要生产环节包括电机、减速器及关节模组、电池模块、电路模块、结构部件等各部组件与整机产品的生产、装配及测试"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "301696.SZ",
+          "name": "三瑞智能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604281821710749_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-29",
+            "sha256": "9ae6bab4709279cd6911ffcb412a17944c8d39e95804117dfc6c3ffabdc3b39d",
+            "companyTicker": "301696.SZ",
+            "page": 24,
+            "locator": "关节模组等关键短板领域。《中华人民共和国国民经济和社会发展第十五个五年规划纲要》中指出，要“统筹布局具身智"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300432.SZ",
+          "name": "富临精工",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604281821709056_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-29",
+            "sha256": "f6ea6fce39a11ea1033ce948d931d4006532e0559f18ed666ed79078b6c0a4af",
+            "companyTicker": "300432.SZ",
+            "page": 15,
+            "locator": "以行星电关节模组、谐波电关节模组为主的系列产品，集成了精密减速器、电机、角度传感器及电控等"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "003021.SZ",
+          "name": "兆威机电",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603301820875919_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "sha256": "911aa22c0a788b1872362f3d61da2f6435bbac3b819b8b80ed9d9827bba4263d",
+            "companyTicker": "003021.SZ",
+            "page": 11,
+            "locator": "射成型齿轮和金属切削齿轮，齿轮精度达到行业领先水平。公司的行星减速器广泛应用于对高精度和小型化有严格要求的"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "000887.SZ",
+          "name": "中鼎股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604281821711634_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-29",
+            "sha256": "b47c592e945a8ceac78c5543e3758d35886f91be9d8bf754640d882b5ea994fa",
+            "companyTicker": "000887.SZ",
+            "page": 14,
+            "locator": "①谐波、行星减速器：旗下子公司安徽睿思博深耕减速器领域，掌握该产品核心技术，是机器人关节"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "000009.SZ",
+          "name": "中国宝安",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604241821567341_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-25",
+            "sha256": "a72585593e269cc1d4ea07f7fe4199e405ab2f6f64a470344fedfbd642b221d4",
+            "companyTicker": "000009.SZ",
+            "page": 21,
+            "locator": "自研适用于伺服关节模组的谐波减速器，替代第三方谐波减速"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002708.SZ",
+          "name": "光洋股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604281821677396_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-29",
+            "sha256": "c1824b1802738293bd68797136040739ff38781dc2dd6110ca20d417e99e2bc9",
+            "companyTicker": "002708.SZ",
+            "page": 13,
+            "locator": "研发与制造能力，产品涵盖汽车用轴承、同步器、空心轴，以及机器人用关节模组轴承等高精度、高可靠性、轻量化部"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002048.SZ",
+          "name": "宁波华翔",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604271821623329_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "ac4ddb533739616690de0d1f6b48f2f5e60974c3f5ad49522ac4c34549797cfe",
+            "companyTicker": "002048.SZ",
+            "page": 28,
+            "locator": "人形机器人赛道，设立全资子公司宁波华翔启源科技有限公司。公司已成为智元机器人的重要合作伙伴，负责关节模组"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "600835.SH",
+          "name": "上海机电",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603201820671543_1.pdf",
+            "document": "上海机电2025年年度报告",
+            "publishedAt": "2026-03-21",
+            "sha256": "a8af14365af85e054c05f0b09a6c5369c82a8d2994fdb405fa04734faa3ae5b6",
+            "companyTicker": "600835.SH",
+            "page": 10,
+            "locator": "在新业务拓展方面，公司与德昌电机合资成立了动界智控公司，专注于关节模组/执行器的研发与"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "600114.SH",
+          "name": "东睦股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604201821341903_1.pdf",
+            "document": "东睦股份2025年年度报告",
+            "publishedAt": "2026-04-21",
+            "sha256": "1d69f8c425aef4dd8bf3b979c57299419d2f1686c58da6fef46ca687c3b23c6c",
+            "companyTicker": "600114.SH",
+            "page": 20,
+            "locator": "公司生产的各种规格轴向磁通电机关节模组（含电机、减速器、控制器）"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300660.SZ",
+          "name": "江苏雷利",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604281821686218_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-29",
+            "sha256": "b5891868a130859ca55713e9394764f60fcdcbdd72719789f2501d2f3a37ebf9",
+            "companyTicker": "300660.SZ",
+            "page": 17,
+            "locator": "在具身智能领域，公司已形成产品储备。人形机器人核心零部件方面，6mm 空心杯电机、精密齿轮"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002031.SZ",
+          "name": "巨轮智能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604291821772030_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-30",
+            "sha256": "bca689c22e6f146ac4b47fe62797381450177f9cb60059224d6466017ee5a265",
+            "companyTicker": "002031.SZ",
+            "page": 17,
+            "locator": "强度长寿命 RV 减速器研发与应用”专题，围绕 RV 减速器高性能提升目标，开展高刚度、长寿命设计与"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "000333.SZ",
+          "name": "美的集团",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603311820893096_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "sha256": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+            "companyTicker": "000333.SZ",
+            "page": 31,
+            "locator": "和人形机器人关节模组。深化与重点客户合作关系，进一步提升交付质量和效率，其中 2025 年伺服电机"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002475.SZ",
+          "name": "立讯精密",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604141821200692_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-15",
+            "sha256": "957556c331a237cc3235b63659e884c7e1e877b6460f06d5039159f1598e4e46",
+            "companyTicker": "002475.SZ",
+            "page": 11,
+            "locator": "2、模组类：屏幕模组、mini LED、SiP（系统级封测组件），MOP（内存封测组件），具身智能灵巧手等。"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "301596.SZ",
+          "name": "瑞迪智驱",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604221821445805_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-23",
+            "sha256": "2591ff6026b12ede07c8f3864f3fd77999ecdc447df400636342468cc25b8669",
+            "companyTicker": "301596.SZ",
+            "page": 10,
+            "locator": "一体式谐波 用于协作机器人和关节模组，一体式结构，适应紧凑空"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002896.SZ",
+          "name": "中大力德",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604151821245939_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-16",
+            "sha256": "484963d1eab2231ed88129f5412af59a84e932dd9313a65239d4430c7345e8c0",
+            "companyTicker": "002896.SZ",
+            "page": 11,
+            "locator": "型交流齿轮减速电机、直角轴齿轮减速电机、传动行星减速电机、永磁同步减速电机、行星减速器、精"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "301368.SZ",
+          "name": "丰立智能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604211821391196_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-22",
+            "sha256": "8c4593f66ddbe6d13d9f9b52c54a3bbd9615f088907fef1140941b3717f09fc6",
+            "companyTicker": "301368.SZ",
+            "page": 24,
+            "locator": "公司开发用于机器人的产品有谐波减速器、行星减速器、小微减速器、小伞齿、小圆柱齿、行星轴、灵巧手模组等。"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300433.SZ",
+          "name": "蓝思科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603301820884466_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "sha256": "ea4076377c5ce01c986cddaf65f32beb6db5a07c983c86a83ceb014c104ac521",
+            "companyTicker": "300433.SZ",
+            "page": 13,
+            "locator": "在零部件领域，机器人头部模组已实现稳定量产，各类轻量化金属结构件、六维力传感器、关节模组、灵巧手模组"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "601727.SH",
+          "name": "上海电气",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603301820860904_1.pdf",
+            "document": "上海电气2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "sha256": "51a6009a3def94ef4c7e070733851849353a10f6d768620bc3127604a17e6ebf",
+            "companyTicker": "601727.SH",
+            "page": 11,
+            "locator": "智控（上海）科技有限公司，专注于关节模组/执行器的研发与产业化，报告期内在旋转关节、直线关"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "301550.SZ",
+          "name": "斯菱智驱",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604211821393780_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-22",
+            "sha256": "eba378c9108fcd61e3904fd2608b34562fee740e6b2e177cb90b93a2e1b9609a",
+            "companyTicker": "301550.SZ",
+            "page": 12,
+            "locator": "先优势；公司自 2024 年投资建设的机器人零部件智能化技术改造项目，产品涉及谐波减速器、减速器专用轴承 、执行"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300124.SZ",
+          "name": "汇川技术",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604271821630141_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "622e4c655a31d41eca5e18fde18be214aeddef7d8a29a51d429efa1f322f8f01",
+            "companyTicker": "300124.SZ",
+            "page": 36,
+            "locator": "59 微型行星减速器 搭建人形机器人核心零部件 开发阶段 完善人形机器人在核心"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688698.SH",
+          "name": "伟创电气",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604151821242344_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-16",
+            "sha256": "89ee03346ea8d97fee849d5fe715f4ded0abc60388610bb1509293c5e579f74d",
+            "companyTicker": "688698.SH",
+            "page": 28,
+            "locator": "供全套运动执行器解决方案，包括旋转关节模组、直线关节模组、空心杯电机模组、无框力矩电"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002979.SZ",
+          "name": "雷赛智能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604221821462820_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-23",
+            "sha256": "af137ea4113ad2b5e27755e3bb4d08e20dd8625f3f1076e0da4765485f860073",
+            "companyTicker": "002979.SZ",
+            "page": 17,
+            "locator": "节模组与高自由度灵巧手等新产品已进入数十家人形机器人主流客户进行批量供货、 即将开启规模化增长。"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688160.SH",
+          "name": "步科股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604021820984739_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-03",
+            "sha256": "ae3127d45f416df2b67107052d09f7796c6cb49ce354d3aeeaef8fb81fc8c3f7",
+            "companyTicker": "688160.SH",
+            "page": 29,
+            "locator": "势，持续进行创新，推出引领行业的移动机器人专用低压伺服系列产品、行星减速器、"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "603416.SH",
+          "name": "信捷电气",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608261828480404_1.pdf",
+            "document": "无锡信捷电气股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "sha256": "80af74985ddb1e13916f908f5a46b24d1514efd64572903cd3ed851c6b357352",
+            "companyTicker": "603416.SH",
+            "page": 30,
+            "locator": "沿技术储备、产业链生态建设层面均取得实质性突破。目前公司已实现空心杯电机、无框力矩电"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688556.SH",
+          "name": "高测股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603301820875747_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "sha256": "527e16edac1bcdb36dbebe3c6cae06625039d6a33ccbc02a1b37e7dfe2b8e67f",
+            "companyTicker": "688556.SH",
+            "page": 23,
+            "locator": "机器人灵巧手及其他部位的复合金属腱绳，具备低蠕变小折弯超耐磨特点，材料性能优势明显，"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300580.SZ",
+          "name": "贝斯特",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603301820870647_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "sha256": "1c945a70a3266c32f0c79780eef88f64ac581e2835f8ef1c00bc5ce9a9650c13",
+            "companyTicker": "300580.SZ",
+            "page": 15,
+            "locator": "产品；三、工业母机、人形机器人等领域，全面布局直线运动功能部件，产品包括：高精度滚珠/滚柱丝杠副、微型丝杠、"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "motion",
+      "criterion": "明确供应机器人运动控制器、控制系统或伺服驱动。",
+      "tickers": [
+        {
+          "ticker": "002747.SZ",
+          "name": "埃斯顿",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225059898.PDF",
+            "document": "埃斯顿 2025年年度报告全文",
+            "publishedAt": "2026-03-31",
+            "sha256": "618cad9af6f25860d7d0101ea89bb93ddff7364a05e574623c5ad4840e9063c2",
+            "companyTicker": "002747.SZ",
+            "page": 11,
+            "locator": "自动化核心部件及运动控制系统;二、工业机器人及智能制造系统"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "02715.HK",
+          "name": "埃斯顿（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225059898.PDF",
+            "document": "埃斯顿 2025年年度报告全文",
+            "publishedAt": "2026-03-31",
+            "sha256": "618cad9af6f25860d7d0101ea89bb93ddff7364a05e574623c5ad4840e9063c2",
+            "companyTicker": "02715.HK",
+            "page": 11,
+            "locator": "自动化核心部件及运动控制系统;二、工业机器人及智能制造系统"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "002747.SZ",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-09-08/1225554607.PDF",
+            "sha256": "ab7ca380ea12d1daf31d4d4777e32dfc98fcbdf58142f1ab0eb4c461e140af56",
+            "publishedAt": "2026-09-08",
+            "page": 45,
+            "locator": "股份代號為002747,而本公司H股自2026年3月9日起於香港聯合交易所有限公司主板上市,股份代號為2715"
+          }
+        },
+        {
+          "ticker": "688090.SH",
+          "name": "瑞松科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "瑞松科技:2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608271828552382_1.pdf",
+            "companyTicker": "688090.SH",
+            "page": 17,
+            "locator": "此外,依托于汽车装备制造领域的十多年自动化经验,公司自主研发的瑞松运动机器人控制器(伺服柔性定位系统RMC)",
+            "sha256": "2034a37cf79632ba865793900422877ae097148f21c184e8cc6c9faf23c2b648"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002527.SZ",
+          "name": "新时达",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "新时达:2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608270006754270_1.pdf",
+            "companyTicker": "002527.SZ",
+            "page": 15,
+            "locator": "控制器中,公司完整掌握机器人控制器、伺服驱动器和系统软件等关键技术",
+            "sha256": "c230f8b648b7b4dc8cf475c2c7ed2a0227068aea5837e0e70031606a41949f20"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "301696.SZ",
+          "name": "三瑞智能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604281821710749_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-29",
+            "sha256": "9ae6bab4709279cd6911ffcb412a17944c8d39e95804117dfc6c3ffabdc3b39d",
+            "companyTicker": "301696.SZ",
+            "page": 24,
+            "locator": "具身智能机器人重点突破的“卡脖子”核心零部件范畴，对应高精度伺服驱动系统、高性能高可靠减速器、"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "603728.SH",
+          "name": "鸣志电器",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604241821560106_1.pdf",
+            "document": "鸣志电器2025年年度报告",
+            "publishedAt": "2026-04-25",
+            "sha256": "271a2c8b898a93f0830df37177fac3e3227dc7a890b9c1ff3bf48c27156b6732",
+            "companyTicker": "603728.SH",
+            "page": 18,
+            "locator": "交流伺服系统领域，公司以 M5 系列伺服驱动器、MCX 运动控制器及 MCA 中型运动 PLC 为"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "000009.SZ",
+          "name": "中国宝安",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604241821567341_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-25",
+            "sha256": "a72585593e269cc1d4ea07f7fe4199e405ab2f6f64a470344fedfbd642b221d4",
+            "companyTicker": "000009.SZ",
+            "page": 21,
+            "locator": "自研适用于伺服关节模组的伺服驱动器，替代第三方伺服驱动"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002975.SZ",
+          "name": "博杰股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603311820921776_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-01",
+            "sha256": "7befb61c0c855928c521409ccb65cfa94daee828f20e8e196cba1629b5cce271",
+            "companyTicker": "002975.SZ",
+            "page": 14,
+            "locator": "结并形成了运动控制、人工智能、机器人软件算法等平台化模块，以及射频、声学、电学、光学等各项"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002896.SZ",
+          "name": "中大力德",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604151821245939_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-16",
+            "sha256": "484963d1eab2231ed88129f5412af59a84e932dd9313a65239d4430c7345e8c0",
+            "companyTicker": "002896.SZ",
+            "page": 11,
+            "locator": "密摆线针轮减速器、谐波减速器、伺服驱动、永磁直流减速电机等系列产品为主体的近千个品种。公司"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300124.SZ",
+          "name": "汇川技术",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604271821630141_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "622e4c655a31d41eca5e18fde18be214aeddef7d8a29a51d429efa1f322f8f01",
+            "companyTicker": "300124.SZ",
+            "page": 27,
+            "locator": "工业机器人及机器视觉：涵盖工业机器人（SCARA 机器人、六关节机器人、协作机器人等）、机器视觉（视觉控制"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300853.SZ",
+          "name": "申昊科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604281821705317_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-29",
+            "sha256": "c38038cff8c66cfa455006d476130652211b24549dbf73eaf93d2c60568555ec",
+            "companyTicker": "300853.SZ",
+            "page": 11,
+            "locator": "能化运维提供综合解决方案。通过多年研发投入和创新实践，公司构建了包括机器人运动控制、机械臂"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002979.SZ",
+          "name": "雷赛智能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604221821462820_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-23",
+            "sha256": "af137ea4113ad2b5e27755e3bb4d08e20dd8625f3f1076e0da4765485f860073",
+            "companyTicker": "002979.SZ",
+            "page": 17,
+            "locator": "中国 OEM 自动化市场规模同比仅增长约 2%。报告期内，公司坚定锚定“智能装备运动控制”核心赛道，持续深耕“智能"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688160.SH",
+          "name": "步科股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604021820984739_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-03",
+            "sha256": "ae3127d45f416df2b67107052d09f7796c6cb49ce354d3aeeaef8fb81fc8c3f7",
+            "companyTicker": "688160.SH",
+            "page": 19,
+            "locator": "公司主要从事运动控制和人机交互的核心部件的研发、生产、销售以及相关技术服务，并为"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688165.SH",
+          "name": "埃夫特",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604141821188651_1.pdf",
+            "document": "埃夫特2025年年度报告",
+            "publishedAt": "2026-04-15",
+            "sha256": "586ed2c18db28cdeb8b2df23bc9dc8ff995ec33bc37895c885b5e9aa8e426517",
+            "companyTicker": "688165.SH",
+            "page": 19,
+            "locator": "工业机器人运动控制器、伺服系统 埃夫特、瑞博思智能机器人通用技"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688017.SH",
+          "name": "绿的谐波",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202607091826851663_1.pdf",
+            "document": "2025年年度报告(更正后)",
+            "publishedAt": "2026-07-10",
+            "sha256": "24f9d0489a508bcc1ba725393fc4e0520926d322138c3626473b0a3bfc4661fe",
+            "companyTicker": "688017.SH",
+            "page": 12,
+            "locator": "编码器和低压伺服驱动器；可配置力矩感知功能；高可靠、长久持续带载运"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002139.SZ",
+          "name": "拓邦股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604021820985190_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-02",
+            "sha256": "ea3426598fc82b9df13327ca1812c199695d5adc90e558a06ffb30ef958f8d5c",
+            "companyTicker": "002139.SZ",
+            "page": 32,
+            "locator": "灵巧手驱动模组伺服驱动产品平台EtherCAT 总线控制器"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "603416.SH",
+          "name": "信捷电气",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608261828480404_1.pdf",
+            "document": "无锡信捷电气股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "sha256": "80af74985ddb1e13916f908f5a46b24d1514efd64572903cd3ed851c6b357352",
+            "companyTicker": "603416.SH",
+            "page": 30,
+            "locator": "零部件产品，包括无框力矩电机、空心杯电机、编码器等，拓展人形机器人产"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "robot",
+      "criterion": "披露自有工业机器人整机产品。",
+      "tickers": [
+        {
+          "ticker": "002747.SZ",
+          "name": "埃斯顿",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225059898.PDF",
+            "document": "埃斯顿 2025年年度报告全文",
+            "publishedAt": "2026-03-31",
+            "sha256": "618cad9af6f25860d7d0101ea89bb93ddff7364a05e574623c5ad4840e9063c2",
+            "companyTicker": "002747.SZ",
+            "page": 11,
+            "locator": "自动化核心部件及运动控制系统;二、工业机器人及智能制造系统"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "02715.HK",
+          "name": "埃斯顿（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225059898.PDF",
+            "document": "埃斯顿 2025年年度报告全文",
+            "publishedAt": "2026-03-31",
+            "sha256": "618cad9af6f25860d7d0101ea89bb93ddff7364a05e574623c5ad4840e9063c2",
+            "companyTicker": "02715.HK",
+            "page": 11,
+            "locator": "自动化核心部件及运动控制系统;二、工业机器人及智能制造系统"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "002747.SZ",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-09-08/1225554607.PDF",
+            "sha256": "ab7ca380ea12d1daf31d4d4777e32dfc98fcbdf58142f1ab0eb4c461e140af56",
+            "publishedAt": "2026-09-08",
+            "page": 45,
+            "locator": "股份代號為002747,而本公司H股自2026年3月9日起於香港聯合交易所有限公司主板上市,股份代號為2715"
+          }
+        },
+        {
+          "ticker": "300124.SZ",
+          "name": "汇川技术",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "汇川技术2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225524610.PDF",
+            "publishedAt": "2026-08-29",
+            "sha256": "9d4e8851dc5129228caaf3fee9febbef9f6cfbd0caeeea922f8d33968462e769",
+            "companyTicker": "300124.SZ",
+            "page": 13,
+            "locator": "工业机器人(SCARA机器人、六关节机器人、协作机器人等)"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "300024.SZ",
+          "name": "机器人",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-04-24/ea8585b7-4a69-4c60-85b9-aca5f8b49119.PDF",
+            "document": "机器人 2025年年度报告全文",
+            "publishedAt": "2026-04-24",
+            "sha256": "50e9c515ddec42b0d33406a6e2d1c5bf8f34b02971b7b6a513e2ad2a36015234",
+            "companyTicker": "300024.SZ",
+            "page": 21,
+            "locator": "公司工业机器人及相关的系统集成业务实现收入约为10.97亿元"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "TER",
+          "name": "Teradyne",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "Teradyne FY2025 Annual Report (Form 10-K)",
+            "url": "https://investors.teradyne.com/sec-filings/annual-reports/content/0001193125-26-059002/0001193125-26-059002.pdf",
+            "publishedAt": "2026-02-19",
+            "sha256": "0870727854731146db37e61d84629d23a35f352789e924cb602a4d31ffcbd691",
+            "companyTicker": "TER",
+            "page": 4,
+            "locator": "Teradyne's robotics product offerings consist primarily of collaborative robotic arms and autonomous mobile robots"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1,
+          "role": "overseas-peer",
+          "shareType": "ordinary-us",
+          "listingEvidence": {
+            "url": "https://investors.teradyne.com/sec-filings/annual-reports/content/0001193125-26-059002/0001193125-26-059002.pdf",
+            "sha256": "0870727854731146db37e61d84629d23a35f352789e924cb602a4d31ffcbd691",
+            "page": 1,
+            "locator": "Common Stock, par value $0.125 per share TER Nasdaq Stock Market LLC",
+            "publishedAt": "2026-02-19",
+            "jurisdiction": "Massachusetts",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "MASSACHUSETTS 04-2272148 (State or other jurisdiction of incorporation or organization)",
+            "document": "Teradyne FY2025 Annual Report (Form 10-K)"
+          }
+        },
+        {
+          "ticker": "300607.SZ",
+          "name": "拓斯达",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "拓斯达:2026年半年度报告",
+            "publishedAt": "2026-08-21",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608201828213469_1.pdf",
+            "companyTicker": "300607.SZ",
+            "page": 15,
+            "locator": "机器人:基于这些已定义的应用场景,公司开发全面的工业机器人产品组合,涵盖直角坐标机器人、多关节机器人、协作机器人(包括模块化感知关节)以及人形机器人",
+            "sha256": "99f490675387c853e161dc9844d7a8fd9d011aa5fd0cd7b1113b6742566371cb"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "688165.SH",
+          "name": "埃夫特",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "埃夫特:埃夫特2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608261828493051_1.pdf",
+            "companyTicker": "688165.SH",
+            "page": 5,
+            "locator": "差异化的防爆喷涂机器人+防爆工业机器人产品矩阵组合,公司Yobot系列机器人产品实现重要迭代,产品性能、场景适配性与运动能力均实现大幅升级",
+            "sha256": "a4475cfe8dd4deb2b79d265927930cedd99ad68d42c0d4d5c124060c863bed4e"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002527.SZ",
+          "name": "新时达",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "新时达:2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608270006754270_1.pdf",
+            "companyTicker": "002527.SZ",
+            "page": 16,
+            "locator": "报告期内全新推出SA12平台焊接机器人家族,以“高性能本体+高拓展控制柜+全功能软件包+标准化外设”四维矩阵实现全场景焊接能力跃升",
+            "sha256": "c230f8b648b7b4dc8cf475c2c7ed2a0227068aea5837e0e70031606a41949f20"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "603638.SH",
+          "name": "艾迪精密",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "艾迪精密:烟台艾迪精密机械股份有限公司投资者关系活动记录表(2026年11月17日)",
+            "companyTicker": "603638.SH",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202611191831857684_1.pdf",
+            "publishedAt": "2026-11-19",
+            "page": 1,
+            "locator": "工业机器人及RV减速机、精密传动丝杠导轨、非道路机械三电的研发生产销售",
+            "sha256": "97e429b4c12f194f0f327c60a2845507e692636e23525ae23add0bc45fb29b41"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 6
+        },
+        {
+          "ticker": "688836.SH",
+          "name": "宇树科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "productRole": "B 系列行业级四足机器人（另有 H1、G1 通用人形整机）",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "688836.SH",
+            "document": "宇树科技股份有限公司首次公开发行股票并在科创板上市招股说明书",
+            "publishedAt": "2026-08-14",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-14/1225472621.PDF",
+            "sha256": "8d3202be6f4c4897a9d00c9a27a7c9db715efcf77bf6c5ea4f68116a45c35e83",
+            "page": 110,
+            "locator": "2022年公司自研新一代行业级四足机器人B1并成功应用工业巡检领域"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "601608.SH",
+          "name": "中信重工",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603131820553930_1.pdf",
+            "document": "中信重工2025年年度报告",
+            "publishedAt": "2026-03-14",
+            "sha256": "1cf4e3dd13a26129ad6706804fc9de86c25bb238f209701e2ba7e5c1b442123d",
+            "companyTicker": "601608.SH",
+            "page": 13,
+            "locator": "在机器人及智能装备业务方面，多款特种机器人在非煤矿山实现应用，石化巡检机器人在非"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002975.SZ",
+          "name": "博杰股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603311820921776_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-01",
+            "sha256": "7befb61c0c855928c521409ccb65cfa94daee828f20e8e196cba1629b5cce271",
+            "companyTicker": "002975.SZ",
+            "page": 14,
+            "locator": "了自动化测试设备、自动化组装设备、工业机器人和整线自动化设备，以及高技术高附加值的智能制造"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002048.SZ",
+          "name": "宁波华翔",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604271821623329_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "ac4ddb533739616690de0d1f6b48f2f5e60974c3f5ad49522ac4c34549797cfe",
+            "companyTicker": "002048.SZ",
+            "page": 28,
+            "locator": "5、人形机器人、PEEK 新材料等新兴产业开辟第二成长曲线。公司密切跟踪新兴产业发展趋势，于 2025 年正式切入"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002031.SZ",
+          "name": "巨轮智能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604291821772030_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-30",
+            "sha256": "bca689c22e6f146ac4b47fe62797381450177f9cb60059224d6466017ee5a265",
+            "companyTicker": "002031.SZ",
+            "page": 10,
+            "locator": "公司主要产品为轮胎模具、液压式硫化机和工业机器人及智能装备，上述产品销售收入占公司营业总"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "601138.SH",
+          "name": "工业富联",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603101820464731_1.pdf",
+            "document": "富士康工业互联网股份有限公司2025年年度报告",
+            "publishedAt": "2026-03-11",
+            "sha256": "21939eda6d98778d2e5bf54cccf82f86d5dd7a127c2a86706bc78d075b19b567",
+            "companyTicker": "601138.SH",
+            "page": 67,
+            "locator": "云服务设备、精密工具及工业机器人专业设计制造服务2018 年"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "000333.SZ",
+          "name": "美的集团",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603311820893096_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "sha256": "16f95f70527db59dcf2736f276a9479cf7ee917e5f71e4f6cbbe83acbad9f4b6",
+            "companyTicker": "000333.SZ",
+            "page": 13,
+            "locator": "机器人、自主移动机器人等，包括系统集成、机器人、瑞仕格物流、瑞仕格医疗以及数字化部门等业务"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002896.SZ",
+          "name": "中大力德",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604151821245939_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-16",
+            "sha256": "484963d1eab2231ed88129f5412af59a84e932dd9313a65239d4430c7345e8c0",
+            "companyTicker": "002896.SZ",
+            "page": 20,
+            "locator": "滚筒工业协作机器人本体四轴机器人本体"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300433.SZ",
+          "name": "蓝思科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603301820884466_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "sha256": "ea4076377c5ce01c986cddaf65f32beb6db5a07c983c86a83ceb014c104ac521",
+            "companyTicker": "300433.SZ",
+            "page": 14,
+            "locator": "公司已构建起覆盖双足人形机器人、四足机器狗、轮式人形机器人等多形态产品的整机研发与量产体系，具备从原"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "601727.SH",
+          "name": "上海电气",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603301820860904_1.pdf",
+            "document": "上海电气2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "sha256": "51a6009a3def94ef4c7e070733851849353a10f6d768620bc3127604a17e6ebf",
+            "companyTicker": "601727.SH",
+            "page": 13,
+            "locator": "态合作”双轮驱动，初步构建起涵盖工业机器人、特种机器人、智能机器人等细分领域的产业链。报告"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688255.SH",
+          "name": "凯尔达",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604221821454773_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-23",
+            "sha256": "27c7fa8159e294679b6fbc649ed2e57ab4554f6bab4c1e3b9baa05f40e5015e4",
+            "companyTicker": "688255.SH",
+            "page": 55,
+            "locator": "器人的同时，逐步拓展非焊接领域，并把人形机器人产业作为战略发展方向之一"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "603666.SH",
+          "name": "亿嘉和",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604281821689747_1.pdf",
+            "document": "亿嘉和科技股份有限公司2025年年度报告",
+            "publishedAt": "2026-04-29",
+            "sha256": "b786f8c44e81f9925e325854564de16d24f87724e64d499eb274ce15f2f8b2fa",
+            "companyTicker": "603666.SH",
+            "page": 14,
+            "locator": "续推进“具身智能机器人+行业应用”的发展战略，探索具身智能等前沿技术领域，推进相关技术"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300853.SZ",
+          "name": "申昊科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604281821705317_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-29",
+            "sha256": "c38038cff8c66cfa455006d476130652211b24549dbf73eaf93d2c60568555ec",
+            "companyTicker": "300853.SZ",
+            "page": 11,
+            "locator": "升工业机器人多维感知、多模态认知、智能决策和自主执行能力，积极布局具身智能技术在工业检测领"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "603416.SH",
+          "name": "信捷电气",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608261828480404_1.pdf",
+            "document": "无锡信捷电气股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "sha256": "80af74985ddb1e13916f908f5a46b24d1514efd64572903cd3ed851c6b357352",
+            "companyTicker": "603416.SH",
+            "page": 29,
+            "locator": "率低4、具身智能业务板块报告期内，公司具身智能业务实现收入 0.60 亿元，同比增长 114.70%。公司具身智能业务"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "301236.SZ",
+          "name": "软通动力",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604241821567183_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-25",
+            "sha256": "d7555a9adf275697b4c6eec13cce5de0d422c96343cdd3c4dfaf48fd35f1158c",
+            "companyTicker": "301236.SZ",
+            "page": 12,
+            "locator": "统“天行 OS”，自主研发的智能座舱解决方案在多款新车型实现规模化量产；具身智能机器人领域软通天擎、软通天枢"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688125.SH",
+          "name": "安达智能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604231821517009_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-24",
+            "sha256": "3f790f82645e7b98e95708be3cacebf6c81d7ce3e9a113b4d9b747858e359065",
+            "companyTicker": "688125.SH",
+            "page": 45,
+            "locator": "中小型五轴智能模组数控机床、智能工业协作机器人、视觉检测设备等应用于智能装备领域的产"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300496.SZ",
+          "name": "中科创达",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604211821394476_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-22",
+            "sha256": "2ca839f6d02d215cacc8712007163139120be27d79ba46c2694bd9abc813d64b",
+            "companyTicker": "300496.SZ",
+            "page": 12,
+            "locator": "力, 推动机器人成为物理世界中的 AI 载体。时至今日, 公司的全系列移动机器人产品矩阵，包括潜伏机器"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "603337.SH",
+          "name": "杰克科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604221821461033_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-23",
+            "sha256": "d1de2f37e421b1061058f409dcf84cb789f643990b1a2a34b5657e91550d7cf5",
+            "companyTicker": "603337.SH",
+            "page": 10,
+            "locator": "化成品仓储、人形机器人等软硬件为一体的智能化服装成套装备服务商。公司致力于通过软硬件"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "920932.BJ",
+          "name": "科达自控",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604271821637813_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-27",
+            "sha256": "0c80b9d573d11031137831ae143db55499e84f127f535db3aaaecdf4dd105e23",
+            "companyTicker": "920932.BJ",
+            "page": 11,
+            "locator": "标准化智能产品：研发制造控制类、通讯类、传感类、软件、矿山具身智能机器人"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "603901.SH",
+          "name": "永创智能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604221821454923_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-23",
+            "sha256": "fe36582231b951940b165465e8d97a7ae1fb11a26f3089ccb865c1d191e3ae77",
+            "companyTicker": "603901.SH",
+            "page": 12,
+            "locator": "小型标准单机设备系列 工业机器人系列协作机器人 搬运机器人"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "integration",
+      "criterion": "交付以工业机器人为核心的系统集成或成套产线。",
+      "tickers": [
+        {
+          "ticker": "300024.SZ",
+          "name": "机器人",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-04-24/ea8585b7-4a69-4c60-85b9-aca5f8b49119.PDF",
+            "document": "机器人 2025年年度报告全文",
+            "publishedAt": "2026-04-24",
+            "sha256": "50e9c515ddec42b0d33406a6e2d1c5bf8f34b02971b7b6a513e2ad2a36015234",
+            "companyTicker": "300024.SZ",
+            "page": 21,
+            "locator": "公司工业机器人及相关的系统集成业务实现收入约为10.97亿元"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "688218.SH",
+          "name": "江苏北人",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "江苏北人:2026年半年度报告",
+            "publishedAt": "2026-08-22",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608211828270262_1.pdf",
+            "companyTicker": "688218.SH",
+            "page": 21,
+            "locator": "经过多年自主研发和技术积累,公司在工业机器人系统集成各环节形成了完整的核心技术体21/183",
+            "sha256": "eaf6a46a83a4666796cafd127a1ddeab802d26a04f532c3bdee06bf0ba2e276d"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "688090.SH",
+          "name": "瑞松科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "瑞松科技:2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608271828552382_1.pdf",
+            "companyTicker": "688090.SH",
+            "page": 60,
+            "locator": "2、应收账款及合同资产较高的风险报告期内,公司对外提供的机器人自动化生产线项目,符合时段法确认原则的",
+            "sha256": "2034a37cf79632ba865793900422877ae097148f21c184e8cc6c9faf23c2b648"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002527.SZ",
+          "name": "新时达",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "新时达:2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608270006754270_1.pdf",
+            "companyTicker": "002527.SZ",
+            "page": 16,
+            "locator": "(3)系统集成公司机器人系统集成目前提供从设计、安装到调试的智能化产线解决方案",
+            "sha256": "c230f8b648b7b4dc8cf475c2c7ed2a0227068aea5837e0e70031606a41949f20"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "688165.SH",
+          "name": "埃夫特",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "埃夫特:埃夫特2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608261828493051_1.pdf",
+            "companyTicker": "688165.SH",
+            "page": 16,
+            "locator": "人形机器人*启智机器人工业机器人系统集成工业自动化生产线解决方案(包括汽车焊接",
+            "sha256": "a4475cfe8dd4deb2b79d265927930cedd99ad68d42c0d4d5c124060c863bed4e"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002747.SZ",
+          "name": "埃斯顿",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603301820874282_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "sha256": "618cad9af6f25860d7d0101ea89bb93ddff7364a05e574623c5ad4840e9063c2",
+            "companyTicker": "002747.SZ",
+            "page": 157,
+            "locator": "公司主要产品为工业机器人系统集成服务，基于未来国内对工业机器人市场的需求，埃斯顿智能公司 2026 年至 2030 年预"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300607.SZ",
+          "name": "拓斯达",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603301820870843_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "sha256": "82dd061d1a766ccadd6ee9937af661bcf423d8bf4f1fac1006c9f86a0b90745e",
+            "companyTicker": "300607.SZ",
+            "page": 15,
+            "locator": "从事工业机器人系统集成装备或解决方案的适用□不适用"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688097.SH",
+          "name": "博众精工",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604111821130003_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-11",
+            "sha256": "fb4bb7e30f81c4e850505b2b5abd4172e01da59b05978a23fd7303de13043fd9",
+            "companyTicker": "688097.SH",
+            "page": 29,
+            "locator": "视觉系统实现工业自动化中的识别、定位、检测、测量、"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300278.SZ",
+          "name": "华昌达",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604241821547323_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-25",
+            "sha256": "4730bab80b56bb2cfeda427e9fea6cacc44574e80807484cd1ace9481d2e3665",
+            "companyTicker": "300278.SZ",
+            "page": 11,
+            "locator": "从事工业机器人系统集成装备或解决方案的适用 □不适用"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "application",
+      "criterion": "披露在具名生产环节部署机器人系统。",
+      "tickers": [
+        {
+          "ticker": "000895.SZ",
+          "name": "双汇发展",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "双汇发展:2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608280006757641_1.pdf",
+            "companyTicker": "000895.SZ",
+            "page": 23,
+            "locator": "公司在生猪屠宰环节引入自动化机器人",
+            "sha256": "7069c4bfe9c599c6d7b4a15400d9f77d4590bb59985b6febefbeea8996603d27"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "688836.SH",
+          "name": "宇树科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "productRole": "自有工厂关节电机装配（试点测试）",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "688836.SH",
+            "document": "宇树科技股份有限公司首次公开发行股票并在科创板上市招股说明书",
+            "publishedAt": "2026-08-14",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-14/1225472621.PDF",
+            "sha256": "8d3202be6f4c4897a9d00c9a27a7c9db715efcf77bf6c5ea4f68116a45c35e83",
+            "page": 111,
+            "locator": "2026年初公司自研的工业级具身大模型UnifoLM-X1-0已在自有工厂中完成试点部署测试，可自主完成关节电机装配等任务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 7
+        }
+      ]
+    }
+  ],
+  "corrections": []
+}

@@ -1,0 +1,319 @@
+{
+  "version": 1,
+  "industry": "prepared-food",
+  "asof": "2026-11-22",
+  "source": {
+    "standard": "公司官方信息披露",
+    "use": "iFinD 筛选候选，环节归属逐条核对发行人公开披露的原页；A/H 按同一发行人去重。"
+  },
+  "segments": [
+    {
+      "nodeId": "ingredients",
+      "criterion": "为菜肴生产使用的可食用农畜水产原料。",
+      "tickers": [
+        {
+          "ticker": "300094.SZ",
+          "name": "国联水产",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "国联水产:2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608270006754260_1.pdf",
+            "companyTicker": "300094.SZ",
+            "page": 10,
+            "locator": "公司现已形成白对虾、小龙虾、鱼类、牛蛙和相关预制菜品为主的餐饮食材及水产食品的研发、生产和销售的综合水产食品企业",
+            "sha256": "f38649e9a4d7e904a18dfecac202a1aff4f317ee87f17c85d8992144760c94aa"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002330.SZ",
+          "name": "得利斯",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "得利斯:2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608280006758622_1.pdf",
+            "companyTicker": "002330.SZ",
+            "page": 10,
+            "locator": "主要产品涵盖冷却肉、低温肉制品、预制菜系列产品(含速冻调理产品、牛肉系列产品)",
+            "sha256": "25687af969d0cc9d14863682c09aa2e3ac5fb8a68d8ade1837388df0816985ec"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "seasoning",
+      "criterion": "具名披露面向食品加工的复合调味产品。",
+      "tickers": [
+        {
+          "ticker": "603755.SH",
+          "name": "日辰股份",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225190887.PDF",
+            "document": "日辰股份 2025年年度报告",
+            "publishedAt": "2026-04-25",
+            "sha256": "7fe5c56be74b9dfcf60b7c2e48ed93d0936470e51787cac75f817e5385df573b",
+            "companyTicker": "603755.SH",
+            "page": 10,
+            "locator": "复合调味品的研发、生产与销售,主要面向连锁餐饮、食品加工和品牌零售企业"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "603317.SH",
+          "name": "天味食品",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "天味食品:2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828420781_1.pdf",
+            "companyTicker": "603317.SH",
+            "page": 13,
+            "locator": "1)“好人家”:致力于打造高品质复合调味品第一品牌,作为公司产品的核心品牌,是实现公司主营业务增长的承接者",
+            "sha256": "455f83c4d891099e5eae09f6d3540f092857a6fe3cd9157d9bb1fe29866107cc"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "603288.SH",
+          "name": "海天味业",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "海天味业:海天味业2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608261828486308_1.pdf",
+            "companyTicker": "603288.SH",
+            "page": 9,
+            "locator": "公司产品涵盖酱油、蚝油、调味酱、食醋、料酒、复合调味料等各大品类,主要业务板块情况如下:1",
+            "sha256": "34f98e7ae2e70f2cd958945a1cc5448b0d550dac2830f83efc6556f54cfcea38"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "dishes",
+      "criterion": "披露须经加热或熟制的预制菜肴或符合口径的半成品菜，排除主食。",
+      "tickers": [
+        {
+          "ticker": "603345.SH",
+          "name": "安井食品",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225063501.PDF",
+            "document": "安井食品 2025年年度报告摘要",
+            "publishedAt": "2026-03-31",
+            "sha256": "6eb301be61562019889cb50096cad6eb211b7872c259916fe2716695a36849eb",
+            "companyTicker": "603345.SH",
+            "page": 3,
+            "locator": "速冻菜肴制品和速冻面米制品等速冻食品的研发、生产和销售"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "02648.HK",
+          "name": "安井食品（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225063501.PDF",
+            "document": "安井食品 2025年年度报告摘要",
+            "publishedAt": "2026-03-31",
+            "sha256": "6eb301be61562019889cb50096cad6eb211b7872c259916fe2716695a36849eb",
+            "companyTicker": "02648.HK",
+            "page": 3,
+            "locator": "速冻菜肴制品和速冻面米制品等速冻食品的研发、生产和销售"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "603345.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225063501.PDF",
+            "sha256": "6eb301be61562019889cb50096cad6eb211b7872c259916fe2716695a36849eb",
+            "publishedAt": "2026-03-31",
+            "page": 2,
+            "locator": "A股上海证券交易所安井食品603345无H股香港联交所主板安井食品02648"
+          }
+        },
+        {
+          "ticker": "605089.SH",
+          "name": "味知香",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225221872.PDF",
+            "document": "味知香 2025年年度报告摘要",
+            "publishedAt": "2026-04-28",
+            "sha256": "aff99c96352a99f9e3f71a8f3c63cc88edc490556ed1213217949c35158c6103",
+            "companyTicker": "605089.SH",
+            "page": 3,
+            "locator": "公司主要从事半成品菜的研发、生产和销售"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "605567.SH",
+          "name": "春雪食品",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225150383.PDF",
+            "document": "春雪食品 2025年年度报告",
+            "publishedAt": "2026-04-23",
+            "sha256": "927113013d67ed1ea7cb2a53e50e19c2ab9c1f288cf9087cba00fd9be26ccf16",
+            "companyTicker": "605567.SH",
+            "page": 10,
+            "locator": "主营产品为鸡肉调理品(预制菜)和生鲜品"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "002702.SZ",
+          "name": "海欣食品",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "海欣食品:2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608241828360469_1.pdf",
+            "companyTicker": "002702.SZ",
+            "page": 10,
+            "locator": "主要业务和主要产品:公司主要从事速冻鱼肉制品及肉制品、常温休闲食品、速冻米面烘焙制品、速冻菜肴制品等食品的生产和销售,公司产品主要包括速冻鱼肉制品及肉制品(鱼丸",
+            "sha256": "c32378e19334fa67eaafcb8e4f419e3923922fcaf3785708bf019ee8f10259d6"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300094.SZ",
+          "name": "国联水产",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "国联水产:2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608270006754260_1.pdf",
+            "companyTicker": "300094.SZ",
+            "page": 9,
+            "locator": "报告期内,公司充分发挥全球供应链和研发优势,产品结构逐步向以预制菜品为主的餐饮食材和海洋食品转型,产品附加值和影响力得到进一步提升",
+            "sha256": "f38649e9a4d7e904a18dfecac202a1aff4f317ee87f17c85d8992144760c94aa"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "603043.SH",
+          "name": "广州酒家",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "广州酒家:2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608271828548619_1.pdf",
+            "companyTicker": "603043.SH",
+            "page": 15,
+            "locator": "应对措施:公司大力培育和推出非季节性产品,如速冻食品、预制菜肴、饼酥腊味等,以开辟新的利润增长点,缓解季节性经营带来的波动风险",
+            "sha256": "96cf862e96be1c55c7e155b865d390e37cba7edb79fcbbb7573cdc73f41545ce"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "logistics",
+      "criterion": "按具体产品标签所需条件进行贮运或温控配送。",
+      "tickers": []
+    },
+    {
+      "nodeId": "channels",
+      "criterion": "实际经营半成品菜、速冻菜肴的经销、零售或餐饮渠道。",
+      "tickers": [
+        {
+          "ticker": "605089.SH",
+          "name": "味知香",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225221872.PDF",
+            "document": "味知香 2025年年度报告摘要",
+            "publishedAt": "2026-04-28",
+            "sha256": "aff99c96352a99f9e3f71a8f3c63cc88edc490556ed1213217949c35158c6103",
+            "companyTicker": "605089.SH",
+            "page": 5,
+            "locator": "划分为加盟店渠道与经销店渠道"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "002702.SZ",
+          "name": "海欣食品",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "海欣食品:2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608241828360469_1.pdf",
+            "companyTicker": "002702.SZ",
+            "page": 12,
+            "locator": "公司的销售模式:公司以流通和现代渠道销售为主,以特通和电商渠道销售为重要补充。流通渠道是指各级经销商代理本公司产品",
+            "sha256": "c32378e19334fa67eaafcb8e4f419e3923922fcaf3785708bf019ee8f10259d6"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    }
+  ],
+  "corrections": []
+}

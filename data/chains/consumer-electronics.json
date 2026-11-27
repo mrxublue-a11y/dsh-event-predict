@@ -1,0 +1,453 @@
+{
+  "version": 2,
+  "industry": "consumer-electronics",
+  "name": "消费电子",
+  "asof": "2026-11",
+  "keywords": [
+    "消费电子",
+    "智能手机",
+    "手机整机",
+    "手机面板",
+    "可穿戴设备",
+    "智能终端",
+    "摄像模组",
+    "电子代工",
+    "智能眼镜"
+  ],
+  "status": "template",
+  "meta": {
+    "needs_calibration": true,
+    "scope": "以手机及可穿戴设备的组件、整机和渠道为主。整机产品规格用于说明环节结构，公司示例不指向特定品牌供应合同。"
+  },
+  "nodes": [
+    {
+      "id": "glass-metal",
+      "name": "玻璃与金属材料",
+      "segment": "materials",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "cover",
+      "name": "盖板及精密结构件",
+      "segment": "components",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "chip",
+      "name": "处理器、存储与连接芯片",
+      "segment": "components",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "panel",
+      "name": "显示与触控模组",
+      "segment": "components",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "camera",
+      "name": "摄像头及光学模组",
+      "segment": "components",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "acoustic",
+      "name": "声学和反馈部件",
+      "segment": "components",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "connectors",
+      "name": "连接器、射频及电路板",
+      "segment": "components",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "battery",
+      "name": "消费电子电池与电源",
+      "segment": "components",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "assembly",
+      "name": "终端整机集成与制造",
+      "segment": "manufacturing",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "distribution",
+      "name": "品牌渠道和零售",
+      "segment": "distribution",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "use",
+      "name": "终端用户与售后",
+      "segment": "applications",
+      "basis": "industry-consensus"
+    }
+  ],
+  "edges": [
+    {
+      "from": "glass-metal",
+      "to": "cover",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "企业产品规格｜Apple《iPhone 17 Technical Specifications》（2025），芯片、显示、摄像、无线连接、外壳和电源；玻璃盖板及机身用材",
+      "source_url": "https://www.apple.com/iphone-17/specs/",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "cover",
+      "to": "assembly",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "企业产品规格｜Apple《iPhone 17 Technical Specifications》（2025），芯片、显示、摄像、无线连接、外壳和电源",
+      "source_url": "https://www.apple.com/iphone-17/specs/",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "chip",
+      "to": "assembly",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "企业产品规格｜Apple《iPhone 17 Technical Specifications》（2025），芯片、显示、摄像、无线连接、外壳和电源",
+      "source_url": "https://www.apple.com/iphone-17/specs/",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "panel",
+      "to": "assembly",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "企业产品规格｜Apple《iPhone 17 Technical Specifications》（2025），芯片、显示、摄像、无线连接、外壳和电源",
+      "source_url": "https://www.apple.com/iphone-17/specs/",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "camera",
+      "to": "assembly",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "企业产品规格｜Apple《iPhone 17 Technical Specifications》（2025），芯片、显示、摄像、无线连接、外壳和电源",
+      "source_url": "https://www.apple.com/iphone-17/specs/",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "acoustic",
+      "to": "assembly",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "企业产品规格｜Apple《iPhone 17 Technical Specifications》（2025），芯片、显示、摄像、无线连接、外壳和电源",
+      "source_url": "https://www.apple.com/iphone-17/specs/",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "connectors",
+      "to": "assembly",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "企业产品规格｜Apple《iPhone 17 Technical Specifications》（2025），芯片、显示、摄像、无线连接、外壳和电源",
+      "source_url": "https://www.apple.com/iphone-17/specs/",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "battery",
+      "to": "assembly",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "企业产品规格｜Apple《iPhone 17 Technical Specifications》（2025），芯片、显示、摄像、无线连接、外壳和电源",
+      "source_url": "https://www.apple.com/iphone-17/specs/",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "assembly",
+      "to": "distribution",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "企业监管申报｜Apple 2025 Form 10-K，Business / Supply of Components / Distribution",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "distribution",
+      "to": "use",
+      "relation": "delivers",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "企业监管申报｜Apple 2025 Form 10-K，Business / Supply of Components / Distribution",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "assembly",
+      "to": "use",
+      "relation": "lifecycle",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "企业监管申报｜Apple 2025 Form 10-K，Business / Supply of Components / Distribution；Care 服务关联整机保修和维修",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "battery",
+      "to": "use",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "企业产品规格｜Apple《iPhone 17 Technical Specifications》（2025），Power and Battery 列出设备使用与续航关系",
+      "source_url": "https://www.apple.com/iphone-17/specs/",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    }
+  ],
+  "instruments": [
+    {
+      "ticker": "601600.SH",
+      "name": "中国铝业",
+      "node": "glass-metal",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300433.SZ",
+      "name": "蓝思科技",
+      "node": "cover",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002600.SZ",
+      "name": "领益智造",
+      "node": "cover",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300115.SZ",
+      "name": "长盈精密",
+      "node": "cover",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688099.SH",
+      "name": "晶晨股份",
+      "node": "chip",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "603986.SH",
+      "name": "兆易创新",
+      "node": "chip",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "603501.SH",
+      "name": "豪威集团",
+      "node": "chip",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "000725.SZ",
+      "name": "京东方A",
+      "node": "panel",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "000100.SZ",
+      "name": "TCL科技",
+      "node": "panel",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "000050.SZ",
+      "name": "深天马A",
+      "node": "panel",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002387.SZ",
+      "name": "维信诺",
+      "node": "panel",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002456.SZ",
+      "name": "欧菲光",
+      "node": "camera",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300691.SZ",
+      "name": "联合光电",
+      "node": "camera",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002962.SZ",
+      "name": "五方光电",
+      "node": "camera",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002241.SZ",
+      "name": "歌尔股份",
+      "node": "acoustic",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300793.SZ",
+      "name": "佳禾智能",
+      "node": "acoustic",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002655.SZ",
+      "name": "共达电声",
+      "node": "acoustic",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002475.SZ",
+      "name": "立讯精密",
+      "node": "connectors",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300136.SZ",
+      "name": "信维通信",
+      "node": "connectors",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002938.SZ",
+      "name": "鹏鼎控股",
+      "node": "connectors",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300476.SZ",
+      "name": "胜宏科技",
+      "node": "connectors",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300207.SZ",
+      "name": "欣旺达",
+      "node": "battery",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300014.SZ",
+      "name": "亿纬锂能",
+      "node": "battery",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002245.SZ",
+      "name": "蔚蓝锂芯",
+      "node": "battery",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "601138.SH",
+      "name": "工业富联",
+      "node": "assembly",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002681.SZ",
+      "name": "奋达科技",
+      "node": "assembly",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300735.SZ",
+      "name": "光弘科技",
+      "node": "assembly",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "000829.SZ",
+      "name": "天音控股",
+      "node": "distribution",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002416.SZ",
+      "name": "爱施德",
+      "node": "distribution",
+      "market": "CN",
+      "mapping": "example"
+    }
+  ]
+}

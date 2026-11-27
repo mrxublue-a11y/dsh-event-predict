@@ -1,0 +1,482 @@
+{
+  "version": 2,
+  "industry": "semiconductor",
+  "name": "半导体",
+  "asof": "2026-11",
+  "keywords": [
+    "半导体",
+    "晶圆",
+    "光刻",
+    "先进制程",
+    "封测",
+    "中芯国际",
+    "晶圆扩产",
+    "刻蚀",
+    "芯片"
+  ],
+  "status": "template",
+  "meta": {
+    "needs_calibration": true,
+    "scope": "研发和材料设备经晶圆制造、后道封测进入终端。设计制造的反馈、企业间商流及闭环回收不建反向边。"
+  },
+  "nodes": [
+    {
+      "id": "eda-ip",
+      "name": "EDA 与半导体 IP",
+      "segment": "design-input",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "chip-design",
+      "name": "芯片设计",
+      "segment": "design",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "semicap",
+      "name": "半导体前道设备与量检测",
+      "segment": "equipment",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "silicon-wafer",
+      "name": "硅片与衬底",
+      "segment": "materials",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "fab-chemicals",
+      "name": "电子化学品与工艺材料",
+      "segment": "materials",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "wafer-fab",
+      "name": "晶圆制造",
+      "segment": "manufacturing",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "package-materials",
+      "name": "封装引线框架与基板",
+      "segment": "materials",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "package-tools",
+      "name": "后道封装与测试设备",
+      "segment": "equipment",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "assembly-test",
+      "name": "封装与测试",
+      "segment": "packaging",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "electronics",
+      "name": "电子终端及系统应用",
+      "segment": "applications",
+      "basis": "industry-consensus"
+    }
+  ],
+  "edges": [
+    {
+      "from": "eda-ip",
+      "to": "chip-design",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国际组织产业报告｜OECD《Understanding the semiconductor value chain》（2024），设计、晶圆制造、封装测试与各阶段投入",
+      "source_url": "https://www.oecd.org/en/publications/promoting-the-growth-of-the-semiconductor-ecosystem-in-the-philippines_01497fea-en/full-report/understanding-the-semiconductor-value-chain_aadab9cf.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "chip-design",
+      "to": "wafer-fab",
+      "relation": "design_inputs",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国际组织产业报告｜OECD《Understanding the semiconductor value chain》（2024），设计、晶圆制造、封装测试与各阶段投入",
+      "source_url": "https://www.oecd.org/en/publications/promoting-the-growth-of-the-semiconductor-ecosystem-in-the-philippines_01497fea-en/full-report/understanding-the-semiconductor-value-chain_aadab9cf.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "semicap",
+      "to": "wafer-fab",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国际组织产业报告｜OECD《Understanding the semiconductor value chain》（2024），设计、晶圆制造、封装测试与各阶段投入",
+      "source_url": "https://www.oecd.org/en/publications/promoting-the-growth-of-the-semiconductor-ecosystem-in-the-philippines_01497fea-en/full-report/understanding-the-semiconductor-value-chain_aadab9cf.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "silicon-wafer",
+      "to": "wafer-fab",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国际组织产业报告｜OECD《Understanding the semiconductor value chain》（2024），设计、晶圆制造、封装测试与各阶段投入",
+      "source_url": "https://www.oecd.org/en/publications/promoting-the-growth-of-the-semiconductor-ecosystem-in-the-philippines_01497fea-en/full-report/understanding-the-semiconductor-value-chain_aadab9cf.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "fab-chemicals",
+      "to": "wafer-fab",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国际组织产业报告｜OECD《Understanding the semiconductor value chain》（2024），设计、晶圆制造、封装测试与各阶段投入",
+      "source_url": "https://www.oecd.org/en/publications/promoting-the-growth-of-the-semiconductor-ecosystem-in-the-philippines_01497fea-en/full-report/understanding-the-semiconductor-value-chain_aadab9cf.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "wafer-fab",
+      "to": "assembly-test",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国际组织产业报告｜OECD《Understanding the semiconductor value chain》（2024），设计、晶圆制造、封装测试与各阶段投入",
+      "source_url": "https://www.oecd.org/en/publications/promoting-the-growth-of-the-semiconductor-ecosystem-in-the-philippines_01497fea-en/full-report/understanding-the-semiconductor-value-chain_aadab9cf.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "package-materials",
+      "to": "assembly-test",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国际组织产业报告｜OECD《Understanding the semiconductor value chain》（2024），设计、晶圆制造、封装测试与各阶段投入",
+      "source_url": "https://www.oecd.org/en/publications/promoting-the-growth-of-the-semiconductor-ecosystem-in-the-philippines_01497fea-en/full-report/understanding-the-semiconductor-value-chain_aadab9cf.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "package-tools",
+      "to": "assembly-test",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国际组织产业报告｜OECD《Understanding the semiconductor value chain》（2024），设计、晶圆制造、封装测试与各阶段投入",
+      "source_url": "https://www.oecd.org/en/publications/promoting-the-growth-of-the-semiconductor-ecosystem-in-the-philippines_01497fea-en/full-report/understanding-the-semiconductor-value-chain_aadab9cf.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "assembly-test",
+      "to": "electronics",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国际组织产业报告｜OECD《Understanding the semiconductor value chain》（2024），设计、晶圆制造、封装测试与各阶段投入",
+      "source_url": "https://www.oecd.org/en/publications/promoting-the-growth-of-the-semiconductor-ecosystem-in-the-philippines_01497fea-en/full-report/understanding-the-semiconductor-value-chain_aadab9cf.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "eda-ip",
+      "to": "wafer-fab",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "企业技术文档｜台积电《eFoundry》，设计工艺套件与设计制造协同",
+      "source_url": "https://www.tsmc.com/english/dedicatedFoundry/services/eFoundry",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "fab-chemicals",
+      "to": "assembly-test",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国际组织产业报告｜OECD《Understanding the semiconductor value chain》（2024），设计、晶圆制造、封装测试与各阶段投入；后道胶材及环氧材料",
+      "source_url": "https://www.oecd.org/en/publications/promoting-the-growth-of-the-semiconductor-ecosystem-in-the-philippines_01497fea-en/full-report/understanding-the-semiconductor-value-chain_aadab9cf.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "semicap",
+      "to": "assembly-test",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国际组织产业报告｜OECD《Understanding the semiconductor value chain》，Inputs to assembly, testing and packaging 涉及检测设备；此处仅列量检测子类",
+      "source_url": "https://www.oecd.org/en/publications/promoting-the-growth-of-the-semiconductor-ecosystem-in-the-philippines_01497fea-en/full-report/understanding-the-semiconductor-value-chain_aadab9cf.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    }
+  ],
+  "instruments": [
+    {
+      "ticker": "301269.SZ",
+      "name": "华大九天",
+      "node": "eda-ip",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688206.SH",
+      "name": "概伦电子",
+      "node": "eda-ip",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688521.SH",
+      "name": "芯原股份",
+      "node": "eda-ip",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "603986.SH",
+      "name": "兆易创新",
+      "node": "chip-design",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "603501.SH",
+      "name": "豪威集团",
+      "node": "chip-design",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688099.SH",
+      "name": "晶晨股份",
+      "node": "chip-design",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688018.SH",
+      "name": "乐鑫科技",
+      "node": "chip-design",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688052.SH",
+      "name": "纳芯微",
+      "node": "chip-design",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688123.SH",
+      "name": "聚辰股份",
+      "node": "chip-design",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002371.SZ",
+      "name": "北方华创",
+      "node": "semicap",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688012.SH",
+      "name": "中微公司",
+      "node": "semicap",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688072.SH",
+      "name": "拓荆科技",
+      "node": "semicap",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688120.SH",
+      "name": "华海清科",
+      "node": "semicap",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688361.SH",
+      "name": "中科飞测",
+      "node": "semicap",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688126.SH",
+      "name": "沪硅产业",
+      "node": "silicon-wafer",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "605358.SH",
+      "name": "立昂微",
+      "node": "silicon-wafer",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688233.SH",
+      "name": "神工股份",
+      "node": "silicon-wafer",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300346.SZ",
+      "name": "南大光电",
+      "node": "fab-chemicals",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300236.SZ",
+      "name": "上海新阳",
+      "node": "fab-chemicals",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300666.SZ",
+      "name": "江丰电子",
+      "node": "fab-chemicals",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688019.SH",
+      "name": "安集科技",
+      "node": "fab-chemicals",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688106.SH",
+      "name": "金宏气体",
+      "node": "fab-chemicals",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688981.SH",
+      "name": "中芯国际",
+      "node": "wafer-fab",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688347.SH",
+      "name": "华虹公司",
+      "node": "wafer-fab",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688249.SH",
+      "name": "晶合集成",
+      "node": "wafer-fab",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688200.SH",
+      "name": "华峰测控",
+      "node": "package-tools",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300604.SZ",
+      "name": "长川科技",
+      "node": "package-tools",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600584.SH",
+      "name": "长电科技",
+      "node": "assembly-test",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002156.SZ",
+      "name": "通富微电",
+      "node": "assembly-test",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002185.SZ",
+      "name": "华天科技",
+      "node": "assembly-test",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688362.SH",
+      "name": "甬矽电子",
+      "node": "assembly-test",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "000063.SZ",
+      "name": "中兴通讯",
+      "node": "electronics",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "000725.SZ",
+      "name": "京东方A",
+      "node": "electronics",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002436.SZ",
+      "name": "兴森科技",
+      "node": "package-materials",
+      "market": "CN",
+      "mapping": "example"
+    }
+  ]
+}

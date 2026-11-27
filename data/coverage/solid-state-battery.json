@@ -1,0 +1,911 @@
+{
+  "version": 1,
+  "industry": "solid-state-battery",
+  "asof": "2026-11-22",
+  "source": {
+    "standard": "公司官方信息披露",
+    "use": "iFinD 筛选候选，环节归属逐条核对发行人公开披露的原页；A/H 按同一发行人去重。"
+  },
+  "segments": [
+    {
+      "nodeId": "electrolyte",
+      "criterion": "直接披露固态电解质的制备、样品验证、出货或应用。",
+      "tickers": [
+        {
+          "ticker": "300073.SZ",
+          "name": "当升科技",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225502782.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "sha256": "ecc7bb1b092910515d8e13eb560aa91357fdc061a92fed525471d4ae4fde8db3",
+            "companyTicker": "300073.SZ",
+            "page": 20,
+            "locator": "多款新型固态电解质产品已通过头部客户验证并实现小批量应用"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "688005.SH",
+          "name": "容百科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-07-23/1225437886.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-07-23",
+            "sha256": "9f6d0b53adcc4517a82f646ce051e138b2dc4ad72aeab72d11605870fc333ece",
+            "companyTicker": "688005.SH",
+            "page": 11,
+            "locator": "硫化物电解质完成材料体系确认和小试工艺输出"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "SLDP",
+          "name": "Solid Power",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://s202.q4cdn.com/841762012/files/doc_financials/2025/q3/0af51c62-fe32-43a0-a6c2-dc2d3082e115.pdf",
+            "publishedAt": "2025-11-05",
+            "document": "Solid Power 截至2025年9月30日季度 Form 10-Q",
+            "sha256": "edfe2adaffd472fb4d00e261a8a19882a78dada1ed388792dc6ea299baa2f4fc",
+            "companyTicker": "SLDP",
+            "page": 14,
+            "locator": "arrangements and electrolyte sales. The table below sets forth revenue and grant income by type"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1,
+          "role": "overseas-peer",
+          "shareType": "ordinary-us",
+          "listingEvidence": {
+            "url": "https://s202.q4cdn.com/841762012/files/doc_financials/2025/q3/0af51c62-fe32-43a0-a6c2-dc2d3082e115.pdf",
+            "publishedAt": "2025-11-05",
+            "sha256": "edfe2adaffd472fb4d00e261a8a19882a78dada1ed388792dc6ea299baa2f4fc",
+            "page": 1,
+            "locator": "Common stock, par value $0.0001 per share Warrants, each whole warrant exercisable for one share of common stock at an exercise price of $11.50 Trading symbol(s) SLDP SLDPW",
+            "jurisdiction": "Delaware, United States",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "Delaware (State or other jurisdiction of 86-1888095"
+          }
+        },
+        {
+          "ticker": "002882.SZ",
+          "name": "金龙羽",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "002882.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225492301.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-22",
+            "sha256": "8a17dfbec580c71b3379a4a5ccd09465cdf535a6bea765cff3cf01590c7b5483",
+            "page": 10,
+            "locator": "磷酸钛铝锂氧化物电解质产品已实现稳定吨级生产，供应多家涂覆厂和电芯厂"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "603200.SH",
+          "name": "上海洗霸",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "603200.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225516191.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "sha256": "24b74aef39f7da059c5bd2244cc74131f35b23f9fa30211f614873a9e9232dd0",
+            "page": 9,
+            "locator": "已完成固态电解质、硅碳负极、硫化锂材料的试生产和产品验证"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "603663.SH",
+          "name": "三祥新材",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "603663.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225488603.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-22",
+            "sha256": "2c520f8c902408a36d5faa125bba55cc9442860d63f62448447abbda5de2af85",
+            "page": 10,
+            "locator": "进行了固态电解质粉体的合成试验，主要进行锆基氯化物电解质材料的研究开发，并提供给下游客户进行性能验证"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "300037.SZ",
+          "name": "新宙邦",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "300037.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225487079.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-21",
+            "sha256": "9619da670d27a1d9ea392469529fc303ef79fe17ea180f3d0e18e34eda5d673a",
+            "page": 10,
+            "locator": "其中固态电解质、钠离子电池电解液已实现批量稳定交付"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "301238.SZ",
+          "name": "瑞泰新材",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "301238.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225491487.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-22",
+            "sha256": "f39d43cb4928f0eb3b698f75a383fdc7f905facaa0659e9836838ddd483f89e2",
+            "page": 15,
+            "locator": "其中部分固态电解质产品已完成小试开发"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "688707.SH",
+          "name": "振华新材",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "688707.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225490403.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-22",
+            "sha256": "90f09615ecdb01938f073c35ad7c2a9997413da5126a827925f2e49c55af601e",
+            "page": 12,
+            "locator": "自主开发的纳米级复合固体电解质兼具高离子电导率与优良的空气稳定性"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "002733.SZ",
+          "name": "雄韬股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "002733.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225506605.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "sha256": "372e270ec50a2b916678e6de6cad44aef93ed88e03341717abfe378d5e4fd83a",
+            "page": 13,
+            "locator": "公司创新研发的准固态电池产品采用“原位聚合固态电解质”技术路线"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "300438.SZ",
+          "name": "鹏辉能源",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "300438.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2025-09-19/1224672523.PDF",
+            "document": "投资者关系活动记录表（PH20250919）",
+            "publishedAt": "2025-09-19",
+            "sha256": "1608484791ce819054119bac143e84c090269595b122699c87579fb6f356cb1f",
+            "page": 3,
+            "locator": "通过使用自研的高离子电导率、高稳定性、低成本的氧化物复合固态电解质替代隔膜和电解液"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "QS",
+          "name": "QuantumScape",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "QS",
+            "url": "https://s29.q4cdn.com/884415011/files/doc_financials/2024/q4/dd0f58b9-6fad-45ca-bcdc-698173cb85f9.pdf",
+            "document": "QuantumScape 2024财年 Form 10-K",
+            "publishedAt": "2025-02-26",
+            "sha256": "817765ad7877ac91e23069811a3d769a7f33d7665070f45d668d9be186440809",
+            "page": 9,
+            "locator": "Our cell design includes an inorganic solid ceramic film that has characteristics of both a separator and an electrolyte."
+          },
+          "shareType": "ordinary-us",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://s29.q4cdn.com/884415011/files/doc_financials/2024/q4/dd0f58b9-6fad-45ca-bcdc-698173cb85f9.pdf",
+            "publishedAt": "2025-02-26",
+            "sha256": "817765ad7877ac91e23069811a3d769a7f33d7665070f45d668d9be186440809",
+            "page": 1,
+            "locator": "Class A Common Stock, par value $0.0001 per share QS",
+            "jurisdiction": "Delaware, United States",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "Delaware 85-0796578 (State or Other Jurisdiction of Incorporation or Organization)"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "002709.SZ",
+          "name": "天赐材料",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "天赐材料:2026年10月30日投资者关系活动记录表",
+            "companyTicker": "002709.SZ",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202611021831334889_1.pdf",
+            "publishedAt": "2026-11-02",
+            "page": 3,
+            "locator": "目前产线调试工作已基本完成，相关小批量中试样品已向头部客户送样开展测试验证。",
+            "sha256": "a87b923310c2856d3b483855a51beb23a518482d62afdd02bda6b56c6ca1bd98"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 6
+        }
+      ]
+    },
+    {
+      "nodeId": "cathode",
+      "criterion": "公司具体披露适配固态电池的正极产品或验证。",
+      "tickers": [
+        {
+          "ticker": "688005.SH",
+          "name": "容百科技",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-07-23/1225437886.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-07-23",
+            "sha256": "9f6d0b53adcc4517a82f646ce051e138b2dc4ad72aeab72d11605870fc333ece",
+            "companyTicker": "688005.SH",
+            "page": 12,
+            "locator": "高镍及超高镍全固态正极材料已实现十吨级出货"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "300073.SZ",
+          "name": "当升科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225502782.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "sha256": "ecc7bb1b092910515d8e13eb560aa91357fdc061a92fed525471d4ae4fde8db3",
+            "companyTicker": "300073.SZ",
+            "page": 20,
+            "locator": "全固态正极材料通过多家全固态电池头部企业测试并开展上车验证"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "688778.SH",
+          "name": "厦钨新能",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "厦门厦钨新能源材料股份有限公司2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225481462.PDF",
+            "publishedAt": "2026-08-20",
+            "sha256": "585a7e8912e23f35fa9598946f73a1da4ba783e6369c44d9cf07a38f080306d5",
+            "companyTicker": "688778.SH",
+            "page": 14,
+            "locator": "高容量固态正极材料实现稳定批量供货,多款新型号正极材料也逐步通过大客户小试认证"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "688707.SH",
+          "name": "振华新材",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "688707.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225490403.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-22",
+            "sha256": "90f09615ecdb01938f073c35ad7c2a9997413da5126a827925f2e49c55af601e",
+            "page": 12,
+            "locator": "成功研制的富锂锰基大单晶正极材料，在结构稳定性及循环稳定性等核心指标上均优于传统多晶富锂锰基材料，为固态电池及新一代低成本、高能量密度电芯的开发提供了具备较强竞争力的材料方案"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "688779.SH",
+          "name": "五矿新能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "688779.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-18/1225476561.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-18",
+            "sha256": "3b507271654a3827ddd47e3fe3c27c9781348999213a1b3226c99eb244eb33b2",
+            "page": 11,
+            "locator": "固态电池用正极材料已实现吨级出货"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        }
+      ]
+    },
+    {
+      "nodeId": "equipment",
+      "criterion": "推出具名适配全固态电极或电芯制备的设备。",
+      "tickers": [
+        {
+          "ticker": "300450.SZ",
+          "name": "先导智能",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225528023.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "sha256": "e4b679d0036627c4b0b294b596fd0474a55afef1121c9a7ee28b105c1dcd3eb0",
+            "companyTicker": "300450.SZ",
+            "page": 9,
+            "locator": "推出适配全固态电极制备的干法与湿法混料和涂布设备"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "688499.SH",
+          "name": "利元亨",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "688499.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-15/1225475315.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-15",
+            "sha256": "b76255f9abb2af6b29351f2daa9caa7432ad88f70c96e9327a66cc3c6fbc86a4",
+            "page": 15,
+            "locator": "为头部企业提供的全固态电池整线项目已完成交付并实现客户阶段性目标"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "688559.SH",
+          "name": "海目星",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "688559.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225534653.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-31",
+            "sha256": "a98a7021ff3dbf463e38c2c94eccde70cd29871e2cde24e5d8812b2323e5fb94",
+            "page": 8,
+            "locator": "可灵活适配固液混合态电池及全固态电池的生产制造需求。核心产品涵盖高速混合机、成膜减薄复合机、硫化物电解质涂布机"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "300619.SZ",
+          "name": "金银河",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "300619.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-09-28/1225582598.PDF",
+            "document": "2026年度向特定对象发行A股股票募集资金使用可行性分析报告",
+            "publishedAt": "2026-09-28",
+            "sha256": "9daba2d3fbcd7b93879740cb249882eb4933b38bb37240f61cccef9c5bc13688",
+            "page": 13,
+            "locator": "自主研发的“黄金龙”干法电极制造机组、电解质覆合一体机等核心设备，可适配多体系固态电池工艺需求，已实现客户验证与小批量交付"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "301325.SZ",
+          "name": "曼恩斯特",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "301325.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225510914.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "sha256": "a00a55cc4f0fe516beaac3c35114c98979ba8d664d81e5d6b34094c77592973e",
+            "page": 15,
+            "locator": "贯通粉体到极片全流程的整体解决方案，灵活满足客户从液态电池过渡到固液乃至全固态电池的各阶段工艺需求"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "920522.BJ",
+          "name": "纳科诺尔",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "920522.BJ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225513984.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "sha256": "87e1fbb2afb8d73f62bcdd6aa0bfc0e85fdd861806d4dff52762730d22c4da61",
+            "page": 2,
+            "locator": "系统展示了公司在全固态电池制造装备、高精度辊压设备等领域的最新研发成果和技术突破"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "688638.SH",
+          "name": "誉辰智能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "688638.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225501440.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "sha256": "1357557f85f272f6c9ec9ab2ce4c41726e88f6bb0e0f5ca0b5084280aac9b0c7",
+            "page": 43,
+            "locator": "极卷真空烘烤装备，可实现全固态电池极片在低真空环境下进行放卷-干燥-冷却-收卷等工艺流程"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        }
+      ]
+    },
+    {
+      "nodeId": "prototype",
+      "criterion": "公司已制备全固态样品、运行试验线或披露验证结果。",
+      "tickers": [
+        {
+          "ticker": "688772.SH",
+          "name": "珠海冠宇",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225501342.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "sha256": "05ef42cf6c4eb0e4d4275ab303bb9d0d95101c447c8f2c41fd0538dd17efc0a2",
+            "companyTicker": "688772.SH",
+            "page": 12,
+            "locator": "全固态电池实验线建成投运,消费类半固态电池通过客户验证"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "002882.SZ",
+          "name": "金龙羽",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "002882.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225492301.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-22",
+            "sha256": "8a17dfbec580c71b3379a4a5ccd09465cdf535a6bea765cff3cf01590c7b5483",
+            "page": 10,
+            "locator": "开发的20 Ah全固态软包电池通过了第三方性能测试"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "002074.SZ",
+          "name": "国轩高科",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "002074.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225495934.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "sha256": "255134215ce84308aadb7750c53e2dbcc1a0d3c857a9918024c037f610050961",
+            "page": 13,
+            "locator": "金石全固态电池顺利通过多项权威安全测试"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "688567.SH",
+          "name": "孚能科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "688567.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225524341.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "sha256": "4fcf24011b762e094432aea3ce30256f0eeb7b790fe09d429e79d21acaf68690",
+            "page": 10,
+            "locator": "自主研发的第一代硫化物全固态电池已完成大容量软包电芯制备"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "300014.SZ",
+          "name": "亿纬锂能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "300014.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225483571.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-20",
+            "sha256": "e7c873e533141ede8bb9ebff7ac1285484b78fcd4fedd13f12778ebb420c1a7d",
+            "page": 12,
+            "locator": "公司“龙泉四号”全固态电池成功下线，聚焦动力领域，容量达到60Ah"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "300207.SZ",
+          "name": "欣旺达",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "300207.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225160491.PDF",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-24",
+            "sha256": "1bf90eb16fc3b0ba81928df909c06ae13d97d27da23216f37f4a7fc1198bec04",
+            "page": 13,
+            "locator": "2025年下半年发布能量密度400Wh/kg第三代全固态聚合物电池，已完成产品方案和工艺验证"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "600104.SH",
+          "name": "上汽集团",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600104.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-02/1225071780.PDF",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-02",
+            "sha256": "aca3b701a1d6c2d59c8063801c579c0b1a589fd7d183e13146e4790cce3d0874",
+            "page": 9,
+            "locator": "全固态电池“中试线”正式贯通"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "601238.SH",
+          "name": "广汽集团",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "601238.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047871.PDF",
+            "document": "广汽集团2025年社会责任报告（ESG报告）",
+            "publishedAt": "2026-03-28",
+            "sha256": "76fe25f414e19c5352004c9aa351f6030f7a54667a31ad90096c79f23452ca17",
+            "page": 55,
+            "locator": "全固态电池能量密度已突破400Wh/kg，通过200°C热箱测试与针刺测试等严苛安全试验"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "02238.HK",
+          "name": "广汽集团（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "02238.HK",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047871.PDF",
+            "document": "广汽集团2025年社会责任报告（ESG报告）",
+            "publishedAt": "2026-03-28",
+            "sha256": "76fe25f414e19c5352004c9aa351f6030f7a54667a31ad90096c79f23452ca17",
+            "page": 55,
+            "locator": "全固态电池能量密度已突破400Wh/kg，通过200°C热箱测试与针刺测试等严苛安全试验"
+          },
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "601238.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047493.PDF",
+            "publishedAt": "2026-03-28",
+            "sha256": "0c25eae394acda997272df1b6b16fbeacff9d814d4537ba93f84da32ce634c64",
+            "page": 2,
+            "locator": "A股上海证券交易所广汽集团601238H股香港联合交易所广汽集团02238"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "SLDP",
+          "name": "Solid Power",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "SLDP",
+            "url": "https://s202.q4cdn.com/841762012/files/doc_presentations/2026/Jun/12/Investor-Presentation-June-2026.pdf",
+            "document": "Solid Power 2026年6月投资者演示",
+            "publishedAt": "2026-06-12",
+            "sha256": "520c65bad03b30d423d55129d2fe0485f19b058b4f904a0f5420ded324ac1b77",
+            "page": 10,
+            "locator": "introduced i7 test vehicle featuring Solid Power cells"
+          },
+          "shareType": "ordinary-us",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://s202.q4cdn.com/841762012/files/doc_financials/2025/q3/0af51c62-fe32-43a0-a6c2-dc2d3082e115.pdf",
+            "publishedAt": "2025-11-05",
+            "sha256": "edfe2adaffd472fb4d00e261a8a19882a78dada1ed388792dc6ea299baa2f4fc",
+            "page": 1,
+            "locator": "Common stock, par value $0.0001 per share Warrants, each whole warrant exercisable for one share of common stock at an exercise price of $11.50 Trading symbol(s) SLDP SLDPW",
+            "jurisdiction": "Delaware, United States",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "Delaware (State or other jurisdiction of 86-1888095"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        }
+      ]
+    },
+    {
+      "nodeId": "vehicle",
+      "criterion": "须有具名全固态样车或车企道路测试披露。",
+      "tickers": []
+    },
+    {
+      "nodeId": "hybrid",
+      "criterion": "披露半固态或固液混合电芯业务并明确进展。",
+      "tickers": [
+        {
+          "ticker": "002460.SZ",
+          "name": "赣锋锂业",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "江西赣锋锂业集团股份有限公司2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225528829.PDF",
+            "publishedAt": "2026-08-29",
+            "sha256": "48964866c58578aea600a4247a51744b5d0ab8443e263982725b1b78dccd63db",
+            "companyTicker": "002460.SZ",
+            "page": 25,
+            "locator": "第一代固液混合电池已初步实现量产"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "01772.HK",
+          "name": "赣锋锂业（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "江西赣锋锂业集团股份有限公司2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225528829.PDF",
+            "publishedAt": "2026-08-29",
+            "sha256": "48964866c58578aea600a4247a51744b5d0ab8443e263982725b1b78dccd63db",
+            "companyTicker": "01772.HK",
+            "page": 25,
+            "locator": "第一代固液混合电池已初步实现量产"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "002460.SZ",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225528829.PDF",
+            "sha256": "48964866c58578aea600a4247a51744b5d0ab8443e263982725b1b78dccd63db",
+            "publishedAt": "2026-08-29",
+            "page": 8,
+            "locator": "002460(A股);01772(H股)"
+          }
+        },
+        {
+          "ticker": "002882.SZ",
+          "name": "金龙羽",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "002882.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225492301.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-22",
+            "sha256": "8a17dfbec580c71b3379a4a5ccd09465cdf535a6bea765cff3cf01590c7b5483",
+            "page": 10,
+            "locator": "公司完成多款无人机、机器人及电摩混合固液电芯开发"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "002074.SZ",
+          "name": "国轩高科",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "002074.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225495934.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "sha256": "255134215ce84308aadb7750c53e2dbcc1a0d3c857a9918024c037f610050961",
+            "page": 13,
+            "locator": "公司对G垣混合固液智慧电池进行了迭代升级"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "688567.SH",
+          "name": "孚能科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "688567.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225524341.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "sha256": "4fcf24011b762e094432aea3ce30256f0eeb7b790fe09d429e79d21acaf68690",
+            "page": 10,
+            "locator": "第二代半固态电池（330Wh/kg）已于2025年小批量投产，目前已交付多个eVTOL客户"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "300207.SZ",
+          "name": "欣旺达",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "300207.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225160491.PDF",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-24",
+            "sha256": "1bf90eb16fc3b0ba81928df909c06ae13d97d27da23216f37f4a7fc1198bec04",
+            "page": 13,
+            "locator": "固态电池方面已完成两代固液混合产品开发验证并具备量产能力"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        }
+      ]
+    },
+    {
+      "nodeId": "hybrid-use",
+      "criterion": "披露固液混合产品实际装车或具体下游验证。",
+      "tickers": [
+        {
+          "ticker": "600104.SH",
+          "name": "上汽集团",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600104.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225526578.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "sha256": "8f9e3e8592122b1e7b253583162962c2605504789d37abe694ac4ee14ef69124",
+            "page": 7,
+            "locator": "搭载第二代半固态电池的MG4/4X累计交付超5000辆"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        }
+      ]
+    }
+  ],
+  "corrections": []
+}

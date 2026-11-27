@@ -1,0 +1,28 @@
+{
+  "officers": [
+    {
+      "ticker": "NVDA",
+      "person": "黄仁勋",
+      "personAliases": ["黄仁勋", "黃仁勳", "Jensen Huang", "Jen-Hsun Huang"],
+      "issuerAliases": ["英伟达", "英偉達", "輝達", "NVIDIA", "NVDA"],
+      "disclosures": [
+        {
+          "action": "resignation",
+          "effectiveDate": "2026-11-11",
+          "publishedAt": "2026-11-12",
+          "detail": "英伟达董事会接受黄仁勋辞去总裁、首席执行官和董事职务的辞呈，即时生效。董事会任命财务总监 Colette Kress 为临时 CEO。",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm",
+          "quote": "accepted the resignation of Jen-Hsun Huang"
+        },
+        {
+          "action": "reinstatement",
+          "effectiveDate": "2026-11-22",
+          "publishedAt": "2026-11-23",
+          "detail": "英伟达董事会恢复黄仁勋的总裁、首席执行官和董事职务，即时生效。Colette Kress 继续担任执行副总裁及财务总监。",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm",
+          "quote": "reinstated Jen-Hsun Huang as NVIDIA’s President, Chief Executive Officer and member of the Board of Directors, effective immediately"
+        }
+      ]
+    }
+  ]
+}

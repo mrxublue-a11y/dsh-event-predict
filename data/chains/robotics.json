@@ -1,0 +1,147 @@
+{
+  "version": 2,
+  "industry": "robotics",
+  "name": "机器人",
+  "asof": "2026-11-22",
+  "keywords": [
+    "机器人",
+    "机器人产业链",
+    "工业机器人",
+    "协作机器人",
+    "谐波减速器",
+    "机器人集成"
+  ],
+  "status": "template",
+  "meta": {
+    "needs_calibration": true,
+    "scope": "以工业机器人为起点，按部件、整机和集成定位企业。",
+    "watch": "核对整机销量、客户验收及机器人业务收入。",
+    "falsifier": "试用或研发样机没有形成付费验收时，订单判断仍缺证据。"
+  },
+  "nodes": [
+    {
+      "id": "reducer",
+      "name": "机器人精密传动",
+      "segment": "components",
+      "basis": "industry-consensus",
+      "aliases": [
+        "谐波减速器"
+      ]
+    },
+    {
+      "id": "motion",
+      "name": "机器人运动控制",
+      "segment": "components",
+      "basis": "industry-consensus",
+      "aliases": [
+        "运动控制器"
+      ]
+    },
+    {
+      "id": "robot",
+      "name": "工业机器人整机",
+      "segment": "manufacturing",
+      "basis": "industry-consensus",
+      "aliases": [
+        "工业机器人",
+        "协作机器人"
+      ]
+    },
+    {
+      "id": "integration",
+      "name": "机器人系统集成",
+      "segment": "services",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "application",
+      "name": "工厂机器人应用",
+      "segment": "demand",
+      "basis": "industry-consensus"
+    }
+  ],
+  "edges": [
+    {
+      "from": "reducer",
+      "to": "robot",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "部门规划｜《“十四五”机器人产业发展规划》，核心零部件、整机、系统集成与应用",
+      "source_url": "https://www.gov.cn/zhengce/zhengceku/2021-12/28/5664988/files/7cee5d915efa463ab9e7be82228759fb.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "motion",
+      "to": "robot",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "部门规划｜《“十四五”机器人产业发展规划》，核心零部件、整机、系统集成与应用",
+      "source_url": "https://www.gov.cn/zhengce/zhengceku/2021-12/28/5664988/files/7cee5d915efa463ab9e7be82228759fb.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "robot",
+      "to": "integration",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "部门规划｜《“十四五”机器人产业发展规划》，核心零部件、整机、系统集成与应用",
+      "source_url": "https://www.gov.cn/zhengce/zhengceku/2021-12/28/5664988/files/7cee5d915efa463ab9e7be82228759fb.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "integration",
+      "to": "application",
+      "relation": "serves",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "部门规划｜《“十四五”机器人产业发展规划》，核心零部件、整机、系统集成与应用",
+      "source_url": "https://www.gov.cn/zhengce/zhengceku/2021-12/28/5664988/files/7cee5d915efa463ab9e7be82228759fb.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    }
+  ],
+  "instruments": [
+    {
+      "ticker": "688017.SH",
+      "name": "绿的谐波",
+      "market": "CN",
+      "node": "reducer",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002747.SZ",
+      "name": "埃斯顿",
+      "market": "CN",
+      "node": "motion",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300124.SZ",
+      "name": "汇川技术",
+      "market": "CN",
+      "node": "robot",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300024.SZ",
+      "name": "机器人",
+      "market": "CN",
+      "node": "robot",
+      "mapping": "example"
+    }
+  ]
+}

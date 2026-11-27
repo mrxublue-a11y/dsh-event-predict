@@ -1,0 +1,189 @@
+{
+  "version": 2,
+  "industry": "agriculture",
+  "name": "农业（大田种植与粮食）",
+  "asof": "2026-11-22",
+  "keywords": [
+    "农业",
+    "农业产业链",
+    "大田种植",
+    "种业",
+    "种子",
+    "春耕",
+    "粮食",
+    "稻麦"
+  ],
+  "status": "template",
+  "meta": {
+    "needs_calibration": true,
+    "scope": "覆盖大田作物投入、种植与产后处理，畜禽单列。",
+    "watch": "核对种子推广面积、播种面积、单产与粮食收购价格。",
+    "falsifier": "推广面积上升而实际单产或结算价格下降，需修订增收判断。"
+  },
+  "nodes": [
+    {
+      "id": "seeds",
+      "name": "作物育种与种子",
+      "segment": "materials",
+      "basis": "industry-consensus",
+      "aliases": [
+        "种业",
+        "杂交玉米种子"
+      ]
+    },
+    {
+      "id": "inputs",
+      "name": "肥料与植保投入品",
+      "segment": "materials",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "machinery",
+      "name": "农业机械与农事装备",
+      "segment": "equipment",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "planting",
+      "name": "大田种植与原粮生产",
+      "segment": "production",
+      "basis": "industry-consensus",
+      "aliases": [
+        "春耕",
+        "水稻种植"
+      ]
+    },
+    {
+      "id": "storage",
+      "name": "粮食收储与流通",
+      "segment": "logistics",
+      "basis": "industry-consensus",
+      "aliases": [
+        "粮食收储"
+      ]
+    },
+    {
+      "id": "milling",
+      "name": "粮食加工",
+      "segment": "manufacturing",
+      "basis": "industry-consensus"
+    }
+  ],
+  "edges": [
+    {
+      "from": "seeds",
+      "to": "planting",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国家规划｜《加快建设农业强国规划（2024—2035年）》，种业、农机装备、粮食生产与产业融合",
+      "source_url": "https://app.www.gov.cn/govdata/gov/202504/07/526167/article.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "inputs",
+      "to": "planting",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国家规划｜《加快建设农业强国规划（2024—2035年）》，种业、农机装备、粮食生产与产业融合",
+      "source_url": "https://app.www.gov.cn/govdata/gov/202504/07/526167/article.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "machinery",
+      "to": "planting",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国家规划｜《加快建设农业强国规划（2024—2035年）》，种业、农机装备、粮食生产与产业融合",
+      "source_url": "https://app.www.gov.cn/govdata/gov/202504/07/526167/article.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "planting",
+      "to": "storage",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国家规划｜《加快建设农业强国规划（2024—2035年）》，种业、农机装备、粮食生产与产业融合",
+      "source_url": "https://app.www.gov.cn/govdata/gov/202504/07/526167/article.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "planting",
+      "to": "milling",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "公司公开披露｜苏垦农发2026年半年度报告，原粮生产与种植加工经营模式",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-08-19/1225479916.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "storage",
+      "to": "milling",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国家规划｜《加快建设农业强国规划（2024—2035年）》，种业、农机装备、粮食生产与产业融合",
+      "source_url": "https://app.www.gov.cn/govdata/gov/202504/07/526167/article.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    }
+  ],
+  "instruments": [
+    {
+      "ticker": "920087.BJ",
+      "name": "秋乐种业",
+      "market": "CN",
+      "node": "seeds",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002041.SZ",
+      "name": "登海种业",
+      "market": "CN",
+      "node": "seeds",
+      "mapping": "example"
+    },
+    {
+      "ticker": "000998.SZ",
+      "name": "隆平高科",
+      "market": "CN",
+      "node": "seeds",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002556.SZ",
+      "name": "辉隆股份",
+      "market": "CN",
+      "node": "inputs",
+      "mapping": "example"
+    },
+    {
+      "ticker": "601952.SH",
+      "name": "苏垦农发",
+      "market": "CN",
+      "node": "planting",
+      "mapping": "example"
+    }
+  ]
+}

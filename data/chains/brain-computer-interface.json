@@ -1,0 +1,131 @@
+{
+  "version": 2,
+  "industry": "brain-computer-interface",
+  "name": "脑机接口",
+  "asof": "2026-11-22",
+  "keywords": [
+    "脑机接口",
+    "脑机接口产业链",
+    "脑机交互",
+    "BCI",
+    "神经接口"
+  ],
+  "status": "template",
+  "meta": {
+    "needs_calibration": true,
+    "scope": "以可核实的信号采集、软硬件和康复应用为范围，产品注册须逐产品核验。",
+    "watch": "跟踪具名产品、临床验证阶段及对应注册证适用范围。",
+    "falsifier": "普通脑电仪、研发立项或试验参与无法单独证实脑机产品获批。"
+  },
+  "nodes": [
+    {
+      "id": "signal",
+      "name": "神经信号采集",
+      "segment": "components",
+      "basis": "industry-consensus",
+      "aliases": [
+        "脑机信号采集"
+      ]
+    },
+    {
+      "id": "software",
+      "name": "脑机信号处理软件",
+      "segment": "software",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "device",
+      "name": "脑机接口康复设备",
+      "segment": "manufacturing",
+      "basis": "industry-consensus",
+      "aliases": [
+        "脑机康复设备"
+      ]
+    },
+    {
+      "id": "evaluation",
+      "name": "脑机设备应用验证",
+      "segment": "validation",
+      "basis": "industry-consensus",
+      "aliases": [
+        "脑机接口临床验证"
+      ]
+    },
+    {
+      "id": "care",
+      "name": "脑机康复应用",
+      "segment": "services",
+      "basis": "industry-consensus"
+    }
+  ],
+  "edges": [
+    {
+      "from": "signal",
+      "to": "device",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "部门文件｜七部门《关于推动脑机接口产业创新发展的实施意见》，硬件、软件、产品与应用验证",
+      "source_url": "https://www.miit.gov.cn/jgsj/kjs/wjfb/art/2025/art_438e059801414869abc50abdb06eeac6.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "software",
+      "to": "device",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "部门文件｜七部门《关于推动脑机接口产业创新发展的实施意见》，硬件、软件、产品与应用验证",
+      "source_url": "https://www.miit.gov.cn/jgsj/kjs/wjfb/art/2025/art_438e059801414869abc50abdb06eeac6.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "device",
+      "to": "evaluation",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "部门文件｜七部门《关于推动脑机接口产业创新发展的实施意见》，硬件、软件、产品与应用验证",
+      "source_url": "https://www.miit.gov.cn/jgsj/kjs/wjfb/art/2025/art_438e059801414869abc50abdb06eeac6.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "evaluation",
+      "to": "care",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "部门文件｜七部门《关于推动脑机接口产业创新发展的实施意见》，硬件、软件、产品与应用验证",
+      "source_url": "https://www.miit.gov.cn/jgsj/kjs/wjfb/art/2025/art_438e059801414869abc50abdb06eeac6.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    }
+  ],
+  "instruments": [
+    {
+      "ticker": "002173.SZ",
+      "name": "创新医疗",
+      "market": "CN",
+      "node": "device",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688626.SH",
+      "name": "翔宇医疗",
+      "market": "CN",
+      "node": "device",
+      "mapping": "example"
+    }
+  ]
+}

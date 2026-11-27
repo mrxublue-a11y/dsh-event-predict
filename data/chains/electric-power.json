@@ -1,0 +1,172 @@
+{
+  "version": 2,
+  "industry": "electric-power",
+  "name": "电力",
+  "asof": "2026-11-22",
+  "keywords": [
+    "电力",
+    "电力产业链",
+    "发电",
+    "输配电",
+    "电力系统",
+    "电网",
+    "火电",
+    "水电",
+    "电力负荷"
+  ],
+  "status": "template",
+  "meta": {
+    "needs_calibration": true,
+    "scope": "区分发电运营、输配设备、电网运营和调节服务。",
+    "watch": "对照用电负荷、实际发电量、结算电价与电网设备交付。",
+    "falsifier": "招标增长若没有交付，设备企业当期收入未必同步增长。"
+  },
+  "nodes": [
+    {
+      "id": "generation",
+      "name": "发电运营",
+      "segment": "production",
+      "basis": "industry-consensus",
+      "aliases": [
+        "水力发电",
+        "火力发电"
+      ]
+    },
+    {
+      "id": "equipment",
+      "name": "输配电设备",
+      "segment": "equipment",
+      "basis": "industry-consensus",
+      "aliases": [
+        "电网设备",
+        "输配电设备招标"
+      ]
+    },
+    {
+      "id": "network",
+      "name": "输配电网运营",
+      "segment": "infrastructure",
+      "basis": "industry-consensus",
+      "aliases": [
+        "电网运营"
+      ]
+    },
+    {
+      "id": "flexibility",
+      "name": "电力调节与储能服务",
+      "segment": "services",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "load",
+      "name": "供电与终端负荷",
+      "segment": "demand",
+      "basis": "industry-consensus"
+    }
+  ],
+  "edges": [
+    {
+      "from": "generation",
+      "to": "network",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "行业白皮书｜国家能源局《新型电力系统发展蓝皮书》，源网荷储和电网支撑",
+      "source_url": "https://www.nea.gov.cn/download/xxdlxtfzlpsgk.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "equipment",
+      "to": "network",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "行业白皮书｜国家能源局《新型电力系统发展蓝皮书》，源网荷储和电网支撑",
+      "source_url": "https://www.nea.gov.cn/download/xxdlxtfzlpsgk.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "flexibility",
+      "to": "network",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "行业白皮书｜国家能源局《新型电力系统发展蓝皮书》，源网荷储和电网支撑",
+      "source_url": "https://www.nea.gov.cn/download/xxdlxtfzlpsgk.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "network",
+      "to": "load",
+      "relation": "serves",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "行业白皮书｜国家能源局《新型电力系统发展蓝皮书》，源网荷储和电网支撑",
+      "source_url": "https://www.nea.gov.cn/download/xxdlxtfzlpsgk.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    }
+  ],
+  "instruments": [
+    {
+      "ticker": "600900.SH",
+      "name": "长江电力",
+      "market": "CN",
+      "node": "generation",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600886.SH",
+      "name": "国投电力",
+      "market": "CN",
+      "node": "generation",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600011.SH",
+      "name": "华能国际",
+      "market": "CN",
+      "node": "generation",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600089.SH",
+      "name": "特变电工",
+      "market": "CN",
+      "node": "equipment",
+      "mapping": "example"
+    },
+    {
+      "ticker": "603070.SH",
+      "name": "万控智造",
+      "market": "CN",
+      "node": "equipment",
+      "mapping": "example"
+    },
+    {
+      "ticker": "920046.BJ",
+      "name": "亿能电力",
+      "market": "CN",
+      "node": "equipment",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688248.SH",
+      "name": "南网科技",
+      "market": "CN",
+      "node": "flexibility",
+      "mapping": "example"
+    }
+  ]
+}

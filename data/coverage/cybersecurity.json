@@ -1,0 +1,898 @@
+{
+  "version": 1,
+  "industry": "cybersecurity",
+  "asof": "2026-11-27",
+  "source": {
+    "standard": "公司官方信息披露",
+    "use": "iFinD 筛选候选，环节归属逐条核对发行人公开披露的原页；A/H 按同一发行人去重。"
+  },
+  "segments": [
+    {
+      "nodeId": "governance",
+      "criterion": "披露面向客户的风险评估或安全治理服务。",
+      "tickers": [
+        {
+          "ticker": "300454.SZ",
+          "name": "深信服",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "深信服2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225490793.PDF",
+            "publishedAt": "2026-08-22",
+            "sha256": "db32295aebfc0f7db71ed064b59768fb86840361deb7e43f767cb4404aaf3f86",
+            "companyTicker": "300454.SZ",
+            "page": 12,
+            "locator": "安全服务主要包括安全托管类(安全托管、勒索预防与响应等)、安全评估(安全风险评估"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "300768.SZ",
+          "name": "迪普科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "迪普科技2026年半年度报告",
+            "publishedAt": "2026-08-05",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-05/1225458024.PDF",
+            "companyTicker": "300768.SZ",
+            "page": 10,
+            "locator": "1安全评估及规划服务包含网络安全风险评估、数据安全风险评估、软件供应链安全风险评估、源代码审计、等保建设咨询",
+            "sha256": "5942370407b7cda4a243205ffa5947c7160cd2a1ffdf8fb9c26b2b9ff15ff353"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "protection",
+      "criterion": "披露防火墙、网络防护或终端安全产品。",
+      "tickers": [
+        {
+          "ticker": "688561.SH",
+          "name": "奇安信",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225520298.PDF",
+            "document": "奇安信2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "sha256": "1abd0252c8a5a7170887d15f4f20ae7cc668233f522bad1e31240873af57038d",
+            "companyTicker": "688561.SH",
+            "page": 13,
+            "locator": "具体包括新一代智慧防火墙、流量解密编排器"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "300454.SZ",
+          "name": "深信服",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "深信服2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225490793.PDF",
+            "publishedAt": "2026-08-22",
+            "sha256": "db32295aebfc0f7db71ed064b59768fb86840361deb7e43f767cb4404aaf3f86",
+            "companyTicker": "300454.SZ",
+            "page": 12,
+            "locator": "核心产品及服务包括下一代防火墙AF、VPN、全网行为管理AC、统一端点安全管理系统"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "688023.SH",
+          "name": "安恒信息",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225507507.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "sha256": "313972420a690f11c6836ef0599a7f93553abae875a0a215a084aa285adb0358",
+            "companyTicker": "688023.SH",
+            "page": 11,
+            "locator": "明御@防火墙(DAS-TGFW)是一款集传统防火墙"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "CSCO",
+          "name": "Cisco Systems",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "Cisco Systems FY2026 Annual Report to Shareholders, including Form 10-K",
+            "url": "https://www.cisco.com/c/dam/en_us/about/annual-report/2026-cisco-full-annual-report.pdf",
+            "publishedAt": "2026-10-29",
+            "sha256": "62ca5df555929379e6bb5f4e7cfcc2f287334c96d287daa1b6addf0502da5e5d",
+            "companyTicker": "CSCO",
+            "page": 23,
+            "locator": "security portfolio spans Network Security, Identity and Access Management, Secure Access Service Edge"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1,
+          "role": "overseas-peer",
+          "shareType": "ordinary-us",
+          "listingEvidence": {
+            "url": "https://www.cisco.com/c/dam/en_us/about/annual-report/2026-cisco-full-annual-report.pdf",
+            "sha256": "62ca5df555929379e6bb5f4e7cfcc2f287334c96d287daa1b6addf0502da5e5d",
+            "page": 18,
+            "locator": "Common Stock, par value $0.001 per share Trading Symbol(s) CSCO Name of each exchange on which registered The Nasdaq Stock Market LLC",
+            "publishedAt": "2026-10-29",
+            "jurisdiction": "Delaware",
+            "jurisdictionPage": 18,
+            "jurisdictionLocator": "Delaware 77-0059951 (State or other jurisdiction of incorporation or organization)",
+            "document": "Cisco Systems FY2026 Annual Report to Shareholders, including Form 10-K"
+          }
+        },
+        {
+          "ticker": "300768.SZ",
+          "name": "迪普科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "迪普科技2026年半年度报告",
+            "publishedAt": "2026-08-05",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-05/1225458024.PDF",
+            "companyTicker": "300768.SZ",
+            "page": 17,
+            "locator": "在运营商用户中,公司的防火墙、入侵防御、异常流量清洗、WEB应用防火墙、漏洞扫描、应用交付平台等产品,多年持续入围三大运营商的集中采购名单,并且在多个标段屡次荣登榜首",
+            "sha256": "5942370407b7cda4a243205ffa5947c7160cd2a1ffdf8fb9c26b2b9ff15ff353"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "688030.SH",
+          "name": "山石网科",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "山石网科:2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608271828550042_1.pdf",
+            "companyTicker": "688030.SH",
+            "page": 25,
+            "locator": "公司深耕信创自主可控建设,依托国产芯片、操作系统及国产元器件推出无风扇架构国产化工业防火墙、入侵检测、工控审计产品,设备噪音更低、稳定性更强、运维开销更小",
+            "sha256": "78d35f7372973e8cf87bc5fdf07605ab0e985102fc5d9d30b21716f67c8492f8"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "688168.SH",
+          "name": "安博通",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "安博通:2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828426885_1.pdf",
+            "companyTicker": "688168.SH",
+            "page": 12,
+            "locator": "7月初,公司成功入围中国电信云网信息安全产品(2026年)集中采购项目(防火墙D档、E档),进一步巩固了运营商市场的竞争优势",
+            "sha256": "659c3ab336044ef0fdaff34d4b78329f2870c76097b94c782213fde3f6ca091a"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002268.SZ",
+          "name": "电科网安",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "电科网安:2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608260006751881_1.pdf",
+            "companyTicker": "002268.SZ",
+            "page": 9,
+            "locator": "主要产品包括防火墙、网络隔离与信息交换、终端安全管理、安全运营平台、安全审计、零信任等产品",
+            "sha256": "127c027cad354700b642200f3b0b1f2787a15bf5288b4ec7e9c8bdf6184f6fcb"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300369.SZ",
+          "name": "绿盟科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "绿盟科技:2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608250006749084_1.pdf",
+            "companyTicker": "300369.SZ",
+            "page": 13,
+            "locator": "绿盟NF防火墙系统(NF)、Web应用防火墙(WAF)、绿盟运维审计系统(OSMS)等多款产品持续获得国际权威咨询机构的认可",
+            "sha256": "eaadc9df904ce891f223be21ff35e55d826296e223876fef3124ab2f8e618118"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002439.SZ",
+          "name": "启明星辰",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "启明星辰:2026年10月30日投资者关系活动记录表",
+            "companyTicker": "002439.SZ",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202611021831331311_1.pdf",
+            "publishedAt": "2026-11-02",
+            "page": 2,
+            "locator": "公司已推出大模型应用安全防护、智能体安全防护、Token安全三大产品矩阵",
+            "sha256": "ed8a56fc389569571376fa9080fc4fd46eb420f10bfbbb0edee491db0a63b641"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 6
+        },
+        {
+          "ticker": "000938.SZ",
+          "name": "紫光股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604141821193996_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-15",
+            "sha256": "2ffcd21150d98d8582b3cda68a368e70eaf17625e8ba2881a9ed30d7654aac5a",
+            "companyTicker": "000938.SZ",
+            "page": 12,
+            "locator": "5、主动安全：边界安全（包括防火墙、视频网关、抗 DDOS 等）、应用安全、数据安全、密码安全、"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "601360.SH",
+          "name": "三六零",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604291821750303_1.pdf",
+            "document": "三六零安全科技股份有限公司2025年年度报告",
+            "publishedAt": "2026-04-30",
+            "sha256": "50c37bd12c36d7f82f7e656fa702ef96e72c183299e5e27e56aa231d83136c70",
+            "companyTicker": "601360.SH",
+            "page": 23,
+            "locator": "--360 终端安全智能体入选中国互联网协会《第九届软件和信息服务业年度案例成果展示册》"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688777.SH",
+          "name": "中控技术",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604201821349328_1.pdf",
+            "document": "中控技术股份有限公司2025年年度报告",
+            "publishedAt": "2026-04-21",
+            "sha256": "d53bf4d7ed31f4e81b3f383222864127f513eb4de7eb9c47d5ebfdfdc70c39f0",
+            "companyTicker": "688777.SH",
+            "page": 19,
+            "locator": "制、实时入侵防御系统以及集成物理安全技术，有效确保 RTU 装置的安全，防止未授权访问和物"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300017.SZ",
+          "name": "网宿科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604141821191149_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-15",
+            "sha256": "7a604bf606e268d69d51807247a3e1667fa1bb33598398475fc6b5726f563b5c",
+            "companyTicker": "300017.SZ",
+            "page": 11,
+            "locator": "API 业务等防御来自网络层和应用层的攻击。主要产品包括 DDoS 云清洗、Web 应用防火墙、业务安全防护（Bot Guard）、"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "603019.SH",
+          "name": "中科曙光",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604141821199286_1.pdf",
+            "document": "中科曙光2025年年度报告",
+            "publishedAt": "2026-04-15",
+            "sha256": "96e0142fab587c141645fdb1ef411fc13ae3940bbb7c06eb3831f480d5af7241",
+            "companyTicker": "603019.SH",
+            "page": 17,
+            "locator": "公司产品覆盖通用、高性能计算机、液冷机房硬件设备、分布式存储产品、网络安全产品、大数"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "301165.SZ",
+          "name": "锐捷网络",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603271820800000_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-28",
+            "sha256": "2758f61c7a467681c620157ec92b4964ad9cf042a7e693f4c2dc3f29735fb1b9",
+            "companyTicker": "301165.SZ",
+            "page": 10,
+            "locator": "公司是行业领先的 ICT 基础设施及解决方案提供商，主营业务为网络设备、网络安全产品及云桌面解决方案的研发、"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "001339.SZ",
+          "name": "智微智能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604231821517209_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-24",
+            "sha256": "5f97c8e7e6756b29af251057e07402c9ecdc37efa922ad5df11a69816aa3e5d1",
+            "companyTicker": "001339.SZ",
+            "page": 11,
+            "locator": "网络安全产品：基于 Intel、MTK 等主流通用计算机芯片平台开发，严格契合网络安全场景应用需求，经客户定制"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "monitoring",
+      "criterion": "披露安全监测产品、告警分析或态势感知。",
+      "tickers": [
+        {
+          "ticker": "002212.SZ",
+          "name": "天融信",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225526245.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "sha256": "f7ae99cca945b080657d196187e0928aefe864e2ccff27cc63d23240928c8f64",
+            "companyTicker": "002212.SZ",
+            "page": 12,
+            "locator": "APT安全监测产品全新升级"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "300311.SZ",
+          "name": "任子行",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "任子行:2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608240006746549_1.pdf",
+            "companyTicker": "300311.SZ",
+            "page": 17,
+            "locator": "公司承建了工信部及二十多个省级管理单位的工业互联网安全监测平台和数据安全监测平台,企业级产品服务于几百家大型工业企业和运营商",
+            "sha256": "e098cc705cd194f37e5dcc01bdd517adfd7b5fedcf7827f0386d02e653f03958"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300659.SZ",
+          "name": "中孚信息",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中孚信息:2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828643226_1.pdf",
+            "companyTicker": "300659.SZ",
+            "page": 9,
+            "locator": "助力运营商实现终端安全态势感知与风险闭环处置,协助企业搭建统一、高效、智能化的终端保密安全管理体系",
+            "sha256": "58c0db1e51b3e2c52795724750d9ead415e71da00e6fe297d5bfc3eb7bbc6ebc"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "CSCO",
+          "name": "Cisco Systems",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "Cisco Systems FY2026 Annual Report to Shareholders, including Form 10-K",
+            "publishedAt": "2026-10-29",
+            "url": "https://www.cisco.com/c/dam/en_us/about/annual-report/2026-cisco-full-annual-report.pdf",
+            "companyTicker": "CSCO",
+            "page": 8,
+            "locator": "Through our security operations capabilities we deliver threat prevention, detection, investigation, and response for organizations",
+            "sha256": "62ca5df555929379e6bb5f4e7cfcc2f287334c96d287daa1b6addf0502da5e5d"
+          },
+          "shareType": "ordinary-us",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://www.cisco.com/c/dam/en_us/about/annual-report/2026-cisco-full-annual-report.pdf",
+            "sha256": "62ca5df555929379e6bb5f4e7cfcc2f287334c96d287daa1b6addf0502da5e5d",
+            "page": 18,
+            "locator": "Common Stock, par value $0.001 per share Trading Symbol(s) CSCO Name of each exchange on which registered The Nasdaq Stock Market LLC",
+            "publishedAt": "2026-10-29",
+            "jurisdiction": "Delaware",
+            "jurisdictionPage": 18,
+            "jurisdictionLocator": "Delaware 77-0059951 (State or other jurisdiction of incorporation or organization)",
+            "document": "Cisco Systems FY2026 Annual Report to Shareholders, including Form 10-K"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000938.SZ",
+          "name": "紫光股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604141821193996_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-15",
+            "sha256": "2ffcd21150d98d8582b3cda68a368e70eaf17625e8ba2881a9ed30d7654aac5a",
+            "companyTicker": "000938.SZ",
+            "page": 12,
+            "locator": "工控安全、终端安全、安全管理、安全检测与审计、云安全等领域产品及专业安全服务；"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "601360.SH",
+          "name": "三六零",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604291821750303_1.pdf",
+            "document": "三六零安全科技股份有限公司2025年年度报告",
+            "publishedAt": "2026-04-30",
+            "sha256": "50c37bd12c36d7f82f7e656fa702ef96e72c183299e5e27e56aa231d83136c70",
+            "companyTicker": "601360.SH",
+            "page": 13,
+            "locator": "力，持续为国家筑牢数字安全屏障。公司依托 20 年攻防实战经验，拥有国内领先的安全威胁情报"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688777.SH",
+          "name": "中控技术",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604201821349328_1.pdf",
+            "document": "中控技术股份有限公司2025年年度报告",
+            "publishedAt": "2026-04-21",
+            "sha256": "d53bf4d7ed31f4e81b3f383222864127f513eb4de7eb9c47d5ebfdfdc70c39f0",
+            "companyTicker": "688777.SH",
+            "page": 18,
+            "locator": "工厂级预警中心平台是一款针对智能工厂的工业信息安全预警处置平台，集成多维态势感知、"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300017.SZ",
+          "name": "网宿科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604141821191149_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-15",
+            "sha256": "7a604bf606e268d69d51807247a3e1667fa1bb33598398475fc6b5726f563b5c",
+            "companyTicker": "300017.SZ",
+            "page": 11,
+            "locator": "API 安全、全网态势感知等全方位的安全产品及解决方案，帮助客户全面提升 Web 安全水位和安全运营效率。"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "600105.SH",
+          "name": "永鼎股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604201821353155_1.pdf",
+            "document": "永鼎股份2025年年度报告",
+            "publishedAt": "2026-04-21",
+            "sha256": "2d450765c2669a4de98b7b30a03d59a6e8c625b3dc4e2b05b661138000c74132",
+            "companyTicker": "600105.SH",
+            "page": 22,
+            "locator": "能算法及安全态势感知等关键技术，打通端到端链条以实现海量数据毫秒级处理；在此基础上，"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "600410.SH",
+          "name": "华胜天成",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604271821620756_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "522ec14748173711b35b49bc0798bb94b026dd15435e157e0f5225b03443dd9a",
+            "companyTicker": "600410.SH",
+            "page": 19,
+            "locator": "域，公司工业互联网安全监测系统成功入选工信部试点，有效保障工业互联网安全"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "301638.SZ",
+          "name": "南网数字",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603301820869293_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "sha256": "14865a19b30ce51a87f6a5682c1f2da9b0a6fc7d3a9e6e1a93b2d16713ee132a",
+            "companyTicker": "301638.SZ",
+            "page": 13,
+            "locator": "告期内，公司在南方电网五省区累计供应电力系统安全态势感知采集装置超 1,400 台，支撑南方电网"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "603019.SH",
+          "name": "中科曙光",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604141821199286_1.pdf",
+            "document": "中科曙光2025年年度报告",
+            "publishedAt": "2026-04-15",
+            "sha256": "96e0142fab587c141645fdb1ef411fc13ae3940bbb7c06eb3831f480d5af7241",
+            "companyTicker": "603019.SH",
+            "page": 13,
+            "locator": "数据安全、工控安全、安全态势感知、主机安全、运维安全的一体化产品体系。"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "managed",
+      "criterion": "公司明确提供持续安全运营或托管服务。",
+      "tickers": [
+        {
+          "ticker": "300454.SZ",
+          "name": "深信服",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "深信服2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225490793.PDF",
+            "publishedAt": "2026-08-22",
+            "sha256": "db32295aebfc0f7db71ed064b59768fb86840361deb7e43f767cb4404aaf3f86",
+            "companyTicker": "300454.SZ",
+            "page": 12,
+            "locator": "安全服务主要包括安全托管类(安全托管、勒索预防与响应等)、安全评估(安全风险评估"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "002439.SZ",
+          "name": "启明星辰",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225491648.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-22",
+            "sha256": "5acdf9b8ef044f4c1e05edcc70897077959d56c90e45be8bb201fcea7b22e98e",
+            "companyTicker": "002439.SZ",
+            "page": 12,
+            "locator": "通过中国移动商客安全管理平台集中安全托管运营"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "300311.SZ",
+          "name": "任子行",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "任子行:2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608240006746549_1.pdf",
+            "companyTicker": "300311.SZ",
+            "page": 13,
+            "locator": "公司根据相关合同的约定,为客户提供相关的产品、系统解决方案及安全运营服务,并与客户建立良好的合作关系,从而确保与客户持续、稳定的合作",
+            "sha256": "e098cc705cd194f37e5dcc01bdd517adfd7b5fedcf7827f0386d02e653f03958"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "688030.SH",
+          "name": "山石网科",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "山石网科:2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608271828550042_1.pdf",
+            "companyTicker": "688030.SH",
+            "page": 12,
+            "locator": "安全运营体系MSS服务包成功发布,服务内容涵盖运营服务与基础设施租赁,可为客户提供一站式安全运营服务交付",
+            "sha256": "78d35f7372973e8cf87bc5fdf07605ab0e985102fc5d9d30b21716f67c8492f8"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300369.SZ",
+          "name": "绿盟科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "绿盟科技:2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608250006749084_1.pdf",
+            "companyTicker": "300369.SZ",
+            "page": 30,
+            "locator": "在金融行业的优势产品及安全运营服务领域继续保持领先地位,营业收入同比稳步增长",
+            "sha256": "eaadc9df904ce891f223be21ff35e55d826296e223876fef3124ab2f8e618118"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601360.SH",
+          "name": "三六零",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604291821750303_1.pdf",
+            "document": "三六零安全科技股份有限公司2025年年度报告",
+            "publishedAt": "2026-04-30",
+            "sha256": "50c37bd12c36d7f82f7e656fa702ef96e72c183299e5e27e56aa231d83136c70",
+            "companyTicker": "601360.SH",
+            "page": 39,
+            "locator": "见+处置”为核心的安全运营服务体系，持续攻坚网络安全关键核心技术，破解应对高级别网络攻"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "recovery",
+      "criterion": "公司明确提供事件响应、恢复或业务连续性服务。",
+      "tickers": [
+        {
+          "ticker": "002268.SZ",
+          "name": "电科网安",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "电科网安:2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608260006751881_1.pdf",
+            "companyTicker": "002268.SZ",
+            "page": 9,
+            "locator": "服务内容覆盖安全评估、应急响应处置、安全运维、安全托管、安全培训等多方面",
+            "sha256": "127c027cad354700b642200f3b0b1f2787a15bf5288b4ec7e9c8bdf6184f6fcb"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "688023.SH",
+          "name": "安恒信息",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "杭州安恒信息技术股份有限公司2024年年度报告摘要",
+            "publishedAt": "2025-04-30",
+            "url": "https://static.cninfo.com.cn/finalpage/2025-04-30/1223423717.PDF",
+            "companyTicker": "688023.SH",
+            "page": 10,
+            "locator": "从资产管理、攻击面管理、威胁检测与响应、威胁狩猎、应急响应等五大核心攻防对抗域持续开展安全活动",
+            "sha256": "153ab7371de09f82ff869c61b695d17f6a06e9e30d7e59bc4583063e6b932b70"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "CSCO",
+          "name": "Cisco Systems",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "Cisco Systems FY2026 Annual Report to Shareholders, including Form 10-K",
+            "publishedAt": "2026-10-29",
+            "url": "https://www.cisco.com/c/dam/en_us/about/annual-report/2026-cisco-full-annual-report.pdf",
+            "companyTicker": "CSCO",
+            "page": 8,
+            "locator": "Through our security operations capabilities we deliver threat prevention, detection, investigation, and response for organizations",
+            "sha256": "62ca5df555929379e6bb5f4e7cfcc2f287334c96d287daa1b6addf0502da5e5d"
+          },
+          "shareType": "ordinary-us",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://www.cisco.com/c/dam/en_us/about/annual-report/2026-cisco-full-annual-report.pdf",
+            "sha256": "62ca5df555929379e6bb5f4e7cfcc2f287334c96d287daa1b6addf0502da5e5d",
+            "page": 18,
+            "locator": "Common Stock, par value $0.001 per share Trading Symbol(s) CSCO Name of each exchange on which registered The Nasdaq Stock Market LLC",
+            "publishedAt": "2026-10-29",
+            "jurisdiction": "Delaware",
+            "jurisdictionPage": 18,
+            "jurisdictionLocator": "Delaware 77-0059951 (State or other jurisdiction of incorporation or organization)",
+            "document": "Cisco Systems FY2026 Annual Report to Shareholders, including Form 10-K"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000547.SZ",
+          "name": "航天发展",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604281821709738_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-29",
+            "sha256": "a2e61b193d00c1426f52ad390627d1eb6bac0363954209b4453e7273bc6b8320",
+            "companyTicker": "000547.SZ",
+            "page": 10,
+            "locator": "据感知与数据治理，以数据安全为产业发展着力点，服务于大数据、数据保护、网络安全、电子政务、容灾备份、政企"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300339.SZ",
+          "name": "润和软件",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604211821394753_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-22",
+            "sha256": "6008cb3ea5fdb698f39692ea55c5797b74bd88fad3026cff9219b63f355d0aad",
+            "companyTicker": "300339.SZ",
+            "page": 17,
+            "locator": "业定制等全系列解决方案”，面向企业用户提供全栈式技术支持、应急响应、安全加固与安全认证服务，保障业务稳定运"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "301638.SZ",
+          "name": "南网数字",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603301820869293_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "sha256": "14865a19b30ce51a87f6a5682c1f2da9b0a6fc7d3a9e6e1a93b2d16713ee132a",
+            "companyTicker": "301638.SZ",
+            "page": 25,
+            "locator": "并通过信息系统建设和服务认证（CS4）、业务连续性管理体系（ISO 22301）认证。在信息安全服务领"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    }
+  ],
+  "corrections": []
+}

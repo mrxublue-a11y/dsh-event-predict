@@ -1,0 +1,163 @@
+{
+  "version": 2,
+  "industry": "nonbank-finance",
+  "name": "非银金融",
+  "asof": "2026-11-22",
+  "keywords": [
+    "非银金融",
+    "非银金融产业链",
+    "非银行金融",
+    "券商",
+    "证券承销",
+    "证券经纪",
+    "保险承保",
+    "资产管理"
+  ],
+  "status": "template",
+  "meta": {
+    "needs_calibration": true,
+    "scope": "并列记录经纪、投行、资管和承保，并按服务对象组织。",
+    "watch": "核对承销完成额、受托规模及费率、承保利润。",
+    "falsifier": "市场交易额增长无法代替承销收入、管理费或承保利润披露。"
+  },
+  "nodes": [
+    {
+      "id": "brokerage",
+      "name": "证券经纪与财富管理",
+      "segment": "services",
+      "basis": "industry-consensus",
+      "aliases": [
+        "证券经纪"
+      ]
+    },
+    {
+      "id": "underwriting",
+      "name": "投资银行与证券承销",
+      "segment": "services",
+      "basis": "industry-consensus",
+      "aliases": [
+        "证券承销"
+      ]
+    },
+    {
+      "id": "management",
+      "name": "资产管理",
+      "segment": "services",
+      "basis": "industry-consensus",
+      "aliases": [
+        "受托资产管理"
+      ]
+    },
+    {
+      "id": "insurance",
+      "name": "保险承保",
+      "segment": "services",
+      "basis": "industry-consensus",
+      "aliases": [
+        "保险承保"
+      ]
+    },
+    {
+      "id": "issuers",
+      "name": "企业融资服务对象",
+      "segment": "demand",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "investors",
+      "name": "投资者服务",
+      "segment": "demand",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "policyholders",
+      "name": "投保与保障需求",
+      "segment": "demand",
+      "basis": "industry-consensus"
+    }
+  ],
+  "edges": [
+    {
+      "from": "brokerage",
+      "to": "investors",
+      "relation": "serves",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "证券监管文件｜《证券公司监督管理条例》，证券公司业务与证券经纪",
+      "source_url": "https://www.csrc.gov.cn/xiamen/c105635/c1318420/content.shtml",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "underwriting",
+      "to": "issuers",
+      "relation": "serves",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "公司公开披露｜中信证券定期报告，投资银行、财富管理与资产管理业务",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225036048.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "management",
+      "to": "investors",
+      "relation": "serves",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "公司公开披露｜中信证券定期报告，投资银行、财富管理与资产管理业务",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225036048.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "insurance",
+      "to": "policyholders",
+      "relation": "serves",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "法律文本｜《中华人民共和国保险法》，保险合同、保险业务与保险经营规则",
+      "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4c715a53f3d4402c89f62ae77809f638.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    }
+  ],
+  "instruments": [
+    {
+      "ticker": "600030.SH",
+      "name": "中信证券",
+      "market": "CN",
+      "node": "brokerage",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002736.SZ",
+      "name": "国信证券",
+      "market": "CN",
+      "node": "brokerage",
+      "mapping": "example"
+    },
+    {
+      "ticker": "601995.SH",
+      "name": "中金公司",
+      "market": "CN",
+      "node": "brokerage",
+      "mapping": "example"
+    },
+    {
+      "ticker": "601601.SH",
+      "name": "中国太保",
+      "market": "CN",
+      "node": "insurance",
+      "mapping": "example"
+    }
+  ]
+}

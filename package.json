@@ -1,0 +1,67 @@
+{
+  "name": "dsh-event-predict",
+  "version": "0.5.5",
+  "private": true,
+  "type": "module",
+  "description": "核验公开报道与披露，从五个视角研究产业链公司的经营影响。",
+  "license": "MIT",
+  "homepage": "https://github.com/mrxublue-a11y/dsh-event-predict#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mrxublue-a11y/dsh-event-predict.git"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "cordis-plugin",
+    "event-prediction",
+    "multi-agent",
+    "industry-chain"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./research-scope": "./src/host/research-scope.js",
+    "./client": "./dist/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "src",
+    "data",
+    "dist",
+    "cordis.patch.yml",
+    "locale",
+    "preview",
+    "docs",
+    "icon.svg",
+    "scripts",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.0 <0.3.0",
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node test/run.mjs",
+    "build:client": "node scripts/build-client.mjs",
+    "build:market-cases": "node scripts/build-market-cases.mjs",
+    "pretest": "npm run build:client",
+    "sync:data": "node scripts/sync-data.mjs"
+  }
+}

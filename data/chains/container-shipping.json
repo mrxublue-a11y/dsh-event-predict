@@ -1,0 +1,187 @@
+{
+  "version": 2,
+  "industry": "container-shipping",
+  "name": "集装箱航运与港口",
+  "asof": "2026-11-22",
+  "keywords": [
+    "集装箱航运与港口",
+    "集装箱航运与港口产业链",
+    "集装箱航运",
+    "港口航运",
+    "集装箱产业链",
+    "集装箱运价",
+    "集装箱制造",
+    "集装箱码头",
+    "集装箱吞吐量",
+    "集运运价",
+    "港口装卸",
+    "海铁联运"
+  ],
+  "status": "template",
+  "meta": {
+    "scope": "区分箱体制造、港口装卸、海上承运、与铁路公路接驳的联运。",
+    "watch": "跟踪航线即期和合同运价、承运箱量、港口吞吐量、单位装卸收入及内陆联运量。",
+    "falsifier": "若现货运价走高但长约占比高，船公司单位实现运价可能变化有限；港口还要看装卸量与费率。",
+    "needs_calibration": true,
+    "exampleEvent": {
+      "text": "若集装箱运价上涨，港口收入会同步增加吗",
+      "nodeId": "liner"
+    }
+  },
+  "nodes": [
+    {
+      "id": "boxes",
+      "name": "干货箱与冷藏箱制造",
+      "segment": "manufacturing",
+      "basis": "industry-consensus",
+      "aliases": [
+        "集装箱制造",
+        "冷藏集装箱"
+      ]
+    },
+    {
+      "id": "terminal",
+      "name": "集装箱码头装卸",
+      "segment": "infrastructure",
+      "basis": "industry-consensus",
+      "aliases": [
+        "港口装卸",
+        "集装箱码头",
+        "集装箱吞吐量"
+      ]
+    },
+    {
+      "id": "liner",
+      "name": "海上集装箱承运",
+      "segment": "transport",
+      "basis": "industry-consensus",
+      "aliases": [
+        "集装箱运价",
+        "集运运价",
+        "集装箱班轮"
+      ]
+    },
+    {
+      "id": "intermodal",
+      "name": "集装箱内陆接驳与联运",
+      "segment": "logistics",
+      "basis": "industry-consensus",
+      "aliases": [
+        "海铁联运",
+        "集装箱多式联运"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "boxes",
+      "to": "liner",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "发行人披露｜中集集团截至 2025 年底业绩公告（2025 年年度报告摘要，英文），第12页 航运所用普通干货箱、冷藏箱和特种箱",
+      "source_url": "https://investor.cimc.com/media/5xybcyf0/2025-annual-report.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "terminal",
+      "to": "liner",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "发行人披露｜招商局港口集团股份有限公司 2026 年半年度报告，第11页 码头向船公司提供靠泊装卸服务",
+      "source_url": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-08-29/1c0f252e-4cf8-4f50-b931-517f648438a2.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "liner",
+      "to": "intermodal",
+      "relation": "connects",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "发行人披露｜上海中谷物流股份有限公司2026年半年度报告，第7页 海运与公铁水联运",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225512412.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "terminal",
+      "to": "intermodal",
+      "relation": "connects",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "联合国贸发会议｜Review of Maritime Transport 2024 港口、腹地连接与陆海运输",
+      "source_url": "https://unctad.org/system/files/official-document/rmt2024_en.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    }
+  ],
+  "instruments": [
+    {
+      "ticker": "000039.SZ",
+      "name": "中集集团",
+      "market": "CN",
+      "node": "boxes",
+      "mapping": "example"
+    },
+    {
+      "ticker": "601298.SH",
+      "name": "青岛港",
+      "market": "CN",
+      "node": "terminal",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600018.SH",
+      "name": "上港集团",
+      "market": "CN",
+      "node": "terminal",
+      "mapping": "example"
+    },
+    {
+      "ticker": "601018.SH",
+      "name": "宁波港",
+      "market": "CN",
+      "node": "terminal",
+      "mapping": "example"
+    },
+    {
+      "ticker": "001872.SZ",
+      "name": "招商港口",
+      "market": "CN",
+      "node": "terminal",
+      "mapping": "example"
+    },
+    {
+      "ticker": "601919.SH",
+      "name": "中远海控",
+      "market": "CN",
+      "node": "liner",
+      "mapping": "example"
+    },
+    {
+      "ticker": "603565.SH",
+      "name": "中谷物流",
+      "market": "CN",
+      "node": "liner",
+      "mapping": "example"
+    },
+    {
+      "ticker": "601083.SH",
+      "name": "锦江航运",
+      "market": "CN",
+      "node": "liner",
+      "mapping": "example"
+    }
+  ]
+}

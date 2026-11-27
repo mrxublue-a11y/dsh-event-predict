@@ -1,0 +1,553 @@
+{
+  "version": 2,
+  "industry": "ai-compute",
+  "name": "AI 算力",
+  "asof": "2026-11",
+  "keywords": [
+    "AI算力",
+    "人工智能算力",
+    "昇腾",
+    "英伟达",
+    "NVIDIA",
+    "HBM",
+    "CoWoS",
+    "AI服务器",
+    "液冷数据中心",
+    "算力芯片"
+  ],
+  "status": "template",
+  "meta": {
+    "needs_calibration": true,
+    "scope": "传统算力链和国产算力环节对照。ascend 为历史节点 id，这一组公司属于同类业务生态，不表示华为供应商或昇腾产品配套。海外公司只提供产业旁证。"
+  },
+  "nodes": [
+    {
+      "id": "power",
+      "name": "电力与电网设备",
+      "segment": "energy",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "semicap",
+      "name": "半导体设备",
+      "segment": "equipment",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "foundry",
+      "name": "晶圆代工",
+      "segment": "foundry",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "hbm",
+      "name": "存储 / HBM",
+      "segment": "memory",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "cowos",
+      "name": "先进封装 (CoWoS/OSAT)",
+      "segment": "packaging",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "gpu",
+      "name": "AI 加速器",
+      "segment": "compute",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "networking",
+      "name": "网络 / 光模块 / 交换",
+      "segment": "network",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "server",
+      "name": "AI 服务器整机",
+      "segment": "system",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "datacenter",
+      "name": "云厂商与数据中心",
+      "segment": "datacenter",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "aiapp",
+      "name": "模型与应用需求",
+      "segment": "demand",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "cn_foundry",
+      "name": "国内晶圆制造环节",
+      "segment": "foundry",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "cn_equipment",
+      "name": "国内半导体设备环节",
+      "segment": "equipment",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "cn_packaging",
+      "name": "国内先进封装与测试环节",
+      "segment": "packaging",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "cn_memory",
+      "name": "国内内存与存储配套环节",
+      "segment": "memory",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "ascend",
+      "name": "国产 AI 加速器（含昇腾等平台的产业类别）",
+      "segment": "compute",
+      "basis": "industry-consensus"
+    }
+  ],
+  "edges": [
+    {
+      "from": "power",
+      "to": "datacenter",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "政府技术指南｜美国能源部《Best Practices Guide for Energy-Efficient Data Center Design》，电气和 IT 系统",
+      "source_url": "https://www.energy.gov/cmei/femp/articles/best-practices-guide-energy-efficient-data-center-design",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "semicap",
+      "to": "foundry",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国际组织产业报告｜OECD《Understanding the semiconductor value chain》（2024），设计、晶圆制造、封装测试与各阶段投入",
+      "source_url": "https://www.oecd.org/en/publications/promoting-the-growth-of-the-semiconductor-ecosystem-in-the-philippines_01497fea-en/full-report/understanding-the-semiconductor-value-chain_aadab9cf.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "foundry",
+      "to": "gpu",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国际组织产业报告｜OECD《Understanding the semiconductor value chain》（2024），设计、晶圆制造、封装测试与各阶段投入",
+      "source_url": "https://www.oecd.org/en/publications/promoting-the-growth-of-the-semiconductor-ecosystem-in-the-philippines_01497fea-en/full-report/understanding-the-semiconductor-value-chain_aadab9cf.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "foundry",
+      "to": "cowos",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国际组织产业报告｜OECD《Understanding the semiconductor value chain》（2024），设计、晶圆制造、封装测试与各阶段投入",
+      "source_url": "https://www.oecd.org/en/publications/promoting-the-growth-of-the-semiconductor-ecosystem-in-the-philippines_01497fea-en/full-report/understanding-the-semiconductor-value-chain_aadab9cf.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "hbm",
+      "to": "gpu",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "企业技术文档｜台积电 3DFabric《CoWoS》技术页，逻辑裸片、高带宽内存及整合封装",
+      "source_url": "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "cowos",
+      "to": "gpu",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "企业技术文档｜台积电 3DFabric《CoWoS》技术页，逻辑裸片、高带宽内存及整合封装",
+      "source_url": "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "gpu",
+      "to": "server",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "企业产品规格｜NVIDIA《GB200 NVL72》，GPU、HBM、NVLink 与机架系统",
+      "source_url": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "networking",
+      "to": "server",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "企业产品规格｜NVIDIA《GB200 NVL72》，GPU、HBM、NVLink 与机架系统",
+      "source_url": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "server",
+      "to": "datacenter",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "政府实验室报告｜美国能源部《United States Data Center Energy Usage Report: 2025 Update》，服务器、网络和设施基础设施",
+      "source_url": "https://www.energy.gov/documents/united-states-data-center-energy-usage-report-2025-update",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "datacenter",
+      "to": "aiapp",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "企业技术文档｜NVIDIA《Inference Reference Architecture》，数据中心基础设施支撑模型推理",
+      "source_url": "https://docs.nvidia.com/ncx/ncp-inference-ra/latest/introduction.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "cn_equipment",
+      "to": "cn_foundry",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国际组织产业报告｜OECD《Understanding the semiconductor value chain》（2024），设计、晶圆制造、封装测试与各阶段投入；作为一般工序关系依据，不涉及特定中国公司、型号或供应关系",
+      "source_url": "https://www.oecd.org/en/publications/promoting-the-growth-of-the-semiconductor-ecosystem-in-the-philippines_01497fea-en/full-report/understanding-the-semiconductor-value-chain_aadab9cf.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "cn_foundry",
+      "to": "ascend",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国际组织产业报告｜OECD《Understanding the semiconductor value chain》（2024），设计、晶圆制造、封装测试与各阶段投入；作为一般工序关系依据，不涉及特定中国公司、型号或供应关系",
+      "source_url": "https://www.oecd.org/en/publications/promoting-the-growth-of-the-semiconductor-ecosystem-in-the-philippines_01497fea-en/full-report/understanding-the-semiconductor-value-chain_aadab9cf.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "cn_packaging",
+      "to": "ascend",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "企业技术文档｜台积电 3DFabric《CoWoS》技术页，逻辑裸片、高带宽内存及整合封装；作为一般工序关系依据，不涉及特定中国公司、型号或供应关系",
+      "source_url": "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "cn_memory",
+      "to": "ascend",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "企业产品规格｜NVIDIA《GB200 NVL72》，GPU、HBM、NVLink 与机架系统；作为一般工序关系依据，不涉及特定中国公司、型号或供应关系",
+      "source_url": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    }
+  ],
+  "instruments": [
+    {
+      "ticker": "600406.SH",
+      "name": "国电南瑞",
+      "node": "power",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600089.SH",
+      "name": "特变电工",
+      "node": "power",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "VRT",
+      "name": "Vertiv",
+      "node": "power",
+      "market": "US",
+      "mapping": "example"
+    },
+    {
+      "ticker": "ASML",
+      "name": "ASML",
+      "node": "semicap",
+      "market": "US",
+      "mapping": "example"
+    },
+    {
+      "ticker": "2330.TW",
+      "name": "台积电",
+      "node": "foundry",
+      "market": "TW",
+      "mapping": "example"
+    },
+    {
+      "ticker": "000660.KS",
+      "name": "SK海力士",
+      "node": "hbm",
+      "market": "KR",
+      "mapping": "example"
+    },
+    {
+      "ticker": "MU",
+      "name": "美光",
+      "node": "hbm",
+      "market": "US",
+      "mapping": "example"
+    },
+    {
+      "ticker": "ASX",
+      "name": "日月光ADR",
+      "node": "cowos",
+      "market": "US",
+      "mapping": "example"
+    },
+    {
+      "ticker": "NVDA",
+      "name": "NVIDIA",
+      "node": "gpu",
+      "market": "US",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300308.SZ",
+      "name": "中际旭创",
+      "node": "networking",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300502.SZ",
+      "name": "新易盛",
+      "node": "networking",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300394.SZ",
+      "name": "天孚通信",
+      "node": "networking",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002281.SZ",
+      "name": "光迅科技",
+      "node": "networking",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600498.SH",
+      "name": "烽火通信",
+      "node": "networking",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "601138.SH",
+      "name": "工业富联",
+      "node": "server",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "000977.SZ",
+      "name": "浪潮信息",
+      "node": "server",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "000938.SZ",
+      "name": "紫光股份",
+      "node": "server",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300383.SZ",
+      "name": "光环新网",
+      "node": "datacenter",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "603881.SH",
+      "name": "数据港",
+      "node": "datacenter",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300442.SZ",
+      "name": "润泽科技",
+      "node": "datacenter",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688111.SH",
+      "name": "金山办公",
+      "node": "aiapp",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002230.SZ",
+      "name": "科大讯飞",
+      "node": "aiapp",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688981.SH",
+      "name": "中芯国际",
+      "node": "cn_foundry",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688347.SH",
+      "name": "华虹公司",
+      "node": "cn_foundry",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002371.SZ",
+      "name": "北方华创",
+      "node": "cn_equipment",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688012.SH",
+      "name": "中微公司",
+      "node": "cn_equipment",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688072.SH",
+      "name": "拓荆科技",
+      "node": "cn_equipment",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600584.SH",
+      "name": "长电科技",
+      "node": "cn_packaging",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002156.SZ",
+      "name": "通富微电",
+      "node": "cn_packaging",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002185.SZ",
+      "name": "华天科技",
+      "node": "cn_packaging",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "603986.SH",
+      "name": "兆易创新",
+      "node": "cn_memory",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688008.SH",
+      "name": "澜起科技",
+      "node": "cn_memory",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688525.SH",
+      "name": "佰维存储",
+      "node": "cn_memory",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688256.SH",
+      "name": "寒武纪",
+      "node": "ascend",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688041.SH",
+      "name": "海光信息",
+      "node": "ascend",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600312.SH",
+      "name": "平高电气",
+      "node": "power",
+      "market": "CN",
+      "mapping": "example"
+    }
+  ]
+}

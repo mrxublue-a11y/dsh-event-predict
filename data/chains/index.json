@@ -1,0 +1,537 @@
+{
+  "version": 1,
+  "industries": [
+    {
+      "id": "ai-compute",
+      "name": "AI 算力",
+      "keywords": [
+        "AI算力",
+        "人工智能算力",
+        "昇腾",
+        "英伟达",
+        "NVIDIA",
+        "HBM",
+        "CoWoS",
+        "AI服务器",
+        "液冷数据中心",
+        "算力芯片"
+      ],
+      "nodes": 15,
+      "edges": 14,
+      "instruments": 36,
+      "status": "template"
+    },
+    {
+      "id": "semiconductor",
+      "name": "半导体",
+      "keywords": [
+        "半导体",
+        "晶圆",
+        "光刻",
+        "先进制程",
+        "封测",
+        "中芯国际",
+        "晶圆扩产",
+        "刻蚀",
+        "芯片"
+      ],
+      "nodes": 10,
+      "edges": 12,
+      "instruments": 34,
+      "status": "template"
+    },
+    {
+      "id": "ev-battery",
+      "name": "新能源车与动力电池",
+      "keywords": [
+        "新能源车",
+        "新能源汽车",
+        "动力电池",
+        "磷酸铁锂",
+        "锂盐",
+        "锂矿",
+        "电驱动",
+        "充换电",
+        "乘用车电动化"
+      ],
+      "nodes": 12,
+      "edges": 13,
+      "instruments": 30,
+      "status": "template"
+    },
+    {
+      "id": "pv-storage",
+      "name": "光伏与储能",
+      "keywords": [
+        "光伏",
+        "储能",
+        "多晶硅",
+        "硅料",
+        "TOPCon",
+        "组件招标",
+        "储能电站",
+        "逆变器"
+      ],
+      "nodes": 12,
+      "edges": 12,
+      "instruments": 26,
+      "status": "template"
+    },
+    {
+      "id": "defense",
+      "name": "军工（航空装备骨架）",
+      "keywords": [
+        "军工",
+        "航空装备",
+        "航空发动机",
+        "航发",
+        "军用航空",
+        "机载系统",
+        "军机"
+      ],
+      "nodes": 8,
+      "edges": 12,
+      "instruments": 16,
+      "status": "template"
+    },
+    {
+      "id": "innovative-drug",
+      "name": "创新药与 CXO",
+      "keywords": [
+        "创新药",
+        "生物制药",
+        "医药研发",
+        "临床试验",
+        "药品获批",
+        "CXO",
+        "CRO",
+        "CDMO",
+        "新药上市"
+      ],
+      "nodes": 10,
+      "edges": 12,
+      "instruments": 28,
+      "status": "template"
+    },
+    {
+      "id": "consumer-electronics",
+      "name": "消费电子",
+      "keywords": [
+        "消费电子",
+        "智能手机",
+        "手机整机",
+        "手机面板",
+        "可穿戴设备",
+        "智能终端",
+        "摄像模组",
+        "电子代工",
+        "智能眼镜"
+      ],
+      "nodes": 11,
+      "edges": 12,
+      "instruments": 29,
+      "status": "template"
+    },
+    {
+      "id": "ascend",
+      "name": "昇腾",
+      "keywords": [
+        "昇腾",
+        "昇腾产业链",
+        "华为昇腾",
+        "昇腾950",
+        "Ascend",
+        "Atlas昇腾",
+        "鲲鹏昇腾",
+        "昇腾 950"
+      ],
+      "nodes": 5,
+      "edges": 5,
+      "instruments": 3,
+      "status": "template"
+    },
+    {
+      "id": "pork",
+      "name": "生猪与猪肉",
+      "keywords": [
+        "猪肉",
+        "猪肉产业链",
+        "生猪",
+        "猪价",
+        "仔猪",
+        "生猪出栏",
+        "能繁母猪",
+        "猪周期"
+      ],
+      "nodes": 6,
+      "edges": 6,
+      "instruments": 5,
+      "status": "template"
+    },
+    {
+      "id": "agriculture",
+      "name": "农业（大田种植与粮食）",
+      "keywords": [
+        "农业",
+        "农业产业链",
+        "大田种植",
+        "种业",
+        "种子",
+        "春耕",
+        "粮食",
+        "稻麦"
+      ],
+      "nodes": 6,
+      "edges": 6,
+      "instruments": 5,
+      "status": "template"
+    },
+    {
+      "id": "electric-power",
+      "name": "电力",
+      "keywords": [
+        "电力",
+        "电力产业链",
+        "发电",
+        "输配电",
+        "电力系统",
+        "电网",
+        "火电",
+        "水电",
+        "电力负荷"
+      ],
+      "nodes": 5,
+      "edges": 4,
+      "instruments": 7,
+      "status": "template"
+    },
+    {
+      "id": "robotics",
+      "name": "机器人",
+      "keywords": [
+        "机器人",
+        "机器人产业链",
+        "工业机器人",
+        "协作机器人",
+        "谐波减速器",
+        "机器人集成"
+      ],
+      "nodes": 5,
+      "edges": 4,
+      "instruments": 4,
+      "status": "template"
+    },
+    {
+      "id": "solid-state-battery",
+      "name": "固态电池",
+      "keywords": [
+        "固态电池",
+        "固态电池产业链",
+        "全固态电池",
+        "半固态电池",
+        "固体电解质",
+        "硫化物电解质",
+        "固液混合电池"
+      ],
+      "nodes": 7,
+      "edges": 5,
+      "instruments": 5,
+      "status": "template"
+    },
+    {
+      "id": "nonbank-finance",
+      "name": "非银金融",
+      "keywords": [
+        "非银金融",
+        "非银金融产业链",
+        "非银行金融",
+        "券商",
+        "证券承销",
+        "证券经纪",
+        "保险承保",
+        "资产管理"
+      ],
+      "nodes": 7,
+      "edges": 4,
+      "instruments": 4,
+      "status": "template"
+    },
+    {
+      "id": "digital-currency",
+      "name": "数字货币",
+      "keywords": [
+        "数字货币",
+        "数字货币产业链",
+        "数字人民币",
+        "央行数字货币",
+        "e-CNY",
+        "数币钱包",
+        "稳定币",
+        "USDC"
+      ],
+      "nodes": 7,
+      "edges": 5,
+      "instruments": 2,
+      "status": "template"
+    },
+    {
+      "id": "brain-computer-interface",
+      "name": "脑机接口",
+      "keywords": [
+        "脑机接口",
+        "脑机接口产业链",
+        "脑机交互",
+        "BCI",
+        "神经接口"
+      ],
+      "nodes": 5,
+      "edges": 4,
+      "instruments": 2,
+      "status": "template"
+    },
+    {
+      "id": "gaming",
+      "name": "游戏",
+      "keywords": [
+        "游戏",
+        "游戏产业链",
+        "网络游戏",
+        "游戏发行",
+        "手游",
+        "游戏版号",
+        "游戏研发"
+      ],
+      "nodes": 5,
+      "edges": 4,
+      "instruments": 4,
+      "status": "template"
+    },
+    {
+      "id": "prepared-food",
+      "name": "预制菜",
+      "keywords": [
+        "预制菜",
+        "预制菜产业链",
+        "预制菜肴",
+        "半成品菜",
+        "速冻菜肴"
+      ],
+      "nodes": 5,
+      "edges": 5,
+      "instruments": 4,
+      "status": "template"
+    },
+    {
+      "id": "gold",
+      "name": "黄金",
+      "keywords": [
+        "黄金",
+        "黄金产业链",
+        "金矿",
+        "矿产金",
+        "黄金开采",
+        "黄金冶炼",
+        "金饰"
+      ],
+      "nodes": 6,
+      "edges": 5,
+      "instruments": 6,
+      "status": "template"
+    },
+    {
+      "id": "civil-drones",
+      "name": "民用无人机",
+      "keywords": [
+        "无人机",
+        "无人机产业链",
+        "民用无人机",
+        "工业无人机",
+        "无人机巡检",
+        "无人机测绘",
+        "植保无人机"
+      ],
+      "nodes": 6,
+      "edges": 5,
+      "instruments": 3,
+      "status": "template"
+    },
+    {
+      "id": "cybersecurity",
+      "name": "网络安全",
+      "keywords": [
+        "网络安全",
+        "网络安全产业链",
+        "网络防护",
+        "网络安全运营",
+        "数据安全",
+        "防火墙",
+        "安全托管"
+      ],
+      "nodes": 5,
+      "edges": 5,
+      "instruments": 5,
+      "status": "template"
+    },
+    {
+      "id": "oil-gas",
+      "name": "油气勘采与炼销",
+      "keywords": [
+        "油气勘采与炼销",
+        "油气勘采与炼销产业链",
+        "油气产业链",
+        "石油产业链",
+        "原油产业链",
+        "油气勘探",
+        "石油天然气",
+        "原油价格",
+        "国际油价",
+        "油价上涨",
+        "原油供给",
+        "原油减产",
+        "原油开采",
+        "原油加工量",
+        "炼油价差",
+        "油田服务",
+        "钻采装备",
+        "成品油销售"
+      ],
+      "nodes": 6,
+      "edges": 6,
+      "instruments": 7,
+      "status": "template"
+    },
+    {
+      "id": "copper",
+      "name": "铜矿、冶炼与铜材",
+      "keywords": [
+        "铜矿、冶炼与铜材",
+        "铜矿、冶炼与铜材产业链",
+        "铜产业链",
+        "铜矿产业链",
+        "铜矿山",
+        "铜精矿",
+        "铜矿停产",
+        "铜冶炼",
+        "铜加工费",
+        "铜材加工",
+        "废铜回收",
+        "阴极铜",
+        "铜精矿加工费"
+      ],
+      "nodes": 5,
+      "edges": 5,
+      "instruments": 8,
+      "status": "template"
+    },
+    {
+      "id": "industrial-gases",
+      "name": "工业气体与电子气体",
+      "keywords": [
+        "工业气体与电子气体",
+        "工业气体与电子气体产业链",
+        "工业气体",
+        "工业气体产业链",
+        "空分设备",
+        "现场供气",
+        "大宗气体零售",
+        "电子大宗气体",
+        "电子特气",
+        "工业尾气回收"
+      ],
+      "nodes": 8,
+      "edges": 7,
+      "instruments": 7,
+      "status": "template"
+    },
+    {
+      "id": "wind-power",
+      "name": "风电装备与风场运营",
+      "keywords": [
+        "风电装备与风场运营",
+        "风电装备与风场运营产业链",
+        "风电产业链",
+        "风力发电",
+        "风电铸件",
+        "风机整机",
+        "海上风电",
+        "海上风电基础",
+        "风电海缆",
+        "风电并网",
+        "风场利用小时",
+        "风机招标"
+      ],
+      "nodes": 6,
+      "edges": 5,
+      "instruments": 10,
+      "status": "template"
+    },
+    {
+      "id": "container-shipping",
+      "name": "集装箱航运与港口",
+      "keywords": [
+        "集装箱航运与港口",
+        "集装箱航运与港口产业链",
+        "集装箱航运",
+        "港口航运",
+        "集装箱产业链",
+        "集装箱运价",
+        "集装箱制造",
+        "集装箱码头",
+        "集装箱吞吐量",
+        "集运运价",
+        "港口装卸",
+        "海铁联运"
+      ],
+      "nodes": 4,
+      "edges": 4,
+      "instruments": 8,
+      "status": "template"
+    },
+    {
+      "id": "water-utilities",
+      "name": "城镇供水、污水与再生水",
+      "keywords": [
+        "城镇供水、污水与再生水",
+        "城镇供水、污水与再生水产业链",
+        "城镇水务",
+        "水务产业链",
+        "城镇供水",
+        "城市供水",
+        "自来水价格",
+        "自来水调价",
+        "污水处理费",
+        "污水处理厂",
+        "再生水供水",
+        "市政水价",
+        "原水取水"
+      ],
+      "nodes": 6,
+      "edges": 4,
+      "instruments": 7,
+      "status": "template"
+    },
+    {
+      "id": "commercial-aerospace",
+      "name": "商业航天",
+      "keywords": [
+        "商业航天",
+        "商业航天产业链",
+        "运载火箭",
+        "可重复使用火箭",
+        "液氧甲烷火箭",
+        "商业卫星",
+        "低轨卫星",
+        "卫星互联网",
+        "卫星制造",
+        "相控阵",
+        "星载",
+        "航天测控",
+        "火箭发射"
+      ],
+      "nodes": 6,
+      "edges": 6,
+      "instruments": 0,
+      "status": "template"
+    }
+  ]
+}

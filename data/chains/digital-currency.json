@@ -1,0 +1,160 @@
+{
+  "version": 2,
+  "industry": "digital-currency",
+  "name": "数字货币",
+  "asof": "2026-11-22",
+  "keywords": [
+    "数字货币",
+    "数字货币产业链",
+    "数字人民币",
+    "央行数字货币",
+    "e-CNY",
+    "数币钱包",
+    "稳定币",
+    "USDC"
+  ],
+  "status": "template",
+  "meta": {
+    "needs_calibration": true,
+    "scope": "数字人民币运营与受理、境外稳定币储备与发行两条独立路径。",
+    "watch": "区分钱包开立、实际受理与活跃交易，核对具名项目或发行赎回披露。",
+    "falsifier": "设备或接口支持数字人民币无法单独证明交易量或收费收入。"
+  },
+  "nodes": [
+    {
+      "id": "central",
+      "name": "数字人民币发行",
+      "segment": "infrastructure",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "operators",
+      "name": "数字人民币运营机构",
+      "segment": "services",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "wallet",
+      "name": "数字人民币钱包与载体",
+      "segment": "components",
+      "basis": "industry-consensus",
+      "aliases": [
+        "数字人民币硬钱包",
+        "数字人民币钱包"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "name": "数字人民币商户受理",
+      "segment": "services",
+      "basis": "industry-consensus",
+      "aliases": [
+        "数字人民币受理"
+      ]
+    },
+    {
+      "id": "reserves",
+      "name": "境外稳定币储备",
+      "segment": "infrastructure",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "issuance",
+      "name": "境外稳定币发行与赎回",
+      "segment": "services",
+      "basis": "industry-consensus",
+      "aliases": [
+        "稳定币赎回"
+      ]
+    },
+    {
+      "id": "distribution",
+      "name": "境外稳定币分销",
+      "segment": "services",
+      "basis": "industry-consensus"
+    }
+  ],
+  "edges": [
+    {
+      "from": "central",
+      "to": "operators",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "央行白皮书｜《中国数字人民币的研发进展白皮书》，运营体系、钱包和支付场景",
+      "source_url": "https://www.gov.cn/xinwen/2021-07/16/5625569/files/e944faf39ea34d46a256c2095fefeaab.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "operators",
+      "to": "wallet",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "央行白皮书｜《中国数字人民币的研发进展白皮书》，运营体系、钱包和支付场景",
+      "source_url": "https://www.gov.cn/xinwen/2021-07/16/5625569/files/e944faf39ea34d46a256c2095fefeaab.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "wallet",
+      "to": "acceptance",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "央行白皮书｜《中国数字人民币的研发进展白皮书》，运营体系、钱包和支付场景",
+      "source_url": "https://www.gov.cn/xinwen/2021-07/16/5625569/files/e944faf39ea34d46a256c2095fefeaab.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "reserves",
+      "to": "issuance",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "监管披露｜Circle 2025 Form 10-K，稳定币储备、铸造、赎回及分销",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1876042/000187604226000062/crcl-20251231.htm",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "issuance",
+      "to": "distribution",
+      "relation": "serves",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "监管披露｜Circle 2025 Form 10-K，稳定币储备、铸造、赎回及分销",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1876042/000187604226000062/crcl-20251231.htm",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    }
+  ],
+  "instruments": [
+    {
+      "ticker": "002152.SZ",
+      "name": "广电运通",
+      "market": "CN",
+      "node": "wallet",
+      "mapping": "example"
+    },
+    {
+      "ticker": "000997.SZ",
+      "name": "新大陆",
+      "market": "CN",
+      "node": "acceptance",
+      "mapping": "example"
+    }
+  ]
+}

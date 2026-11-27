@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "asof": "2026-11",
+  "disclaimer": "这是一个'政策传导假设库'，不是新闻库也不是事实断言：每个事件的 direction / lag_months / confidence 都是待校准的假设，party 只是简化标签（真实两党立场会随年份漂移，且大量政策跨届延续）。每次用真实事件替换条目后，在 git 里留 commit message 说明依据。",
+  "parties": {
+    "red": "共和党倾向：关税、放松管制、传统能源、产业回流",
+    "blue": "民主党倾向：补贴、气候与清洁能源、盟友协同管制",
+    "both": "跨届延续：出口管制框架、联邦采购、数据/算力安全审查"
+  },
+  "events": [
+    {
+      "id": "export-control-advanced-compute",
+      "title": "先进算力出口管制（清单/性能阈值调整）",
+      "party": "both",
+      "instrument": "export_control",
+      "segments": ["gpu", "hbm", "networking"],
+      "direction": -1,
+      "lag_months": [1, 3],
+      "confidence": "high",
+      "channel": "可售市场缩小 → 出货量下修；同时稀缺性抬价 → 单价与毛利上行。净效应对收入偏负、对单价偏正，需要分情景而不是单向判断。",
+      "watch": ["受限地区收入占比", "合规版 SKU 定价", "渠道库存", "公司指引里对管制影响的表述"]
+    },
+    {
+      "id": "ai-diffusion-rule",
+      "title": "算力分级/扩散规则（按国家分档许可）",
+      "party": "both",
+      "instrument": "export_control",
+      "segments": ["gpu", "networking", "datacenter"],
+      "direction": -1,
+      "lag_months": [1, 3],
+      "confidence": "medium",
+      "channel": "客户结构重排 → 短期订单前置或延后，区域收入确认节奏被打乱",
+      "watch": ["区域出货结构", "许可审批周期", "客户是否转向本地替代方案"]
+    },
+    {
+      "id": "tariff-semiconductor",
+      "title": "半导体/电子链关税（232 或对等关税）",
+      "party": "red",
+      "instrument": "tariff",
+      "segments": ["foundry", "server", "cowos"],
+      "direction": -1,
+      "lag_months": [3, 6],
+      "confidence": "medium",
+      "channel": "整机与代工跨境成本上升 → 要么转嫁（需求弹性大则量受损），要么压缩毛利；加速产能地理分散",
+      "watch": ["关税豁免清单", "ODM 产地迁移进度", "客户是否接受涨价"]
+    },
+    {
+      "id": "chips-act-subsidy",
+      "title": "本土建厂补贴与税收抵免",
+      "party": "blue",
+      "instrument": "subsidy",
+      "segments": ["foundry", "semicap"],
+      "direction": 1,
+      "lag_months": [12, 24],
+      "confidence": "high",
+      "channel": "补贴降低资本开支净负担 → 设备订单先受益，代工产能后受益；对当期 EPS 影响有限",
+      "watch": ["补贴拨付进度", "设备订单 backlog", "新厂量产时间表"]
+    },
+    {
+      "id": "energy-credit",
+      "title": "清洁能源/储能税收抵免调整",
+      "party": "blue",
+      "instrument": "subsidy",
+      "segments": ["power"],
+      "direction": 1,
+      "lag_months": [6, 12],
+      "confidence": "medium",
+      "channel": "电源侧投资加速 → 变压器/并网设备订单上行；政策退坡则相反",
+      "watch": ["并网排队时长", "变压器交期", "电价与 PPA 签约量"]
+    },
+    {
+      "id": "grid-permitting-reform",
+      "title": "电网并网审批改革 / 放松管制",
+      "party": "red",
+      "instrument": "deregulation",
+      "segments": ["power", "datacenter"],
+      "direction": 1,
+      "lag_months": [12, 24],
+      "confidence": "medium",
+      "channel": "并网周期缩短 → 数据中心上线提前 → 上游设备与服务器需求前移",
+      "watch": ["并网队列规模", "数据中心通电延期公告", "公用事业资本开支计划"]
+    },
+    {
+      "id": "datacenter-power-procurement",
+      "title": "数据中心供电采购与电价监管",
+      "party": "both",
+      "instrument": "procurement",
+      "segments": ["power", "datacenter"],
+      "direction": 1,
+      "lag_months": [3, 9],
+      "confidence": "low",
+      "channel": "长期供电协议锁定 → 电源设备确定性提升；但电价监管加强会压制云厂商 capex 弹性",
+      "watch": ["长期 PPA 规模", "州级电价听证", "云厂商 capex 指引"]
+    }
+  ]
+}

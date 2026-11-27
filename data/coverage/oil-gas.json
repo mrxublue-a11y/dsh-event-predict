@@ -1,0 +1,1059 @@
+{
+  "version": 1,
+  "industry": "oil-gas",
+  "asof": "2026-11-22",
+  "source": {
+    "standard": "公司官方信息披露",
+    "use": "按经营环节核对发行人业务披露和页码；港美证券另核上市身份。"
+  },
+  "segments": [
+    {
+      "nodeId": "benchmark",
+      "criterion": "价格观察变量。跟踪市场基准价与企业实现价，本环节不挂证券。",
+      "tickers": []
+    },
+    {
+      "nodeId": "equipment",
+      "criterion": "发行人披露向油气行业提供钻采、压裂或井下作业装备。",
+      "tickers": [
+        {
+          "ticker": "000852.SZ",
+          "name": "石化机械",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225517951.PDF",
+            "publishedAt": "2026-08-28",
+            "document": "石化机械 2026年半年度报告",
+            "sha256": "2a2a7c5d65efb75f3c8660786b9104a1d363fbf8edaacf51524f3ad6e63e3034",
+            "companyTicker": "000852.SZ",
+            "page": 9,
+            "locator": "油气装备形成钻采装备、钻完井工具、集输装备、物探装备等核心产品矩阵"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "002353.SZ",
+          "name": "杰瑞股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-14/1225472540.PDF",
+            "publishedAt": "2026-08-14",
+            "document": "杰瑞股份 2026年半年度报告",
+            "sha256": "446fe3484c4eaa4f912e12217da6e4604fa261056a56ce32607088783280a88d",
+            "companyTicker": "002353.SZ",
+            "page": 12,
+            "locator": "公司持续为中东客户提供油气装备、工程及技术服务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "300084.SZ",
+          "name": "海默科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "300084.SZ",
+            "document": "海默科技 2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225510339.PDF",
+            "publishedAt": "2026-08-27",
+            "sha256": "c9fdc2fcaeb4b7e720d1be2104cc38f13f43da7251141d846695052f7128cfe8",
+            "page": 10,
+            "locator": "压裂设备主要是压裂泵液力端、高压流体元件、高压管汇及相关部件"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "002278.SZ",
+          "name": "神开股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "002278.SZ",
+            "document": "上海神开石油化工装备股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-22",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225488139.PDF",
+            "sha256": "688ad797cbcce03b050bbb4837eefe8643b2fd8d9f117253c34ea3ddf5bac40e",
+            "page": 20,
+            "locator": "研发、生产和销售石油井场测控设备、石油钻探井控设备、采油井口设备"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "BKR",
+          "name": "Baker Hughes",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "shareType": "ordinary-us",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://s21.q4cdn.com/548121662/files/doc_financials/2025/Q4/Q4-2025-10k.pdf",
+            "sha256": "6470870160448ce45a4f716120abbad5350711c46850e1491e82a2371adbb4f2",
+            "publishedAt": "2026-02-05",
+            "document": "Baker Hughes Company 2025 Form 10-K",
+            "page": 1,
+            "locator": "Class A Common Stock, $0.0001 Par Value per Share BKR The Nasdaq Stock Market LLC",
+            "jurisdiction": "United States (Delaware)",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "Delaware 81-4403168 (State or other jurisdiction of incorporation or organization)"
+          },
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "BKR",
+            "document": "Baker Hughes Company 2025 Form 10-K",
+            "publishedAt": "2026-02-05",
+            "url": "https://s21.q4cdn.com/548121662/files/doc_financials/2025/Q4/Q4-2025-10k.pdf",
+            "sha256": "6470870160448ce45a4f716120abbad5350711c46850e1491e82a2371adbb4f2",
+            "page": 4,
+            "locator": "drill bits (polycrystalline, roller cone, hybrid, and in-bit sensing)"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        }
+      ]
+    },
+    {
+      "nodeId": "services",
+      "criterion": "发行人对外提供钻完井、油田技术或海上工程建设服务。",
+      "tickers": [
+        {
+          "ticker": "601808.SH",
+          "name": "中海油服",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225505637.PDF",
+            "publishedAt": "2026-08-26",
+            "document": "中海油服 中海油服2026年半年度报告",
+            "sha256": "d55e56b24b97b5a931ad75351a638fd5baeb7d8dd15a5dba88cca5e2486afb3b",
+            "companyTicker": "601808.SH",
+            "page": 11,
+            "locator": "主要业务包括钻井服务、油田技术服务、船舶服务、物探采集和工程勘察服务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "02883.HK",
+          "name": "中海油田服务（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225505637.PDF",
+            "publishedAt": "2026-08-26",
+            "document": "中海油服 中海油服2026年半年度报告",
+            "sha256": "d55e56b24b97b5a931ad75351a638fd5baeb7d8dd15a5dba88cca5e2486afb3b",
+            "companyTicker": "02883.HK",
+            "page": 11,
+            "locator": "主要业务包括钻井服务、油田技术服务、船舶服务、物探采集和工程勘察服务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "601808.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225505637.PDF",
+            "publishedAt": "2026-08-26",
+            "sha256": "d55e56b24b97b5a931ad75351a638fd5baeb7d8dd15a5dba88cca5e2486afb3b",
+            "page": 6,
+            "locator": "A股上海证券交易所中海油服601808H股香港联合交易所有限公司中海油田服务02883"
+          }
+        },
+        {
+          "ticker": "600583.SH",
+          "name": "海油工程",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-18/1225476521.PDF",
+            "publishedAt": "2026-08-18",
+            "document": "海油工程 海油工程2026年半年度报告",
+            "sha256": "07b8d3a8ada1827c5f55c5269fd36ed9bc4737eadfd5472755222b0d9771d575",
+            "companyTicker": "600583.SH",
+            "page": 8,
+            "locator": "海洋油气开发工程设计、采购、建造和海上安装、调试、维修"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "600968.SH",
+          "name": "海油发展",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225506163.PDF",
+            "publishedAt": "2026-08-26",
+            "document": "海油发展 2026年半年度报告",
+            "sha256": "5566bf8b52de92640810178a49e1e80639894d1cc3b8c6634a5478bc9f1ec0d6",
+            "companyTicker": "600968.SH",
+            "page": 8,
+            "locator": "公司主要聚焦油气生产阶段为油气增储上产提供一体化服务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "600871.SH",
+          "name": "石化油服",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-18/1225477856.PDF",
+            "publishedAt": "2026-08-18",
+            "document": "石化油服 石化油服2026年半年度报告",
+            "sha256": "f67d428a7ad341417ee6cd51472254765707bec8754c89f1823fd29bd0e2a70b",
+            "companyTicker": "600871.SH",
+            "page": 10,
+            "locator": "本公司是中国大型综合油气工程与技术服务专业公司"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "603619.SH",
+          "name": "中曼石油",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225518258.PDF",
+            "publishedAt": "2026-08-28",
+            "document": "中曼石油 中曼石油2026年半年度报告",
+            "sha256": "0789225276ce86e02d6da8188b717c9c55990359af1e02dee9bd4ade874dbb43",
+            "companyTicker": "603619.SH",
+            "page": 9,
+            "locator": "公司以油气勘探开发作为核心主业,钻完井工程服务、高端装备制造为协同发展业务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "300084.SZ",
+          "name": "海默科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "300084.SZ",
+            "document": "海默科技 2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225510339.PDF",
+            "publishedAt": "2026-08-27",
+            "sha256": "c9fdc2fcaeb4b7e720d1be2104cc38f13f43da7251141d846695052f7128cfe8",
+            "page": 9,
+            "locator": "通过移动式的油气井勘探测试、评价测试及生产测试,向客户提供数据和数据评价分析的油田服务业务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "002278.SZ",
+          "name": "神开股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "002278.SZ",
+            "document": "上海神开石油化工装备股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-22",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225488139.PDF",
+            "sha256": "688ad797cbcce03b050bbb4837eefe8643b2fd8d9f117253c34ea3ddf5bac40e",
+            "page": 20,
+            "locator": "主要产品为综合录井仪、钻井仪表,以及提供综合录井、定向井等工程技术服务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "300164.SZ",
+          "name": "通源石油",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "300164.SZ",
+            "document": "通源石油 2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225488879.PDF",
+            "publishedAt": "2026-08-22",
+            "sha256": "0201a23b6296c8c3553686ef678b6cf5c46d5c3b00d85230164c65021e8da37a",
+            "page": 9,
+            "locator": "主要是开展定向钻井、测井、射孔、压裂增产、二氧化碳油田应用等钻完井一体化业务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "603727.SH",
+          "name": "博迈科",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "603727.SH",
+            "document": "博迈科 博迈科海洋工程股份有限公司2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-07-25/1225440541.PDF",
+            "publishedAt": "2026-07-25",
+            "sha256": "c4b226b09f4d4b03286f654c268c6a66a353f09b74957afcd4116160909d919e",
+            "page": 8,
+            "locator": "公司面向全球能源资源行业高端客户,专注天然气液化、海洋油气开发、矿业开采三大赛道,为客户提供模块化集成设计、制造、交付一体化专业分包服务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "BKR",
+          "name": "Baker Hughes",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "shareType": "ordinary-us",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://s21.q4cdn.com/548121662/files/doc_financials/2025/Q4/Q4-2025-10k.pdf",
+            "sha256": "6470870160448ce45a4f716120abbad5350711c46850e1491e82a2371adbb4f2",
+            "publishedAt": "2026-02-05",
+            "document": "Baker Hughes Company 2025 Form 10-K",
+            "page": 1,
+            "locator": "Class A Common Stock, $0.0001 Par Value per Share BKR The Nasdaq Stock Market LLC",
+            "jurisdiction": "United States (Delaware)",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "Delaware 81-4403168 (State or other jurisdiction of incorporation or organization)"
+          },
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "BKR",
+            "document": "Baker Hughes Company 2025 Form 10-K",
+            "publishedAt": "2026-02-05",
+            "url": "https://s21.q4cdn.com/548121662/files/doc_financials/2025/Q4/Q4-2025-10k.pdf",
+            "sha256": "6470870160448ce45a4f716120abbad5350711c46850e1491e82a2371adbb4f2",
+            "page": 4,
+            "locator": "Well Construction focuses on drilling and includes drilling services (directional drilling, logging-while-drilling, surface logging, and remote operations)"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "920088.BJ",
+          "name": "科力股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "科力股份:2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828633707_1.pdf",
+            "companyTicker": "920088.BJ",
+            "page": 10,
+            "locator": "1、盈利模式报告期内,公司主营业务收入来源于油田技术服务、油田化学品和设备销售以及油气开发",
+            "sha256": "fa04580453c8bbdfdd8a55c2d5dc323ef5954a03d9673e76831357db58af5a8b"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002629.SZ",
+          "name": "仁智股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "仁智股份:2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608270006754567_1.pdf",
+            "companyTicker": "002629.SZ",
+            "page": 9,
+            "locator": "报告期内公司从事的主要业务公司是一家集油田技术服务、新能源电力工程服务及新材料生产与销售一体的企业",
+            "sha256": "9714b81e088b1636f61026dc945787cf4597894c8cee3bf99b0848dfb5357540"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000968.SZ",
+          "name": "蓝焰控股",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "蓝焰控股:2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608250006749182_1.pdf",
+            "companyTicker": "000968.SZ",
+            "page": 9,
+            "locator": "公司与有关煤炭企业签订了瓦斯治理协议,有偿提供瓦斯抽采服务",
+            "sha256": "e263f93a1f668b75c6c8746d2210df8d41e32adae7575f3c843a679dd7b5c338"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "extraction",
+      "criterion": "发行人披露油气资源的勘探开发、自有或净权益产量。",
+      "tickers": [
+        {
+          "ticker": "603619.SH",
+          "name": "中曼石油",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225518258.PDF",
+            "publishedAt": "2026-08-28",
+            "document": "中曼石油 中曼石油2026年半年度报告",
+            "sha256": "0789225276ce86e02d6da8188b717c9c55990359af1e02dee9bd4ade874dbb43",
+            "companyTicker": "603619.SH",
+            "page": 9,
+            "locator": "公司以油气勘探开发作为核心主业,钻完井工程服务、高端装备制造为协同发展业务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "600938.SH",
+          "name": "中国海油",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225513023.PDF",
+            "publishedAt": "2026-08-27",
+            "document": "中国海油 中国海洋石油有限公司2026年半年度报告",
+            "sha256": "e35a5295ce38fa93a0576a56767770fc308d8ebfa84f412379d0d3224dd8ab52",
+            "companyTicker": "600938.SH",
+            "page": 7,
+            "locator": "主要业务为勘探、开发、生产及销售原油和天然气"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "00883.HK",
+          "name": "中国海洋石油（港股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225513023.PDF",
+            "publishedAt": "2026-08-27",
+            "document": "中国海油 中国海洋石油有限公司2026年半年度报告",
+            "sha256": "e35a5295ce38fa93a0576a56767770fc308d8ebfa84f412379d0d3224dd8ab52",
+            "companyTicker": "00883.HK",
+            "page": 7,
+            "locator": "主要业务为勘探、开发、生产及销售原油和天然气"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2,
+          "role": "overseas-peer",
+          "shareType": "ordinary-hk",
+          "alsoListedA": true,
+          "aPlusH": false,
+          "duplicateOf": "600938.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225513023.PDF",
+            "publishedAt": "2026-08-27",
+            "sha256": "e35a5295ce38fa93a0576a56767770fc308d8ebfa84f412379d0d3224dd8ab52",
+            "page": 7,
+            "locator": "香港特别行政区(以下简称“香港”)注册成立,并于二零零一年二月二十八日在香港联合交易所(以下简称“香港联交所”)(股票代码:00883)挂牌上市。二零零一年七月,本公司股票入选恒生指数成份股。二零二二年四月二十一日,本公司人民币股份(以下简称“A股”)于上海证券交易所(以下简称“上交所”)(股票代码:600938)挂牌上市。",
+            "ordinaryShareEvidence": {
+              "standard": "公司官方信息披露",
+              "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225513023.PDF",
+              "publishedAt": "2026-08-27",
+              "document": "中国海油 中国海洋石油有限公司2026年半年度报告",
+              "sha256": "e35a5295ce38fa93a0576a56767770fc308d8ebfa84f412379d0d3224dd8ab52",
+              "companyTicker": "00883.HK",
+              "page": 21,
+              "locator": "持有之港股普通股数目"
+            }
+          }
+        },
+        {
+          "ticker": "601857.SH",
+          "name": "中国石油",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225535179.PDF",
+            "publishedAt": "2026-08-31",
+            "document": "中国石油 中国石油天然气股份有限公司2026年半年度报告",
+            "sha256": "05e2f4240beebde9bb29acd8a0d39e4db3e8c474cc7727bdbe7c244177871aa1",
+            "companyTicker": "601857.SH",
+            "page": 13,
+            "locator": "上半年国内实现原油产量393.2百万桶"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "00857.HK",
+          "name": "中国石油股份（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225535179.PDF",
+            "publishedAt": "2026-08-31",
+            "document": "中国石油 中国石油天然气股份有限公司2026年半年度报告",
+            "sha256": "05e2f4240beebde9bb29acd8a0d39e4db3e8c474cc7727bdbe7c244177871aa1",
+            "companyTicker": "00857.HK",
+            "page": 13,
+            "locator": "上半年国内实现原油产量393.2百万桶"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "601857.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225535179.PDF",
+            "publishedAt": "2026-08-31",
+            "sha256": "05e2f4240beebde9bb29acd8a0d39e4db3e8c474cc7727bdbe7c244177871aa1",
+            "page": 5,
+            "locator": "A股简称:中国石油A股股票代码:601857H股上市交易所:香港联交所H股简称:中国石油股份H股股票代号:857"
+          }
+        },
+        {
+          "ticker": "XOM",
+          "name": "埃克森美孚",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://investor.exxonmobil.com/sec-filings/all-sec-filings/content/0002115436-26-000020/0002115436-26-000020.pdf",
+            "publishedAt": "2026-11-02",
+            "document": "ExxonMobil Holdings Corporation 2026 年第三季度 Form 10-Q",
+            "sha256": "755985501e22180e590033ad40363d5ae36c92e6809dda20500ef977e701f7a0",
+            "companyTicker": "XOM",
+            "page": 26,
+            "locator": "Oil-equivalent production (1) (thousands of oil-equivalent barrels daily)"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2,
+          "role": "overseas-peer",
+          "shareType": "ordinary-us",
+          "listingEvidence": {
+            "url": "https://investor.exxonmobil.com/sec-filings/all-sec-filings/content/0002115436-26-000020/0002115436-26-000020.pdf",
+            "publishedAt": "2026-11-02",
+            "sha256": "755985501e22180e590033ad40363d5ae36c92e6809dda20500ef977e701f7a0",
+            "page": 1,
+            "locator": "Common Stock, par value $0.001 per share XOM New York Stock Exchange",
+            "jurisdiction": "Texas, United States",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "Texas 41-4104094"
+          }
+        },
+        {
+          "ticker": "600028.SH",
+          "name": "中国石化",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-24/1225493867.PDF",
+            "publishedAt": "2026-08-24",
+            "document": "中国石化 中国石化2026年半年度报告",
+            "sha256": "06064013b07ad158102c2a47b9d291c904716eb3fef43baa79059626194819e6",
+            "companyTicker": "600028.SH",
+            "page": 9,
+            "locator": "油气产量(百万桶油当量)"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "00386.HK",
+          "name": "中国石油化工股份（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-24/1225493867.PDF",
+            "publishedAt": "2026-08-24",
+            "document": "中国石化 中国石化2026年半年度报告",
+            "sha256": "06064013b07ad158102c2a47b9d291c904716eb3fef43baa79059626194819e6",
+            "companyTicker": "00386.HK",
+            "page": 9,
+            "locator": "油气产量(百万桶油当量)"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "600028.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-24/1225493867.PDF",
+            "publishedAt": "2026-08-24",
+            "sha256": "06064013b07ad158102c2a47b9d291c904716eb3fef43baa79059626194819e6",
+            "page": 4,
+            "locator": "A股:上海证券交易所股票简称:中国石化股票代码:600028H股:香港联合交易所股票简称:中国石油化工股份股票代码:00386"
+          }
+        },
+        {
+          "ticker": "300483.SZ",
+          "name": "首华燃气",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "300483.SZ",
+            "document": "首华燃气科技（上海）股份有限公司2026年半年度报告",
+            "url": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-08-24/cd34a3dc-e5d6-4d91-adcf-1b850f36185c.PDF",
+            "publishedAt": "2026-08-24",
+            "sha256": "54a96991bf121a620b65fd67507f3d054343f9e78bf8c6f68be1308d33ead8a8",
+            "page": 10,
+            "locator": "中海沃邦作为石楼西区块作业者,负责全区天然气勘探、开发项目的资金筹措、方案审定、工程实施和项目日常管理"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "600256.SH",
+          "name": "广汇能源",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600256.SH",
+            "document": "广汇能源股份有限公司2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485309.PDF",
+            "publishedAt": "2026-08-21",
+            "sha256": "65d6d44528a00776af140fd84a171c0196027ad5b93828d624522f9b9b0975be",
+            "page": 18,
+            "locator": "哈萨克斯坦斋桑油气开发项目2026年,公司围绕扩大储量、夯实资源基础的工作目标,继续开展新评价井的勘探、老井压裂及地面配套建设等工作"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "600759.SH",
+          "name": "ST洲际",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "ST洲际:洲际油气股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608241828371287_1.pdf",
+            "companyTicker": "600759.SH",
+            "page": 9,
+            "locator": "2026年上半年,克山项目实现原油产量18.91万吨",
+            "sha256": "fbc647ac9571cc1a2349935a2d9edc2538c3598451df9d69cc92cbd331ee7be3"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000968.SZ",
+          "name": "蓝焰控股",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "蓝焰控股:2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608250006749182_1.pdf",
+            "companyTicker": "000968.SZ",
+            "page": 9,
+            "locator": "在自有煤层气矿业权区块范围内开展煤层气地面抽采",
+            "sha256": "e263f93a1f668b75c6c8746d2210df8d41e32adae7575f3c843a679dd7b5c338"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "refining",
+      "criterion": "披露炼厂原油加工量或炼油分部经营活动。",
+      "tickers": [
+        {
+          "ticker": "601857.SH",
+          "name": "中国石油",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225535179.PDF",
+            "publishedAt": "2026-08-31",
+            "document": "中国石油 中国石油天然气股份有限公司2026年半年度报告",
+            "sha256": "05e2f4240beebde9bb29acd8a0d39e4db3e8c474cc7727bdbe7c244177871aa1",
+            "companyTicker": "601857.SH",
+            "page": 14,
+            "locator": "上半年加工原油655.3百万桶"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "00857.HK",
+          "name": "中国石油股份（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225535179.PDF",
+            "publishedAt": "2026-08-31",
+            "document": "中国石油 中国石油天然气股份有限公司2026年半年度报告",
+            "sha256": "05e2f4240beebde9bb29acd8a0d39e4db3e8c474cc7727bdbe7c244177871aa1",
+            "companyTicker": "00857.HK",
+            "page": 14,
+            "locator": "上半年加工原油655.3百万桶"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "601857.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225535179.PDF",
+            "publishedAt": "2026-08-31",
+            "sha256": "05e2f4240beebde9bb29acd8a0d39e4db3e8c474cc7727bdbe7c244177871aa1",
+            "page": 5,
+            "locator": "A股简称:中国石油A股股票代码:601857H股上市交易所:香港联交所H股简称:中国石油股份H股股票代号:857"
+          }
+        },
+        {
+          "ticker": "600028.SH",
+          "name": "中国石化",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-24/1225493867.PDF",
+            "publishedAt": "2026-08-24",
+            "document": "中国石化 中国石化2026年半年度报告",
+            "sha256": "06064013b07ad158102c2a47b9d291c904716eb3fef43baa79059626194819e6",
+            "companyTicker": "600028.SH",
+            "page": 9,
+            "locator": "上半年加工原油1.13亿吨,生产成品油6,916万吨"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "00386.HK",
+          "name": "中国石油化工股份（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-24/1225493867.PDF",
+            "publishedAt": "2026-08-24",
+            "document": "中国石化 中国石化2026年半年度报告",
+            "sha256": "06064013b07ad158102c2a47b9d291c904716eb3fef43baa79059626194819e6",
+            "companyTicker": "00386.HK",
+            "page": 9,
+            "locator": "上半年加工原油1.13亿吨,生产成品油6,916万吨"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "600028.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-24/1225493867.PDF",
+            "publishedAt": "2026-08-24",
+            "sha256": "06064013b07ad158102c2a47b9d291c904716eb3fef43baa79059626194819e6",
+            "page": 4,
+            "locator": "A股:上海证券交易所股票简称:中国石化股票代码:600028H股:香港联合交易所股票简称:中国石油化工股份股票代码:00386"
+          }
+        },
+        {
+          "ticker": "600688.SH",
+          "name": "上海石化",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600688.SH",
+            "document": "上海石化 上海石化2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225482772.PDF",
+            "publishedAt": "2026-08-20",
+            "sha256": "f5b46057405b42415f37c27824a266ad1295c0ca7ec97946b3d91cc3d1fd45bf",
+            "page": 10,
+            "locator": "本集团累计加工原油568.20万吨(含来料加工45.81万吨)"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "00338.HK",
+          "name": "上海石油化工股份（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "00338.HK",
+            "document": "上海石化 上海石化2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225482772.PDF",
+            "publishedAt": "2026-08-20",
+            "sha256": "f5b46057405b42415f37c27824a266ad1295c0ca7ec97946b3d91cc3d1fd45bf",
+            "page": 10,
+            "locator": "本集团累计加工原油568.20万吨(含来料加工45.81万吨)"
+          },
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "600688.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225482772.PDF",
+            "sha256": "f5b46057405b42415f37c27824a266ad1295c0ca7ec97946b3d91cc3d1fd45bf",
+            "publishedAt": "2026-08-20",
+            "document": "上海石化 上海石化2026年半年度报告",
+            "page": 5,
+            "locator": "A股上海交易所上海石化600688H股香港交易所上海石油化工股份00338"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "600346.SH",
+          "name": "恒力石化",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600346.SH",
+            "document": "恒力石化股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-20",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225482026.PDF",
+            "sha256": "b0fa1495c285d3451831689dbee29597b8d44f35b1f4ed2f818ddd5b21afe4ac",
+            "page": 11,
+            "locator": "恒力石化构建了全球超一流的2000万吨/年原油与600万吨/年原煤双源耦合加工体系"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        }
+      ]
+    },
+    {
+      "nodeId": "distribution",
+      "criterion": "披露汽柴油等成品油营销、零售或自营加油站。",
+      "tickers": [
+        {
+          "ticker": "601857.SH",
+          "name": "中国石油",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225535179.PDF",
+            "publishedAt": "2026-08-31",
+            "document": "中国石油 中国石油天然气股份有限公司2026年半年度报告",
+            "sha256": "05e2f4240beebde9bb29acd8a0d39e4db3e8c474cc7727bdbe7c244177871aa1",
+            "companyTicker": "601857.SH",
+            "page": 15,
+            "locator": "持续加强市场营销,强化细分市场精益营销,努力推动成品油销售"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "00857.HK",
+          "name": "中国石油股份（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225535179.PDF",
+            "publishedAt": "2026-08-31",
+            "document": "中国石油 中国石油天然气股份有限公司2026年半年度报告",
+            "sha256": "05e2f4240beebde9bb29acd8a0d39e4db3e8c474cc7727bdbe7c244177871aa1",
+            "companyTicker": "00857.HK",
+            "page": 15,
+            "locator": "持续加强市场营销,强化细分市场精益营销,努力推动成品油销售"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "601857.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225535179.PDF",
+            "publishedAt": "2026-08-31",
+            "sha256": "05e2f4240beebde9bb29acd8a0d39e4db3e8c474cc7727bdbe7c244177871aa1",
+            "page": 5,
+            "locator": "A股简称:中国石油A股股票代码:601857H股上市交易所:香港联交所H股简称:中国石油股份H股股票代号:857"
+          }
+        },
+        {
+          "ticker": "600028.SH",
+          "name": "中国石化",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-24/1225493867.PDF",
+            "publishedAt": "2026-08-24",
+            "document": "中国石化 中国石化2026年半年度报告",
+            "sha256": "06064013b07ad158102c2a47b9d291c904716eb3fef43baa79059626194819e6",
+            "companyTicker": "600028.SH",
+            "page": 10,
+            "locator": "本公司品牌加油站总数(座)"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "00386.HK",
+          "name": "中国石油化工股份（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-24/1225493867.PDF",
+            "publishedAt": "2026-08-24",
+            "document": "中国石化 中国石化2026年半年度报告",
+            "sha256": "06064013b07ad158102c2a47b9d291c904716eb3fef43baa79059626194819e6",
+            "companyTicker": "00386.HK",
+            "page": 10,
+            "locator": "本公司品牌加油站总数(座)"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "600028.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-24/1225493867.PDF",
+            "publishedAt": "2026-08-24",
+            "sha256": "06064013b07ad158102c2a47b9d291c904716eb3fef43baa79059626194819e6",
+            "page": 4,
+            "locator": "A股:上海证券交易所股票简称:中国石化股票代码:600028H股:香港联合交易所股票简称:中国石油化工股份股票代码:00386"
+          }
+        },
+        {
+          "ticker": "000554.SZ",
+          "name": "泰山石油",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "000554.SZ",
+            "document": "泰山石油 中国石化山东泰山石油股份有限公司2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225514974.pdf",
+            "publishedAt": "2026-08-27",
+            "sha256": "1606c707bb674f4f64aa729f6e4e61e9ea6faaa5552195f6b25d1e554476699b",
+            "page": 10,
+            "locator": "公司主要从事成品油批发、零售业务及非油品业务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "000096.SZ",
+          "name": "广聚能源",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225522267.PDF",
+            "companyTicker": "000096.SZ",
+            "page": 8,
+            "locator": "公司石油石化业务是整个产业链的下游环节,全资子公司南山石油主要经营汽柴油批发、加油站零售及仓储业务,是深圳市和珠江三角洲地区成品油主要经销商之一",
+            "sha256": "ab8ce423454e638b0cd1fff718ca0927f6996429753fd57daeb237189544731a"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000819.SZ",
+          "name": "岳阳兴长",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "岳阳兴长:2026年半年度报告",
+            "publishedAt": "2026-08-18",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608171828051047_1.pdf",
+            "companyTicker": "000819.SZ",
+            "page": 28,
+            "locator": "成品油零售主要通过运营6座加油站向终端消费者销售汽油、柴油等车用燃料",
+            "sha256": "f0cc532bf981eec53c72015b5e6100ad7cb244e2c8998a62a936f6d69df812e4"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    }
+  ],
+  "corrections": []
+}

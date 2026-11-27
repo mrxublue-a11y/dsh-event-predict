@@ -1,0 +1,1026 @@
+{
+  "version": 1,
+  "industry": "electric-power",
+  "asof": "2026-11-22",
+  "source": {
+    "standard": "公司官方信息披露",
+    "use": "iFinD 筛选候选，环节归属逐条核对发行人公开披露的原页；A/H 按同一发行人去重。"
+  },
+  "segments": [
+    {
+      "nodeId": "generation",
+      "criterion": "须有自营或控股发电资产，披露发电业务。",
+      "tickers": [
+        {
+          "ticker": "600900.SH",
+          "name": "长江电力",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225262036.PDF",
+            "document": "中国长江电力股份有限公司2025年年度报告",
+            "publishedAt": "2026-04-30",
+            "sha256": "aa0cdb92e3aad81b1e6454594a64cacbcfeb9013b10dd31f47a93a94e7a70f91",
+            "companyTicker": "600900.SH",
+            "page": 10,
+            "locator": "公司主要从事水力发电业务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "600886.SH",
+          "name": "国投电力",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "国投电力控股股份有限公司2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225520619.PDF",
+            "publishedAt": "2026-08-28",
+            "sha256": "ae8461c786b49a848ff942937052dd89bad0dea0d5a67948612c2b4473025f28",
+            "companyTicker": "600886.SH",
+            "page": 8,
+            "locator": "公司在水电、火电、风电、光伏等方面均有业务布局"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "600011.SH",
+          "name": "华能国际",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "华能国际电力股份有限公司2025年年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-25/1225029354.PDF",
+            "publishedAt": "2026-03-25",
+            "sha256": "94d5af3bf6ca4db52511994dc55dcd291aafd1a7d39b7b9af505b815fa6de462",
+            "companyTicker": "600011.SH",
+            "page": 11,
+            "locator": "境内火电厂单位售电燃料成本为266.88元/兆瓦时"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "DUK",
+          "name": "杜克能源",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025 财年发行人年度报告（Form 10-K 业务章节）",
+            "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001326160/78e6edff-633f-496a-be26-678897adf9a3.pdf",
+            "publishedAt": "2026-02-26",
+            "sha256": "0996716dad7613649c006ac0c6938801eccc87a568889f17bfe0890d2c59a506",
+            "companyTicker": "DUK",
+            "page": 10,
+            "locator": "generation, transmission, distribution and sale of electricity"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1,
+          "role": "overseas-peer",
+          "shareType": "ordinary-us",
+          "listingEvidence": {
+            "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001326160/78e6edff-633f-496a-be26-678897adf9a3.pdf",
+            "sha256": "0996716dad7613649c006ac0c6938801eccc87a568889f17bfe0890d2c59a506",
+            "publishedAt": "2026-02-26",
+            "page": 1,
+            "locator": "Common Stock, $0.001 par value DUK",
+            "jurisdiction": "Delaware, United States",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "DUKE ENERGY CORPORATION 20-2777218 (a Delaware corporation)"
+          }
+        },
+        {
+          "ticker": "600116.SH",
+          "name": "三峡水利",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600116.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485033.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-21",
+            "sha256": "e6dbc92af8622ef2620f308c09b4b75c25a2a583171573dd47bda795c03ade0a",
+            "page": 7,
+            "locator": "公司目前拥有自有水电装机75万千瓦"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "600310.SH",
+          "name": "广西能源",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600310.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225535194.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-31",
+            "sha256": "de3e1d86f88913cda46f3577e25ae21867a9f2458f9dbc5005dca948a8b0e453",
+            "page": 9,
+            "locator": "控股6座主力水电站"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "600969.SH",
+          "name": "郴电国际",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600969.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485143.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-21",
+            "sha256": "ed192a1284289fd55d310c7f2f30c11eef57db7966a1ec12629b32a3c632be79",
+            "page": 13,
+            "locator": "临沧郴电水电投资有限公司子公司水力发电"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "600101.SH",
+          "name": "明星电力",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "明星电力:四川明星电力股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608261828486823_1.pdf",
+            "companyTicker": "600101.SH",
+            "page": 12,
+            "locator": "在环境方面,公司致力于清洁能源的开发利用,网内水力自发电量全部上网销售,并积极推动充电设施建设,助力绿色低碳转型",
+            "sha256": "0cd73e5174f4102cd00e0a4ba87e53371286c200e8b67dc40cbc684ebeeedadd"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002608.SZ",
+          "name": "江苏国信",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "江苏国信:2026年半年度报告",
+            "publishedAt": "2026-08-22",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608210006743762_1.pdf",
+            "companyTicker": "002608.SZ",
+            "page": 11,
+            "locator": "本报告期内,公司完成自发电量436.47亿千瓦时,其中:江苏省燃煤机组自发电量为324.65亿千瓦时",
+            "sha256": "97aba50bce6dc6f91576c5cae1bb8af3734fb4511332317a8bef1f9c71204060"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600027.SH",
+          "name": "华电国际",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "华电国际:2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608271828537696_1.pdf",
+            "companyTicker": "600027.SH",
+            "page": 10,
+            "locator": "报告期内,经进一步核算,本公司完成发电量1,077.85亿千瓦时,较上年同期下降约10.65%",
+            "sha256": "0d7e6ce8ffedec050b903c23bc0ba5cc808cf3245a0d9b458ecb49a79b3674c3"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600644.SH",
+          "name": "乐山电力",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "乐山电力股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-31",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225534708.PDF",
+            "companyTicker": "600644.SH",
+            "page": 8,
+            "locator": "报告期内,公司完成发电量24,326万千瓦时,比去年同期24,575万千瓦时下降1.01%",
+            "sha256": "10a333c68ab917d317d87ea098cc6f653cc065ab76cfc007fb2d975842d7866b"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601088.SH",
+          "name": "中国神华",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中国神华:中国神华2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828644607_1.pdf",
+            "companyTicker": "601088.SH",
+            "page": 26,
+            "locator": "上半年本集团实现发电量136.64十亿千瓦时(2025年上半年:129.42十亿千瓦时,已重述),同比增长5.6%",
+            "sha256": "ff4a670c7aa9e0309dc610a0e225d490970731dcc14eda234d73bb8c9b9b54f4"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600025.SH",
+          "name": "华能水电",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "华能水电:2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828415333_1.pdf",
+            "companyTicker": "600025.SH",
+            "page": 5,
+            "locator": "主要原因:一是公司部分水电、新能源项目机组投产扩大了装机规模,提升了发电能力,上半年公司发电量548.49亿千瓦时,同比增加3.98%",
+            "sha256": "9e26512d5899d8738e81c6a6d258dfbfa03924d34c9e44883d6da6541bcbc48b"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600032.SH",
+          "name": "浙江新能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "浙江新能2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225517442.PDF",
+            "companyTicker": "600032.SH",
+            "page": 10,
+            "locator": "公司的主要产品是电力,截至2026年6月底,公司已并网控股装机容量693.23万千瓦,其中水电113.28万千瓦",
+            "sha256": "74b5eb142f0d85c6552e3103eed3233262345b9edade823e696a6de2c221dbe4"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601669.SH",
+          "name": "中国电建",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中国电建:中国电力建设股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828639882_1.pdf",
+            "companyTicker": "601669.SH",
+            "page": 15,
+            "locator": "该板块营业收入增长主要是水电、火电等传统发电业务发电量有所增加,毛利率减少主要是新能源项目受市场化电价下行影响导致",
+            "sha256": "96f3deda4267bf05f462ff236c96fb75ac387e217fcef1adae6d12388ab4b204"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600795.SH",
+          "name": "国电电力",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "国电电力发展股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-18",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-18/1225477101.PDF",
+            "companyTicker": "600795.SH",
+            "page": 8,
+            "locator": "公司累计完成发电量2189.10亿千瓦时,较上年同期增长6.25%,上网电量2078.73亿千瓦时",
+            "sha256": "60fd2d61955bb1ab81647c434c963048f778e68e14fde49d12315dd9f7e011da"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300040.SZ",
+          "name": "九洲集团",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "九洲集团:2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608241828368722_1.pdf",
+            "companyTicker": "300040.SZ",
+            "page": 20,
+            "locator": "运营的及正在筹建的新能源电站项目如下表:序号运营期公司名称地点项目类型规模(MW)报告期上网电量(万千瓦时)1大庆时代汇能风力发电投资有限公司黑龙江大庆市风电48.005",
+            "sha256": "33db822ab246467f4307163ae9afc97e0f504db7521353c45a9ca3fff9f07774"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601985.SH",
+          "name": "中国核电",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中国核能电力股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225531682.PDF",
+            "companyTicker": "601985.SH",
+            "page": 8,
+            "locator": "新能源弃电率增加导致发电量减少,同时电价下降导致发电收入减少,大修机组增加和新能源折旧增加导致成本增加",
+            "sha256": "c38c95eb4dba0c3cedf37df55f6407e9e9d281c01d0bee568a77df66713f416b"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "01071.HK",
+          "name": "华电国际电力股份（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "华电国际:2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608271828537696_1.pdf",
+            "companyTicker": "01071.HK",
+            "page": 10,
+            "locator": "报告期内,经进一步核算,本公司完成发电量1,077.85亿千瓦时,较上年同期下降约10.65%",
+            "sha256": "0d7e6ce8ffedec050b903c23bc0ba5cc808cf3245a0d9b458ecb49a79b3674c3"
+          },
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "600027.SH",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608271828537696_1.pdf",
+            "publishedAt": "2026-08-28",
+            "document": "华电国际:2026年半年度报告",
+            "sha256": "0d7e6ce8ffedec050b903c23bc0ba5cc808cf3245a0d9b458ecb49a79b3674c3",
+            "page": 7,
+            "locator": "A股上海证券交易所华电国际600027/H股香港交易所华电国际电力股份01071"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600956.SH",
+          "name": "新天绿能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "新天绿能:投资者关系活动记录表-2026年10月",
+            "companyTicker": "600956.SH",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202611111831632044_1.pdf",
+            "publishedAt": "2026-11-11",
+            "page": 1,
+            "locator": "2026年第三季度，公司控股风力发电量23.22亿千瓦时",
+            "sha256": "51fcef992139d0ed1d2ddaa646a0d712022e107200a61a5f2d2d9370309a20b2"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 6
+        },
+        {
+          "ticker": "001289.SZ",
+          "name": "龙源电力",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "龙源电力2026年10月发电量数据公告",
+            "companyTicker": "001289.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-11-10/1225663915.PDF",
+            "publishedAt": "2026-11-10",
+            "page": 1,
+            "locator": "2026年10月按合并报表口径完成发电量6,874,157兆瓦时",
+            "sha256": "4455bbb7243fb618d4cb73385f0234c1ed571f91048b3801c848c42adbadf68c"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 6
+        },
+        {
+          "ticker": "601016.SH",
+          "name": "节能风电",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "节能风电:IR-2026-003投资者关系活动记录表",
+            "companyTicker": "601016.SH",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202611101831583005_1.pdf",
+            "publishedAt": "2026-11-10",
+            "page": 4,
+            "locator": "公司累计风力发电装机容量663.716万千瓦，运营装机容量623.766万千瓦",
+            "sha256": "8f5b208f3127095e6b87b0df0e49e2af930daf01abd2b343bd0dc5f1a5532421"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 6
+        },
+        {
+          "ticker": "600930.SH",
+          "name": "华电新能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "华电新能:华电新能源集团股份有限公司投资者关系活动记录表20261102",
+            "companyTicker": "600930.SH",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202611041831403167_1.pdf",
+            "publishedAt": "2026-11-04",
+            "page": 3,
+            "locator": "发电机组利用小时有所恢复，营业收入同比增加比例较上半年有所提高",
+            "sha256": "defaca82228af516779709dd76347bb155dfa1b12ea3e4f0eda9eed792445e09"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 6
+        },
+        {
+          "ticker": "01798.HK",
+          "name": "大唐新能源",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "大唐新能源：2026年10月發電量",
+            "companyTicker": "01798.HK",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1112/2026111201411_c.pdf",
+            "publishedAt": "2026-11-12",
+            "page": 1,
+            "locator": "按合併報表口徑完成發電量3,056,049兆瓦時",
+            "sha256": "9dc5e8d639cc83326446aa977c6187ef2b77aea26255a9cf346477cb376b6513"
+          },
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "aPlusH": false,
+          "alsoListedA": false,
+          "listingEvidence": {
+            "document": "大唐新能源 10 月证券变动月报",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1103/2026110301022.pdf",
+            "publishedAt": "2026-11-03",
+            "page": 1,
+            "locator": "Stock code (if listed) 01798",
+            "sha256": "4c368dfc9b256822eaa70a9009c0ac60fca6def92232b2c8ff6d1ccd3d4e5af8",
+            "jurisdiction": "中国内地",
+            "jurisdictionPage": 2,
+            "jurisdictionLocator": "The Company is a joint stock company incorporated in the People’s Republic of China with limited liability"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 6
+        },
+        {
+          "ticker": "01811.HK",
+          "name": "中广核新能源",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中廣核新能源：營運業績最新情況，2026年10月發電量",
+            "companyTicker": "01811.HK",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1109/2026110900309_c.pdf",
+            "publishedAt": "2026-11-09",
+            "page": 1,
+            "locator": "按合併報表口徑完成發電量1,452.7吉瓦時",
+            "sha256": "5f32498374055d19415a03ad0065d0b2e17ee80799e96537efc5a0e64de39f6e"
+          },
+          "role": "overseas-peer",
+          "shareType": "ordinary-foreign",
+          "aPlusH": false,
+          "alsoListedA": false,
+          "listingEvidence": {
+            "document": "中广核新能源 10 月证券变动月报",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1105/2026110500754.pdf",
+            "publishedAt": "2026-11-05",
+            "page": 1,
+            "locator": "Stock code (if listed) 01811",
+            "sha256": "e3fc03269210c20d3ed5a7c5aca566e24a97ca2e73379e368c0fce60c7a32d00",
+            "jurisdiction": "百慕大",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "incorporated in Bermuda with limited liability"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 6
+        }
+      ]
+    },
+    {
+      "nodeId": "equipment",
+      "criterion": "生产变压器、开关柜、输配电设备等具名产品。",
+      "tickers": [
+        {
+          "ticker": "600089.SH",
+          "name": "特变电工",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "特变电工股份有限公司2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225493638.PDF",
+            "publishedAt": "2026-08-22",
+            "sha256": "f158db10f765f4feb97df9d4026b032417336b90c3da19d8e560d4a349089ef4",
+            "companyTicker": "600089.SH",
+            "page": 8,
+            "locator": "公司输变电业务主要包括变压器、电抗器、电容器、开关"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "603070.SH",
+          "name": "万控智造",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "万控智造：2026年半年度报告",
+            "publishedAt": "2026-08-21",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225487342.PDF",
+            "sha256": "1ded54032e06e468279c7fd4004870a72f5db400e0510ffa2e7d85750c4c080f",
+            "companyTicker": "603070.SH",
+            "page": 7,
+            "locator": "公司当前主要从事配电开关控制设备的研发、制造与销售"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "920046.BJ",
+          "name": "亿能电力",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225506582.PDF",
+            "sha256": "064c0115fb2f545a52ddac3cde4a57d336e052d6df5e976c3e97064af455aa9c",
+            "companyTicker": "920046.BJ",
+            "page": 10,
+            "locator": "公司主要从事铁路、电力领域的变压器、变电站、开关设备、储能设备"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "GEV",
+          "name": "GE Vernova",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025 财年发行人年度报告（Form 10-K 业务章节）",
+            "url": "https://s203.q4cdn.com/220048624/files/doc_downloads/2026/GEV-2025-Form-10-K.pdf",
+            "publishedAt": "2026-01-29",
+            "sha256": "b1e4226fa23432305482756e51bc7a91fd1526055b512e8cebaea0632a5443a4",
+            "companyTicker": "GEV",
+            "page": 24,
+            "locator": "demand for alternating current substation solutions, switchgear, and transformers at Grid Solutions"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1,
+          "role": "overseas-peer",
+          "shareType": "ordinary-us",
+          "listingEvidence": {
+            "url": "https://s203.q4cdn.com/220048624/files/doc_downloads/2026/GEV-2025-Form-10-K.pdf",
+            "sha256": "b1e4226fa23432305482756e51bc7a91fd1526055b512e8cebaea0632a5443a4",
+            "publishedAt": "2026-01-29",
+            "page": 1,
+            "locator": "Common stock, par value $0.01 per share GEV",
+            "jurisdiction": "Delaware, United States",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "Delaware 92-2646542 (State or other jurisdiction of incorporation or organization)"
+          }
+        },
+        {
+          "ticker": "002882.SZ",
+          "name": "金龙羽",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "002882.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225492301.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-22",
+            "sha256": "8a17dfbec580c71b3379a4a5ccd09465cdf535a6bea765cff3cf01590c7b5483",
+            "page": 9,
+            "locator": "公司的主营业务为电线电缆的研发、生产、销售与服务，属于电力电缆类"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "000551.SZ",
+          "name": "创元科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "000551创元科技投资者关系管理信息20261109",
+            "companyTicker": "000551.SZ",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202611091831553526_1.pdf",
+            "publishedAt": "2026-11-09",
+            "page": 2,
+            "locator": "其生产的输变电高压瓷绝缘子产品主要服务于输变电超特高压线路",
+            "sha256": "5b57eae1d69a78d3161bd0e6df0ce2cd035aca6f3ded12876a2d7e3724e7b4df"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 6
+        }
+      ]
+    },
+    {
+      "nodeId": "network",
+      "criterion": "实际运营输电或配电网，供货企业另列设备。",
+      "tickers": [
+        {
+          "ticker": "600116.SH",
+          "name": "三峡水利",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600116.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485033.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-21",
+            "sha256": "e6dbc92af8622ef2620f308c09b4b75c25a2a583171573dd47bda795c03ade0a",
+            "page": 7,
+            "locator": "公司的骨干电网覆盖重庆市多个区县，并与重庆市、贵州省、湖南省、湖北省等电网联网运行"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "600452.SH",
+          "name": "涪陵电力",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600452.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485590.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-21",
+            "sha256": "48d80d5dca71525c52255e1a09d8eea262cc4da0261abf17861a0b0c418d5da4",
+            "page": 6,
+            "locator": "主营业务为电网运营业务、配电网节能业务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "600310.SH",
+          "name": "广西能源",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600310.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225535194.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-31",
+            "sha256": "de3e1d86f88913cda46f3577e25ae21867a9f2458f9dbc5005dca948a8b0e453",
+            "page": 10,
+            "locator": "昭平电厂、下福电厂四大水电厂及仁义风电场接入公司自有电网"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "600969.SH",
+          "name": "郴电国际",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600969.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485143.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-21",
+            "sha256": "ed192a1284289fd55d310c7f2f30c11eef57db7966a1ec12629b32a3c632be79",
+            "page": 9,
+            "locator": "郴电国际拥有湖南省最大的、独立完整的地方电网，供电区域涵盖郴州两区四县"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "600505.SH",
+          "name": "西昌电力",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-20",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225483233.PDF",
+            "companyTicker": "600505.SH",
+            "page": 7,
+            "locator": "公司自有及网内水电站电量通过自有电网销售给终端客户",
+            "sha256": "7146b9e15c3eb07624947d983664047179a9df02cba39db99c279f1b3942497b"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "DUK",
+          "name": "杜克能源",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025 财年发行人年度报告（Form 10-K 业务章节）",
+            "publishedAt": "2026-02-26",
+            "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001326160/78e6edff-633f-496a-be26-678897adf9a3.pdf",
+            "companyTicker": "DUK",
+            "page": 10,
+            "locator": "EU&I provides retail electric service through the generation, transmission, distribution and sale of electricity",
+            "sha256": "0996716dad7613649c006ac0c6938801eccc87a568889f17bfe0890d2c59a506"
+          },
+          "shareType": "ordinary-us",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001326160/78e6edff-633f-496a-be26-678897adf9a3.pdf",
+            "sha256": "0996716dad7613649c006ac0c6938801eccc87a568889f17bfe0890d2c59a506",
+            "publishedAt": "2026-02-26",
+            "page": 1,
+            "locator": "Common Stock, $0.001 par value DUK",
+            "jurisdiction": "Delaware, United States",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "DUKE ENERGY CORPORATION 20-2777218 (a Delaware corporation)"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "flexibility",
+      "criterion": "明确提供并网、电力调节或储能系统技术服务。",
+      "tickers": [
+        {
+          "ticker": "688248.SH",
+          "name": "南网科技",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225531136.PDF",
+            "document": "南网科技：2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "sha256": "da57da4634c3aacec6e14289c620df79c620d396ddb236266d8c7ec245d3359e",
+            "companyTicker": "688248.SH",
+            "page": 10,
+            "locator": "公司的技术服务包括储能系统技术服务和试验检测及调试服务2个类别"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "600995.SH",
+          "name": "南网储能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "南方电网储能股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-21",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225484574.PDF",
+            "companyTicker": "600995.SH",
+            "page": 17,
+            "locator": "676.69有限公司梅州蓄能发电子公司抽水蓄能电站投资、建设、运营235,700812",
+            "sha256": "2bce96d0e7deba2eddb2a35cdae36e326b11c72a9e1015178a44ffa234d1f80d"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601985.SH",
+          "name": "中国核电",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中国核能电力股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225531682.PDF",
+            "companyTicker": "601985.SH",
+            "page": 10,
+            "locator": "390.64万千瓦,另控股独立储能电站186.10万千瓦,发电量216.97亿千瓦时",
+            "sha256": "c38c95eb4dba0c3cedf37df55f6407e9e9d281c01d0bee568a77df66713f416b"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "load",
+      "criterion": "披露零售供电或实际终端用电服务。",
+      "tickers": [
+        {
+          "ticker": "600116.SH",
+          "name": "三峡水利",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600116.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485033.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-21",
+            "sha256": "e6dbc92af8622ef2620f308c09b4b75c25a2a583171573dd47bda795c03ade0a",
+            "page": 7,
+            "locator": "通过公司配电网络销售给终端用户"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "600452.SH",
+          "name": "涪陵电力",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600452.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485590.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-21",
+            "sha256": "48d80d5dca71525c52255e1a09d8eea262cc4da0261abf17861a0b0c418d5da4",
+            "page": 7,
+            "locator": "公司在现有的供电区域内拥有完善的供电网络，能够为供电辖区提供优质、可靠的供电服务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "600310.SH",
+          "name": "广西能源",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600310.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225535194.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-31",
+            "sha256": "de3e1d86f88913cda46f3577e25ae21867a9f2458f9dbc5005dca948a8b0e453",
+            "page": 10,
+            "locator": "公司售电电量来源主要包括自发电和外购电两部分"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "600969.SH",
+          "name": "郴电国际",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600969.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485143.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-21",
+            "sha256": "ed192a1284289fd55d310c7f2f30c11eef57db7966a1ec12629b32a3c632be79",
+            "page": 8,
+            "locator": "供电区域包含郴州市两区四县及郴州市城区70%的供电区域"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "600101.SH",
+          "name": "明星电力",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "明星电力:四川明星电力股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608261828486823_1.pdf",
+            "companyTicker": "600101.SH",
+            "page": 61,
+            "locator": "本公司属电力行业,主要从事供电业务,主要产品或提供劳务为电力生产与供应、自来水供应、电力与自来水相关工程安装服务及酒店宾馆等服务",
+            "sha256": "0cd73e5174f4102cd00e0a4ba87e53371286c200e8b67dc40cbc684ebeeedadd"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600505.SH",
+          "name": "西昌电力",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-20",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225483233.PDF",
+            "companyTicker": "600505.SH",
+            "page": 7,
+            "locator": "2.发供电业务公司拥有完整的发电、供电、配电、售电产业链",
+            "sha256": "7146b9e15c3eb07624947d983664047179a9df02cba39db99c279f1b3942497b"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "DUK",
+          "name": "杜克能源",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025 财年发行人年度报告（Form 10-K 业务章节）",
+            "publishedAt": "2026-02-26",
+            "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001326160/78e6edff-633f-496a-be26-678897adf9a3.pdf",
+            "companyTicker": "DUK",
+            "page": 10,
+            "locator": "EU&I provides retail electric service through the generation, transmission, distribution and sale of electricity",
+            "sha256": "0996716dad7613649c006ac0c6938801eccc87a568889f17bfe0890d2c59a506"
+          },
+          "shareType": "ordinary-us",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001326160/78e6edff-633f-496a-be26-678897adf9a3.pdf",
+            "sha256": "0996716dad7613649c006ac0c6938801eccc87a568889f17bfe0890d2c59a506",
+            "publishedAt": "2026-02-26",
+            "page": 1,
+            "locator": "Common Stock, $0.001 par value DUK",
+            "jurisdiction": "Delaware, United States",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "DUKE ENERGY CORPORATION 20-2777218 (a Delaware corporation)"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    }
+  ],
+  "corrections": []
+}

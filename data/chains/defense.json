@@ -1,0 +1,342 @@
+{
+  "version": 2,
+  "industry": "defense",
+  "name": "军工（航空装备骨架）",
+  "asof": "2026-11",
+  "keywords": [
+    "军工",
+    "航空装备",
+    "航空发动机",
+    "航发",
+    "军用航空",
+    "机载系统",
+    "军机"
+  ],
+  "status": "template",
+  "meta": {
+    "needs_calibration": true,
+    "scope": "军工仅覆盖公开可核验的航空装备通用结构。无具体机型采购、武器性能、客户、军方订单及非公开项目。"
+  },
+  "nodes": [
+    {
+      "id": "air-materials",
+      "name": "航空金属与复合材料",
+      "segment": "materials",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "air-forging",
+      "name": "航空锻件与钣金零件",
+      "segment": "components",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "air-structure",
+      "name": "机体结构与部段",
+      "segment": "components",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "engine",
+      "name": "航空发动机",
+      "segment": "manufacturing",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "avionics",
+      "name": "机载航电和机电",
+      "segment": "components",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "air-equipment",
+      "name": "起落架和其他配套设备",
+      "segment": "components",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "aircraft",
+      "name": "飞机总体与总装",
+      "segment": "manufacturing",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "air-service",
+      "name": "航空维修与运行保障",
+      "segment": "lifecycle",
+      "basis": "industry-consensus"
+    }
+  ],
+  "edges": [
+    {
+      "from": "air-materials",
+      "to": "air-forging",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "政府行动计划｜《无锡市加快推进大飞机零部件产业发展三年行动计划（2025—2027年）》，航空材料、零件及机载系统",
+      "source_url": "https://www.wnd.gov.cn/doc/2025/11/18/4684054.shtml",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "air-materials",
+      "to": "air-structure",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "企业技术科普｜Airbus《Metals and composites: finding the right material for each application》（2018），飞机结构的金属及复材",
+      "source_url": "https://www.airbus.com/en/newsroom/stories/2018-04-metals-and-composites-finding-the-right-material-for-each-application",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "air-structure",
+      "to": "air-service",
+      "relation": "lifecycle",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "民航行业实施规划｜中国民航华东地区管理局《华东地区民航“十四五”发展规划》，机体大部件制造与维修、投运保障",
+      "source_url": "https://www.caac.gov.cn/PHONE/GLJ_PHONE/HDGLJ/XXGK/HD_TZGG/202212/P020221230498668342336.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "air-forging",
+      "to": "engine",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "企业定期报告｜贵州航宇科技 2025 年年度报告，第三节主要业务的航空发动机环锻件",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225256622.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "air-equipment",
+      "to": "air-service",
+      "relation": "lifecycle",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "企业服务资料｜Safran Landing Systems《西安航空起落架维修支持中心》，起落架维修及大修",
+      "source_url": "https://www.safran-group.com/locations/china/xi-cea-safran-landing-systems-services-xiesa-2145748",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "air-structure",
+      "to": "aircraft",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "政府产业政策｜上海市《关于支持民用大飞机高端产业链发展促进世界级民用航空产业集群建设的若干政策措施》，结构、材料、机载、总装和全生命周期保障",
+      "source_url": "https://www.shanghai.gov.cn/gwk/search/content/d61521be417c4b24b012ae7c2cb69354",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "engine",
+      "to": "aircraft",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "政府产业规划解读｜工信部《推动航空装备发展》（2015），飞机、发动机、机载系统与设备",
+      "source_url": "https://www.miit.gov.cn/jgsj/zbes/gzdt/art/2020/art_cbee03b3c12e4ae68fb9127961e223b8.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "avionics",
+      "to": "aircraft",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "政府产业规划解读｜工信部《推动航空装备发展》（2015），飞机、发动机、机载系统与设备",
+      "source_url": "https://www.miit.gov.cn/jgsj/zbes/gzdt/art/2020/art_cbee03b3c12e4ae68fb9127961e223b8.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "air-equipment",
+      "to": "aircraft",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "企业公开产品资料｜Safran《Aircraft equipment》，起落架及机载设备的航空应用",
+      "source_url": "https://www.safran-group.com/group/profile/aircraft-equipment",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "aircraft",
+      "to": "air-service",
+      "relation": "lifecycle",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "政府产业政策｜上海市《关于支持民用大飞机高端产业链发展促进世界级民用航空产业集群建设的若干政策措施》，结构、材料、机载、总装和全生命周期保障",
+      "source_url": "https://www.shanghai.gov.cn/gwk/search/content/d61521be417c4b24b012ae7c2cb69354",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "engine",
+      "to": "air-service",
+      "relation": "lifecycle",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "政府产业政策｜上海市《关于支持民用大飞机高端产业链发展促进世界级民用航空产业集群建设的若干政策措施》，结构、材料、机载、总装和全生命周期保障",
+      "source_url": "https://www.shanghai.gov.cn/gwk/search/content/d61521be417c4b24b012ae7c2cb69354",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "avionics",
+      "to": "air-service",
+      "relation": "lifecycle",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "政府产业规划解读｜工信部《推动航空装备发展》（2015），飞机、发动机、机载系统与设备",
+      "source_url": "https://www.miit.gov.cn/jgsj/zbes/gzdt/art/2020/art_cbee03b3c12e4ae68fb9127961e223b8.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    }
+  ],
+  "instruments": [
+    {
+      "ticker": "600862.SH",
+      "name": "中航高科",
+      "node": "air-materials",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688122.SH",
+      "name": "西部超导",
+      "node": "air-materials",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600765.SH",
+      "name": "中航重机",
+      "node": "air-forging",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300775.SZ",
+      "name": "三角防务",
+      "node": "air-forging",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688239.SH",
+      "name": "航宇科技",
+      "node": "air-forging",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688510.SH",
+      "name": "航亚科技",
+      "node": "air-forging",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "605123.SH",
+      "name": "派克新材",
+      "node": "air-forging",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300900.SZ",
+      "name": "广联航空",
+      "node": "air-structure",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "000768.SZ",
+      "name": "中航西飞",
+      "node": "air-structure",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600893.SH",
+      "name": "航发动力",
+      "node": "engine",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "000738.SZ",
+      "name": "航发控制",
+      "node": "engine",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600391.SH",
+      "name": "航发科技",
+      "node": "engine",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600372.SH",
+      "name": "中航机载",
+      "node": "avionics",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002179.SZ",
+      "name": "中航光电",
+      "node": "avionics",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600038.SH",
+      "name": "中直股份",
+      "node": "aircraft",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600316.SH",
+      "name": "洪都航空",
+      "node": "aircraft",
+      "market": "CN",
+      "mapping": "example"
+    }
+  ]
+}

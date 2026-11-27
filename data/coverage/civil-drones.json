@@ -1,0 +1,732 @@
+{
+  "version": 1,
+  "industry": "civil-drones",
+  "asof": "2026-11-27",
+  "source": {
+    "standard": "公司官方信息披露",
+    "use": "iFinD 筛选候选，环节归属逐条核对发行人公开披露的原页；A/H 按同一发行人去重。"
+  },
+  "segments": [
+    {
+      "nodeId": "airframe",
+      "criterion": "已有具名民用工业无人机整机生产或销售。",
+      "tickers": [
+        {
+          "ticker": "688070.SH",
+          "name": "纵横股份",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-01/1225067282.PDF",
+            "document": "纵横股份 2025年年度报告摘要",
+            "publishedAt": "2026-04-01",
+            "sha256": "6c2d7854d81c9f42462a41bb9be3123a3e4e37ab126de3698fa199d87e6bf640",
+            "companyTicker": "688070.SH",
+            "page": 3,
+            "locator": "公司专注于工业无人机相关产品的研发、生产、销售及服务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "688297.SH",
+          "name": "中无人机",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603161820585014_1.pdf",
+            "document": "中无人机2025年年度报告",
+            "publishedAt": "2026-03-17",
+            "sha256": "5f222dae3c31c963a0c025270d064c2c92ce2fcb850319f2467affca255eaba6",
+            "companyTicker": "688297.SH",
+            "page": 56,
+            "locator": "固定翼无人机台风预警侦察，创新了“竞速台风、紧随台风”的台风全链条应急模式。"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002085.SZ",
+          "name": "万丰奥威",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604281821702856_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-29",
+            "sha256": "24645b58ac0a7a028278681de719576658cb84a7b32584ac928da0336f74bff1",
+            "companyTicker": "002085.SZ",
+            "page": 15,
+            "locator": "进纯电动固定翼飞机、eVTOL、无人机的设计研发。5、国际化管理优势"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002389.SZ",
+          "name": "航天彩虹",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603261820774191_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-27",
+            "sha256": "83977cd5d30d75d002de506acd8c739d1c7d78299ed9c09171794eb1c2d27693",
+            "companyTicker": "002389.SZ",
+            "page": 10,
+            "locator": "航天彩虹无人机股份有限公司 2025 年年度报告全文第三节 管理层讨论与分析"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002111.SZ",
+          "name": "威海广泰",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604281821684245_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-29",
+            "sha256": "3e6d7cc25b410b4985e7798945b9dd6a4f7ea4be4bcce96da136b5b056a079ae",
+            "companyTicker": "002111.SZ",
+            "page": 12,
+            "locator": "移动医疗保障装备示意图3、无人机装备公司拥有研发无人机智能制造平台，配套年产千架无人机及其配套飞控、发动机、降落伞等关键部件的产能，实现"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "integration",
+      "criterion": "公司将无人机集成到具体民用作业或巡检系统。",
+      "tickers": [
+        {
+          "ticker": "688191.SH",
+          "name": "智洋创新",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225518071.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "sha256": "92a26ebf9afe182e17f7b49b5cdc0a10107ac4072df6eba31daff8861c82a504",
+            "companyTicker": "688191.SH",
+            "page": 13,
+            "locator": "“智洋星隼”有限空间具身智能无人机立体巡检系统"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "300853.SZ",
+          "name": "申昊科技",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225243747.PDF",
+            "document": "申昊科技 2025年年度报告摘要",
+            "publishedAt": "2026-04-29",
+            "sha256": "4f5f0e6e6976393c821a1a55a98c021b7479774bb647ce66f9f6fdc1ff2de264",
+            "companyTicker": "300853.SZ",
+            "page": 8,
+            "locator": "通过输电线路智能巡视系统融合视频、无人机、巡检与除冰机器人"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "300177.SZ",
+          "name": "中海达",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中海达:2026年半年度报告",
+            "publishedAt": "2026-08-22",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608211828278181_1.pdf",
+            "companyTicker": "300177.SZ",
+            "page": 14,
+            "locator": "厂区全域安全监测、应急救援调度辅助决策、罐区沉降位移实时预警、机器人及无人机智能巡检等服务",
+            "sha256": "42b6308a9cd8e5b896b690df7e32db431d852a3ddf67b0a0cdd5749e60652038"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600118.SH",
+          "name": "中国卫星",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603301820863340_1.pdf",
+            "document": "中国卫星2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "sha256": "d417c2a85bfd1e9a21b9ec2a497a4197b011d9af283474087cbea60ac82cb6cb",
+            "companyTicker": "600118.SH",
+            "page": 11,
+            "locator": "无人机系统集成：辽宁省海洋灾害观测能力提升无人机采购项目完成最终验收，进入使用单"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688597.SH",
+          "name": "煜邦电力",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604241821567115_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-25",
+            "sha256": "da2848b399271ec98bc4404d31a151870636641c42db21a02cf0d1e5cec518fd",
+            "companyTicker": "688597.SH",
+            "page": 54,
+            "locator": "人工复核校验，缺陷报告一键无人机巡检系统，旨在实现无人机巡检任务线上流转、作业"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688631.SH",
+          "name": "莱斯信息",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604241821561868_1.pdf",
+            "document": "莱斯信息2025年年度报告",
+            "publishedAt": "2026-04-25",
+            "sha256": "fa2376b40e15910947d0f894f4bde26097da62cc5c7c07b5e8614fc832fd347e",
+            "companyTicker": "688631.SH",
+            "page": 12,
+            "locator": "该领域面向民航局、空管局及其下属机构，机场集团及其下属公司，低空飞行管理部门三类"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300627.SZ",
+          "name": "华测导航",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604161821273678_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-17",
+            "sha256": "289a078456db87477e216512075806dfdf7bdb2216f8e6e1bb819ae31e7b6193",
+            "companyTicker": "300627.SZ",
+            "page": 37,
+            "locator": "决方案的品质；深化高精度导航定位技术与 AI、自动驾驶、智慧城市、低空经济、卫星互联网等新兴"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "000925.SZ",
+          "name": "众合科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604281821711569_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-29",
+            "sha256": "99f1b1fd8ffc696c89fd56732b4d95759e30bd108e690b610b7d6c3ad90e1005",
+            "companyTicker": "000925.SZ",
+            "page": 18,
+            "locator": "车路协同云控系统支付系统 实现车路协同服务对外的统一计费、对账管理等。 系统设计与开发阶段3、低空场景"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300629.SZ",
+          "name": "新劲刚",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604271821641426_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "ed10e2f3fe1c7849fb9214bb26343753b4476b28a59caf5cbf4db7c524a7e30c",
+            "companyTicker": "300629.SZ",
+            "page": 15,
+            "locator": "焦低慢小无人机监测与反制技术领域重点布局，与多家政府部门及产业龙头单位开展合作交流，目前佛"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "301248.SZ",
+          "name": "杰创智能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604231821520857_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-24",
+            "sha256": "a1710c83128bb0efe506699c35ec83df2e4b3fdd8f582826ffc0f33344df404b",
+            "companyTicker": "301248.SZ",
+            "page": 20,
+            "locator": "能巡逻，适用于区域巡查场景。此外，基于横向的载具衍生，开发出电磁网捕轮式机器人、电磁网捕无人机。电磁网捕"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "603602.SH",
+          "name": "纵横通信",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604271821637297_1.pdf",
+            "document": "纵横通信2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "309faad27e4d07ce255058732c0a046102c060d6e4dfc742fd52c870d0363b3d",
+            "companyTicker": "603602.SH",
+            "page": 17,
+            "locator": "行；苍南县无人机物联感知系统项目顺利推进；参股公司纵横飞空携手峰飞航空成功完成全球首"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "301218.SZ",
+          "name": "华是科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604221821454134_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-23",
+            "sha256": "b48453179cb3d1ef6278e93d999ab3d536d7ba4348db02d485d207586ea10811",
+            "companyTicker": "301218.SZ",
+            "page": 11,
+            "locator": "无人机、大数据、数字孪生等技术与物理电网高度集成，建设涵盖输电线路、变电站、供电所、零碳园区等"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002465.SZ",
+          "name": "海格通信",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603271820807424_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-28",
+            "sha256": "4fc6f0232d3b71325966f1bace4e02a62af73a09fad309da503a75c66f501c0b",
+            "companyTicker": "002465.SZ",
+            "page": 13,
+            "locator": "互联网、芯片、低空经济、机器人与具身智能、6G等创新业务。"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "trial",
+      "criterion": "明确披露民用试飞项目、场景与进展。",
+      "tickers": [
+        {
+          "ticker": "000099.SZ",
+          "name": "中信海直",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225496269.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "sha256": "6de5f5d10ac9fe231f1ee1c522d7b9b765217685038f57cc5f23a317b27a1ac2",
+            "companyTicker": "000099.SZ",
+            "page": 9,
+            "locator": "在惠西作业区完成中型垂起固定翼无人机巡检试飞"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "688070.SH",
+          "name": "纵横股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603311820918430_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-01",
+            "sha256": "f3f2417e238407a3ba7ccf31816ab288a1c00d3ce5661df39dd230b9d7b25bf9",
+            "companyTicker": "688070.SH",
+            "page": 23,
+            "locator": "推进 CW-100 无人机适航认证，完成该无人机 TC 取证相关验证试验、评审及相关程序性工作。"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "301091.SZ",
+          "name": "深城交",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604231821517893_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-24",
+            "sha256": "8e8bbda938e9c4c7bf004ce871ccdcf23a0db3eabc3932e1490ccbfb8d1e0844",
+            "companyTicker": "301091.SZ",
+            "page": 24,
+            "locator": "础设施、低空场站、智算中心等优质资产投资约 2.5 亿元，河套智算集群、大鹏无人机测试基地等项目投入运营，全年运"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300284.SZ",
+          "name": "苏交科",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604271821644719_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "2979f7df8ace1e0e4f4ec2f8ca48b980ead41113fa7d8cab25785fa2ddc4483b",
+            "companyTicker": "300284.SZ",
+            "page": 17,
+            "locator": "监测考核体系建设，积极培育咨询服务、检验检测、审定核查等技术服务业，研究建立碳足迹背景数据库，开展碳排放"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "000801.SZ",
+          "name": "四川九洲",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603311820920306_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-01",
+            "sha256": "8414e5e0eb4f51acd152b38fc9530630939b3b0f593ae8131516ceb2a94d560d",
+            "companyTicker": "000801.SZ",
+            "page": 10,
+            "locator": "低空协同运行管理系统、低空检测与适航测试系统、飞行服务站、混合物流系统、无人机"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002967.SZ",
+          "name": "广电计量",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603261820775936_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-27",
+            "sha256": "53a50dcf60c9374af5c823250716c42476b94ca024ea041835a5cdcf41d3bb9a",
+            "companyTicker": "002967.SZ",
+            "page": 19,
+            "locator": "在低空经济领域，公司牵头成立中国 AOPA＆广电计量适航服务创新研究中心，筹建全国首个民用航空设备性能测"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002389.SZ",
+          "name": "航天彩虹",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603261820774191_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-27",
+            "sha256": "83977cd5d30d75d002de506acd8c739d1c7d78299ed9c09171794eb1c2d27693",
+            "companyTicker": "002389.SZ",
+            "page": 10,
+            "locator": "理、人工影响天气为重点方向，积极拓展低空应用场景；借助打造国家无人机产业计量测试中心契机，开展低空经济标"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300719.SZ",
+          "name": "安达维尔",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604281821697317_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-29",
+            "sha256": "4d4a60fca9ee905eebe0d2e783502184c2d27187dac717ef3393a2a4a7d6fd5e",
+            "companyTicker": "300719.SZ",
+            "page": 11,
+            "locator": "产品设计及制造、关键工艺设计、总装试验、适航取证和持续服务。客户主要是国内各飞机制造商、航空器操作使用单"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "survey",
+      "criterion": "实际提供测绘、巡检等民用无人机作业服务。",
+      "tickers": [
+        {
+          "ticker": "688070.SH",
+          "name": "纵横股份",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-01/1225067282.PDF",
+            "document": "纵横股份 2025年年度报告摘要",
+            "publishedAt": "2026-04-01",
+            "sha256": "6c2d7854d81c9f42462a41bb9be3123a3e4e37ab126de3698fa199d87e6bf640",
+            "companyTicker": "688070.SH",
+            "page": 11,
+            "locator": "为客户的能源巡检、测绘、河道巡查、海域巡查等任务需求提供数据获取、数据处理、数据分析等服务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "688509.SH",
+          "name": "正元地信",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "正元地信:正元地信2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608271828553222_1.pdf",
+            "companyTicker": "688509.SH",
+            "page": 11,
+            "locator": "依托无人机航测、移动测量核心技术,结合机载LiDAR与倾斜摄影融合技术,高效完成实景三维更新、国土变更调查、管网普查等核心工作",
+            "sha256": "93902b1b432e6b1164173cfa5c3d32a457f5f7ae3f38f950ce2cb5b7ec2aa6b7"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002929.SZ",
+          "name": "润建股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604261821591585_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-27",
+            "sha256": "56bafef1a00ebd8b63cbc5e9ea8c686f4e4f4ec43b26e0c10513c9b2bab2f702",
+            "companyTicker": "002929.SZ",
+            "page": 15,
+            "locator": "借助数字电网变革契机，公司加快构建“立体巡检+集中监控”的电网智能化监测巡检管维业务，拓展无人机巡检、电"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300627.SZ",
+          "name": "华测导航",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604161821273678_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-17",
+            "sha256": "289a078456db87477e216512075806dfdf7bdb2216f8e6e1bb819ae31e7b6193",
+            "companyTicker": "300627.SZ",
+            "page": 14,
+            "locator": "地信与时空智能产业是现代测绘技术、信息技术、计算机技术、通讯技术和网络技术相结合而发展"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002389.SZ",
+          "name": "航天彩虹",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603261820774191_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-27",
+            "sha256": "83977cd5d30d75d002de506acd8c739d1c7d78299ed9c09171794eb1c2d27693",
+            "companyTicker": "002389.SZ",
+            "page": 10,
+            "locator": "行试验。在地质、海洋、公安、环保、气象、通信、测绘、应急、农林等行业已完成示范应用；公司在中大型无人机航"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "603666.SH",
+          "name": "亿嘉和",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604281821689747_1.pdf",
+            "document": "亿嘉和科技股份有限公司2025年年度报告",
+            "publishedAt": "2026-04-29",
+            "sha256": "b786f8c44e81f9925e325854564de16d24f87724e64d499eb274ce15f2f8b2fa",
+            "companyTicker": "603666.SH",
+            "page": 39,
+            "locator": "136,494,299.32 104,740,820.91 23.26 -22.28 -22.23 -0.05无人机巡检"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "agri-use",
+      "criterion": "明确提供植保或其他农林无人机作业。",
+      "tickers": [
+        {
+          "ticker": "002758.SZ",
+          "name": "浙农股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "浙农股份投资者关系活动记录表（2026-01）",
+            "publishedAt": "2026-05-18",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-05-18/1225313744.PDF",
+            "companyTicker": "002758.SZ",
+            "page": 13,
+            "locator": "同时还开展植保飞防作业服务业务。公司承接了粮油作物、西湖龙井、千岛湖茶叶、常山胡柚统防统治",
+            "sha256": "1117a705b7eb26358ac784d3575703e70877a45be6c9700956dd343ff2d51098"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002999.SZ",
+          "name": "天禾股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604271821629116_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "be632829642889d4af9fe6962ad434a65c025e1f7debf9f275a3de28d6bc4907",
+            "companyTicker": "002999.SZ",
+            "page": 47,
+            "locator": "水洼地、林地河道等重点场所集中开展灭蚊行动。期间共计统筹调配植保无人机 120 台，完成喷洒任务超 3 万亩次，并"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "logistics",
+      "criterion": "披露具名民用无人机货运或物流运营业务。",
+      "tickers": [
+        {
+          "ticker": "002352.SZ",
+          "name": "顺丰控股",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "顺丰控股投资者关系活动记录表（2024-01，3月26日业绩说明会）",
+            "publishedAt": "2024-03-27",
+            "url": "https://www.sf-express.com/uploads/2024_03_27_002352_SZ_2024_3_26_7f61f31159.pdf",
+            "companyTicker": "002352.SZ",
+            "page": 14,
+            "locator": "丰翼小型物流无人机专注于解决急、难、险、贵的场景,例如实现了跨琼州海峡半日达、开通了亚运会期间绍兴市首批物流无人机血液运输航线",
+            "sha256": "3fc937744b50a37358e13f886a64543011ec1c7cac9452cd6f5b2792e653c62e"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "688568.SH",
+          "name": "中科星图",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604141821199765_1.pdf",
+            "document": "中科星图股份有限公司2025年年度报告",
+            "publishedAt": "2026-04-15",
+            "sha256": "3012932a1f9bc524d0479f4523089bfd456d4f779a04af8ddddaffe0c8f23bd0",
+            "companyTicker": "688568.SH",
+            "page": 19,
+            "locator": "统，赋能市域治理模式升级；驿航·低空物流平台攻克异构飞行器调度、动态航线重构与视觉AI"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    }
+  ],
+  "corrections": []
+}

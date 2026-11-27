@@ -1,0 +1,805 @@
+{
+  "version": 1,
+  "industry": "copper",
+  "asof": "2026-11-22",
+  "source": {
+    "standard": "公司官方信息披露",
+    "use": "按经营环节核对发行人业务披露和页码；港美证券另核上市身份。"
+  },
+  "segments": [
+    {
+      "nodeId": "mining",
+      "criterion": "拥有或实际运营铜矿，披露采选、产量或自有矿山的铜产品。",
+      "tickers": [
+        {
+          "ticker": "601899.SH",
+          "name": "紫金矿业",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225550244.PDF",
+            "publishedAt": "2026-08-22",
+            "document": "紫金矿业 紫金矿业集团股份有限公司2026年半年度报告",
+            "sha256": "b934ec8dde5757b3fbd757e6c8c6ae5bd13a09c65e5a7acbfa58430b538d75ad",
+            "companyTicker": "601899.SH",
+            "page": 10,
+            "locator": "报告期,公司矿山产铜534,407吨"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "02899.HK",
+          "name": "紫金矿业（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225550244.PDF",
+            "publishedAt": "2026-08-22",
+            "document": "紫金矿业 紫金矿业集团股份有限公司2026年半年度报告",
+            "sha256": "b934ec8dde5757b3fbd757e6c8c6ae5bd13a09c65e5a7acbfa58430b538d75ad",
+            "companyTicker": "02899.HK",
+            "page": 10,
+            "locator": "报告期,公司矿山产铜534,407吨"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "601899.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225550244.PDF",
+            "publishedAt": "2026-08-22",
+            "sha256": "b934ec8dde5757b3fbd757e6c8c6ae5bd13a09c65e5a7acbfa58430b538d75ad",
+            "page": 5,
+            "locator": "A股上交所紫金矿业601899H股联交所紫金矿业2899"
+          }
+        },
+        {
+          "ticker": "601168.SH",
+          "name": "西部矿业",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-07-30/1225446414.PDF",
+            "publishedAt": "2026-07-30",
+            "document": "西部矿业 西部矿业2026年半年度报告",
+            "sha256": "158be38751f92954354fc79e9b03232a147c7fe86df1b0449b63108ee1058758",
+            "companyTicker": "601168.SH",
+            "page": 11,
+            "locator": "主营业务涵盖铜、铅、锌、钼、镍、铁、钒等金属的采选、冶炼及贸易"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "000737.SZ",
+          "name": "北方铜业",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225513792.PDF",
+            "publishedAt": "2026-08-27",
+            "document": "北方铜业 2026年半年度报告",
+            "sha256": "c8702fd9316fed35e7173363773906389c5e46cee42f6cea1887257b94b2db55",
+            "companyTicker": "000737.SZ",
+            "page": 9,
+            "locator": "自产铜精矿含铜4.3万吨,铜冶炼产能为:阴极铜"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "000878.SZ",
+          "name": "云南铜业",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225521735.PDF",
+            "publishedAt": "2026-08-28",
+            "document": "云南铜业 2026年半年度报告",
+            "sha256": "ea50a699c75c44793d5fa2faaf571baa1ad68f1f9a47405cc315af9ec69ba282",
+            "companyTicker": "000878.SZ",
+            "page": 12,
+            "locator": "公司主要业务涵盖了铜的勘探、采选、冶炼"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "603993.SH",
+          "name": "洛阳钼业",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225482748.PDF",
+            "publishedAt": "2026-08-20",
+            "document": "洛阳钼业 洛阳钼业2026年半年度报告",
+            "sha256": "cac03e4051ba658f80cb46c78465459097f3288193c922338fb824b5c8bcefa2",
+            "companyTicker": "603993.SH",
+            "page": 17,
+            "locator": "上半年实现铜产量387,961吨"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "FCX",
+          "name": "麦克莫兰铜金",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://s22.q4cdn.com/529358580/files/doc_financials/10-K/10_k2025.pdf",
+            "publishedAt": "2026-02-13",
+            "document": "Freeport-McMoRan 2025 Form 10-K",
+            "sha256": "61f1f0759a2376dc2acee1aec3edae0cb222bd02a95855ef1e343a67d0ad1cdf",
+            "companyTicker": "FCX",
+            "page": 3,
+            "locator": "our copper mines in the U.S. and South America"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2,
+          "role": "overseas-peer",
+          "shareType": "ordinary-us",
+          "listingEvidence": {
+            "url": "https://s22.q4cdn.com/529358580/files/doc_financials/10-K/10_k2025.pdf",
+            "publishedAt": "2026-02-13",
+            "sha256": "61f1f0759a2376dc2acee1aec3edae0cb222bd02a95855ef1e343a67d0ad1cdf",
+            "page": 1,
+            "locator": "Common Stock, par value $0.10 per share FCX The New York Stock Exchange",
+            "jurisdiction": "Delaware, United States",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "Delaware 74-2480931"
+          }
+        },
+        {
+          "ticker": "600362.SH",
+          "name": "江西铜业",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225505938.PDF",
+            "publishedAt": "2026-08-26",
+            "document": "江西铜业 江西铜业股份有限公司2026年半年度报告",
+            "sha256": "9c9b7c9efe8f51b16d52c1872bd770a44f0a5107998d648db63cd9633ba6d4eb",
+            "companyTicker": "600362.SH",
+            "page": 13,
+            "locator": "公司自有矿山1-6月份产量为10万吨"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "00358.HK",
+          "name": "江西铜业股份（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225505938.PDF",
+            "publishedAt": "2026-08-26",
+            "document": "江西铜业 江西铜业股份有限公司2026年半年度报告",
+            "sha256": "9c9b7c9efe8f51b16d52c1872bd770a44f0a5107998d648db63cd9633ba6d4eb",
+            "companyTicker": "00358.HK",
+            "page": 13,
+            "locator": "公司自有矿山1-6月份产量为10万吨"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "600362.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225505938.PDF",
+            "publishedAt": "2026-08-26",
+            "sha256": "9c9b7c9efe8f51b16d52c1872bd770a44f0a5107998d648db63cd9633ba6d4eb",
+            "page": 5,
+            "locator": "A股上海证券交易所江西铜业600362-H股香港联合交易所有限公司江西铜业股份0358"
+          }
+        },
+        {
+          "ticker": "603979.SH",
+          "name": "金诚信",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "603979.SH",
+            "document": "金诚信矿业管理股份有限公司2025年年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225201125.PDF",
+            "publishedAt": "2026-04-28",
+            "sha256": "265cb4d469379f2b38802a3254c2228af412c009f4e5f81b1fd78fe4219f42d9",
+            "page": 13,
+            "locator": "公司自有矿山资源项目产品主要涉及铜、磷矿石"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        }
+      ]
+    },
+    {
+      "nodeId": "smelting",
+      "criterion": "披露精矿冶炼、精炼业务或阴极铜的生产。",
+      "tickers": [
+        {
+          "ticker": "000737.SZ",
+          "name": "北方铜业",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225513792.PDF",
+            "publishedAt": "2026-08-27",
+            "document": "北方铜业 2026年半年度报告",
+            "sha256": "c8702fd9316fed35e7173363773906389c5e46cee42f6cea1887257b94b2db55",
+            "companyTicker": "000737.SZ",
+            "page": 9,
+            "locator": "自产铜精矿含铜4.3万吨,铜冶炼产能为:阴极铜"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "600362.SH",
+          "name": "江西铜业",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225505938.PDF",
+            "publishedAt": "2026-08-26",
+            "document": "江西铜业 江西铜业股份有限公司2026年半年度报告",
+            "sha256": "9c9b7c9efe8f51b16d52c1872bd770a44f0a5107998d648db63cd9633ba6d4eb",
+            "companyTicker": "600362.SH",
+            "page": 10,
+            "locator": "产品包括:阴极铜、黄金、白银、硫酸、铜杆、铜管、铜箔"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "00358.HK",
+          "name": "江西铜业股份（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225505938.PDF",
+            "publishedAt": "2026-08-26",
+            "document": "江西铜业 江西铜业股份有限公司2026年半年度报告",
+            "sha256": "9c9b7c9efe8f51b16d52c1872bd770a44f0a5107998d648db63cd9633ba6d4eb",
+            "companyTicker": "00358.HK",
+            "page": 10,
+            "locator": "产品包括:阴极铜、黄金、白银、硫酸、铜杆、铜管、铜箔"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "600362.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225505938.PDF",
+            "publishedAt": "2026-08-26",
+            "sha256": "9c9b7c9efe8f51b16d52c1872bd770a44f0a5107998d648db63cd9633ba6d4eb",
+            "page": 5,
+            "locator": "A股上海证券交易所江西铜业600362-H股香港联合交易所有限公司江西铜业股份0358"
+          }
+        },
+        {
+          "ticker": "000630.SZ",
+          "name": "铜陵有色",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225516837.PDF",
+            "publishedAt": "2026-08-28",
+            "document": "铜陵有色 2026年半年度报告",
+            "sha256": "05b9922a4f17ce082c8e3e32faf4ddd7d201a52b4f3ca78ebfe43737e10f8ca5",
+            "companyTicker": "000630.SZ",
+            "page": 11,
+            "locator": "阴极铜的生产销售是公司目前的主导业务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "000878.SZ",
+          "name": "云南铜业",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225521735.PDF",
+            "publishedAt": "2026-08-28",
+            "document": "云南铜业 2026年半年度报告",
+            "sha256": "ea50a699c75c44793d5fa2faaf571baa1ad68f1f9a47405cc315af9ec69ba282",
+            "companyTicker": "000878.SZ",
+            "page": 12,
+            "locator": "公司主要业务涵盖了铜的勘探、采选、冶炼"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        }
+      ]
+    },
+    {
+      "nodeId": "scrap",
+      "criterion": "仅纳入有回收、分选废杂铜或再生铜料经营披露的公司。",
+      "tickers": [
+        {
+          "ticker": "601609.SH",
+          "name": "金田股份",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-19/1225479837.PDF",
+            "publishedAt": "2026-08-19",
+            "document": "金田股份 金田股份2026年半年度报告",
+            "sha256": "6a29d8fef01eb6887d4df5f8e0c6e37ab6728ff5428a809a27a36da28bd6030c",
+            "companyTicker": "601609.SH",
+            "page": 15,
+            "locator": "实现再生铜“回收—提纯—深加工”全产业链闭环"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "301500.SZ",
+          "name": "飞南资源",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "301500.SZ",
+            "document": "广东飞南资源利用股份有限公司2025年年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-11/1225092517.PDF",
+            "publishedAt": "2026-04-11",
+            "sha256": "1eca614575cbeed1916faef960b9a67c553cbf72f429b0cf3543079afc834bc2",
+            "page": 12,
+            "locator": "公司所需原材料由采购中心统一收集/采购,主要包括含铜镍污泥、有色金属冶炼废物和铜粉、铜块、杂铜、氧化铜、碳酸铜、含金属炉渣等各类含金属物料"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "301203.SZ",
+          "name": "国泰环保",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "国泰环保:301203国泰环保投资者关系活动信息",
+            "companyTicker": "301203.SZ",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202611021831303512_1.pdf",
+            "publishedAt": "2026-11-02",
+            "page": 2,
+            "locator": "业务涉及负极废料采购、委托加工及石墨原料储备，现阶段主要销售回收的铜资源",
+            "sha256": "3b03a9c7deba3cea7b6069f29edd15c747d4ccadfad581f2fe8fc3ed47d6b2ce"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 6
+        }
+      ]
+    },
+    {
+      "nodeId": "semis",
+      "criterion": "披露生产铜管、铜杆、铜带、铜箔等半成品。",
+      "tickers": [
+        {
+          "ticker": "600362.SH",
+          "name": "江西铜业",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225505938.PDF",
+            "publishedAt": "2026-08-26",
+            "document": "江西铜业 江西铜业股份有限公司2026年半年度报告",
+            "sha256": "9c9b7c9efe8f51b16d52c1872bd770a44f0a5107998d648db63cd9633ba6d4eb",
+            "companyTicker": "600362.SH",
+            "page": 10,
+            "locator": "产品包括:阴极铜、黄金、白银、硫酸、铜杆、铜管、铜箔"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "00358.HK",
+          "name": "江西铜业股份（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225505938.PDF",
+            "publishedAt": "2026-08-26",
+            "document": "江西铜业 江西铜业股份有限公司2026年半年度报告",
+            "sha256": "9c9b7c9efe8f51b16d52c1872bd770a44f0a5107998d648db63cd9633ba6d4eb",
+            "companyTicker": "00358.HK",
+            "page": 10,
+            "locator": "产品包括:阴极铜、黄金、白银、硫酸、铜杆、铜管、铜箔"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "600362.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225505938.PDF",
+            "publishedAt": "2026-08-26",
+            "sha256": "9c9b7c9efe8f51b16d52c1872bd770a44f0a5107998d648db63cd9633ba6d4eb",
+            "page": 5,
+            "locator": "A股上海证券交易所江西铜业600362-H股香港联合交易所有限公司江西铜业股份0358"
+          }
+        },
+        {
+          "ticker": "002203.SZ",
+          "name": "海亮股份",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225517841.PDF",
+            "publishedAt": "2026-08-28",
+            "document": "海亮股份 2026年半年度报告",
+            "sha256": "b87c4ea8e0f361b55a7b218fb76dd6cf28cb05ead7f1c2125a3f01a1dbdb6950",
+            "companyTicker": "002203.SZ",
+            "page": 13,
+            "locator": "公司业务涵盖铜管、铜棒、铜箔、铜管件、导体材料"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "601609.SH",
+          "name": "金田股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-19/1225479837.PDF",
+            "publishedAt": "2026-08-19",
+            "document": "金田股份 金田股份2026年半年度报告",
+            "sha256": "6a29d8fef01eb6887d4df5f8e0c6e37ab6728ff5428a809a27a36da28bd6030c",
+            "companyTicker": "601609.SH",
+            "page": 10,
+            "locator": "公司越南原铜管业务整体产能利用率较高"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "002171.SZ",
+          "name": "楚江新材",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225518604.PDF",
+            "publishedAt": "2026-08-28",
+            "document": "楚江新材 2026年半年度报告",
+            "sha256": "f61688145438bf469a2515a6a1cae1e38dad433686fdd726e674a429c33cf744",
+            "companyTicker": "002171.SZ",
+            "page": 10,
+            "locator": "主要产品包括精密铜带、铜导体材料、铜合金线材"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "688388.SH",
+          "name": "嘉元科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "688388.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225499055.PDF",
+            "document": "广东嘉元科技股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "sha256": "941cfa9d963a0ab18c794cb8b1b99f29dbdc9676e1f56e547894921a6bd37611",
+            "page": 11,
+            "locator": "公司主要从事各类高性能电解铜箔的研究、制造和销售,主要产品为锂电铜箔、电子电路铜箔"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "301217.SZ",
+          "name": "铜冠铜箔",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "301217.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-18/1225118023.PDF",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-18",
+            "sha256": "d3f36125542893772a2199c7fc77ca156aef20550242629771328d2c3ce05e49",
+            "page": 11,
+            "locator": "公司主要从事各类高精度电子铜箔的研发、制造和销售"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "603527.SH",
+          "name": "众源新材",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "众源新材:众源新材2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608261828475930_1.pdf",
+            "companyTicker": "603527.SH",
+            "page": 8,
+            "locator": "报告期内公司所属行业及主营业务情况说明(一)主要业务公司自成立以来,主要从事紫铜带箔材的研发、生产和销售业务",
+            "sha256": "d8aa18f14e582693373139b8395b7f900f9b3d829c0ffb95bf886ced1952d749"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "301150.SZ",
+          "name": "中一科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225519992.PDF",
+            "companyTicker": "301150.SZ",
+            "page": 14,
+            "locator": "盈利模式方面,公司主要从事高性能锂电铜箔及电子电路铜箔的研发、生产和销售",
+            "sha256": "dc64e18a54c8b83c57f82928fdb496504cc3d95762caff685b66e5ce77fb670b"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600110.SH",
+          "name": "诺德股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "诺德新材料股份有限公司2026年半年度报告",
+            "publishedAt": "2026-07-31",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-07-31/1225449005.PDF",
+            "companyTicker": "600110.SH",
+            "page": 24,
+            "locator": "公司自主研发RTF-3低轮廓铜箔已实现小批量出货",
+            "sha256": "aa17b79e783d4ce5c0e5b9a23d020b5732b4da7a2048b88135be8d6bad11c460"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002295.SZ",
+          "name": "精艺股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "精艺股份:2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608260006751339_1.pdf",
+            "companyTicker": "002295.SZ",
+            "page": 16,
+            "locator": "称公司类型主要业务注册资本总资产净资产营业收入营业利润净利润精艺万希子公司主要从事内螺纹铜管、光管、直条管、电缆管、毛细管等精密铜管的生产和销售HKD38",
+            "sha256": "228bb27532781130d74565876e555dea67648c998792a84c3d0978e1dd15367b"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600869.SH",
+          "name": "远东股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-22",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225493632.PDF",
+            "companyTicker": "600869.SH",
+            "page": 12,
+            "locator": "铜箔领域,公司超薄、高抗拉、高延伸等新产品实现营业收入同比增长680.09%,产品结构不断优化",
+            "sha256": "951517699a0811da8109a2b6d8665ea9a76e76dce38ef822dbbc2430c25535bc"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600255.SH",
+          "name": "鑫科材料",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "鑫科材料:鑫科材料2026年半年度报告",
+            "publishedAt": "2026-08-11",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608101827806606_1.pdf",
+            "companyTicker": "600255.SH",
+            "page": 8,
+            "locator": "公司生产的锡磷青铜带材、LED黄铜带材、C19400引线框架材",
+            "sha256": "5ce65ec10951cb0d0dcf82da006bfc7177fee5539993ab1232f3c0f1e7f93588"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "use",
+      "criterion": "只有明确采购或使用铜材的应用方能落位；例示电气、建筑等用途。",
+      "tickers": [
+        {
+          "ticker": "600183.SH",
+          "name": "生益科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600183.SH",
+            "document": "广东生益科技股份有限公司2025年年度报告",
+            "publishedAt": "2026-04-25",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225195409.PDF",
+            "sha256": "cf39d9c7014358ef47ff0e38d3ae91cb9827c22432309b501165eafa95f00435",
+            "page": 10,
+            "locator": "由于市场需求不错且铜指上涨,玻璃布、铜箔等主要原材料涨价"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "002276.SZ",
+          "name": "万马股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "002276.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225482128.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-20",
+            "sha256": "542f6c59282c34a71696caf4c7a4fcfcef49e7d326b7160b731d313b35e84074",
+            "page": 21,
+            "locator": "公司主要原材料为铜材、铝材、塑料等"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "002533.SZ",
+          "name": "金杯电工",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "002533.SZ",
+            "document": "金杯电工股份有限公司2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225060731.PDF",
+            "sha256": "3eaf2e5a60b0248aa631ffb8914eb5d769fd0b41e0fd3168c6983558f17fb7ff",
+            "page": 11,
+            "locator": "公司对电解铜、铜杆、铝杆、电缆料等核心原材料实行统一集中采购管理"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "600973.SH",
+          "name": "宝胜股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600973.SH",
+            "document": "宝胜科技创新股份有限公司2025年年度报告",
+            "publishedAt": "2026-03-14",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-14/1225010132.PDF",
+            "sha256": "8e80336e512f240a1f29dbcc7b243765806d2f2f36463d919c5c5d394ee7fdd0",
+            "page": 115,
+            "locator": "本公司对铜、铝等原材料进行期货套期保值"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "002882.SZ",
+          "name": "金龙羽",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "002882.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225492301.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-22",
+            "sha256": "8a17dfbec580c71b3379a4a5ccd09465cdf535a6bea765cff3cf01590c7b5483",
+            "page": 9,
+            "locator": "电线电缆生产所需的主要原材料为铜以及交联绝缘料、护套料等"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "605222.SH",
+          "name": "起帆电缆",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "起帆电缆2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225494298.PDF",
+            "companyTicker": "605222.SH",
+            "page": 8,
+            "locator": "公司生产线缆需要耗用的原材料主要为铜材、铝材、绝缘料、护套料、铠装料以及一百多种相关辅料",
+            "sha256": "c5811fbc0f886bb5c5e235e3afd992198e71e6a20a75a50706a4add2c4e5cc68"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    }
+  ],
+  "corrections": []
+}

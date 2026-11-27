@@ -1,0 +1,231 @@
+{
+  "version": 2,
+  "industry": "oil-gas",
+  "name": "油气勘采与炼销",
+  "asof": "2026-11-22",
+  "keywords": [
+    "油气勘采与炼销",
+    "油气勘采与炼销产业链",
+    "油气产业链",
+    "石油产业链",
+    "原油产业链",
+    "油气勘探",
+    "石油天然气",
+    "原油价格",
+    "国际油价",
+    "油价上涨",
+    "原油供给",
+    "原油减产",
+    "原油开采",
+    "原油加工量",
+    "炼油价差",
+    "油田服务",
+    "钻采装备",
+    "成品油销售"
+  ],
+  "status": "template",
+  "meta": {
+    "scope": "区分油田设备与服务、资源生产、炼厂加工和成品油销售。下游分支只跟踪原油炼销。",
+    "watch": "分别核对净权益产量、实际实现油价、加工量、炼油价差、成品油销售量。",
+    "falsifier": "若炼厂原料成本上升快于成品油售价，即使油价上涨，炼销利润也可能下降。",
+    "needs_calibration": true,
+    "exampleEvent": {
+      "text": "若原油减产，先查实际减产量和持续期",
+      "nodeId": "extraction"
+    }
+  },
+  "nodes": [
+    {
+      "id": "benchmark",
+      "name": "原油市场价格",
+      "segment": "market",
+      "basis": "industry-consensus",
+      "aliases": [
+        "原油价格",
+        "国际油价",
+        "油价上涨"
+      ]
+    },
+    {
+      "id": "equipment",
+      "name": "油气钻采装备",
+      "segment": "equipment",
+      "basis": "industry-consensus",
+      "aliases": [
+        "钻采装备"
+      ]
+    },
+    {
+      "id": "services",
+      "name": "油田技术与工程服务",
+      "segment": "services",
+      "basis": "industry-consensus",
+      "aliases": [
+        "油田服务",
+        "钻井服务"
+      ]
+    },
+    {
+      "id": "extraction",
+      "name": "油气勘探与生产",
+      "segment": "upstream",
+      "basis": "industry-consensus",
+      "aliases": [
+        "原油减产",
+        "原油开采",
+        "原油供给",
+        "油气产量"
+      ]
+    },
+    {
+      "id": "refining",
+      "name": "原油炼制",
+      "segment": "processing",
+      "basis": "industry-consensus",
+      "aliases": [
+        "炼油价差",
+        "原油加工量"
+      ]
+    },
+    {
+      "id": "distribution",
+      "name": "成品油批零销售",
+      "segment": "distribution",
+      "basis": "industry-consensus",
+      "aliases": [
+        "成品油销售"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "benchmark",
+      "to": "extraction",
+      "relation": "influences",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "发行人披露｜中国海油 中国海洋石油有限公司2026年半年度报告，第25页 油气价格、销量与销售收入",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225513023.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "benchmark",
+      "to": "refining",
+      "relation": "influences",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "发行人披露｜中国石化 中国石化2026年半年度报告，第16、21页 原油采购价格、炼油毛利与产品价格",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-08-24/1225493867.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "equipment",
+      "to": "services",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "发行人披露｜石化机械 2026年半年度报告，第9页 油气装备与钻完井工具",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225517951.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "services",
+      "to": "extraction",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "发行人披露｜中海油服 中海油服2026年半年度报告，第11页 服务覆盖勘探、开发及生产",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225505637.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "extraction",
+      "to": "refining",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "能源统计机构｜美国 EIA《Where our gasoline comes from》炼厂、储运与零售",
+      "source_url": "https://www.eia.gov/energyexplained/gasoline/where-our-gasoline-comes-from.php",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "refining",
+      "to": "distribution",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "能源统计机构｜美国 EIA《Where our gasoline comes from》炼厂、储运与零售",
+      "source_url": "https://www.eia.gov/energyexplained/gasoline/where-our-gasoline-comes-from.php",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    }
+  ],
+  "instruments": [
+    {
+      "ticker": "000852.SZ",
+      "name": "石化机械",
+      "market": "CN",
+      "node": "equipment",
+      "mapping": "example"
+    },
+    {
+      "ticker": "601808.SH",
+      "name": "中海油服",
+      "market": "CN",
+      "node": "services",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600583.SH",
+      "name": "海油工程",
+      "market": "CN",
+      "node": "services",
+      "mapping": "example"
+    },
+    {
+      "ticker": "603619.SH",
+      "name": "中曼石油",
+      "market": "CN",
+      "node": "services",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600938.SH",
+      "name": "中国海油",
+      "market": "CN",
+      "node": "extraction",
+      "mapping": "example"
+    },
+    {
+      "ticker": "601857.SH",
+      "name": "中国石油",
+      "market": "CN",
+      "node": "extraction",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600028.SH",
+      "name": "中国石化",
+      "market": "CN",
+      "node": "refining",
+      "mapping": "example"
+    }
+  ]
+}

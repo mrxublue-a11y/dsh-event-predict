@@ -1,0 +1,1717 @@
+{
+  "version": 1,
+  "industry": "defense",
+  "asof": "2026-11-27",
+  "source": {
+    "standard": "申万行业分类(2021)",
+    "publishedBy": "申万宏源研究所",
+    "publishedAt": "2021-07-30",
+    "url": "https://wxweb.swsresearch.com/swsreport/2021_08/328340.pdf",
+    "use": "分类体系用于候选检索；逐项归属以发行人披露为准"
+  },
+  "segments": [
+    {
+      "nodeId": "air-materials",
+      "criterion": "仅计披露航空用途的金属或复材主业",
+      "tickers": [
+        {
+          "ticker": "300699.SZ",
+          "name": "光威复材",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "300699.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225052429.PDF",
+            "page": 6,
+            "locator": "晟科技持续专注于航天航空复合材料产品的设计研发与制造,",
+            "publishedAt": "2026-03-31",
+            "sha256": "eae35218172c7ff768333348fb1fa4c1befda9522cd552eaea19b4108ebfc33d"
+          },
+          "corroboration": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告",
+            "companyTicker": "300699.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225052430.PDF",
+            "page": 13,
+            "locator": "晟科技持续专注于航天航空复合材料产品的设计研发与制造,",
+            "publishedAt": "2026-03-31",
+            "sha256": "6a421dea89f7140223afd5b402ce7cb18179108cccdb3a9baf9392ca76ce6a64"
+          }
+        },
+        {
+          "ticker": "600862.SH",
+          "name": "中航高科",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中航高科2025年年度报告摘要",
+            "companyTicker": "600862.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-14/1225009659.PDF",
+            "page": 5,
+            "locator": "表子公司主要产品图示航空新材料业务1.航空工业复材航",
+            "publishedAt": "2026-03-14",
+            "sha256": "4b3611580c93477b5baff28029cb1e7452a5def81dc52fd1e9a10e7d6a1ab8d8"
+          }
+        },
+        {
+          "ticker": "688122.SH",
+          "name": "西部超导",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告",
+            "companyTicker": "688122.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225162778.PDF",
+            "page": 21,
+            "locator": "024年-2026年航空用钛合金棒材西部超导单项冠军示",
+            "publishedAt": "2026-04-24",
+            "sha256": "c771e6ec97d92d262e3c8a68df8b1d8a7928fe659365d16b56d13f1d530ac15a"
+          }
+        },
+        {
+          "ticker": "300395.SZ",
+          "name": "菲利华",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225161585.PDF",
+            "document": "2025年年度报告摘要",
+            "publishedAt": "2026-04-24",
+            "sha256": "73eae4433d03d43d30f198be3840d62b45108d0af79a637d290891238867eb5f",
+            "companyTicker": "300395.SZ",
+            "page": 2,
+            "locator": "石英玻璃纤维和以石英玻璃纤维为基材的复合材料具有优良的耐高温、耐烧蚀、高透波与电绝缘性能，是广泛应用于航"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688281.SH",
+          "name": "华秦科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225205160.PDF",
+            "document": "2025年年度报告摘要",
+            "publishedAt": "2026-04-28",
+            "sha256": "40a2d14e24a1b6f3b14ab4d30797f812477ff08530ceb18ae357ea5f73eed145",
+            "companyTicker": "688281.SH",
+            "page": 10,
+            "locator": "与开发，构建了一支高素质的研发团队，在特种功能材料、高性能金属/轻质非金属及其复合材料、"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688563.SH",
+          "name": "航材股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-01/1225068262.PDF",
+            "document": "2025年年度报告摘要",
+            "publishedAt": "2026-04-01",
+            "sha256": "8d67906ec92927124e2df30a6c7e0e1635a1a08f7a4a85c343c5246da29eecb0",
+            "companyTicker": "688563.SH",
+            "page": 3,
+            "locator": "公司是一家主要从事航空航天用部件及材料研发、生产和销售的高新技术企业，下设钛合金"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688708.SH",
+          "name": "佳驰科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225198823.PDF",
+            "document": "2025年年度报告摘要",
+            "publishedAt": "2026-04-28",
+            "sha256": "fc3b90bfbe8bce2d140eba2d2c1d35bbb0550955bcb75b48c72ae709c105cf37",
+            "companyTicker": "688708.SH",
+            "page": 6,
+            "locator": "应用背景。隐身结构件是在先进复合材料的基础上，将吸收剂分散在特种复合材料中，经严格的"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688231.SH",
+          "name": "隆达股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604221821446981_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-23",
+            "sha256": "b5aa56d2b355bc3feb0e7f7d4c93edf377eafbd322692b5adacbed1a3f14be59",
+            "companyTicker": "688231.SH",
+            "page": 13,
+            "locator": "报告期内，公司主营业务未发生重大变化。公司是专注于高温合金、合金材料研"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300034.SZ",
+          "name": "钢研高纳",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603191820650760_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-20",
+            "sha256": "856757e01b888f1c2f058eda200c7ac90fcd9735fc32743e3e35be53a723a2ac",
+            "companyTicker": "300034.SZ",
+            "page": 9,
+            "locator": "公司及控股子公司河北德凯、西安高纳，全资子公司四川高纳、辽宁高纳、涿州高纳的主要产品包括高温合金、铝"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300777.SZ",
+          "name": "中简科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202607021826663761_1.pdf",
+            "document": "2025年年度报告(更正后)",
+            "publishedAt": "2026-07-02",
+            "sha256": "5f861008465aa0856006b32d6fb5af2d3b9c48ef6c715e5e0293333bae2ed6bf",
+            "companyTicker": "300777.SZ",
+            "page": 11,
+            "locator": "公司始终聚焦航空航天主赛道，形成了“专、精、深、特”的差异化优势。这种聚焦既意味着更高的技术壁垒和更"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "air-forging",
+      "criterion": "年报列有航空锻件或航空锻造业务",
+      "tickers": [
+        {
+          "ticker": "300775.SZ",
+          "name": "三角防务",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "300775.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225204662.PDF",
+            "page": 2,
+            "locator": "公司产品大部分为军用航空锻件,少部分为民用大型锻件",
+            "publishedAt": "2026-04-28",
+            "sha256": "c27fa00ee4f271424c6aed0462c30e42dde6fd0b30a5b7b34cc033f83abbfc45"
+          }
+        },
+        {
+          "ticker": "600765.SH",
+          "name": "中航重机",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中航重机2025年年度报告",
+            "companyTicker": "600765.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-13/1225007287.PDF",
+            "page": 22,
+            "locator": "增材制造、航空铸造、航空锻造等核心业务领域,未开展",
+            "publishedAt": "2026-03-13",
+            "sha256": "adab17ef0a26f4a0ef533492872d97e9dfb122d34a6d33972d19543653b4828e"
+          }
+        },
+        {
+          "ticker": "605123.SH",
+          "name": "派克新材",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "派克新材2025年年度报告摘要",
+            "companyTicker": "605123.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-18/1225014162.PDF",
+            "page": 3,
+            "locator": "专注于金属锻造成形业务",
+            "publishedAt": "2026-03-18",
+            "sha256": "93b042f0f1d0358ff9689e94fb3667d609b5fbc24c3f9651a6e6fa299c062d0e"
+          }
+        },
+        {
+          "ticker": "688239.SH",
+          "name": "航宇科技",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告",
+            "companyTicker": "688239.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225256622.PDF",
+            "page": 22,
+            "locator": "空新材料的应用研究和航空锻件先进制造工艺的研究,是",
+            "publishedAt": "2026-04-30",
+            "sha256": "7bd4195d6c45e263ac2ec4712535b8b59c9ac06cb50ce73896e2d4ee4ed139bc"
+          }
+        },
+        {
+          "ticker": "688510.SH",
+          "name": "航亚科技",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "无锡航亚科技股份有限公司2025年年度报告摘要",
+            "companyTicker": "688510.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-17/1225111167.PDF",
+            "page": 8,
+            "locator": "公司采用国际上主流的精锻",
+            "publishedAt": "2026-04-17",
+            "sha256": "a867a9d010d0871fb5f83886351e6dd935abe55047c8ffe868cb4107eb3ae63b"
+          }
+        }
+      ]
+    },
+    {
+      "nodeId": "air-structure",
+      "criterion": "披露飞机机体部段、结构件制造业务",
+      "tickers": [
+        {
+          "ticker": "000697.SZ",
+          "name": "炼石航空",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "000697.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-20/1225019970.PDF",
+            "page": 2,
+            "locator": "零部件、结构件,由于航空零部件属于技术和政策敏感型产",
+            "publishedAt": "2026-03-20",
+            "sha256": "89fc291ebbbbec316da4459549d4b756e9e8726c8fb6cf3969d52f593f0a72d7"
+          }
+        },
+        {
+          "ticker": "000768.SZ",
+          "name": "中航西飞",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "000768.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225052458.PDF",
+            "page": 2,
+            "locator": "中型飞机整机、军民用航空零部件产品的研发、制造、销售",
+            "publishedAt": "2026-03-31",
+            "sha256": "b31b380e60335ac3ab7814c7afa6c4b85396dfe56ea39af4b3ec1794ae058fff"
+          }
+        },
+        {
+          "ticker": "300696.SZ",
+          "name": "爱乐达",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "300696.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225190591.PDF",
+            "page": 2,
+            "locator": "始终专注于军用及民用飞机零部件、航空发动机零组件及航",
+            "publishedAt": "2026-04-25",
+            "sha256": "6c686656dd0fe7a5f1e597c1eff6854976037c8c59d760b26626c645e2be7e49"
+          }
+        },
+        {
+          "ticker": "300719.SZ",
+          "name": "安达维尔",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "300719.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225238786.PDF",
+            "page": 2,
+            "locator": "、气动部件及复合材料机体结构件等,能力覆盖波音、空客",
+            "publishedAt": "2026-04-29",
+            "sha256": "a6d7c4892db401b5e8a0d78854a15939c6ee88c513c59f46b6f5581960b5a62b"
+          }
+        },
+        {
+          "ticker": "300900.SZ",
+          "name": "广联航空",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "300900.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225154688.PDF",
+            "page": 4,
+            "locator": "公司通过将自行生产的航空零部件组装成航空部段,研制生",
+            "publishedAt": "2026-04-23",
+            "sha256": "4a65d36d76912befcd750ec0d81b836e54df8e53c4ed9c7bdf7072e6308a6ea2"
+          }
+        },
+        {
+          "ticker": "301586.SZ",
+          "name": "佳力奇",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "301586.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225246897.PDF",
+            "page": 2,
+            "locator": "垂尾和方向舵等部位的机体结构件,广泛涉及蒙皮、翼梁、",
+            "publishedAt": "2026-04-29",
+            "sha256": "1c8262d3d1a2a61adc6e6f1530dd407919e54e0790709bbdfd1a7fa2b865e668"
+          },
+          "corroboration": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告",
+            "companyTicker": "301586.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225246898.PDF",
+            "page": 10,
+            "locator": "垂尾和方向舵等部位的机体结构件,广泛涉及蒙皮、翼梁、",
+            "publishedAt": "2026-04-29",
+            "sha256": "85d98458377a9409d152bda17a0f182e804b0d14dcca21f2b921b1b8d3024125"
+          }
+        },
+        {
+          "ticker": "688685.SH",
+          "name": "迈信林",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "江苏迈信林航空科技股份有限公司2025年年度报告摘要",
+            "companyTicker": "688685.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225230213.PDF",
+            "page": 6,
+            "locator": "域而言,公司主要从事飞机零部件的工艺研发和加工制造,",
+            "publishedAt": "2026-04-29",
+            "sha256": "b5b23f7cbcb8b677d4e02d8b8d806e24d5d1e91a827c11f8a1032a5699bbd157"
+          }
+        },
+        {
+          "ticker": "688563.SH",
+          "name": "航材股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-01/1225068262.PDF",
+            "document": "2025年年度报告摘要",
+            "publishedAt": "2026-04-01",
+            "sha256": "8d67906ec92927124e2df30a6c7e0e1635a1a08f7a4a85c343c5246da29eecb0",
+            "companyTicker": "688563.SH",
+            "page": 4,
+            "locator": "钛合金精密铸件；飞机机身框架、机翼连接件、垂尾助力支架、"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688708.SH",
+          "name": "佳驰科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225198823.PDF",
+            "document": "2025年年度报告摘要",
+            "publishedAt": "2026-04-28",
+            "sha256": "fc3b90bfbe8bce2d140eba2d2c1d35bbb0550955bcb75b48c72ae709c105cf37",
+            "companyTicker": "688708.SH",
+            "page": 6,
+            "locator": "比，隐身结构件兼具隐身能力和承载能力，具有良好的低频超宽带吸波性能，主要应用于机翼前"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "302132.SZ",
+          "name": "中航成飞",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604281821712837_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-29",
+            "sha256": "605394bd0879f906a829a9fcd3a2dab037d8aad2554b741a7d95757a3a5e3020",
+            "companyTicker": "302132.SZ",
+            "page": 12,
+            "locator": "产和出口主要基地，民机大部件重要制造商，专业化航空维修保障基地，智能测控产品及系统解决方案"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "603261.SH",
+          "name": "立航科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604221821467788_1.pdf",
+            "document": "成都立航科技股份有限公司2025年年度报告",
+            "publishedAt": "2026-04-23",
+            "sha256": "7971bb6509abb0c98405727653d96bfa1ab8860ab8566e55264470bafc484f0a",
+            "companyTicker": "603261.SH",
+            "page": 11,
+            "locator": "部件（如机翼前缘、机身中段）或大部件（如机翼、机身、尾翼）的过程。产品主要涉机翼、"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300733.SZ",
+          "name": "西菱动力",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604221821458923_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-23",
+            "sha256": "eedc47aea8a2968aa0cf3f56e100e39f067b21638cd40803cb027481d471aa6a",
+            "companyTicker": "300733.SZ",
+            "page": 9,
+            "locator": "（2）军品及航空零部件业务：在军品及民用航空零部件领域，公司主要业务模式为受托加工，加工产品类别包括"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688297.SH",
+          "name": "中无人机",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603161820585014_1.pdf",
+            "document": "中无人机2025年年度报告",
+            "publishedAt": "2026-03-17",
+            "sha256": "5f222dae3c31c963a0c025270d064c2c92ce2fcb850319f2467affca255eaba6",
+            "companyTicker": "688297.SH",
+            "page": 17,
+            "locator": "防”设计技术、大型结构件复合材料设计技术、大展弦比机翼预变形设计技术、"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688281.SH",
+          "name": "华秦科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604271821618417_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "d66d4591a128092ef21ebc6bac3abc0842160a52e94807ff2f965420e0685013",
+            "companyTicker": "688281.SH",
+            "page": 13,
+            "locator": "上海瑞华晟定制化开展航空发动机、燃气轮机、航空器机身和核工业热端部件用陶瓷基复合"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002651.SZ",
+          "name": "利君股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604261821588268_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-27",
+            "sha256": "20ccd3a4217bccf2e6056eae5b78a1592995e60ce9b17d662d30ecbdc3281a18",
+            "companyTicker": "002651.SZ",
+            "page": 15,
+            "locator": "各大型客、货机及国内支线飞机的机体结构提供配套产品；承制了中国商飞C909、C919部分零部"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688523.SH",
+          "name": "航天环宇",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604241821561317_1.pdf",
+            "document": "航天环宇2025年年度报告",
+            "publishedAt": "2026-04-25",
+            "sha256": "4c13543768858d7aba60d995bab2c5eb7c70187862a5e5997009ab424e7906c4",
+            "companyTicker": "688523.SH",
+            "page": 19,
+            "locator": "在航空产品领域，公司专注于发展复合材料透波功能件、耐热功能件、机身机翼大部件、发"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "engine",
+      "criterion": "公司承担航空发动机整机、控制系统或专业制造业务",
+      "tickers": [
+        {
+          "ticker": "000738.SZ",
+          "name": "航发控制",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告",
+            "companyTicker": "000738.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225036461.PDF",
+            "page": 10,
+            "locator": "块之一,作为国内主要航空发动机控制系统研制生产企业,全方位参",
+            "publishedAt": "2026-03-27",
+            "sha256": "c76bc78b3b5760de9908f10e3323d25135b9c63e975cad6e75c69e98544b32fa"
+          }
+        },
+        {
+          "ticker": "600391.SH",
+          "name": "航发科技",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中国航发航空科技股份有限公司2025年年度报告",
+            "companyTicker": "600391.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-30/1225049478.PDF",
+            "page": 9,
+            "locator": "拥有国际、国内先进的航空发动机零部件制造标准,掌握了多项与",
+            "publishedAt": "2026-03-30",
+            "sha256": "917a07f6749509b7b0e4cbe1434b463f359fc08b7c8efcff19389d503e1d816b"
+          }
+        },
+        {
+          "ticker": "600893.SH",
+          "name": "航发动力",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中国航发动力股份有限公司2025年年度报告摘要",
+            "companyTicker": "600893.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-02/1225072772.PDF",
+            "page": 7,
+            "locator": "主营业务三大板块中,航空发动机及衍生产品业务实现收入4,347",
+            "publishedAt": "2026-04-02",
+            "sha256": "0e392d57e218aff1bdcdb06dbec328661e906da78e12f61e590042b461938a11"
+          }
+        },
+        {
+          "ticker": "300034.SZ",
+          "name": "钢研高纳",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-20/1225018880.PDF",
+            "document": "2025年年度报告摘要",
+            "publishedAt": "2026-03-20",
+            "sha256": "37e5827be2508837ab0d53e614b713447e2a426ccee2e5985eac59d9bfeef5f6",
+            "companyTicker": "300034.SZ",
+            "page": 2,
+            "locator": "金原材料和 10000 余件航空航天用盘环类锻件的能力，具有制造先进航空发动机亟需的粉末高温合金、金属间化合物锻"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300581.SZ",
+          "name": "晨曦航空",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225246741.PDF",
+            "document": "2025年年度报告摘要",
+            "publishedAt": "2026-04-29",
+            "sha256": "4050921a44b09577c3c215780bfb9a121326175b85e69736032421e15491e7b8",
+            "companyTicker": "300581.SZ",
+            "page": 3,
+            "locator": "障措施。（3）航空发动机电子控制系统本公司研发的全权限数字式电子控制系统利用数字式电子控制器完成系统所规定的对发动机控制的全部任务。其功"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688563.SH",
+          "name": "航材股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-01/1225068262.PDF",
+            "document": "2025年年度报告摘要",
+            "publishedAt": "2026-04-01",
+            "sha256": "8d67906ec92927124e2df30a6c7e0e1635a1a08f7a4a85c343c5246da29eecb0",
+            "companyTicker": "688563.SH",
+            "page": 4,
+            "locator": "高温航 空 发 动 机 中 介 机匣、压气机或风扇用"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300733.SZ",
+          "name": "西菱动力",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604221821458923_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-23",
+            "sha256": "eedc47aea8a2968aa0cf3f56e100e39f067b21638cd40803cb027481d471aa6a",
+            "companyTicker": "300733.SZ",
+            "page": 10,
+            "locator": "包括航空发动机机匣、叶轮、叶盘和军用弹体的热处理和数控加工。"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688281.SH",
+          "name": "华秦科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604271821618417_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-28",
+            "sha256": "d66d4591a128092ef21ebc6bac3abc0842160a52e94807ff2f965420e0685013",
+            "companyTicker": "688281.SH",
+            "page": 13,
+            "locator": "上海瑞华晟定制化开展航空发动机、燃气轮机、航空器机身和核工业热端部件用陶瓷基复合"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "avionics",
+      "criterion": "公司提供航空机载电子、机电或机载互连业务",
+      "tickers": [
+        {
+          "ticker": "002179.SZ",
+          "name": "中航光电",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "002179.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225044951.PDF",
+            "page": 2,
+            "locator": "为航空及防务和高端制造提供互连解决方案",
+            "publishedAt": "2026-03-28",
+            "sha256": "77999b634990a65ac441c4750d4ca79b32718dd5fd80f3c423204442f71a48e6"
+          }
+        },
+        {
+          "ticker": "002933.SZ",
+          "name": "新兴装备",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "002933.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-10/1225090557.PDF",
+            "page": 2,
+            "locator": "决方案,打造成集航空机载设备研制、航空机载设备维修",
+            "publishedAt": "2026-04-10",
+            "sha256": "4f5dca63213aebec1c3ca6381f68543bd87204ff835da92b01bf6666f10eabf1"
+          }
+        },
+        {
+          "ticker": "300045.SZ",
+          "name": "华力创通",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "300045.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-22/1225139086.PDF",
+            "page": 4,
+            "locator": "级迈入新赛道公司聚焦航空电子与仿真测试领域,在国产",
+            "publishedAt": "2026-04-22",
+            "sha256": "c4c3d8da8b8d76f4acb91e6ea89eeec2cc3d0cf15b18f40b496383ced902308b"
+          }
+        },
+        {
+          "ticker": "300424.SZ",
+          "name": "航新科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "300424.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225218956.PDF",
+            "page": 2,
+            "locator": "障业务领域:主要涵盖机载设备研制、检测设备研制、飞",
+            "publishedAt": "2026-04-28",
+            "sha256": "a75087bb4b1db45bddf0afab0470274c4bac3b218490075878ba55a022f43984"
+          }
+        },
+        {
+          "ticker": "300719.SZ",
+          "name": "安达维尔",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "300719.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225238786.PDF",
+            "page": 2,
+            "locator": "一)公司主营业务1、机载设备研制机载设备研制是公司",
+            "publishedAt": "2026-04-29",
+            "sha256": "a6d7c4892db401b5e8a0d78854a15939c6ee88c513c59f46b6f5581960b5a62b"
+          }
+        },
+        {
+          "ticker": "300965.SZ",
+          "name": "恒宇信通",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "300965.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-02/1225072373.PDF",
+            "page": 4,
+            "locator": "恒宇信通”已成为国内航空机载显控与信息可视化领域的",
+            "publishedAt": "2026-04-02",
+            "sha256": "d5d751b7cdca793e2b73b202bfb0134365846fd450f98e210dbd8bd40a9c4167"
+          }
+        },
+        {
+          "ticker": "600372.SH",
+          "name": "中航机载",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中航机载2025年年度报告",
+            "companyTicker": "600372.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225041238.PDF",
+            "page": 22,
+            "locator": "司子公司航空作动技术机载设备与系统、非航空防务设备",
+            "publishedAt": "2026-03-28",
+            "sha256": "dcd6badc4c5cb718d4bd4559be1dcd79c713d0a28a8e98182729753d361865c7"
+          }
+        },
+        {
+          "ticker": "002625.SZ",
+          "name": "光启技术",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225220968.PDF",
+            "document": "2025年年度报告摘要",
+            "publishedAt": "2026-04-28",
+            "sha256": "ebb41d381c497c754549af5695f0167cd5481daf3f137069928a92f1198bd596",
+            "companyTicker": "002625.SZ",
+            "page": 2,
+            "locator": "公司是一家从事由 AI 驱动设计、微纳光刻实现跨尺度制造的超材料革命性技术企业。公司为尖端装备提供航电系统、"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300252.SZ",
+          "name": "金信诺",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225204730.PDF",
+            "document": "2025年年度报告摘要",
+            "publishedAt": "2026-04-28",
+            "sha256": "c128a817aba8a73a80b9963fb9668d365426386592aa46406f7b43b7f22e9ef6",
+            "companyTicker": "300252.SZ",
+            "page": 2,
+            "locator": "部件国产化替代进程，为、机载、弹载、星载、船载、车载平台及相控阵雷达等各类特种装备，提供高性能稳相线缆、"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300581.SZ",
+          "name": "晨曦航空",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225246741.PDF",
+            "document": "2025年年度报告摘要",
+            "publishedAt": "2026-04-29",
+            "sha256": "4050921a44b09577c3c215780bfb9a121326175b85e69736032421e15491e7b8",
+            "companyTicker": "300581.SZ",
+            "page": 3,
+            "locator": "导航、飞行控制和发动机电子领域的技术优势，开发具有高智能、可扩展多功能的无人机系统，这将较大的拓展公司的"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "301517.SZ",
+          "name": "陕西华达",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225219971.PDF",
+            "document": "2025年年度报告摘要",
+            "publishedAt": "2026-04-28",
+            "sha256": "0649e6aa702b87305cf14feaa290d55af96b70a578ca5c39ed55d1ac0612dd09",
+            "companyTicker": "301517.SZ",
+            "page": 2,
+            "locator": "军品级产品：主要应用在防务领域中，包括导弹、预警机、无人机、舰艇等各类电子装备系统，尤其大量应用于各类相控阵雷达系统。"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688311.SH",
+          "name": "盟升电子",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-22/1225137902.PDF",
+            "document": "2025年年度报告摘要",
+            "publishedAt": "2026-04-22",
+            "sha256": "1c84664c7b7e558a5c7150181a89a914368099ef260d3bbd60635322c4d7dc37",
+            "companyTicker": "688311.SH",
+            "page": 9,
+            "locator": "抛物面、螺旋、波导、模拟/数字相控阵等系列化终端产品，涵盖北斗、天通、中星、亚太等高轨、"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688586.SH",
+          "name": "江航装备",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-17/1225012153.PDF",
+            "document": "2025年年度报告摘要",
+            "publishedAt": "2026-03-17",
+            "sha256": "721cfd600b669240b42b4d1661169c3d58bb1c1d59647aa4bdb92f02d1fc749a",
+            "companyTicker": "688586.SH",
+            "page": 7,
+            "locator": "公司的航空产品系航空生命保障系统和燃油系统的重要组成部分，属于航空机载系统产品供"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "920008.BJ",
+          "name": "成电光信",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-27/1225222427.PDF",
+            "document": "2025年年度报告摘要",
+            "publishedAt": "2026-04-27",
+            "sha256": "5476a09b7a2bd11c46ca6d3bded8ae50b643dbc9019901474c08d6527ec851f0",
+            "companyTicker": "920008.BJ",
+            "page": 3,
+            "locator": "航电网络仿真、监控、测试设备、特种 LED 显示产品、液晶加固显示产品等。公司尤其重视技术和产品"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002829.SZ",
+          "name": "星网宇达",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604231821517077_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-24",
+            "sha256": "6a5224b99b0083a70f1a99bf6ff2e8b21c55ea9fa461cedd09be914943be9d20",
+            "companyTicker": "002829.SZ",
+            "page": 10,
+            "locator": "信息感知业务主要涵盖惯性导航、光电探测及安防雷达相关业务。其中，惯性导航是利用陀螺仪和加速度计感知运动"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002389.SZ",
+          "name": "航天彩虹",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603261820774191_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-27",
+            "sha256": "83977cd5d30d75d002de506acd8c739d1c7d78299ed9c09171794eb1c2d27693",
+            "companyTicker": "002389.SZ",
+            "page": 31,
+            "locator": "实施低成本专项，从设计源头将成本管控融入型号全生命周期。聚焦无人机、机载武器等，在结构、航电、载荷等"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688636.SH",
+          "name": "智明达",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-26/1225031435.PDF",
+            "document": "2025年年度报告摘要",
+            "publishedAt": "2026-03-26",
+            "sha256": "dfd770e037f12b71e65054716da5de93a31198d0489e59a67f71f5ba355293f4",
+            "companyTicker": "688636.SH",
+            "page": 5,
+            "locator": "AI 智能化装备提供飞行控制、传感器数据采集、传输、交换、存储，武器系统控制 AI 智能决策等功能，提"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "air-equipment",
+      "criterion": "公司披露民航或通航机轮、起落架等配套业务",
+      "tickers": [
+        {
+          "ticker": "002297.SZ",
+          "name": "博云新材",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "002297.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-10/1225089550.PDF",
+            "page": 2,
+            "locator": "1)航空航天领域1)飞机机轮刹车系统飞机机轮刹车系",
+            "publishedAt": "2026-04-10",
+            "sha256": "f436ca7dc488a12b1e3e0d8ac97e486e6bfb3f5c72e6fcd2d9fbd508bfdd6e15"
+          }
+        },
+        {
+          "ticker": "002985.SZ",
+          "name": "北摩高科",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "002985.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-18/1225015258.PDF",
+            "page": 2,
+            "locator": "民两用航空航天飞行器起落架着陆系统及坦克装甲车辆",
+            "publishedAt": "2026-03-18",
+            "sha256": "37b7d15652e9a84a360d157bc611388e4dd4c4b378df6bab0a2431378ac81464"
+          },
+          "corroboration": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告",
+            "companyTicker": "002985.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-18/1225015259.PDF",
+            "page": 19,
+            "locator": "民两用航空航天飞行器起落架着陆系统及刹车制动产品",
+            "publishedAt": "2026-03-18",
+            "sha256": "f356c7b9c1f14f38fcc76bb79c82eefe1646e06290cd391d772fcda36951c85b"
+          }
+        },
+        {
+          "ticker": "603261.SH",
+          "name": "立航科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225157382.PDF",
+            "document": "2025年年度报告摘要",
+            "publishedAt": "2026-04-23",
+            "sha256": "b54e3eadac15dfe651ba6523dc089506625945893e5bc72997a6e22c0b062d8f",
+            "companyTicker": "603261.SH",
+            "page": 4,
+            "locator": "成都立航科技股份有限公司2025 年年度报告摘要舱、起落架组件等。"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "300733.SZ",
+          "name": "西菱动力",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604221821458923_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-23",
+            "sha256": "eedc47aea8a2968aa0cf3f56e100e39f067b21638cd40803cb027481d471aa6a",
+            "companyTicker": "300733.SZ",
+            "page": 10,
+            "locator": "公司的轴类件生产，包括航空起落架、翼面转动机构零件，也包括航空发动机机匣、叶轮、叶盘和军用弹体的热处理和数控"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002389.SZ",
+          "name": "航天彩虹",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603261820774191_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-27",
+            "sha256": "83977cd5d30d75d002de506acd8c739d1c7d78299ed9c09171794eb1c2d27693",
+            "companyTicker": "002389.SZ",
+            "page": 31,
+            "locator": "起落架试验厂房建设，补齐基地现有部装和大修能力短板，建设重要机电产品和线缆生产线，形成稳定批产能力。"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688586.SH",
+          "name": "江航装备",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603161820582179_1.pdf",
+            "document": "江航装备2025年年度报告",
+            "publishedAt": "2026-03-17",
+            "sha256": "7c47c2973c21e90eae252e48505d58f654e01671bfc2a225d1b08bf4ecc15754",
+            "companyTicker": "688586.SH",
+            "page": 125,
+            "locator": "设备设施、应急供氧装置、发动机补氧系统、惰性化防护系统、航空燃油箱系统、起落架、航空"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "aircraft",
+      "criterion": "公司披露整机研制、生产或交付",
+      "tickers": [
+        {
+          "ticker": "600038.SH",
+          "name": "中直股份",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中航直升机股份有限公司2025年年度报告_摘要",
+            "companyTicker": "600038.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047081.PDF",
+            "page": 3,
+            "locator": ",产品谱系齐全,涉足直升机整机及零部件制造、通用飞机",
+            "publishedAt": "2026-03-28",
+            "sha256": "d6217d1b31c740953ba08799267e7765303a6be80b7959ea361cccd285ee5877"
+          }
+        },
+        {
+          "ticker": "600316.SH",
+          "name": "洪都航空",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "江西洪都航空工业股份有限公司2025年年度报告摘要",
+            "companyTicker": "600316.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225048008.PDF",
+            "page": 13,
+            "locator": "上升主要系本期交付的教练机产品由于成本控制及采购成本",
+            "publishedAt": "2026-03-28",
+            "sha256": "6b929df3b52372657a8cbd8225747a63c6734e72f7f9173c62745921bcfa0f2c"
+          }
+        },
+        {
+          "ticker": "BA",
+          "name": "Boeing",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "BA",
+            "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+            "publishedAt": "2026-01-30",
+            "document": "Form 10-K 年报",
+            "section": "Form 10-K, Item 1. Business"
+          },
+          "role": "overseas-peer",
+          "shareType": "ordinary-us",
+          "listingCode": "BA.US"
+        },
+        {
+          "ticker": "002111.SZ",
+          "name": "威海广泰",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225230958.PDF",
+            "document": "2025年年度报告摘要",
+            "publishedAt": "2026-04-29",
+            "sha256": "80222856d717b1d55d11e0b1b4c7cf7492a37be9e7523320a46581fb9169bed8",
+            "companyTicker": "002111.SZ",
+            "page": 4,
+            "locator": "公司瞄准低空经济中的应急救援重要应用场景，研发了大载重长航时多旋翼无人机、大载重纵列双旋翼无人直升机、"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688297.SH",
+          "name": "中无人机",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-17/1225012985.PDF",
+            "document": "2025年年度报告摘要",
+            "publishedAt": "2026-03-17",
+            "sha256": "7d87e7fb99089956ed93037ec66db5c14ba97808c745ed3a9f01acb429be0976",
+            "companyTicker": "688297.SH",
+            "page": 5,
+            "locator": "能丰富、系统智能领先、体系协同发展”的产品谱系。成功实现无人机与有人直升机协同飞行，"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002829.SZ",
+          "name": "星网宇达",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604231821517077_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-24",
+            "sha256": "6a5224b99b0083a70f1a99bf6ff2e8b21c55ea9fa461cedd09be914943be9d20",
+            "companyTicker": "002829.SZ",
+            "page": 28,
+            "locator": "案。公司依托自身技术积累，正在开发面向军事训练、应急救援、智能巡检、通信侦察等特定场景的工业级无人机整机，"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "002389.SZ",
+          "name": "航天彩虹",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202603261820774191_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-27",
+            "sha256": "83977cd5d30d75d002de506acd8c739d1c7d78299ed9c09171794eb1c2d27693",
+            "companyTicker": "002389.SZ",
+            "page": 23,
+            "locator": "求，兼顾无人机、无人直升机的需求，完成型号研制及试验验证、竞标技术状态固化，具备"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "air-service",
+      "criterion": "公司经营航空维修或民航保障服务",
+      "tickers": [
+        {
+          "ticker": "300424.SZ",
+          "name": "航新科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "companyTicker": "300424.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225519395.PDF",
+            "page": 14,
+            "locator": "向客户提供飞机加改装服务、飞机及部附件维修及航空资产管理服务并收取费用",
+            "publishedAt": "2026-08-28",
+            "sha256": "14efc04ccea795267d12b68fe0a2632aae4eb870bf89718b9dd99277eb3f05e2"
+          },
+          "admittedAt": "2026-11-20"
+        },
+        {
+          "ticker": "002023.SZ",
+          "name": "海特高新",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "companyTicker": "002023.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225487330.PDF",
+            "page": 11,
+            "locator": "民营航空部附件维修、飞机大修及客机改货机服务提供商",
+            "publishedAt": "2026-08-21",
+            "sha256": "50eef0dbf5f9f7ad7732560f8ce2fceca9a7ddced067bd1d1482a10e1d83893f"
+          },
+          "admittedAt": "2026-11-20"
+        },
+        {
+          "ticker": "000089.SZ",
+          "name": "深圳机场",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "companyTicker": "000089.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225482716.PDF",
+            "page": 9,
+            "locator": "公司为深圳宝安国际机场的运营管理机构，主要经营航空服务业务及其延伸出的非航空业务。航空服务业指以各航空公司的定期和不定期航班、旅客和货主（物）为服务对象，提供的航空地面保障及航空地面代理服务业务",
+            "publishedAt": "2026-08-20",
+            "sha256": "2403d5bde103c1fed72df090d8333ff65cb81b26f26af056ad3853dae0f7b4ef"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "600004.SH",
+          "name": "白云机场",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "广州白云国际机场股份有限公司2026年半年度报告",
+            "companyTicker": "600004.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225511955.PDF",
+            "page": 7,
+            "locator": "公司为白云机场运营人，以白云机场为经营载体，主要从事以航空器、旅客和货物、邮件为对象，提供飞机起降与停场、旅客综合服务、安全检查以及航空地面保障等航空服务业务",
+            "publishedAt": "2026-08-27",
+            "sha256": "802a972844488593b180b76fa321cad25a0c590c0ef525dec21c857308aa41ae"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "600009.SH",
+          "name": "上海机场",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "上海机场2026年半年度报告",
+            "companyTicker": "600009.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225482768.PDF",
+            "page": 8,
+            "locator": "公司统一管理上海两场，经营业务主要分为航空性业务和非航空性业务，航空性业务指与飞机、旅客及货物服务直接关联的基础性业务",
+            "publishedAt": "2026-08-20",
+            "sha256": "2c837a7ca90e1b1c65867d5b5b56897e95c1123b3f8b781bcc28c4f207b68ee3"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "600897.SH",
+          "name": "厦门空港",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "厦门空港2026年半年度报告",
+            "companyTicker": "600897.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225511715.PDF",
+            "page": 8,
+            "locator": "航空性业务指与飞机、旅客及货物服务直接关联的基础性业务，包括航空业务收入、货站货服收入、地勤业务收入等",
+            "publishedAt": "2026-08-27",
+            "sha256": "8c9d0c6deacd6574e94e3dc2507d8bda9e9dabcc46fdbc6cc7ae8696650533cd"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "600515.SH",
+          "name": "海南机场",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "海南机场2026年半年度报告",
+            "companyTicker": "600515.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225493666.PDF",
+            "publishedAt": "2026-08-22",
+            "page": 8,
+            "locator": "公司的机场管理业务主要分为航空性业务和非航空性业务，航空性业务包括起降、停场、客桥、旅客服务及安检等",
+            "sha256": "4142b9205d62976a1fdc229646e3a024acc5b223ac38d52e4944c2a8ee5402d7"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "00293.HK",
+          "name": "国泰航空",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "role": "overseas-peer",
+          "shareType": "ordinary-hk",
+          "aPlusH": false,
+          "alsoListedA": false,
+          "source": {
+            "document": "CATHAY PAC AIR — Interim Report 2026",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0821/2026082100310.pdf",
+            "publishedAt": "2026-08-21",
+            "sha256": "699cfa79fa73efed715f8cd5090eacfbbb136827e8a807fab136e7a3724ab039",
+            "standard": "公司官方信息披露",
+            "companyTicker": "00293.HK",
+            "page": 18,
+            "locator": "HAS by Cathay provides ground-handling services at HKIA to 29 airlines, including Cathay Pacific and HK Express"
+          },
+          "listingEvidence": {
+            "document": "CATHAY PAC AIR — List of Directors and their Role and Function",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0805/2026080500582.pdf",
+            "publishedAt": "2026-08-05",
+            "sha256": "caa6711b9f39b0ff8594d84c13bb8afc0f9e2c758ab9033d5ff558c25fc53c9f",
+            "page": 1,
+            "locator": "CATHAY PACIFIC AIRWAYS LIMITED 國泰航空有限公司 (Incorporated in Hong Kong with limited liability) (Stock Code: 293)",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "CATHAY PACIFIC AIRWAYS LIMITED 國泰航空有限公司 (Incorporated in Hong Kong with limited liability)",
+            "jurisdiction": "香港",
+            "ordinaryShareEvidence": {
+              "document": "CATHAY PAC AIR — Interim Report 2026",
+              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0821/2026082100310.pdf",
+              "publishedAt": "2026-08-21",
+              "sha256": "699cfa79fa73efed715f8cd5090eacfbbb136827e8a807fab136e7a3724ab039",
+              "page": 6,
+              "locator": "Ordinary shares of the Company will be traded ex-dividend as from Wednesday, 2nd September 2026."
+            },
+            "aShareDirectoryCheck": {
+              "url": "https://www.cninfo.com.cn/new/data/szse_stock.json",
+              "checkedAt": "2026-11-20",
+              "sha256": "7c99bd9b5bd2a7bbfeed9ab57a5dd13a2aeb1958238f49e5d3b3090e9ef1a317",
+              "issuerNameQueries": [
+                "国泰航空"
+              ],
+              "exactMatches": 0
+            }
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "300719.SZ",
+          "name": "安达维尔",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225238787.PDF",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-29",
+            "sha256": "4d4a60fca9ee905eebe0d2e783502184c2d27187dac717ef3393a2a4a7d6fd5e",
+            "companyTicker": "300719.SZ",
+            "page": 11,
+            "locator": "航空维修是公司的创始业务,公司主要从事飞机部件维修"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "688237.SH",
+          "name": "超卓航科",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "超卓航科:超卓航科2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608271828551232_1.pdf",
+            "companyTicker": "688237.SH",
+            "page": 16,
+            "locator": "中国国航等国内主要航空公司及其子公司客户建立了长期稳定合作关系,公司的航空维修服务及产品制造能力获得客户认可,在行业内形成了较好的品牌影响力和市场声誉",
+            "sha256": "c326048d1a9556ffea220891fb51832b25e6b3cf9c20b0bd1640de349a07f4e3"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000099.SZ",
+          "name": "中信海直",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225496269.PDF",
+            "companyTicker": "000099.SZ",
+            "page": 17,
+            "locator": "843.55中信海直通用航空维修工程有限公司子公司提供通用航空器及备件大修",
+            "sha256": "6de5f5d10ac9fe231f1ee1c522d7b9b765217685038f57cc5f23a317b27a1ac2"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601021.SH",
+          "name": "春秋航空",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "春秋航空:春秋航空2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828620764_1.pdf",
+            "companyTicker": "601021.SH",
+            "page": 17,
+            "locator": "飞行、客舱服务、运行控制、飞机维修及地面服务等生产直接相关部门人员满足生产运行需要,保障体系完备,确保公司安全可持续发展",
+            "sha256": "2cd1b85a405db6b6dcf2593bb49029763a019e0b50fae12f21e217b52d51556c"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600221.SH",
+          "name": "海航控股",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "海航控股:2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608241828367381_1.pdf",
+            "companyTicker": "600221.SH",
+            "page": 32,
+            "locator": "币序号关联方2026年上半年关联交易内容本期发生额上期发生额1海航货运货运包舱收入、提供飞机维修以及地面保障等服务、销售机票",
+            "sha256": "4d3cbd262736a7564888bdf89dc379a46742b357edcbf53267441c73dacd1ee7"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "302132.SZ",
+          "name": "中航成飞",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604281821712837_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-29",
+            "sha256": "605394bd0879f906a829a9fcd3a2dab037d8aad2554b741a7d95757a3a5e3020",
+            "companyTicker": "302132.SZ",
+            "page": 11,
+            "locator": "服务保障业务方面，主要包含飞机大修、用户培训、备件制造等，均采取直销模式，依据客户采购"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "601111.SH",
+          "name": "中国国航",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608301828734043_1.pdf",
+            "document": "中国国际航空股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-31",
+            "sha256": "7613cd6869c5b57e4f96311720b60ad5131e49c545903dfc87eaf179d0bc475a",
+            "companyTicker": "601111.SH",
+            "page": 2,
+            "locator": "有限公司、中国国际航空汕头实业发展公司等；合营公司主要有四川国际航空发动机维修有限公"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "603377.SH",
+          "name": "ST东时",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202610291831181347_1.pdf",
+            "document": "2025年年度报告(更正后)",
+            "publishedAt": "2026-10-30",
+            "sha256": "73689ec8f98e18f15631ea3efc0392e6cd5cebc0590c00e39d4fae88c304b7e7",
+            "companyTicker": "603377.SH",
+            "page": 19,
+            "locator": "打造了东方时尚飞行培训品牌。公司通过具备 141 部（CCAR-141）飞行培训资质航校，运营河南"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "001316.SZ",
+          "name": "润贝航科",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202604131821160673_1.pdf",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-04-14",
+            "sha256": "624c85b775c54297edfa19c1c144c026f3a9d6e89a32e6826c66be26d034ffdb",
+            "companyTicker": "001316.SZ",
+            "page": 11,
+            "locator": "驱动战略。公司致力对标海科航空（HEICO），聚焦航材分销、国产化 PMA 零部件研发与适航取证，服"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "600115.SH",
+          "name": "中国东航",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225064857.PDF",
+            "document": "2025年年度报告",
+            "publishedAt": "2026-03-31",
+            "sha256": "dd6293baf3cdd9c53c95b154eed9fd58c042b4d05bf398c35cbe54490b5fb7d8",
+            "companyTicker": "600115.SH",
+            "page": 41,
+            "locator": "航空客货航空维修和航空维修"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    }
+  ],
+  "corrections": []
+}

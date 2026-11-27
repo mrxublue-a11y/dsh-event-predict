@@ -1,0 +1,437 @@
+{
+  "version": 2,
+  "industry": "pv-storage",
+  "name": "光伏与储能",
+  "asof": "2026-11",
+  "keywords": [
+    "光伏",
+    "储能",
+    "多晶硅",
+    "硅料",
+    "TOPCon",
+    "组件招标",
+    "储能电站",
+    "逆变器"
+  ],
+  "status": "template",
+  "meta": {
+    "needs_calibration": true,
+    "scope": "按晶硅光伏与锂电储能两条支线，只在并网与消纳环节汇合。"
+  },
+  "nodes": [
+    {
+      "id": "polysilicon",
+      "name": "光伏硅料",
+      "segment": "materials",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "pv-wafer",
+      "name": "硅锭与光伏硅片",
+      "segment": "manufacturing",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "pv-cell",
+      "name": "光伏电池片",
+      "segment": "manufacturing",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "pv-aux",
+      "name": "光伏玻璃、胶膜及边框",
+      "segment": "materials",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "pv-module",
+      "name": "光伏组件",
+      "segment": "manufacturing",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "pv-inverter",
+      "name": "光伏逆变与组串设备",
+      "segment": "equipment",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "pv-system",
+      "name": "光伏项目及系统集成",
+      "segment": "applications",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "storage-cell",
+      "name": "储能电芯",
+      "segment": "manufacturing",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "storage-pack",
+      "name": "电池簇及管理系统",
+      "segment": "components",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "storage-pcs",
+      "name": "储能双向变流与控制",
+      "segment": "equipment",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "bess",
+      "name": "储能系统集成",
+      "segment": "manufacturing",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "grid",
+      "name": "并网与新能源消纳",
+      "segment": "applications",
+      "basis": "industry-consensus"
+    }
+  ],
+  "edges": [
+    {
+      "from": "polysilicon",
+      "to": "pv-wafer",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国际组织产业报告｜IEA《Solar PV Global Supply Chains》（2022），晶硅生产五环节",
+      "source_url": "https://www.iea.org/reports/solar-pv-global-supply-chains",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "pv-wafer",
+      "to": "pv-cell",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国际组织产业报告｜IEA《Solar PV Global Supply Chains》（2022），晶硅生产五环节",
+      "source_url": "https://www.iea.org/reports/solar-pv-global-supply-chains",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "pv-cell",
+      "to": "pv-module",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国际组织产业报告｜IEA《Solar PV Global Supply Chains》（2022），晶硅生产五环节",
+      "source_url": "https://www.iea.org/reports/solar-pv-global-supply-chains",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "pv-aux",
+      "to": "pv-module",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "政府产业报告｜美国能源部《Solar Photovoltaics Supply Chain Review Report》（2022），晶硅组件及投入材料",
+      "source_url": "https://www.energy.gov/cmei/systems/solar-photovoltaics-supply-chain-review-report",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "pv-module",
+      "to": "pv-system",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "政府产业报告｜美国能源部《Solar Photovoltaics Supply Chain Review Report》（2022），晶硅组件及投入材料",
+      "source_url": "https://www.energy.gov/cmei/systems/solar-photovoltaics-supply-chain-review-report",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "pv-inverter",
+      "to": "pv-system",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "政府产业报告｜美国能源部《Solar Photovoltaics Supply Chain Review Report》（2022），晶硅组件及投入材料",
+      "source_url": "https://www.energy.gov/cmei/systems/solar-photovoltaics-supply-chain-review-report",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "pv-system",
+      "to": "grid",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "政府技术资料｜美国能源部《Solar Integration: Solar Energy and Storage Basics》，光伏与储能并网应用",
+      "source_url": "https://www.energy.gov/cmei/systems/solar-integration-solar-energy-and-storage-basics",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "storage-cell",
+      "to": "storage-pack",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "政府产业报告｜美国能源部 CESER 电池储能系统供应链报告（2024），附录 A 表 14 储能系统部件与用途",
+      "source_url": "https://www.energy.gov/sites/default/files/2025-01/BESSIE_supply-chain-battery-report_111124_OPENRELEASE_SJ_1.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "storage-pack",
+      "to": "bess",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "政府产业报告｜美国能源部 CESER 电池储能系统供应链报告（2024），附录 A 表 14 储能系统部件与用途",
+      "source_url": "https://www.energy.gov/sites/default/files/2025-01/BESSIE_supply-chain-battery-report_111124_OPENRELEASE_SJ_1.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "storage-pcs",
+      "to": "bess",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "政府产业报告｜美国能源部 CESER 电池储能系统供应链报告（2024），附录 A 表 14 储能系统部件与用途",
+      "source_url": "https://www.energy.gov/sites/default/files/2025-01/BESSIE_supply-chain-battery-report_111124_OPENRELEASE_SJ_1.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "bess",
+      "to": "grid",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "政府技术资料｜美国能源部《Solar Integration: Solar Energy and Storage Basics》，光伏与储能并网应用",
+      "source_url": "https://www.energy.gov/cmei/systems/solar-integration-solar-energy-and-storage-basics",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "storage-cell",
+      "to": "bess",
+      "relation": "components",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "政府产业报告｜美国能源部 CESER 电池储能系统供应链报告（2024），附录 A 表 14 储能系统部件与用途；表 14 将电芯列为完整储能系统构件",
+      "source_url": "https://www.energy.gov/sites/default/files/2025-01/BESSIE_supply-chain-battery-report_111124_OPENRELEASE_SJ_1.pdf",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    }
+  ],
+  "instruments": [
+    {
+      "ticker": "600438.SH",
+      "name": "通威股份",
+      "node": "polysilicon",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688303.SH",
+      "name": "大全能源",
+      "node": "polysilicon",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "601012.SH",
+      "name": "隆基绿能",
+      "node": "pv-wafer",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002129.SZ",
+      "name": "TCL中环",
+      "node": "pv-wafer",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "603185.SH",
+      "name": "弘元绿能",
+      "node": "pv-wafer",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002459.SZ",
+      "name": "晶澳科技",
+      "node": "pv-wafer",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002865.SZ",
+      "name": "钧达股份",
+      "node": "pv-cell",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600732.SH",
+      "name": "爱旭股份",
+      "node": "pv-cell",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688223.SH",
+      "name": "晶科能源",
+      "node": "pv-cell",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "601865.SH",
+      "name": "福莱特",
+      "node": "pv-aux",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "603806.SH",
+      "name": "福斯特",
+      "node": "pv-aux",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002623.SZ",
+      "name": "亚玛顿",
+      "node": "pv-aux",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688599.SH",
+      "name": "天合光能",
+      "node": "pv-module",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002506.SZ",
+      "name": "协鑫集成",
+      "node": "pv-module",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300274.SZ",
+      "name": "阳光电源",
+      "node": "pv-inverter",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688390.SH",
+      "name": "固德威",
+      "node": "pv-inverter",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300763.SZ",
+      "name": "锦浪科技",
+      "node": "pv-inverter",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "000591.SZ",
+      "name": "太阳能",
+      "node": "pv-system",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600905.SH",
+      "name": "三峡能源",
+      "node": "pv-system",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300750.SZ",
+      "name": "宁德时代",
+      "node": "storage-cell",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300014.SZ",
+      "name": "亿纬锂能",
+      "node": "storage-cell",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300438.SZ",
+      "name": "鹏辉能源",
+      "node": "storage-cell",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300693.SZ",
+      "name": "盛弘股份",
+      "node": "storage-pcs",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300827.SZ",
+      "name": "上能电气",
+      "node": "storage-pcs",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002121.SZ",
+      "name": "科陆电子",
+      "node": "bess",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002335.SZ",
+      "name": "科华数据",
+      "node": "bess",
+      "market": "CN",
+      "mapping": "example"
+    }
+  ]
+}

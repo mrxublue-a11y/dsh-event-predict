@@ -1,0 +1,156 @@
+{
+  "version": 2,
+  "industry": "prepared-food",
+  "name": "预制菜",
+  "asof": "2026-11-22",
+  "keywords": [
+    "预制菜",
+    "预制菜产业链",
+    "预制菜肴",
+    "半成品菜",
+    "速冻菜肴"
+  ],
+  "status": "template",
+  "meta": {
+    "needs_calibration": true,
+    "scope": "按六部门公布的预制菜范围定位，区分菜肴、原料及渠道。",
+    "watch": "检查菜肴分项收入、合规品类与渠道订单，区分速冻主食。",
+    "falsifier": "企业速冻食品总收入增长，本身无法证明预制菜收入增长。"
+  },
+  "nodes": [
+    {
+      "id": "ingredients",
+      "name": "菜肴用农畜水产原料",
+      "segment": "materials",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "seasoning",
+      "name": "食品加工用复合调味料",
+      "segment": "materials",
+      "basis": "industry-consensus",
+      "aliases": [
+        "复合调味料"
+      ]
+    },
+    {
+      "id": "dishes",
+      "name": "工业化预制菜肴",
+      "segment": "manufacturing",
+      "basis": "industry-consensus",
+      "aliases": [
+        "速冻菜肴",
+        "半成品菜"
+      ]
+    },
+    {
+      "id": "logistics",
+      "name": "菜肴贮运与冷链",
+      "segment": "logistics",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "channels",
+      "name": "菜肴餐饮与零售渠道",
+      "segment": "services",
+      "basis": "industry-consensus"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ingredients",
+      "to": "dishes",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "六部门通知｜《关于加强预制菜食品安全监管 促进产业高质量发展的通知》，产品范围、贮运与销售",
+      "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/spscs/art/2024/art_e1ba9385be204186adc0f2cfef717693.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "seasoning",
+      "to": "dishes",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "公司公开披露｜日辰股份定期报告，复合调味料和食品加工渠道",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225190887.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "dishes",
+      "to": "logistics",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "六部门通知｜《关于加强预制菜食品安全监管 促进产业高质量发展的通知》，产品范围、贮运与销售",
+      "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/spscs/art/2024/art_e1ba9385be204186adc0f2cfef717693.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "dishes",
+      "to": "channels",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "公司公开披露｜味知香定期报告，半成品菜采购、生产、经销与零售",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225221872.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "logistics",
+      "to": "channels",
+      "relation": "serves",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "六部门通知｜《关于加强预制菜食品安全监管 促进产业高质量发展的通知》，产品范围、贮运与销售",
+      "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/spscs/art/2024/art_e1ba9385be204186adc0f2cfef717693.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    }
+  ],
+  "instruments": [
+    {
+      "ticker": "603755.SH",
+      "name": "日辰股份",
+      "market": "CN",
+      "node": "seasoning",
+      "mapping": "example"
+    },
+    {
+      "ticker": "603345.SH",
+      "name": "安井食品",
+      "market": "CN",
+      "node": "dishes",
+      "mapping": "example"
+    },
+    {
+      "ticker": "605089.SH",
+      "name": "味知香",
+      "market": "CN",
+      "node": "dishes",
+      "mapping": "example"
+    },
+    {
+      "ticker": "605567.SH",
+      "name": "春雪食品",
+      "market": "CN",
+      "node": "dishes",
+      "mapping": "example"
+    }
+  ]
+}

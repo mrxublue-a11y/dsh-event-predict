@@ -1,0 +1,440 @@
+{
+  "version": 2,
+  "industry": "innovative-drug",
+  "name": "创新药与 CXO",
+  "asof": "2026-11",
+  "keywords": [
+    "创新药",
+    "生物制药",
+    "医药研发",
+    "临床试验",
+    "药品获批",
+    "CXO",
+    "CRO",
+    "CDMO",
+    "新药上市"
+  ],
+  "status": "template",
+  "meta": {
+    "needs_calibration": true,
+    "scope": "以公开药品产业流程和研发生产服务作结构示例。挂靠环节不代表某产品已获批。"
+  },
+  "nodes": [
+    {
+      "id": "discovery",
+      "name": "新药靶点与先导发现",
+      "segment": "research",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "preclinical",
+      "name": "药理和临床前验证",
+      "segment": "research",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "cro",
+      "name": "研发及临床外包服务 CRO",
+      "segment": "services",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "clinical",
+      "name": "临床开发",
+      "segment": "development",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "approval",
+      "name": "申报与上市许可",
+      "segment": "regulatory",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "api",
+      "name": "原料药及关键药用投入",
+      "segment": "materials",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "cdmo",
+      "name": "工艺开发及合同生产 CDMO",
+      "segment": "services",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "manufacturing",
+      "name": "药品制剂与商业化生产",
+      "segment": "manufacturing",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "distribution",
+      "name": "药品流通和终端使用",
+      "segment": "applications",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "monitoring",
+      "name": "上市后安全监测",
+      "segment": "lifecycle",
+      "basis": "industry-consensus"
+    }
+  ],
+  "edges": [
+    {
+      "from": "discovery",
+      "to": "preclinical",
+      "relation": "progresses_to",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "监管部门流程｜美国 FDA《The Drug Development Process》，发现、临床前、临床、审评和上市后",
+      "source_url": "https://www.fda.gov/patients/learn-about-drug-and-device-approvals/drug-development-process",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "preclinical",
+      "to": "clinical",
+      "relation": "progresses_to",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "监管部门流程｜美国 FDA《The Drug Development Process》，发现、临床前、临床、审评和上市后",
+      "source_url": "https://www.fda.gov/patients/learn-about-drug-and-device-approvals/drug-development-process",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "cro",
+      "to": "preclinical",
+      "relation": "supports",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国际组织产业观察｜OECD《Due diligence essentials for responsible pharmaceuticals》，研发、CRO、原料、生产和流通",
+      "source_url": "https://www.oecd.org/en/publications/responsible-business-conduct-spotlights_03a75bf9-en/due-diligence-essentials-for-responsible-pharmaceuticals_d23c0086-en.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "cro",
+      "to": "clinical",
+      "relation": "supports",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国际组织产业观察｜OECD《Due diligence essentials for responsible pharmaceuticals》，研发、CRO、原料、生产和流通",
+      "source_url": "https://www.oecd.org/en/publications/responsible-business-conduct-spotlights_03a75bf9-en/due-diligence-essentials-for-responsible-pharmaceuticals_d23c0086-en.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "clinical",
+      "to": "approval",
+      "relation": "submits_evidence",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "监管部门流程｜美国 FDA《The Drug Development Process》，发现、临床前、临床、审评和上市后",
+      "source_url": "https://www.fda.gov/patients/learn-about-drug-and-device-approvals/drug-development-process",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "api",
+      "to": "manufacturing",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "中国监管文件｜国家药监局《关于调整原料药、药用辅料和药包材审评审批事项的公告》（2017 年第 146 号），原料药与制剂关联审评",
+      "source_url": "https://www.nmpa.gov.cn/directory/web/nmpa/zhuanti/zt2023/ypgzhlfzh/shypqxgg/ggzcwj/20171130163301480.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "cdmo",
+      "to": "manufacturing",
+      "relation": "supports",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国际组织产业观察｜OECD《Due diligence essentials for responsible pharmaceuticals》，研发、CRO、原料、生产和流通；合同开发、原料与制剂制造",
+      "source_url": "https://www.oecd.org/en/publications/responsible-business-conduct-spotlights_03a75bf9-en/due-diligence-essentials-for-responsible-pharmaceuticals_d23c0086-en.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "cdmo",
+      "to": "approval",
+      "relation": "supports",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "中国监管流程｜国家药监局《境内生产药品上市许可》，上市审评、药学和生产资料；适用的药学与工艺资料进入上市申报",
+      "source_url": "https://zwfw.nmpa.gov.cn/web/taskview/11100000MB0341032Y100017210300101",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "manufacturing",
+      "to": "approval",
+      "relation": "submits_evidence",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "中国监管流程｜国家药监局《境内生产药品上市许可》，上市审评、药学和生产资料；生产工艺与质量资料用于上市审评",
+      "source_url": "https://zwfw.nmpa.gov.cn/web/taskview/11100000MB0341032Y100017210300101",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "manufacturing",
+      "to": "distribution",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国际组织产业观察｜OECD《Due diligence essentials for responsible pharmaceuticals》，研发、CRO、原料、生产和流通",
+      "source_url": "https://www.oecd.org/en/publications/responsible-business-conduct-spotlights_03a75bf9-en/due-diligence-essentials-for-responsible-pharmaceuticals_d23c0086-en.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "approval",
+      "to": "distribution",
+      "relation": "permits",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "中国监管流程｜国家药监局《境内生产药品上市许可》，上市审评、药学和生产资料",
+      "source_url": "https://zwfw.nmpa.gov.cn/web/taskview/11100000MB0341032Y100017210300101",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "distribution",
+      "to": "monitoring",
+      "relation": "triggers",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "监管部门流程｜美国 FDA《The Drug Development Process》，发现、临床前、临床、审评和上市后",
+      "source_url": "https://www.fda.gov/patients/learn-about-drug-and-device-approvals/drug-development-process",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    }
+  ],
+  "instruments": [
+    {
+      "ticker": "688506.SH",
+      "name": "百利天恒",
+      "node": "discovery",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688062.SH",
+      "name": "迈威生物",
+      "node": "discovery",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688331.SH",
+      "name": "荣昌生物",
+      "node": "discovery",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688192.SH",
+      "name": "迪哲医药",
+      "node": "discovery",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300759.SZ",
+      "name": "康龙化成",
+      "node": "preclinical",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688202.SH",
+      "name": "美迪西",
+      "node": "preclinical",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688222.SH",
+      "name": "成都先导",
+      "node": "preclinical",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300347.SZ",
+      "name": "泰格医药",
+      "node": "cro",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "301257.SZ",
+      "name": "普蕊斯",
+      "node": "cro",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300404.SZ",
+      "name": "博济医药",
+      "node": "cro",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "301096.SZ",
+      "name": "百诚医药",
+      "node": "cro",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688235.SH",
+      "name": "百济神州",
+      "node": "clinical",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688180.SH",
+      "name": "君实生物",
+      "node": "clinical",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688266.SH",
+      "name": "泽璟制药",
+      "node": "clinical",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688321.SH",
+      "name": "微芯生物",
+      "node": "clinical",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688197.SH",
+      "name": "首药控股",
+      "node": "clinical",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688578.SH",
+      "name": "艾力斯",
+      "node": "clinical",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "000739.SZ",
+      "name": "普洛药业",
+      "node": "api",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600521.SH",
+      "name": "华海药业",
+      "node": "api",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "603259.SH",
+      "name": "药明康德",
+      "node": "cdmo",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002821.SZ",
+      "name": "凯莱英",
+      "node": "cdmo",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300363.SZ",
+      "name": "博腾股份",
+      "node": "cdmo",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600276.SH",
+      "name": "恒瑞医药",
+      "node": "manufacturing",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002422.SZ",
+      "name": "科伦药业",
+      "node": "manufacturing",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600196.SH",
+      "name": "复星医药",
+      "node": "manufacturing",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600998.SH",
+      "name": "九州通",
+      "node": "distribution",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "601607.SH",
+      "name": "上海医药",
+      "node": "distribution",
+      "market": "CN",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600511.SH",
+      "name": "国药股份",
+      "node": "distribution",
+      "market": "CN",
+      "mapping": "example"
+    }
+  ]
+}

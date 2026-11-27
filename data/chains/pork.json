@@ -1,0 +1,193 @@
+{
+  "version": 2,
+  "industry": "pork",
+  "name": "生猪与猪肉",
+  "asof": "2026-11-22",
+  "keywords": [
+    "猪肉",
+    "猪肉产业链",
+    "生猪",
+    "猪价",
+    "仔猪",
+    "生猪出栏",
+    "能繁母猪",
+    "猪周期"
+  ],
+  "status": "template",
+  "meta": {
+    "needs_calibration": true,
+    "scope": "从种猪、饲料、养殖到猪肉屠宰及冷链。",
+    "watch": "联看能繁母猪存栏、商品猪出栏及屠宰量，并核对养殖成本。",
+    "falsifier": "出栏增加但单位养殖成本上升或猪价下跌，可抵消销量改善。"
+  },
+  "nodes": [
+    {
+      "id": "feed",
+      "name": "养猪饲料",
+      "segment": "materials",
+      "basis": "industry-consensus",
+      "aliases": [
+        "猪饲料"
+      ]
+    },
+    {
+      "id": "breeding",
+      "name": "生猪育种与扩繁",
+      "segment": "production",
+      "basis": "industry-consensus",
+      "aliases": [
+        "能繁母猪",
+        "仔猪",
+        "种猪"
+      ]
+    },
+    {
+      "id": "farming",
+      "name": "商品猪养殖",
+      "segment": "production",
+      "basis": "industry-consensus",
+      "aliases": [
+        "生猪出栏",
+        "商品猪出栏"
+      ]
+    },
+    {
+      "id": "slaughter",
+      "name": "生猪屠宰与初加工",
+      "segment": "manufacturing",
+      "basis": "industry-consensus",
+      "aliases": [
+        "生猪屠宰"
+      ]
+    },
+    {
+      "id": "cold",
+      "name": "猪肉冷链配送",
+      "segment": "logistics",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "processing",
+      "name": "猪肉食品深加工",
+      "segment": "manufacturing",
+      "basis": "industry-consensus"
+    }
+  ],
+  "edges": [
+    {
+      "from": "feed",
+      "to": "breeding",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "公司公开披露｜东瑞股份2026年半年度报告，饲料、育种、养殖、屠宰及冷链配送",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225525045.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "feed",
+      "to": "farming",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "公司公开披露｜东瑞股份2026年半年度报告，饲料、育种、养殖、屠宰及冷链配送",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225525045.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "breeding",
+      "to": "farming",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "农业部门文件｜农业农村部等六部门《关于促进生猪产业持续健康发展的意见》，生产体系与屠宰加工",
+      "source_url": "https://fgs.moa.gov.cn/flfg/202108/t20210806_6373631.htm",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "farming",
+      "to": "slaughter",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "农业部门文件｜农业农村部等六部门《关于促进生猪产业持续健康发展的意见》，生产体系与屠宰加工",
+      "source_url": "https://fgs.moa.gov.cn/flfg/202108/t20210806_6373631.htm",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "slaughter",
+      "to": "cold",
+      "relation": "serves",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "公司公开披露｜东瑞股份2026年半年度报告，饲料、育种、养殖、屠宰及冷链配送",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225525045.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "slaughter",
+      "to": "processing",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "农业部门文件｜农业农村部等六部门《关于促进生猪产业持续健康发展的意见》，生产体系与屠宰加工",
+      "source_url": "https://fgs.moa.gov.cn/flfg/202108/t20210806_6373631.htm",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    }
+  ],
+  "instruments": [
+    {
+      "ticker": "001201.SZ",
+      "name": "东瑞股份",
+      "market": "CN",
+      "node": "feed",
+      "mapping": "example"
+    },
+    {
+      "ticker": "605296.SH",
+      "name": "神农集团",
+      "market": "CN",
+      "node": "feed",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600975.SH",
+      "name": "新五丰",
+      "market": "CN",
+      "node": "breeding",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002714.SZ",
+      "name": "牧原股份",
+      "market": "CN",
+      "node": "farming",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300498.SZ",
+      "name": "温氏股份",
+      "market": "CN",
+      "node": "farming",
+      "mapping": "example"
+    }
+  ]
+}

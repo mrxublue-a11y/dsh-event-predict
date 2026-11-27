@@ -1,0 +1,1027 @@
+{
+  "version": 1,
+  "industry": "pork",
+  "asof": "2026-11-22",
+  "source": {
+    "standard": "公司官方信息披露",
+    "use": "iFinD 筛选候选，环节归属逐条核对发行人公开披露的原页；A/H 按同一发行人去重。"
+  },
+  "segments": [
+    {
+      "nodeId": "feed",
+      "criterion": "披露生猪饲料制造或自配饲料业务。",
+      "tickers": [
+        {
+          "ticker": "001201.SZ",
+          "name": "东瑞股份",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225525045.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "sha256": "b97725a5e96045cd0900c307bbdc793f314b2a17a1356a75ca6c79d1c89ae2d0",
+            "companyTicker": "001201.SZ",
+            "page": 10,
+            "locator": "饲料生产、生猪育种、种猪扩繁、商品猪饲养、活大猪供港、生猪内地销售、屠宰加工及冷链配送"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "605296.SH",
+          "name": "神农集团",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225494728.PDF",
+            "document": "云南神农农业产业集团股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "sha256": "b53c794af4bb690414964df67549838209ea4ea1b2615e8a4f89e9f2ab26ebe9",
+            "companyTicker": "605296.SH",
+            "page": 10,
+            "locator": "饲料加工和销售、生猪养殖和销售、生猪屠宰和生鲜猪肉食品销售、以及食品深加工和销售业务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "000876.SZ",
+          "name": "新希望",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "新希望:2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608280006758219_1.pdf",
+            "companyTicker": "000876.SZ",
+            "page": 16,
+            "locator": "由于公司下游还有生猪养殖业务,所以公司生产的猪料,除向外部市场销售外,也供下游的合同养殖户、内部养殖场使用",
+            "sha256": "9079f6f2c1ea877f12a83d1520e1981de7561d3a31985434f0d3374b4c06799d"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "603363.SH",
+          "name": "傲农生物",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "傲农生物:福建傲农生物科技集团股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-31",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608301828733698_1.pdf",
+            "companyTicker": "603363.SH",
+            "page": 13,
+            "locator": "报告期内,公司完成饲料生产量107.10万吨,其中猪饲料生产量70.02万吨",
+            "sha256": "23bc9a630a96ec019890d0c40bff7357bb7c943d329a1616bd4a3633b719bdb7"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000048.SZ",
+          "name": "京基智农",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-24",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-24/1225492448.PDF",
+            "companyTicker": "000048.SZ",
+            "page": 9,
+            "locator": "属公司广东京基智农科技有限公司(以下简称“广东京基智农科技”)为载体开展饲料业务,致力于猪料、鸡料和水产料的研发、生产和销售",
+            "sha256": "c5a55cac00e45d9d87c6ea1b38f74b710f122c056a5d1c544e788d85b94ba084"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002548.SZ",
+          "name": "金新农",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "金新农:2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608260006751384_1.pdf",
+            "companyTicker": "002548.SZ",
+            "page": 11,
+            "locator": "中猪料、大猪料和种猪料,公司产品覆盖了猪的各个生长阶段,其中:教槽料、保育料和种猪料为公司的核心饲料产品",
+            "sha256": "50d68d88704fa6ac08381b9e2c3aa14260a551099b0c184ff4cd342c0859a0a7"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002385.SZ",
+          "name": "大北农",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "大北农:2026年10月30日投资者关系活动记录表",
+            "companyTicker": "002385.SZ",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202611011831294640_1.pdf",
+            "publishedAt": "2026-11-01",
+            "page": 6,
+            "locator": "公司主要强化预混料、母仔料的优势",
+            "sha256": "e40df3d2088faa89ca7ef5f2c55a29a26f2c1e8820b2be5f0a1994209421b313"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 6
+        }
+      ]
+    },
+    {
+      "nodeId": "breeding",
+      "criterion": "披露种猪育种、繁殖或种猪扩繁业务。",
+      "tickers": [
+        {
+          "ticker": "001201.SZ",
+          "name": "东瑞股份",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225525045.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "sha256": "b97725a5e96045cd0900c307bbdc793f314b2a17a1356a75ca6c79d1c89ae2d0",
+            "companyTicker": "001201.SZ",
+            "page": 10,
+            "locator": "饲料生产、生猪育种、种猪扩繁、商品猪饲养、活大猪供港、生猪内地销售、屠宰加工及冷链配送"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "600975.SH",
+          "name": "新五丰",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225534594.PDF",
+            "document": "湖南新五丰股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-31",
+            "sha256": "c5fb81e1389fbad6ca7b4e874950f0783d5f0d06c37b43318d2c5f6db835d2ca",
+            "companyTicker": "600975.SH",
+            "page": 9,
+            "locator": "种猪的自繁自养,并增加种猪、仔猪、商品猪的产品规模"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "002548.SZ",
+          "name": "金新农",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "金新农:2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608260006751384_1.pdf",
+            "companyTicker": "002548.SZ",
+            "page": 11,
+            "locator": "主要业务及产品公司以饲料生产及生猪养殖为核心业务,在饲料营养、种猪繁育、生猪供给等方面为客户提供优质的产品与服务",
+            "sha256": "50d68d88704fa6ac08381b9e2c3aa14260a551099b0c184ff4cd342c0859a0a7"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002100.SZ",
+          "name": "天康生物",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "天康生物:2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608260006751885_1.pdf",
+            "companyTicker": "002100.SZ",
+            "page": 9,
+            "locator": "形成饲料及饲用植物蛋白、动物疫苗、种猪繁育、生猪养殖、屠宰加工及肉制品销售的全产业链架构,公司的主营业务及经营模式如下图:(二)行业概况9",
+            "sha256": "a2874f6b58522f94c3a52330f4f229def8e3bcf9db52f439413e7d96f278b016"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "603477.SH",
+          "name": "巨星农牧",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "巨星农牧:乐山巨星农牧股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608271828548388_1.pdf",
+            "companyTicker": "603477.SH",
+            "page": 12,
+            "locator": "公司已形成饲料加工与生猪养殖较为完整的一体化产业链,集饲料生产、种猪育种与扩繁、仔猪育肥与销售为一体,实现对养殖产业链的全程覆盖",
+            "sha256": "bb10101fdf6178be4a697b799ddde4e0605f7fbdd0c2010f3ccddadd2dbe5487"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "farming",
+      "criterion": "明确披露肉猪或商品猪饲养及销售。",
+      "tickers": [
+        {
+          "ticker": "001201.SZ",
+          "name": "东瑞股份",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225525045.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "sha256": "b97725a5e96045cd0900c307bbdc793f314b2a17a1356a75ca6c79d1c89ae2d0",
+            "companyTicker": "001201.SZ",
+            "page": 10,
+            "locator": "饲料生产、生猪育种、种猪扩繁、商品猪饲养、活大猪供港、生猪内地销售、屠宰加工及冷链配送"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "002714.SZ",
+          "name": "牧原股份",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485220.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-21",
+            "sha256": "06f3f6284318122399c6cf1156f5a142c9b9abd8157c669ccd37bdb298002c53",
+            "companyTicker": "002714.SZ",
+            "page": 11,
+            "locator": "公司销售商品猪3,861.5万头(含对屠宰、肉食业务销售部分),屠宰生猪1,723.4万头"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "02714.HK",
+          "name": "牧原股份（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485220.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-21",
+            "sha256": "06f3f6284318122399c6cf1156f5a142c9b9abd8157c669ccd37bdb298002c53",
+            "companyTicker": "02714.HK",
+            "page": 11,
+            "locator": "公司销售商品猪3,861.5万头(含对屠宰、肉食业务销售部分),屠宰生猪1,723.4万头"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "002714.SZ",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485220.PDF",
+            "sha256": "06f3f6284318122399c6cf1156f5a142c9b9abd8157c669ccd37bdb298002c53",
+            "publishedAt": "2026-08-21",
+            "page": 6,
+            "locator": "002714(A股)、02714(H股)"
+          }
+        },
+        {
+          "ticker": "300498.SZ",
+          "name": "温氏股份",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225506998.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "sha256": "3c254112ace52753f561ef35f453992eaeeba1c3864b425aefaaa186115b6710",
+            "companyTicker": "300498.SZ",
+            "page": 13,
+            "locator": "公司主要业务为肉鸡和肉猪的养殖与销售"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "605296.SH",
+          "name": "神农集团",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225494728.PDF",
+            "document": "云南神农农业产业集团股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "sha256": "b53c794af4bb690414964df67549838209ea4ea1b2615e8a4f89e9f2ab26ebe9",
+            "companyTicker": "605296.SH",
+            "page": 10,
+            "locator": "饲料加工和销售、生猪养殖和销售、生猪屠宰和生鲜猪肉食品销售、以及食品深加工和销售业务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "000702.SZ",
+          "name": "正虹科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225503531.PDF",
+            "companyTicker": "000702.SZ",
+            "page": 9,
+            "locator": "报告期内公司从事的主要业务公司是一家以研发生产销售饲料产品、生猪养殖、饲料原料销售为主营业务,并拥有自主知识产权的大型企业集团",
+            "sha256": "166211929ad2306df35ce292d6f4209cbd2c9a944d2e1cd35ea75647830885f0"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000876.SZ",
+          "name": "新希望",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "新希望:2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608280006758219_1.pdf",
+            "companyTicker": "000876.SZ",
+            "page": 22,
+            "locator": "报告期内,公司共销售商品猪710.64万头,仔猪84.87万头,种猪25.16万头,合计820.67万头,实现营业收入94.62亿元",
+            "sha256": "9079f6f2c1ea877f12a83d1520e1981de7561d3a31985434f0d3374b4c06799d"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "920970.BJ",
+          "name": "大禹生物",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "大禹生物:2026年半年度报告",
+            "publishedAt": "2026-08-24",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608241828364439_1.pdf",
+            "companyTicker": "920970.BJ",
+            "page": 15,
+            "locator": "主要原因系:(1)报告期内公司生猪养殖业务实现营业收入2,176.47万元,上年同期公司生猪尚未达到出栏标准导致上年同期未发生生猪销售",
+            "sha256": "174e0aaefb7adba520c7fdb53e77411a5a5e7792b0b9baed5d93fa4abf04c1ac"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000048.SZ",
+          "name": "京基智农",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-24",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-24/1225492448.PDF",
+            "companyTicker": "000048.SZ",
+            "page": 9,
+            "locator": "公司在各生猪养殖项目所在地配建饲料厂,自主研发营养配方并生产饲料以满足项目各阶段生猪的饲养需求",
+            "sha256": "c5a55cac00e45d9d87c6ea1b38f74b710f122c056a5d1c544e788d85b94ba084"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002548.SZ",
+          "name": "金新农",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "金新农:2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608260006751384_1.pdf",
+            "companyTicker": "002548.SZ",
+            "page": 11,
+            "locator": "(二)公司主要业务及经营模式1、主要业务及产品公司以饲料生产及生猪养殖为核心业务,在饲料营养、种猪繁育、生猪供给等方面为客户提供优质的产品与服务",
+            "sha256": "50d68d88704fa6ac08381b9e2c3aa14260a551099b0c184ff4cd342c0859a0a7"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "603363.SH",
+          "name": "傲农生物",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "傲农生物:福建傲农生物科技集团股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-31",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608301828733698_1.pdf",
+            "companyTicker": "603363.SH",
+            "page": 12,
+            "locator": "(二)报告期公司主要业务经营情况报告期内,公司的营业收入主要由饲料、生猪养殖、屠宰食品业务收入构成,该三项业务的营业收入合计450",
+            "sha256": "23bc9a630a96ec019890d0c40bff7357bb7c943d329a1616bd4a3633b719bdb7"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "603477.SH",
+          "name": "巨星农牧",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "巨星农牧:乐山巨星农牧股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608271828548388_1.pdf",
+            "companyTicker": "603477.SH",
+            "page": 10,
+            "locator": "(三)公司主要业务的经营模式1、生产模式(1)生猪养殖业务公司生猪养殖业务采用紧密型“公司+农户”和一体化自主养殖两种生产模式",
+            "sha256": "bb10101fdf6178be4a697b799ddde4e0605f7fbdd0c2010f3ccddadd2dbe5487"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002100.SZ",
+          "name": "天康生物",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "天康生物:2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608260006751885_1.pdf",
+            "companyTicker": "002100.SZ",
+            "page": 11,
+            "locator": "报告期内,公司生猪养殖业务实现销售收入为269,573.30万元,同比下降5.37%",
+            "sha256": "a2874f6b58522f94c3a52330f4f229def8e3bcf9db52f439413e7d96f278b016"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000735.SZ",
+          "name": "罗牛山",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-22",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225490318.PDF",
+            "companyTicker": "000735.SZ",
+            "page": 9,
+            "locator": "告期内公司从事的主要业务(一)公司基本面概况公司是海南省生猪产业链龙头企业,主营业务涵盖生猪养殖与屠宰、冷链仓储物流、房地产开发销售及职业教育服务四大板块",
+            "sha256": "6db8ff6e9b32575181a6af045b913652707795a7e8aa61a4ec6d0d2d7bd5c9a1"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002661.SZ",
+          "name": "克明食品",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "克明食品:2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608260006751345_1.pdf",
+            "companyTicker": "002661.SZ",
+            "page": 10,
+            "locator": "2023年增加生猪业务板块,控股子公司兴疆牧歌主营生猪养殖和销售、生猪屠宰,对外销售的主要产品包括生猪(商品猪、仔猪、种猪等)、生鲜猪肉(主要为白条猪肉)和猪副产品等",
+            "sha256": "0e2866a126fe024d0ee6fa37c35b7897bb989b05a0edc3160de7d58430804d46"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002840.SZ",
+          "name": "华统股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "华统股份:2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608260006751615_1.pdf",
+            "companyTicker": "002840.SZ",
+            "page": 15,
+            "locator": "报告期内,公司收入及利润主要来源于生猪养殖及生猪屠宰两大业务板块",
+            "sha256": "279af1e54907dcacd7b1ba17401075dd081711e37a4654f157eb294133ddabcf"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000529.SZ",
+          "name": "广弘控股",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225508211.PDF",
+            "companyTicker": "000529.SZ",
+            "page": 10,
+            "locator": "公司从事猪、鸡的品种繁育,种苗、商品肉猪和商品肉鸡生产销售等环节的管理",
+            "sha256": "83059ef9506d03605078c9c8c71fc8be6fc5fb9690bea5cfc21f6b0da65e9f78"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002157.SZ",
+          "name": "正邦科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "正邦科技:关于2026年10月份生猪销售情况简报",
+            "companyTicker": "002157.SZ",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202611091831551380_1.pdf",
+            "publishedAt": "2026-11-10",
+            "page": 1,
+            "locator": "公司2026年10月销售生猪94.76万头",
+            "sha256": "7d137b7aba3eb820e51bd180041c410886243dc64d0c2bd8766ae3e7ea394741"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 6
+        },
+        {
+          "ticker": "002567.SZ",
+          "name": "唐人神",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "唐人神:2026年10月生猪销售简报",
+            "companyTicker": "002567.SZ",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202611091831555131_1.pdf",
+            "publishedAt": "2026-11-10",
+            "page": 1,
+            "locator": "生猪销量49.95万头（其中商品猪28.66万头，仔猪21.29万头）",
+            "sha256": "790bc70232f7a1e781a9c4a5b829b1a9d43963731ba3b65e13c556eeb917093b"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 6
+        },
+        {
+          "ticker": "600975.SH",
+          "name": "新五丰",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "新五丰:湖南新五丰股份有限公司2026年10月生猪业务主要经营数据公告",
+            "companyTicker": "600975.SH",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202611091831548600_1.pdf",
+            "publishedAt": "2026-11-10",
+            "page": 1,
+            "locator": "公司销售生猪数量38.47万头，其中：销售商品猪18.00万头",
+            "sha256": "0a3984742933fb309867b39d250b486cf0eab659f3135496b2fba99edc91011a"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 6
+        },
+        {
+          "ticker": "300761.SZ",
+          "name": "立华股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "立华股份:2026年10月销售情况简报",
+            "companyTicker": "300761.SZ",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202611061831495452_1.pdf",
+            "publishedAt": "2026-11-06",
+            "page": 1,
+            "locator": "2026年10月销售肉猪20.09万头",
+            "sha256": "d5866c6e9d108a565aa105eda57eb4ff2f8e286b042c3770ea73d7957d2a1605"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 6
+        },
+        {
+          "ticker": "002385.SZ",
+          "name": "大北农",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "大北农:2026年10月份商品肥猪销售情况简报",
+            "companyTicker": "002385.SZ",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202611091831551860_1.pdf",
+            "publishedAt": "2026-11-10",
+            "page": 1,
+            "locator": "2026年10月公司商品肥猪销售数量为22.28万头",
+            "sha256": "c8507c77a858f537652d2149ea5a1295c6b1dd55341833be5e5f1790f6c4570a"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 6
+        }
+      ]
+    },
+    {
+      "nodeId": "slaughter",
+      "criterion": "明确出现自营屠宰或生鲜猪肉加工。",
+      "tickers": [
+        {
+          "ticker": "001201.SZ",
+          "name": "东瑞股份",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225525045.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "sha256": "b97725a5e96045cd0900c307bbdc793f314b2a17a1356a75ca6c79d1c89ae2d0",
+            "companyTicker": "001201.SZ",
+            "page": 10,
+            "locator": "饲料生产、生猪育种、种猪扩繁、商品猪饲养、活大猪供港、生猪内地销售、屠宰加工及冷链配送"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "002714.SZ",
+          "name": "牧原股份",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485220.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-21",
+            "sha256": "06f3f6284318122399c6cf1156f5a142c9b9abd8157c669ccd37bdb298002c53",
+            "companyTicker": "002714.SZ",
+            "page": 11,
+            "locator": "公司销售商品猪3,861.5万头(含对屠宰、肉食业务销售部分),屠宰生猪1,723.4万头"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "02714.HK",
+          "name": "牧原股份（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485220.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-21",
+            "sha256": "06f3f6284318122399c6cf1156f5a142c9b9abd8157c669ccd37bdb298002c53",
+            "companyTicker": "02714.HK",
+            "page": 11,
+            "locator": "公司销售商品猪3,861.5万头(含对屠宰、肉食业务销售部分),屠宰生猪1,723.4万头"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "002714.SZ",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485220.PDF",
+            "sha256": "06f3f6284318122399c6cf1156f5a142c9b9abd8157c669ccd37bdb298002c53",
+            "publishedAt": "2026-08-21",
+            "page": 6,
+            "locator": "002714(A股)、02714(H股)"
+          }
+        },
+        {
+          "ticker": "605296.SH",
+          "name": "神农集团",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225494728.PDF",
+            "document": "云南神农农业产业集团股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "sha256": "b53c794af4bb690414964df67549838209ea4ea1b2615e8a4f89e9f2ab26ebe9",
+            "companyTicker": "605296.SH",
+            "page": 10,
+            "locator": "饲料加工和销售、生猪养殖和销售、生猪屠宰和生鲜猪肉食品销售、以及食品深加工和销售业务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "TSN",
+          "name": "泰森食品",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://s203.q4cdn.com/483587180/files/doc_financials/2025/ar/TSN-FY25-10K.pdf",
+            "publishedAt": "2025-11-10",
+            "document": "截至 2025 年 9 月 27 日财年 Form 10-K",
+            "sha256": "5d1e91c34ce47bd36afbbb0a7b80e96f95d9f6f0fc2ccbab3da57e235d318e66",
+            "companyTicker": "TSN",
+            "page": 5,
+            "locator": "processing live market hogs and fabricating pork carcasses into primal and sub-primal cuts"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1,
+          "role": "overseas-peer",
+          "shareType": "ordinary-us",
+          "listingEvidence": {
+            "url": "https://s203.q4cdn.com/483587180/files/doc_financials/2025/ar/TSN-FY25-10K.pdf",
+            "publishedAt": "2025-11-10",
+            "sha256": "5d1e91c34ce47bd36afbbb0a7b80e96f95d9f6f0fc2ccbab3da57e235d318e66",
+            "page": 1,
+            "locator": "Class A Common Stock Par Value $0.10 TSN New York Stock Exchange",
+            "jurisdiction": "Delaware, United States",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "Delaware 71-0225165"
+          }
+        },
+        {
+          "ticker": "002124.SZ",
+          "name": "天邦食品",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "天邦食品:2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608241828368721_1.pdf",
+            "companyTicker": "002124.SZ",
+            "page": 17,
+            "locator": "公司以自主研发的生猪电子芯片为载体,用数字化、智能化手段将育种-养殖-屠宰加工-发货-销售所有流程串联,通过全程可追溯确保生猪及肉制品的安全和质量",
+            "sha256": "402eb4fa94e74360ba6c24fc1bc13afb513f10840c28a32bff1fbc883583c38d"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002100.SZ",
+          "name": "天康生物",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "天康生物:2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608260006751885_1.pdf",
+            "companyTicker": "002100.SZ",
+            "page": 9,
+            "locator": "种猪繁育、生猪养殖、屠宰加工及肉制品销售的全产业链架构,公司的主营业务及经营模式如下图:(二)行业概况9",
+            "sha256": "a2874f6b58522f94c3a52330f4f229def8e3bcf9db52f439413e7d96f278b016"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000735.SZ",
+          "name": "罗牛山",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-22",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225490318.PDF",
+            "companyTicker": "000735.SZ",
+            "page": 9,
+            "locator": "(二)主要产品体系与经营模式公司主要产品涵盖生猪、饲料、屠宰加工产品及商品房等品类,各业务板块在经营模式上各有侧重,形成了相互支撑的协同格局",
+            "sha256": "6db8ff6e9b32575181a6af045b913652707795a7e8aa61a4ec6d0d2d7bd5c9a1"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000895.SZ",
+          "name": "双汇发展",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "双汇发展:2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608280006757641_1.pdf",
+            "companyTicker": "000895.SZ",
+            "page": 21,
+            "locator": "2、报告期内生鲜猪产品生产同比上升40.09%,主要是报告期内公司生猪屠宰同比上升",
+            "sha256": "7069c4bfe9c599c6d7b4a15400d9f77d4590bb59985b6febefbeea8996603d27"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002661.SZ",
+          "name": "克明食品",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "克明食品:2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608260006751345_1.pdf",
+            "companyTicker": "002661.SZ",
+            "page": 10,
+            "locator": "2023年增加生猪业务板块,控股子公司兴疆牧歌主营生猪养殖和销售、生猪屠宰,对外销售的主要产品包括生猪(商品猪、仔猪、种猪等)、生鲜猪肉(主要为白条猪肉)和猪副产品等",
+            "sha256": "0e2866a126fe024d0ee6fa37c35b7897bb989b05a0edc3160de7d58430804d46"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002840.SZ",
+          "name": "华统股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "华统股份:2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608260006751615_1.pdf",
+            "companyTicker": "002840.SZ",
+            "page": 15,
+            "locator": "报告期内,公司收入及利润主要来源于生猪养殖及生猪屠宰两大业务板块",
+            "sha256": "279af1e54907dcacd7b1ba17401075dd081711e37a4654f157eb294133ddabcf"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "cold",
+      "criterion": "明确为生鲜猪肉等提供温控配送。",
+      "tickers": [
+        {
+          "ticker": "001201.SZ",
+          "name": "东瑞股份",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225525045.PDF",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "sha256": "b97725a5e96045cd0900c307bbdc793f314b2a17a1356a75ca6c79d1c89ae2d0",
+            "companyTicker": "001201.SZ",
+            "page": 10,
+            "locator": "饲料生产、生猪育种、种猪扩繁、商品猪饲养、活大猪供港、生猪内地销售、屠宰加工及冷链配送"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        }
+      ]
+    },
+    {
+      "nodeId": "processing",
+      "criterion": "公司披露从事猪肉熟食或肉制品加工。",
+      "tickers": [
+        {
+          "ticker": "605296.SH",
+          "name": "神农集团",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225494728.PDF",
+            "document": "云南神农农业产业集团股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "sha256": "b53c794af4bb690414964df67549838209ea4ea1b2615e8a4f89e9f2ab26ebe9",
+            "companyTicker": "605296.SH",
+            "page": 10,
+            "locator": "饲料加工和销售、生猪养殖和销售、生猪屠宰和生鲜猪肉食品销售、以及食品深加工和销售业务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 1
+        },
+        {
+          "ticker": "000895.SZ",
+          "name": "双汇发展",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "双汇发展:2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608280006757641_1.pdf",
+            "companyTicker": "000895.SZ",
+            "page": 23,
+            "locator": "公司肉制品加工车间通过MES系统与ERP系统的无缝衔接,实现从原料搅拌到成品入库的全流程智能化",
+            "sha256": "7069c4bfe9c599c6d7b4a15400d9f77d4590bb59985b6febefbeea8996603d27"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "TSN",
+          "name": "泰森食品",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "截至 2025 年 9 月 27 日财年 Form 10-K",
+            "publishedAt": "2025-11-10",
+            "url": "https://s203.q4cdn.com/483587180/files/doc_financials/2025/ar/TSN-FY25-10K.pdf",
+            "companyTicker": "TSN",
+            "page": 20,
+            "locator": "harvesting live hogs and fabricating pork products and specialty products",
+            "sha256": "5d1e91c34ce47bd36afbbb0a7b80e96f95d9f6f0fc2ccbab3da57e235d318e66"
+          },
+          "shareType": "ordinary-us",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://s203.q4cdn.com/483587180/files/doc_financials/2025/ar/TSN-FY25-10K.pdf",
+            "publishedAt": "2025-11-10",
+            "sha256": "5d1e91c34ce47bd36afbbb0a7b80e96f95d9f6f0fc2ccbab3da57e235d318e66",
+            "page": 1,
+            "locator": "Class A Common Stock Par Value $0.10 TSN New York Stock Exchange",
+            "jurisdiction": "Delaware, United States",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "Delaware 71-0225165"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    }
+  ],
+  "corrections": []
+}

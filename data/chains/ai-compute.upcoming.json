@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "industry": "ai-compute",
+  "candidates": [
+    {
+      "claim": "昇腾 950 与中芯国际特定先进制程（如 N+2）的实际制造关系",
+      "status": "unsourced",
+      "missing": [
+        "明确该产品与制程的可核查公开披露"
+      ]
+    },
+    {
+      "claim": "昇腾 950 与特定 HBM 制造商的实际供货关系",
+      "status": "unsourced",
+      "missing": [
+        "明确两方及具体产品的公开供货证据"
+      ]
+    }
+  ]
+}

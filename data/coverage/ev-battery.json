@@ -1,0 +1,4187 @@
+{
+  "version": 1,
+  "industry": "ev-battery",
+  "asof": "2026-11-27",
+  "source": {
+    "standard": "申万行业分类(2021)",
+    "publishedBy": "申万宏源研究所",
+    "publishedAt": "2021-07-30",
+    "url": "https://wxweb.swsresearch.com/swsreport/2021_08/328340.pdf",
+    "use": "分类体系用于候选检索；逐项归属以发行人披露为准"
+  },
+  "segments": [
+    {
+      "nodeId": "minerals",
+      "criterion": "公司开采或经营锂镍钴矿资源，投资意向不足以入选",
+      "tickers": [
+        {
+          "ticker": "002460.SZ",
+          "name": "赣锋锂业",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告",
+            "companyTicker": "002460.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225059953.PDF",
+            "page": 66,
+            "locator": "公司的业务贯穿上游锂资源开发、中游锂盐深加工及金属",
+            "publishedAt": "2026-03-31",
+            "sha256": "80b32c84cfb34719e8720f9079e17c205f5a9cebb91daca3c6c7a1741eb7d70f"
+          }
+        },
+        {
+          "ticker": "002466.SZ",
+          "name": "天齐锂业",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告",
+            "companyTicker": "002466.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225044817.PDF",
+            "page": 54,
+            "locator": "力,实现格林布什上游锂资源开发利用和公司中游锂化工产",
+            "publishedAt": "2026-03-28",
+            "sha256": "01a95a85fe6da381bbdcdd480eb85f6005f8e9ee5eb8c1f9caf24cbe28dbe793"
+          }
+        },
+        {
+          "ticker": "601899.SH",
+          "name": "紫金矿业",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "紫金矿业集团股份有限公司2025年年度报告摘要",
+            "companyTicker": "601899.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-21/1225023677.PDF",
+            "page": 3,
+            "locator": "钼、矿产钨、铁精矿、钴矿及副产硫酸生产企业",
+            "publishedAt": "2026-03-21",
+            "sha256": "a2c094d6e828decedb6ca7687fd7fd241ad6829a1a7d9f9102b31407a21bde04"
+          }
+        },
+        {
+          "ticker": "603799.SH",
+          "name": "华友钴业",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "华友钴业2025年年度报告摘要",
+            "companyTicker": "603799.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-08/1225083091.PDF",
+            "page": 4,
+            "locator": "球范围内构建了从镍钴锂资源开发、绿色冶炼加工、三元前",
+            "publishedAt": "2026-04-08",
+            "sha256": "345dca9230e8f4c3101273225d9f3a05434b0288d77769f64ecdbda27d870fe9"
+          }
+        },
+        {
+          "ticker": "002240.SZ",
+          "name": "盛新锂能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "盛新锂能集团股份有限公司2026年半年度报告",
+            "companyTicker": "002240.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225496204.PDF",
+            "page": 11,
+            "locator": "报告期内，公司主要业务为锂矿采选、基础锂盐和金属锂产品的生产与销售",
+            "publishedAt": "2026-08-25",
+            "sha256": "0717d62fb7304865926070f858a06a5bd31da859ffa93c40ed2d9f13d8c2711f"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "300618.SZ",
+          "name": "寒锐钴业",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "南京寒锐钴业股份有限公司2026年半年度报告",
+            "companyTicker": "300618.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-01/1225450619.PDF",
+            "page": 9,
+            "locator": "刚果迈特和寒锐金属主要从事钴、铜矿石的采购、租赁开采、钴产品粗加工和电积铜的生产",
+            "publishedAt": "2026-08-01",
+            "sha256": "f080218a1ca4cb85d95b0a44ec26d0db2877d8f4167ab8b4e59a8a73cb00079b"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "600711.SH",
+          "name": "盛屯矿业",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "盛屯矿业集团股份有限公司2025年年度报告摘要",
+            "companyTicker": "600711.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-20/1225019218.PDF",
+            "page": 3,
+            "locator": "公司露天开采铜钴原矿后，直接进入冶炼环节，实现采冶一体化",
+            "publishedAt": "2026-03-20",
+            "sha256": "4880232346d448cb8b9366423d05f318d681e9e4e55ecebc351d00bd18f27e5a"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "01772.HK",
+          "name": "赣锋锂业（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "aPlusH": true,
+          "alsoListedA": true,
+          "duplicateOf": "002460.SZ",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225528829.PDF",
+            "publishedAt": "2026-08-29",
+            "sha256": "48964866c58578aea600a4247a51744b5d0ab8443e263982725b1b78dccd63db",
+            "page": 8,
+            "locator": "A股）；贛鋒鋰業（H股）股票代码002460（A股）；01772"
+          },
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告",
+            "companyTicker": "01772.HK",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225059953.PDF",
+            "page": 66,
+            "locator": "公司的业务贯穿上游锂资源开发、中游锂盐深加工及金属",
+            "publishedAt": "2026-03-31",
+            "sha256": "80b32c84cfb34719e8720f9079e17c205f5a9cebb91daca3c6c7a1741eb7d70f"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "09696.HK",
+          "name": "天齐锂业（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "aPlusH": true,
+          "alsoListedA": true,
+          "duplicateOf": "002466.SZ",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225522276.PDF",
+            "publishedAt": "2026-08-28",
+            "sha256": "ef01ccab12723364f80444303df7a0b061222019513969ca496594e0915298f7",
+            "page": 6,
+            "locator": "A股002466/H股9696）"
+          },
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告",
+            "companyTicker": "09696.HK",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225044817.PDF",
+            "page": 54,
+            "locator": "力,实现格林布什上游锂资源开发利用和公司中游锂化工产",
+            "publishedAt": "2026-03-28",
+            "sha256": "01a95a85fe6da381bbdcdd480eb85f6005f8e9ee5eb8c1f9caf24cbe28dbe793"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "000762.SZ",
+          "name": "西藏矿业",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-10/1225088269.PDF",
+            "document": "2025年年度报告摘要",
+            "publishedAt": "2026-04-10",
+            "sha256": "9945d5ee70d1162558b6bc3f984dce613b7d85bc0ac6eabab9c6dc86453cb477",
+            "companyTicker": "000762.SZ",
+            "page": 2,
+            "locator": "公司拥有独家开采权的西藏扎布耶盐湖是世界三大、亚洲第一大锂矿盐湖，是富含锂、硼、钾，固、液并存的特种"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "battery-chemicals",
+      "criterion": "公司生产电池级锂盐或镍钴化合物",
+      "tickers": [
+        {
+          "ticker": "000408.SZ",
+          "name": "藏格矿业",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "000408.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-14/1225009931.PDF",
+            "page": 3,
+            "locator": "进的盐湖提锂技术生产电池级碳酸锂",
+            "publishedAt": "2026-03-14",
+            "sha256": "0a5cb24fa3c30b42fbcdf467534bb87a97cf62105b2994c257dc8a2e825295b8"
+          }
+        },
+        {
+          "ticker": "002192.SZ",
+          "name": "融捷股份",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告",
+            "companyTicker": "002192.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-24/1225025147.PDF",
+            "page": 37,
+            "locator": "起至今对成都融捷锂业锂盐业务(包括但不限于采购、生",
+            "publishedAt": "2026-03-24",
+            "sha256": "68abc02e44838ef52b15992536dd4b76e27e59f2b5f263f0341073761018aec3"
+          }
+        },
+        {
+          "ticker": "002240.SZ",
+          "name": "盛新锂能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "002240.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225044104.PDF",
+            "page": 2,
+            "locator": "基础锂盐和金属锂产品的生产与销售",
+            "publishedAt": "2026-03-28",
+            "sha256": "36d50372c3be8ac8418f5236f8e4cab6379b37e0c819b397e5997df4e2d185b2"
+          }
+        },
+        {
+          "ticker": "002738.SZ",
+          "name": "中矿资源",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "002738.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-10/1225089390.PDF",
+            "page": 2,
+            "locator": "电池级碳酸锂、电池级氢氧化锂和电池级氟化锂,主要用",
+            "publishedAt": "2026-04-10",
+            "sha256": "1af7ed3fa9bc0a92ce399fd4bc835fd0a91749847802d79a15d0ebe6a458fd97"
+          }
+        },
+        {
+          "ticker": "002756.SZ",
+          "name": "永兴材料",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "002756.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225207009.PDF",
+            "page": 3,
+            "locator": "选、冶一体化流程生产电池级碳酸锂",
+            "publishedAt": "2026-04-28",
+            "sha256": "13a5280cb80c2af97bdee817eb67932f2f4529eecbb22d28a17f323cdb35127f"
+          }
+        },
+        {
+          "ticker": "300390.SZ",
+          "name": "天华新能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "300390.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-20/1225019001.PDF",
+            "page": 2,
+            "locator": "造精神成为行业领先的锂盐产品生产商",
+            "publishedAt": "2026-03-20",
+            "sha256": "48f4039cfaf8fd2066c8fe467f3703110ba400de405fe4e60e8bf1b042b55954"
+          }
+        },
+        {
+          "ticker": "603399.SH",
+          "name": "永杉锂业",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "永杉锂业2025年年度报告摘要",
+            "companyTicker": "603399.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225215554.PDF",
+            "page": 3,
+            "locator": "控股子公司湖南永杉主要从事",
+            "publishedAt": "2026-04-28",
+            "sha256": "a6e74e0410c32244fe58e8ead06eba2c1b2b2fd25a6edbb52a2b9ce945433712"
+          }
+        },
+        {
+          "ticker": "300618.SZ",
+          "name": "寒锐钴业",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "南京寒锐钴业股份有限公司2026年半年度报告",
+            "companyTicker": "300618.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-01/1225450619.PDF",
+            "page": 9,
+            "locator": "氢氧化钴是生产钴盐、钴粉的原料，也是含钴新能源动力电池等的基础原材料，公司的氢氧化钴产品因品质优异而在市场上独树一帜",
+            "publishedAt": "2026-08-01",
+            "sha256": "f080218a1ca4cb85d95b0a44ec26d0db2877d8f4167ab8b4e59a8a73cb00079b"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "301219.SZ",
+          "name": "腾远钴业",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "赣州腾远钴业新材料股份有限公司2025年年度报告摘要",
+            "companyTicker": "301219.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-21/1225128064.PDF",
+            "page": 2,
+            "locator": "公司的核心产品为氯化钴、硫酸钴等钴盐；电积钴、电积铜等金属；硫酸镍及电池级碳酸锂等产品",
+            "publishedAt": "2026-04-21",
+            "sha256": "73e4ac04b8d779b2a595db9a6d9768ff6aa23fcbb8031d6c832426121a3a5565"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "688148.SH",
+          "name": "芳源股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "芳源股份2026年半年度报告",
+            "companyTicker": "688148.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-11/1225466004.PDF",
+            "page": 9,
+            "locator": "将含镍、钴、锰、锂等金属资源的回收料和矿料作为原材料，利用分离提纯技术制备电池级硫酸镍结晶、电池级硫酸钴结晶、电池级硫酸锰结晶、电池级锂盐等",
+            "publishedAt": "2026-08-11",
+            "sha256": "d938a237d939c945469011cc7b8ea648a352a116a3fae4202df30bc938f226be"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "300409.SZ",
+          "name": "道氏技术",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-15/1225103928.PDF",
+            "document": "2025年年度报告摘要",
+            "publishedAt": "2026-04-15",
+            "sha256": "83b5f67e65c3b243e4a98df5f87a0a1278bd466dd4e6435cfd6c9ff119568ac4",
+            "companyTicker": "300409.SZ",
+            "page": 4,
+            "locator": "公司从事三元前驱体、钴盐等正极相关材料的研发、生产与销售。前驱体产品矩阵完善，覆盖全主"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        },
+        {
+          "ticker": "688184.SH",
+          "name": "ST帕瓦",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225193161.PDF",
+            "document": "2025年年度报告摘要",
+            "publishedAt": "2026-04-25",
+            "sha256": "ea52143eab192d7d1fb3a2f68e5bd096803a90ebff2131058bc259c318e7d331",
+            "companyTicker": "688184.SH",
+            "page": 3,
+            "locator": "品创新。尤其锂电材料方面，公司开创性地推出了单晶型、中高镍、超高电压三元前驱体产品，解决"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "active-materials",
+      "criterion": "公司生产动力电池的正极或负极活性材料",
+      "tickers": [
+        {
+          "ticker": "000695.SZ",
+          "name": "滨海能源",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "000695.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-15/1225103411.PDF",
+            "page": 2,
+            "locator": "品简介公司围绕锂电池负极材料业务,开展人造石墨负极",
+            "publishedAt": "2026-04-15",
+            "sha256": "b3624d1b79456e396a1269b2923c5b896767b505d6d2e6b21e32056c87478f90"
+          }
+        },
+        {
+          "ticker": "001301.SZ",
+          "name": "尚太科技",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "001301.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-22/1225138387.PDF",
+            "page": 2,
+            "locator": "专注于人造石墨负极材料",
+            "publishedAt": "2026-04-22",
+            "sha256": "57660cbf71341dc424f125132854efc63681d822911e0865f85cea458bfb2ad5"
+          },
+          "corroboration": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告",
+            "companyTicker": "001301.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-22/1225138388.PDF",
+            "page": 14,
+            "locator": "专注于人造石墨负极材料",
+            "publishedAt": "2026-04-22",
+            "sha256": "f114852f3b63afe21d7d6afb1d7deb63791a42229fe887e08b232e4a222e941b"
+          }
+        },
+        {
+          "ticker": "002805.SZ",
+          "name": "丰元股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "002805.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225246225.PDF",
+            "page": 4,
+            "locator": "的上下游产业链锂电池正极材料产业链关系图D)主要经",
+            "publishedAt": "2026-04-29",
+            "sha256": "bea8c22aad2325314064d1bced4c6322568530445a18ebaa0182ac96dfb07fc6"
+          }
+        },
+        {
+          "ticker": "300073.SZ",
+          "name": "当升科技",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "300073.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225057126.PDF",
+            "page": 2,
+            "locator": "、钴酸锂等锂离子电池正极材料和多元前驱体等材料的研",
+            "publishedAt": "2026-03-31",
+            "sha256": "4d96020d308337c530c3a72c8af4a04078a9dc029a8f2072249c34e75bc039d7"
+          }
+        },
+        {
+          "ticker": "300340.SZ",
+          "name": "科恒股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "300340.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-09/1225086046.PDF",
+            "page": 6,
+            "locator": "策略,既保证了新能源正极材料业务的供应保障能力,又",
+            "publishedAt": "2026-04-09",
+            "sha256": "9deb28ee333bd292f06f8db2a747d796007019ee43b103fa395f06e57233b213"
+          }
+        },
+        {
+          "ticker": "300432.SZ",
+          "name": "富临精工",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "300432.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225247751.PDF",
+            "page": 1,
+            "locator": "智能电控和新能源锂电正极材料的研发、生产和销售",
+            "publishedAt": "2026-04-29",
+            "sha256": "5bef45d3a8393cf8f0b735d6f0972f0c44b5c9a9bf973a0118ba6333da5da4a2"
+          }
+        },
+        {
+          "ticker": "300769.SZ",
+          "name": "德方纳米",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "300769.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225249570.PDF",
+            "page": 2,
+            "locator": "是当前锂离子电池主流正极材料之一",
+            "publishedAt": "2026-04-29",
+            "sha256": "96b09aed631dd245095b82f80b54c05115057b6e13ac4c1d0abd4864c54e8910"
+          }
+        },
+        {
+          "ticker": "300890.SZ",
+          "name": "翔丰华",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "300890.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-22/1225141259.PDF",
+            "page": 1,
+            "locator": "品公司主要从事锂电池负极材料的研发、生产和销售,自",
+            "publishedAt": "2026-04-22",
+            "sha256": "6e0a8a609dd1661317e97068d95a943161c12e3e1813692dd66f94ff7d426f81"
+          }
+        },
+        {
+          "ticker": "300919.SZ",
+          "name": "中伟新材",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "300919.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225054810.PDF",
+            "page": 2,
+            "locator": "报告期内,公司正极材料及前驱体产品自营销售的",
+            "publishedAt": "2026-03-31",
+            "sha256": "6ac511486e4d97a9958b7ab720f581a8e1e7761561d1baa28ad44eea364824fd"
+          }
+        },
+        {
+          "ticker": "301152.SZ",
+          "name": "天力锂能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "天力锂能集团股份有限公司2025年年度报告摘要（更正后）",
+            "companyTicker": "301152.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-17/1225474899.PDF",
+            "page": 2,
+            "locator": "开发出多款高性能三元正极材料,形成涵盖高镍系列、单",
+            "publishedAt": "2026-08-17",
+            "sha256": "9747ab02f1812bc035f982b405df3ca66a0c4b57d221968e27b5d9fffaee3332"
+          }
+        },
+        {
+          "ticker": "301358.SZ",
+          "name": "湖南裕能",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "301358.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225155056.PDF",
+            "page": 1,
+            "locator": "国内主要的锂离子电池正极材料供应商,专注于锂离子电",
+            "publishedAt": "2026-04-23",
+            "sha256": "b16b5e5b501ae84ae5f679a675cec7a47ce8a46016cc55150652bcd95cf734ea"
+          },
+          "corroboration": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告",
+            "companyTicker": "301358.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225155057.PDF",
+            "page": 11,
+            "locator": "国内主要的锂离子电池正极材料供应商,专注于锂离子电",
+            "publishedAt": "2026-04-23",
+            "sha256": "50f66313aa7c6e4c47f899cb684fcdc68928e712c4e9d3fcd1a3e6b2ddd90415"
+          }
+        },
+        {
+          "ticker": "301487.SZ",
+          "name": "盟固利",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "301487.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-18/1225120278.PDF",
+            "page": 2,
+            "locator": "业务聚焦钴酸锂、三元正极材料的研发、生产与销售,同",
+            "publishedAt": "2026-04-18",
+            "sha256": "ee5fbb88305b59da9a995e75fa6f677bd41663e72c4499e6bb52ec5b47069d07"
+          }
+        },
+        {
+          "ticker": "600884.SH",
+          "name": "杉杉股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "杉杉股份2025年年度报告摘要",
+            "companyTicker": "600884.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225263248.PDF",
+            "page": 8,
+            "locator": "业务情况公司现已形成负极材料与偏光片两大核心业务双",
+            "publishedAt": "2026-04-30",
+            "sha256": "ef8d9f081eb50d596831ba2cf67794d22015fe89f5cd649f60281f85f81c8a3c"
+          }
+        },
+        {
+          "ticker": "603659.SH",
+          "name": "璞泰来",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "上海璞泰来新能源科技集团股份有限公司2025年年度报告摘要",
+            "companyTicker": "603659.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-06/1224998504.PDF",
+            "page": 4,
+            "locator": "主营业务涵盖膜材料及涂覆加工、负极材料",
+            "publishedAt": "2026-03-06",
+            "sha256": "8df8813d293f150f86cbf3d2528d1720e3d0fcf623794815dea38e00cd7d499d"
+          }
+        },
+        {
+          "ticker": "603906.SH",
+          "name": "龙蟠科技",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "江苏龙蟠科技集团股份有限公司2025年年度报告摘要",
+            "companyTicker": "603906.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225195620.PDF",
+            "page": 6,
+            "locator": "公司主要从事磷酸铁锂正极材料和车用环保精细化学品的",
+            "publishedAt": "2026-04-25",
+            "sha256": "c6dafa09d43e80e797fbab15a0624fb3731ae6279ffbb23cf1363e7ec205cc5c"
+          },
+          "corroboration": {
+            "standard": "公司官方信息披露",
+            "document": "江苏龙蟠科技集团股份有限公司2025年年度报告",
+            "companyTicker": "603906.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225195645.PDF",
+            "page": 17,
+            "locator": "司主营业务为磷酸铁锂正极材料和车用环保精细化学品的",
+            "publishedAt": "2026-04-25",
+            "sha256": "36e83fb849e122b82401f013b542b2429f5788e38d48d57901dd4fc1e138282d"
+          }
+        },
+        {
+          "ticker": "688005.SH",
+          "name": "容百科技",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告",
+            "companyTicker": "688005.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-11/1225095564.PDF",
+            "page": 23,
+            "locator": "创新方面,公司在三元正极材料及其前驱体的制造领域,",
+            "publishedAt": "2026-04-11",
+            "sha256": "9ce8d55df8859fa520e6ffe046e8676e97ab6707a75cd8fe27f948cffaa682c2"
+          }
+        },
+        {
+          "ticker": "688275.SH",
+          "name": "万润新能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "688275.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225181328.PDF",
+            "page": 5,
+            "locator": "司主要从事锂离子电池正极材料的研发、生产和销售,报",
+            "publishedAt": "2026-04-25",
+            "sha256": "a31acd66506b3a985d5871ebf9d0acf465a7f11a4e3c977da327b1c023d66a16"
+          }
+        },
+        {
+          "ticker": "688779.SH",
+          "name": "五矿新能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "五矿新能源材料（湖南）股份有限公司2025年年度报告摘要",
+            "companyTicker": "688779.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225227380.PDF",
+            "page": 3,
+            "locator": "公司主要从事高效电池正极材料研发、生产与销售,专注",
+            "publishedAt": "2026-04-29",
+            "sha256": "161b6e6c8ad109209ec80ff6c728120276de13b81783a94c7195f9e76a0c4618"
+          }
+        },
+        {
+          "ticker": "920185.BJ",
+          "name": "贝特瑞",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "920185.BJ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225197176.PDF",
+            "page": 3,
+            "locator": "锂离子电池负极材料、正极材料及先进新材料的研发创新",
+            "publishedAt": "2026-04-24",
+            "sha256": "2ecd586802c9497b7f86f4758a66b23a50eadea6530a18cc5bff8e646ada1b67"
+          }
+        },
+        {
+          "ticker": "920809.BJ",
+          "name": "安达科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "920809.BJ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225252522.PDF",
+            "page": 3,
+            "locator": "是一家以磷酸铁锂电池正极材料及其前驱体为核心产品的",
+            "publishedAt": "2026-04-28",
+            "sha256": "f383b97d0fedf22d62788a2f8e67055e910f5e7c21a78c5182e996de2ce676ed"
+          }
+        },
+        {
+          "ticker": "000009.SZ",
+          "name": "中国宝安",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中国宝安集团股份有限公司2026年半年度报告",
+            "companyTicker": "000009.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225530423.PDF",
+            "page": 9,
+            "locator": "本集团旗下北京证券交易所上市公司贝特瑞是一家专业从事锂离子电池负极材料、正极材料及先进新材料的研发、生产和销售的国家高新技术企业",
+            "publishedAt": "2026-08-29",
+            "sha256": "081313366d54a300a776be82c4894683094dbc6338645115b3866a8935d984d3"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "300035.SZ",
+          "name": "中科电气",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "湖南中科电气股份有限公司2026年半年度报告",
+            "companyTicker": "300035.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225507386.PDF",
+            "page": 10,
+            "locator": "公司负极材料业务专注于锂离子电池负极材料的研发和生产二十余年",
+            "publishedAt": "2026-08-26",
+            "sha256": "8e3b9fbd91053300cdecb0332a16f2e7281f91414243dfe3066ac2f3f57fcc3c"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "688707.SH",
+          "name": "振华新材",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "贵州振华新材料股份有限公司2026年半年度报告",
+            "companyTicker": "688707.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225490403.PDF",
+            "page": 10,
+            "locator": "公司主营业务为锂离子电池正极材料的研发、生产与销售，核心产品涵盖大单晶中镍、中高镍、高镍及超高镍三元正极材料",
+            "publishedAt": "2026-08-22",
+            "sha256": "90f09615ecdb01938f073c35ad7c2a9997413da5126a827925f2e49c55af601e"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "688778.SH",
+          "name": "厦钨新能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "厦门厦钨新能源材料股份有限公司2026年半年度报告",
+            "companyTicker": "688778.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225481462.PDF",
+            "page": 13,
+            "locator": "公司动力电池正极材料（含三元材料、磷酸铁锂及其他）实现销量3.73万吨",
+            "publishedAt": "2026-08-20",
+            "sha256": "585a7e8912e23f35fa9598946f73a1da4ba783e6369c44d9cf07a38f080306d5"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "02465.HK",
+          "name": "龙蟠科技（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "aPlusH": true,
+          "alsoListedA": true,
+          "duplicateOf": "603906.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225512548.PDF",
+            "publishedAt": "2026-08-27",
+            "sha256": "230de240f4be62ec0330814b5545d951b5dd804707185807e67208331b5d96a9",
+            "page": 6,
+            "locator": "A股上海证券交易所龙蟠科技603906/H股香港联交所龍蟠科技02465"
+          },
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "江苏龙蟠科技集团股份有限公司2025年年度报告摘要",
+            "companyTicker": "02465.HK",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225195620.PDF",
+            "page": 6,
+            "locator": "公司主要从事磷酸铁锂正极材料和车用环保精细化学品的",
+            "publishedAt": "2026-04-25",
+            "sha256": "c6dafa09d43e80e797fbab15a0624fb3731ae6279ffbb23cf1363e7ec205cc5c"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "02579.HK",
+          "name": "中伟新材（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "aPlusH": true,
+          "alsoListedA": true,
+          "duplicateOf": "300919.SZ",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225497851.PDF",
+            "publishedAt": "2026-08-25",
+            "sha256": "7cb6f583f0feec5d2f206f36c2a86b25901764e31b90a48d3977b9b15090d5da",
+            "page": 7,
+            "locator": "股票代码300919（A股）、2579（H股）"
+          },
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "02579.HK",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225054810.PDF",
+            "page": 2,
+            "locator": "报告期内,公司正极材料及前驱体产品自营销售的",
+            "publishedAt": "2026-03-31",
+            "sha256": "6ac511486e4d97a9958b7ab720f581a8e1e7761561d1baa28ad44eea364824fd"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "300409.SZ",
+          "name": "道氏技术",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-15/1225103928.PDF",
+            "document": "2025年年度报告摘要",
+            "publishedAt": "2026-04-15",
+            "sha256": "83b5f67e65c3b243e4a98df5f87a0a1278bd466dd4e6435cfd6c9ff119568ac4",
+            "companyTicker": "300409.SZ",
+            "page": 2,
+            "locator": "关材料、负极材料等锂离子电池关键材料，并已全面布局单壁碳纳米管、高镍三元前驱体、富锂锰基前"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "cell-components",
+      "criterion": "公司供应隔膜、电解液或电池集流体铜箔",
+      "tickers": [
+        {
+          "ticker": "002709.SZ",
+          "name": "天赐材料",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "002709.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-10/1225002089.PDF",
+            "page": 2,
+            "locator": "锂离子电池材料主要为锂离子电池电解液、正极材料磷酸铁锂以及",
+            "publishedAt": "2026-03-10",
+            "sha256": "656099b5584aa5836eed3361de3f173120cf0ed839e9c8d7e725858b48eaf19c"
+          }
+        },
+        {
+          "ticker": "002812.SZ",
+          "name": "恩捷股份",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "002812.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225148266.PDF",
+            "page": 2,
+            "locator": "公司生产的湿法锂离子电池隔膜主要运用于新能源汽车锂",
+            "publishedAt": "2026-04-23",
+            "sha256": "4e10221f9fc1dbd12efe8923b1df1ea7931b4bfeace4ab9378cf27d54916c254"
+          }
+        },
+        {
+          "ticker": "300037.SZ",
+          "name": "新宙邦",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "300037.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-24/1225026295.PDF",
+            "page": 2,
+            "locator": "离子电池化学品(包括锂离子电池电解液、添加剂、新型锂盐、碳",
+            "publishedAt": "2026-03-24",
+            "sha256": "72120abf834f4767fb137370fd25ea1d763ad3e31c1f1bacad0be1f07e76aa83"
+          }
+        },
+        {
+          "ticker": "300568.SZ",
+          "name": "星源材质",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告",
+            "companyTicker": "300568.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225059068.PDF",
+            "page": 12,
+            "locator": "务情况公司是专业从事锂离子电池隔膜研发、生产及销售的新能",
+            "publishedAt": "2026-03-31",
+            "sha256": "b2f89e89203be051346ab1560a5e1c313c6a99b95c43c837a6d5f5e9b43645c2"
+          }
+        },
+        {
+          "ticker": "301217.SZ",
+          "name": "铜冠铜箔",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告",
+            "companyTicker": "301217.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-18/1225118023.PDF",
+            "page": 16,
+            "locator": "箔产品,是国内高性能锂电铜箔行业领先企业之一,已与",
+            "publishedAt": "2026-04-18",
+            "sha256": "d3f36125542893772a2199c7fc77ca156aef20550242629771328d2c3ce05e49"
+          }
+        },
+        {
+          "ticker": "301238.SZ",
+          "name": "瑞泰新材",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "301238.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225191232.PDF",
+            "page": 2,
+            "locator": "的主要电子化学品包括锂离子电池电解液、锂离子电池电解液添加",
+            "publishedAt": "2026-04-25",
+            "sha256": "bf005601cf95fff404b6a4daef0a594803e45a19989f958e34f97e53319ac535"
+          }
+        },
+        {
+          "ticker": "000973.SZ",
+          "name": "佛塑科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "companyTicker": "000973.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225522252.PDF",
+            "page": 15,
+            "locator": "长期锂电池隔膜已完成收购,并于2026年2月并表",
+            "publishedAt": "2026-08-28",
+            "sha256": "01b24591058816dab48ed2ef3d5a99e76d03d4bbccff32d5a011577088df23ab"
+          },
+          "admittedAt": "2026-11-20"
+        },
+        {
+          "ticker": "301511.SZ",
+          "name": "德福科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "companyTicker": "301511.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225491029.PDF",
+            "page": 11,
+            "locator": "超高强锂电铜箔已实现对多家头部客户批量稳定交付",
+            "publishedAt": "2026-08-22",
+            "sha256": "e7b994f10f0bc83377e6c6e58d4d7056c574445d0fff240ca8b18e03abbd45eb"
+          },
+          "admittedAt": "2026-11-20"
+        },
+        {
+          "ticker": "301150.SZ",
+          "name": "中一科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "湖北中一科技股份有限公司2026年半年度报告",
+            "companyTicker": "301150.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225519992.PDF",
+            "page": 13,
+            "locator": "公司主要产品按应用领域分类包括锂电铜箔和电子电路铜箔。锂电铜箔作为锂离子电池的负极集流体",
+            "publishedAt": "2026-08-28",
+            "sha256": "dc64e18a54c8b83c57f82928fdb496504cc3d95762caff685b66e5ce77fb670b"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "600110.SH",
+          "name": "诺德股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "诺德新材料股份有限公司2026年半年度报告",
+            "companyTicker": "600110.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-07-31/1225449005.PDF",
+            "page": 15,
+            "locator": "公司主营业务产品覆盖超极薄锂电铜箔、高性能功能化锂电铜箔、高端高频高速PCB铜箔",
+            "publishedAt": "2026-07-31",
+            "sha256": "aa17b79e783d4ce5c0e5b9a23d020b5732b4da7a2048b88135be8d6bad11c460"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "603026.SH",
+          "name": "石大胜华",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "石大胜华2026年半年度报告",
+            "companyTicker": "603026.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225505897.PDF",
+            "page": 8,
+            "locator": "本公司生产的电解液主要为锂离子电池电解液，同时涉及部分钠离子电池电解液",
+            "publishedAt": "2026-08-26",
+            "sha256": "a0fb6c188c744f51cbd058bf1acc96bd6ace5989edf147bbbe2a2ee4372dc91b"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "603659.SH",
+          "name": "璞泰来",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "上海璞泰来新能源科技集团股份有限公司2025年年度报告",
+            "companyTicker": "603659.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-06/1224998510.PDF",
+            "page": 12,
+            "locator": "公司基膜、涂覆隔膜、复合集流体、铝塑包装膜、负极材料、PVDF及粘结剂、氧化铝及勃姆石均采取“根据订单组织生产、兼顾市场预测适度库存”的生产模式",
+            "publishedAt": "2026-03-06",
+            "sha256": "4e81f5539046ba1eee733100f38442a4abd5037afe3881115ba7f48678fa35b6"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "688388.SH",
+          "name": "嘉元科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "广东嘉元科技股份有限公司2026年半年度报告",
+            "companyTicker": "688388.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225499055.PDF",
+            "page": 11,
+            "locator": "公司主要从事各类高性能电解铜箔的研究、制造和销售，主要产品为锂电铜箔、电子电路铜箔，主要用于锂离子电池的负极集流体",
+            "publishedAt": "2026-08-25",
+            "sha256": "941cfa9d963a0ab18c794cb8b1b99f29dbdc9676e1f56e547894921a6bd37611"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "06067.HK",
+          "name": "星源材质（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "aPlusH": true,
+          "alsoListedA": true,
+          "duplicateOf": "300568.SZ",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225516907.PDF",
+            "publishedAt": "2026-08-28",
+            "sha256": "4b4bf3c1d7978a236c372fcb3319750fb4d4dae944d751232c0863ff75f7a9bb",
+            "page": 8,
+            "locator": "A股：300568H股：06067"
+          },
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告",
+            "companyTicker": "06067.HK",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225059068.PDF",
+            "page": 12,
+            "locator": "务情况公司是专业从事锂离子电池隔膜研发、生产及销售的新能",
+            "publishedAt": "2026-03-31",
+            "sha256": "b2f89e89203be051346ab1560a5e1c313c6a99b95c43c837a6d5f5e9b43645c2"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        }
+      ]
+    },
+    {
+      "nodeId": "cells",
+      "criterion": "公司生产新能源汽车使用的动力电池或电芯",
+      "tickers": [
+        {
+          "ticker": "002074.SZ",
+          "name": "国轩高科",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "002074.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225241935.PDF",
+            "page": 2,
+            "locator": "司主要从事新能源行业动力电池系统、储能电池系统以及输配",
+            "publishedAt": "2026-04-29",
+            "sha256": "f8b547fa4b3c5f31b1adc4c7b66e14df0b49189444a2a65f6c311e38482ca596"
+          }
+        },
+        {
+          "ticker": "300014.SZ",
+          "name": "亿纬锂能",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "300014.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225045390.PDF",
+            "page": 5,
+            "locator": "业扩容的浪潮下,公司动力电池业务同步实现稳健增长,市场",
+            "publishedAt": "2026-03-28",
+            "sha256": "08c1edd676a0b50046bf9e50194b1908ca5aab7e908b4e21f3349e3d115d19d0"
+          }
+        },
+        {
+          "ticker": "300207.SZ",
+          "name": "欣旺达",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "300207.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225160490.PDF",
+            "page": 2,
+            "locator": "业务:报告期内,公司动力电池业务经过前期的专注投入与深",
+            "publishedAt": "2026-04-24",
+            "sha256": "2f15178eb734f64839001bb71314e80ae576b0985e8bf745c0ebe352f755439d"
+          }
+        },
+        {
+          "ticker": "300438.SZ",
+          "name": "鹏辉能源",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告",
+            "companyTicker": "300438.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225243780.PDF",
+            "page": 19,
+            "locator": "全性与长寿命的全固态动力电池产品,显著提升在新能源汽车",
+            "publishedAt": "2026-04-29",
+            "sha256": "7e0b0011799bdb9ef6f6c391848ec78bcbf1107a8672cac53bd27fc958fb98a3"
+          }
+        },
+        {
+          "ticker": "300750.SZ",
+          "name": "宁德时代",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告",
+            "companyTicker": "300750.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-10/1225002214.PDF",
+            "page": 14,
+            "locator": "1)动力电池系统公司动力电池产品包括电芯、模组/电箱及",
+            "publishedAt": "2026-03-10",
+            "sha256": "c15272977147dee7e6935a38ea0e4fd6855370aabb106f54cfe20f7cf6048ec9"
+          }
+        },
+        {
+          "ticker": "03750.HK",
+          "name": "宁德时代（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告",
+            "companyTicker": "03750.HK",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-10/1225002214.PDF",
+            "page": 14,
+            "locator": "1)动力电池系统公司动力电池产品包括电芯、模组/电箱及",
+            "publishedAt": "2026-03-10",
+            "sha256": "c15272977147dee7e6935a38ea0e4fd6855370aabb106f54cfe20f7cf6048ec9"
+          },
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "duplicateOf": "300750.SZ",
+          "aPlusH": true,
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-10/1225002213.PDF",
+            "page": 2
+          },
+          "alsoListedA": true
+        },
+        {
+          "ticker": "002460.SZ",
+          "name": "赣锋锂业",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "江西赣锋锂业集团股份有限公司2026年半年度报告",
+            "companyTicker": "002460.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225528829.PDF",
+            "page": 22,
+            "locator": "赣锋锂电江西新余锂动力电池、储能电池、电池模组及PACK系统动力、储能、半固态电芯40GWh/年",
+            "publishedAt": "2026-08-29",
+            "sha256": "48964866c58578aea600a4247a51744b5d0ab8443e263982725b1b78dccd63db"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "688567.SH",
+          "name": "孚能科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "孚能科技2026年半年度报告",
+            "companyTicker": "688567.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225524341.PDF",
+            "page": 8,
+            "locator": "主要从事动力电池及电池系统的研发、生产和销售，为国内外交通网提供绿色动力",
+            "publishedAt": "2026-08-29",
+            "sha256": "4fcf24011b762e094432aea3ce30256f0eeb7b790fe09d429e79d21acaf68690"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "01772.HK",
+          "name": "赣锋锂业（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "aPlusH": true,
+          "alsoListedA": true,
+          "duplicateOf": "002460.SZ",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225528829.PDF",
+            "publishedAt": "2026-08-29",
+            "sha256": "48964866c58578aea600a4247a51744b5d0ab8443e263982725b1b78dccd63db",
+            "page": 8,
+            "locator": "A股）；贛鋒鋰業（H股）股票代码002460（A股）；01772",
+            "document": "江西赣锋锂业集团股份有限公司2026年半年度报告"
+          },
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "江西赣锋锂业集团股份有限公司2026年半年度报告",
+            "companyTicker": "01772.HK",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225528829.PDF",
+            "page": 22,
+            "locator": "赣锋锂电江西新余锂动力电池、储能电池、电池模组及PACK系统动力、储能、半固态电芯40GWh/年",
+            "publishedAt": "2026-08-29",
+            "sha256": "48964866c58578aea600a4247a51744b5d0ab8443e263982725b1b78dccd63db"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        }
+      ]
+    },
+    {
+      "nodeId": "bms",
+      "criterion": "发行人自行生产或提供动力电池的管理系统",
+      "tickers": [
+        {
+          "ticker": "600699.SH",
+          "name": "均胜电子",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "均胜电子2025年年度报告摘要",
+            "companyTicker": "600699.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056266.PDF",
+            "page": 5,
+            "locator": "系统上,公司主要提供电池管理系统(BMS),以及充电升",
+            "publishedAt": "2026-03-31",
+            "sha256": "fb89ca39d9352b84f6092732104062d239a69c626c724f21a59fc9d5f52f8e40"
+          }
+        },
+        {
+          "ticker": "002583.SZ",
+          "name": "海能达",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "海能达2025年年度报告摘要",
+            "companyTicker": "002583.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-08/1225083402.PDF",
+            "page": 10,
+            "locator": "主要产品包括电池管理系统（BMS）、驱动电机控制器（MCU）、发电机控制器(GCU）、充电模块、车联网硬件等，客户覆盖大部分全球领先的动力电池厂商",
+            "publishedAt": "2026-04-08",
+            "sha256": "3b1d6dfec55b34c5e4faa3228cdc473c2c5f0e688f705c7f40b20cef80d92b33"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "300207.SZ",
+          "name": "欣旺达",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "欣旺达电子股份有限公司2025年年度报告",
+            "companyTicker": "300207.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225160491.PDF",
+            "page": 30,
+            "locator": "欣旺达惠州动力新能源有限公司子公司锂离子电芯、储能电芯、汽车电子BMS的制造、销售",
+            "publishedAt": "2026-04-24",
+            "sha256": "1bf90eb16fc3b0ba81928df909c06ae13d97d27da23216f37f4a7fc1198bec04"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "300520.SZ",
+          "name": "科大国创",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "科大国创软件股份有限公司2026年半年度报告",
+            "companyTicker": "300520.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225495681.PDF",
+            "page": 16,
+            "locator": "公司智能BMS形成了满足乘用车、商用车、储能等多场景需求的丰富产品线，已累计配套超百万辆新能源汽车",
+            "publishedAt": "2026-08-25",
+            "sha256": "ab9c0ac38fba1e375b50c588153f0ed71637c76408292844b43e9a3549dc7da0"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "00699.HK",
+          "name": "均胜电子（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "aPlusH": true,
+          "alsoListedA": true,
+          "duplicateOf": "600699.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225506436.PDF",
+            "publishedAt": "2026-08-26",
+            "sha256": "845fac6fdd50bd806b38470802d4c95f820d1effeac998d8df89cb74d638d634",
+            "page": 5,
+            "locator": "A股上海证券交易所均胜电子600699辽源得亨H股香港联合交易所均胜电子0699"
+          },
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "均胜电子2025年年度报告摘要",
+            "companyTicker": "00699.HK",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056266.PDF",
+            "page": 5,
+            "locator": "系统上,公司主要提供电池管理系统(BMS),以及充电升",
+            "publishedAt": "2026-03-31",
+            "sha256": "fb89ca39d9352b84f6092732104062d239a69c626c724f21a59fc9d5f52f8e40"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        }
+      ]
+    },
+    {
+      "nodeId": "pack",
+      "criterion": "发行人组装和销售动力电池包或模组，排除包装材料",
+      "tickers": [
+        {
+          "ticker": "300750.SZ",
+          "name": "宁德时代",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "companyTicker": "300750.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-07-25/1225441586.PDF",
+            "page": 11,
+            "locator": "公司动力电池产品包括电芯、模组/电箱及电池包",
+            "publishedAt": "2026-07-25",
+            "sha256": "d96b5d49ae75bec5913d032de781873565f5405bf99fd8b011eab152549862b9"
+          },
+          "admittedAt": "2026-11-20"
+        },
+        {
+          "ticker": "03750.HK",
+          "name": "宁德时代（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "companyTicker": "03750.HK",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-07-25/1225441586.PDF",
+            "page": 11,
+            "locator": "公司动力电池产品包括电芯、模组/电箱及电池包",
+            "publishedAt": "2026-07-25",
+            "sha256": "d96b5d49ae75bec5913d032de781873565f5405bf99fd8b011eab152549862b9"
+          },
+          "admittedAt": "2026-11-20",
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "duplicateOf": "300750.SZ",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-07-25/1225441586.PDF",
+            "page": 6,
+            "locator": "03750"
+          }
+        },
+        {
+          "ticker": "002074.SZ",
+          "name": "国轩高科",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "companyTicker": "002074.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225495934.PDF",
+            "page": 9,
+            "locator": "电芯、电池模组与电池包等全系列产品",
+            "publishedAt": "2026-08-25",
+            "sha256": "255134215ce84308aadb7750c53e2dbcc1a0d3c857a9918024c037f610050961"
+          },
+          "admittedAt": "2026-11-20"
+        },
+        {
+          "ticker": "688567.SH",
+          "name": "孚能科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "孚能科技2026年半年度报告",
+            "companyTicker": "688567.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225524341.PDF",
+            "page": 8,
+            "locator": "公司聚焦于先进大软包叠片电池的电芯、模组和电池包，已成为全球三元软包动力电池的领军企业之一",
+            "publishedAt": "2026-08-29",
+            "sha256": "4fcf24011b762e094432aea3ce30256f0eeb7b790fe09d429e79d21acaf68690"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "300520.SZ",
+          "name": "科大国创",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "科大国创软件股份有限公司2026年半年度报告",
+            "companyTicker": "300520.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225495681.PDF",
+            "page": 12,
+            "locator": "报告期内，公司数字化产品业务主要产品有：智能BMS、PACK（动力总成系统）、BEMS、储能系统、高可信软件等",
+            "publishedAt": "2026-08-25",
+            "sha256": "ab9c0ac38fba1e375b50c588153f0ed71637c76408292844b43e9a3549dc7da0"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "688345.SH",
+          "name": "博力威",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-10/1225002379.PDF",
+            "document": "2025年年度报告摘要",
+            "publishedAt": "2026-03-10",
+            "sha256": "ad897dd6343fa554810e6805b6138d09d94670ccea29a7bc6a75aa87dbba3c2a",
+            "companyTicker": "688345.SH",
+            "page": 13,
+            "locator": "中国化学与物理电源行业协会的证明，公司主要产品电助力自行车用锂电池模组 2021 年至 2023"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "e-drive",
+      "criterion": "公司经营新能源汽车电驱总成、电机或电控产品",
+      "tickers": [
+        {
+          "ticker": "002249.SZ",
+          "name": "大洋电机",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "002249.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-24/1225026550.PDF",
+            "page": 3,
+            "locator": "事业集团的主要产品:新能源汽车驱动电机、控制器及电驱动总成系",
+            "publishedAt": "2026-03-24",
+            "sha256": "9b96bbb7d000b6a0f7b7a000cf6196a7cff8fbfdc5a7c9d71fcfa04a410983c8"
+          }
+        },
+        {
+          "ticker": "300124.SZ",
+          "name": "汇川技术",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告",
+            "companyTicker": "300124.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225208488.PDF",
+            "page": 14,
+            "locator": "电机、电机控制器、电驱总成",
+            "publishedAt": "2026-04-28",
+            "sha256": "622e4c655a31d41eca5e18fde18be214aeddef7d8a29a51d429efa1f322f8f01"
+          }
+        },
+        {
+          "ticker": "300681.SZ",
+          "name": "英搏尔",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "珠海英搏尔电气股份有限公司2025年年度报告摘要",
+            "companyTicker": "300681.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-15/1225103883.PDF",
+            "page": 2,
+            "locator": "公司主营产品为新能源汽车动力总成、电源总成以及驱动电机、电机控制器",
+            "publishedAt": "2026-04-15",
+            "sha256": "50cba8a85e9f63803d3c9253b5a44bf48cd5cfbfcf2ecafd169b6450b4854f81"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "301656.SZ",
+          "name": "联合动力",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "苏州汇川联合动力系统股份有限公司2026年半年度报告",
+            "companyTicker": "301656.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225495851.PDF",
+            "page": 11,
+            "locator": "公司主要产品涵盖新能源汽车电驱系统（电控、电机、三合一/多合一驱动总成）",
+            "publishedAt": "2026-08-25",
+            "sha256": "8387cbfe8297509d9f8d96261be897fd3c04b48f925d341490ba12278c189a36"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "688612.SH",
+          "name": "威迈斯",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "深圳威迈斯新能源（集团）股份有限公司2026年半年度报告",
+            "companyTicker": "688612.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-11/1225466481.PDF",
+            "page": 12,
+            "locator": "公司电驱系列包括电机控制器、四合一集成电控产品、电驱三合一总成产品和电驱多合一总成产品，均已量产出货",
+            "publishedAt": "2026-08-11",
+            "sha256": "0bb9f0e6f538f52564686c29c41aaa90b0d7f029d7890f4adce6310ac81d88dd"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "002196.SZ",
+          "name": "方正电机",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "浙江方正电机股份有限公司2026年半年度报告",
+            "companyTicker": "002196.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225484215.PDF",
+            "page": 9,
+            "locator": "2026年1-6月，公司驱动电机出货量58.43万台，同比增长51%，累计出货量468万台",
+            "publishedAt": "2026-08-21",
+            "sha256": "b9c67ae4b4a8904b9155292b5e5352aca4b3e9a291c9270a6c8f31c8d741c206"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "002583.SZ",
+          "name": "海能达",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "海能达2025年年度报告摘要",
+            "companyTicker": "002583.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-08/1225083402.PDF",
+            "page": 10,
+            "locator": "新能源及汽车电子业务作为公司EMS业务重塑后重点发展方向，主要产品包括电池管理系统（BMS）、驱动电机控制器（MCU）",
+            "publishedAt": "2026-04-08",
+            "sha256": "3b1d6dfec55b34c5e4faa3228cdc473c2c5f0e688f705c7f40b20cef80d92b33"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "300100.SZ",
+          "name": "双林股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "双林股份有限公司2026年半年度报告",
+            "companyTicker": "300100.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225498971.PDF",
+            "page": 11,
+            "locator": "公司专注于新能源电动汽车电驱动系统研发、生产和销售，产品包括驱动电机、二合一和多合一一体化电桥等",
+            "publishedAt": "2026-08-25",
+            "sha256": "94d18f0b447814b4232c7a6a73b7b861102cc14403a7213da683d723c153e49c"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "300274.SZ",
+          "name": "阳光电源",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "阳光电源2025年年度报告",
+            "companyTicker": "300274.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-01/1225066678.PDF",
+            "page": 23,
+            "locator": "EE31系列四合一控制器集成主电机控制器、DCDC、OBC和PDU，适配微面、微卡等轻型商用车",
+            "publishedAt": "2026-04-01",
+            "sha256": "81e61708dfe569a1c6ec947934824750998c9deca8bc8fd62acfd8eac8e87d7a"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "301655.SZ",
+          "name": "绿控传动",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "苏州绿控传动科技股份有限公司2026年半年度报告",
+            "companyTicker": "301655.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225525645.PDF",
+            "page": 10,
+            "locator": "公司主营产品为新能源商用车电驱动系统，新能源商用车电驱动系统由电机、控制器及自动变速器构成",
+            "publishedAt": "2026-08-29",
+            "sha256": "92867e8fcc113c64e89ef89bc1dd1c369e5b258314f635a079fa80b2c6df3d8c"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "688667.SH",
+          "name": "菱电电控",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "菱电电控2025年年度报告摘要",
+            "companyTicker": "688667.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-10/1225089053.PDF",
+            "page": 5,
+            "locator": "本公司研发的纯电动车电机控制器分直流无刷电机控制器和永磁同步电机控制器两类",
+            "publishedAt": "2026-04-10",
+            "sha256": "d0673801d75282a55589c3b2e71463fd14d32c74a8a7abc69fb97be669a25af7"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "09866.HK",
+          "name": "蔚来-SW",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "role": "overseas-peer",
+          "shareType": "ordinary-foreign",
+          "aPlusH": false,
+          "alsoListedA": false,
+          "source": {
+            "document": "NIO-SW — Annual Report 2025",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0410/2026041001291.pdf",
+            "publishedAt": "2026-04-10",
+            "sha256": "c0726b2c4c8532a4062da996bbdd0f490d900f15bf4826e80a873368678f6305",
+            "standard": "公司官方信息披露",
+            "companyTicker": "09866.HK",
+            "page": 125,
+            "locator": "Starting from our first product, we have designed, developed and manufactured our own proprietary electric powertrains in-house."
+          },
+          "listingEvidence": {
+            "document": "NIO-SW — Annual Report 2025",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0410/2026041001291.pdf",
+            "publishedAt": "2026-04-10",
+            "sha256": "c0726b2c4c8532a4062da996bbdd0f490d900f15bf4826e80a873368678f6305",
+            "page": 236,
+            "locator": "Our Class A ordinary shares have been listed on the Hong Kong Stock Exchange, by way of introduction, since March 10, 2022 under the stock code “9866.”",
+            "jurisdictionPage": 3,
+            "jurisdictionLocator": "NIO Inc. (Exact Name of Registrant as Specified in Its Charter) N/A (Translation of Registrant’s Name into English) Cayman Islands (Jurisdiction of Incorporation or Organization)",
+            "jurisdiction": "开曼群岛",
+            "ordinaryShareEvidence": {
+              "document": "NIO-SW — Annual Report 2025",
+              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0410/2026041001291.pdf",
+              "publishedAt": "2026-04-10",
+              "sha256": "c0726b2c4c8532a4062da996bbdd0f490d900f15bf4826e80a873368678f6305",
+              "page": 236,
+              "locator": "Our Class A ordinary shares have been listed on the Hong Kong Stock Exchange, by way of introduction, since March 10, 2022 under the stock code “9866.”"
+            },
+            "aShareDirectoryCheck": {
+              "url": "https://www.cninfo.com.cn/new/data/szse_stock.json",
+              "checkedAt": "2026-11-20",
+              "sha256": "7c99bd9b5bd2a7bbfeed9ab57a5dd13a2aeb1958238f49e5d3b3090e9ef1a317",
+              "issuerNameQueries": [
+                "蔚来"
+              ],
+              "exactMatches": 0
+            }
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "002851.SZ",
+          "name": "麦格米特",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225522762.PDF",
+            "companyTicker": "002851.SZ",
+            "page": 10,
+            "locator": "新能源汽车电力 电子集成模块(PEU)、电机驱动器(MCU)",
+            "sha256": "32d81c27d7d482403d328f02bd0f2b7205b110a8e44a314ead7aa6ceff76e111"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "301607.SZ",
+          "name": "富特科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202605071822038797_1.pdf",
+            "document": "2025年年度报告(更正后)",
+            "publishedAt": "2026-05-07",
+            "sha256": "746c8146d31d10f017589f8b1eb12ff8ada03b97611adc79e4fb59a83d9f668f",
+            "companyTicker": "301607.SZ",
+            "page": 21,
+            "locator": "作模式，将车载电源集成产品与电机控制器进一步集成，提高产品集成度，降低"
+          },
+          "admittedAt": "2026-11-27",
+          "admissionBatch": 7
+        }
+      ]
+    },
+    {
+      "nodeId": "vehicle",
+      "criterion": "发行人制造或销售自有品牌新能源整车",
+      "tickers": [
+        {
+          "ticker": "002594.SZ",
+          "name": "比亚迪",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告",
+            "companyTicker": "002594.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225045351.PDF",
+            "page": 13,
+            "locator": "露要求本集团主要从事新能源汽车业务,手机部件及组装业务,",
+            "publishedAt": "2026-03-28",
+            "sha256": "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b"
+          }
+        },
+        {
+          "ticker": "600733.SH",
+          "name": "北汽蓝谷",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "600733.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225165419.PDF",
+            "page": 3,
+            "locator": "公司主营业务是新能源乘用车与核心零部件的研发、生",
+            "publishedAt": "2026-04-24",
+            "sha256": "b880c85ad92d430b81961724c6a3bfad5725fc99daa4112b23599e35a2fd9293"
+          },
+          "corroboration": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告",
+            "companyTicker": "600733.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225165304.PDF",
+            "page": 35,
+            "locator": "的同时少量生产纯电动新能源乘用车,或存在少量生产纯电动",
+            "publishedAt": "2026-04-24",
+            "sha256": "696f357d2401a3f3ccf4e319cebde0fbe52002c3cf0465cca26866e788478e40"
+          }
+        },
+        {
+          "ticker": "601127.SH",
+          "name": "赛力斯",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告",
+            "companyTicker": "601127.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225053031.PDF",
+            "page": 8,
+            "locator": "13.69%,主要系新能源汽车销量增加10.63%",
+            "publishedAt": "2026-03-31",
+            "sha256": "4329532024a092c0ea02995a73ef15b9aa9d87325d461c0ecb28d46fc95b90fd"
+          }
+        },
+        {
+          "ticker": "601238.SH",
+          "name": "广汽集团",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "广汽集团2025年年度报告",
+            "companyTicker": "601238.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047542.PDF",
+            "page": 20,
+            "locator": "告期内,本集团节能与新能源汽车销量比例提升至51.60%",
+            "publishedAt": "2026-03-28",
+            "sha256": "fb3ce0149e4307360f658dd703500acdc652296e1b9306a4f5f5623e4059f043"
+          }
+        },
+        {
+          "ticker": "601633.SH",
+          "name": "长城汽车",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "长城汽车股份有限公司2025年年度报告",
+            "companyTicker": "601633.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047452.PDF",
+            "page": 13,
+            "locator": "公司新能源车型全球销量",
+            "publishedAt": "2026-03-28",
+            "sha256": "5f1ef188878af8d585bd6fb8151146a720fe1a943f04d2090a29905c15457cdb"
+          }
+        },
+        {
+          "ticker": "TSLA",
+          "name": "Tesla",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "TSLA",
+            "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
+            "publishedAt": "2026-01-29",
+            "document": "Form 10-K 年报",
+            "section": "Form 10-K, Item 1. Business"
+          },
+          "role": "overseas-peer",
+          "shareType": "ordinary-us",
+          "listingCode": "TSLA.US"
+        },
+        {
+          "ticker": "000572.SZ",
+          "name": "海马汽车",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "海马汽车股份有限公司2025年年度报告摘要",
+            "companyTicker": "000572.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-21/1225132464.PDF",
+            "page": 2,
+            "locator": "在售产品方面：海马7X-E是海马汽车新能源转型阶段推出的首款智能纯电动车型",
+            "publishedAt": "2026-04-21",
+            "sha256": "a81a5b2c5d8690242d940d4f27555fc98cb42fe82e1c694fa928e9cfc76d149a"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "000625.SZ",
+          "name": "长安汽车",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "重庆长安汽车股份有限公司2026年半年度报告",
+            "companyTicker": "000625.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225528444.PDF",
+            "page": 9,
+            "locator": "阿维塔、深蓝汽车、长安启源三大数智新能源品牌接连推出多款焕新车型",
+            "publishedAt": "2026-08-29",
+            "sha256": "bd68259e35bda20271d5945dd2f7094d13569db7dcd6c3b2426b1e42f0ded0c5"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "000800.SZ",
+          "name": "一汽解放",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "一汽解放集团股份有限公司2026年半年度报告",
+            "companyTicker": "000800.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225529725.PDF",
+            "page": 9,
+            "locator": "新能源方面：覆盖牵引、自卸、载货、专用、客车五大品系，包括纯电、燃电、混动三大技术路线",
+            "publishedAt": "2026-08-29",
+            "sha256": "350ac4b6c6417be479e645bd7516a9c52512524379e0f82b1391d03149d2c90a"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "000951.SZ",
+          "name": "中国重汽",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中国重汽集团济南卡车股份有限公司2026年半年度报告",
+            "companyTicker": "000951.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225509730.PDF",
+            "page": 11,
+            "locator": "新能源重卡方面，公司优化销售架构，充分释放整车研发底蕴与市场营销体系协同效应，推动新能源销量及市场占有率实现快速攀升",
+            "publishedAt": "2026-08-27",
+            "sha256": "a7914a5ea5542b2447843cad8f81efc7a7d21c78b78630fb70f6fec74ee5fb97"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "600066.SH",
+          "name": "宇通客车",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "宇通客车股份有限公司2026年半年度报告",
+            "companyTicker": "600066.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-11/1225466147.PDF",
+            "page": 10,
+            "locator": "在新能源客车领域，公司已累计出口新能源客车超1.3万辆",
+            "publishedAt": "2026-08-11",
+            "sha256": "edecbcd3f30cddfad524e9432ca56df30d5490aaab23a2c447954c6f27e7e7af"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "600166.SH",
+          "name": "福田汽车",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "北汽福田汽车股份有限公司2026年半年度报告",
+            "companyTicker": "600166.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225532391.PDF",
+            "page": 10,
+            "locator": "2026年上半年公司实现新能源销量59,095辆，同比增长17.9%",
+            "publishedAt": "2026-08-29",
+            "sha256": "c90d9255a66f873403221e0cb433f55eb81aa41ac84e9eb939c7c5f0731b9c4d"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "600418.SH",
+          "name": "江淮汽车",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "安徽江淮汽车集团股份有限公司2026年半年度报告",
+            "companyTicker": "600418.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225483765.PDF",
+            "page": 9,
+            "locator": "新能源乘用车销量同比增长24.35%，其中，超高端豪华品牌产品尊界S800至报告期末已累计交付超1.9万辆",
+            "publishedAt": "2026-08-20",
+            "sha256": "621c90a9e6956a546947a538322887d806567274659437d9455858c989f427c9"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "000868.SZ",
+          "name": "安凯客车",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "安徽安凯汽车股份有限公司2025年年度报告",
+            "companyTicker": "000868.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225052530.PDF",
+            "page": 13,
+            "locator": "公司是国内较早研发和批量生产运营新能源客车的整车企业，具有新能源客车研发及生产优势",
+            "publishedAt": "2026-03-31",
+            "sha256": "c1da1bf77c965e491e8b22b905a927947227e01b81f8ef625bd5e635e3c80c4a"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "000957.SZ",
+          "name": "中通客车",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中通客车股份有限公司2025年年度报告",
+            "companyTicker": "000957.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225184009.PDF",
+            "page": 9,
+            "locator": "新能源汽车整车及零部件的生产经营情况单位：元产品类别产能状况产量销量销售收入新能源客车整车20000辆4,9915,0063,651,162,216.36",
+            "publishedAt": "2026-04-25",
+            "sha256": "5d6663140e71f594ccfd73486f563fac981b206297ef4ab6f54f6a84c83cb887"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "600006.SH",
+          "name": "东风股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "东风汽车股份有限公司2025年年度报告",
+            "companyTicker": "600006.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225153454.PDF",
+            "page": 10,
+            "locator": "一是精准把握新能源发展趋势，加速推出途逸、T17大电量车型及新能源中小VAN产品，完善新能源产品谱系。二是围绕冷链与绿通等专业场景，推出东风乾坤系列黄金动力链燃油产品及强电智驱新能源产品",
+            "publishedAt": "2026-04-23",
+            "sha256": "6473666bdb2a0674dd35b1032c9264eab973ab4fcbd6acc9e2a440675f38f89b"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "600375.SH",
+          "name": "汉马科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "汉马科技集团股份有限公司2025年年度报告",
+            "companyTicker": "600375.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225035598.PDF",
+            "page": 17,
+            "locator": "另外公司不断研发出了纯电动重卡、甲醇发动机等新产品并申报了工信部公告和环保公告；通过市场推介会等各种终端活动，把新产品推向市场",
+            "publishedAt": "2026-03-27",
+            "sha256": "b6ccaa9bc6af0efe2d486a7fd6d84ab3998304d14c12f71af177f6cfb8426e0f"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "600686.SH",
+          "name": "金龙汽车",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "厦门金龙汽车集团股份有限公司2025年年度报告",
+            "companyTicker": "600686.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225186471.PDF",
+            "page": 21,
+            "locator": "新能源客车按用途分类的销量以及收入情况：主要产品销售量（单位：辆）销售额（单位：万元）公交车10,339806,130.36公路客车4,806243,625.34",
+            "publishedAt": "2026-04-25",
+            "sha256": "6f0239bf4ba1093e71c07bac7c5e6375644158f2a91951a6cfdfce41af044610"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "601777.SH",
+          "name": "千里科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "重庆千里科技股份有限公司2025年年度报告",
+            "companyTicker": "601777.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-04/1225080707.PDF",
+            "page": 28,
+            "locator": "整车产销量√适用□不适用按车型类别√适用□不适用销量（辆）产量（辆）车型类别本年累计去年累计累计同比增减（%）本年累计去年累计增减（%）累计同比新能源汽车33,61324,52537.0620,1017,911154.09",
+            "publishedAt": "2026-04-04",
+            "sha256": "def14020bb0735c092ba6329c81a9f6b5eb12ef43c54804010ad435f5d737bc2"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "00175.HK",
+          "name": "吉利汽车",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "role": "overseas-peer",
+          "shareType": "ordinary-foreign",
+          "aPlusH": false,
+          "alsoListedA": false,
+          "source": {
+            "document": "GEELY AUTO — Interim Report 2026",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082700262.pdf",
+            "publishedAt": "2026-08-27",
+            "sha256": "ee4119cf51dc52b05004897ee2c24866f0500ae016acb91914d773c17c50deab",
+            "standard": "公司官方信息披露",
+            "companyTicker": "00175.HK",
+            "page": 79,
+            "locator": "As such, LYNK & CO’s NEV sales volume in the first half of 2026 reached 93,597 units, representing a YoY increase of 8.8%."
+          },
+          "listingEvidence": {
+            "document": "GEELY AUTO — Interim Report 2026",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082700262.pdf",
+            "publishedAt": "2026-08-27",
+            "sha256": "ee4119cf51dc52b05004897ee2c24866f0500ae016acb91914d773c17c50deab",
+            "page": 4,
+            "locator": "Listing Information: The Stock Exchange of Hong Kong Limited Stock codes: 175 (HKD counter) & 80175 (RMB counter)",
+            "jurisdictionPage": 5,
+            "jurisdictionLocator": "Geely Automobile Holdings Limited (incorporated in the Cayman Islands with limited liability)",
+            "jurisdiction": "开曼群岛",
+            "ordinaryShareEvidence": {
+              "document": "GEELY AUTO — Interim Report 2026",
+              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082700262.pdf",
+              "publishedAt": "2026-08-27",
+              "sha256": "ee4119cf51dc52b05004897ee2c24866f0500ae016acb91914d773c17c50deab",
+              "page": 31,
+              "locator": "weighted average number of ordinary shares in issue during the period of 10,806,114,338 shares"
+            },
+            "aShareDirectoryCheck": {
+              "url": "https://www.cninfo.com.cn/new/data/szse_stock.json",
+              "checkedAt": "2026-11-20",
+              "sha256": "7c99bd9b5bd2a7bbfeed9ab57a5dd13a2aeb1958238f49e5d3b3090e9ef1a317",
+              "issuerNameQueries": [
+                "吉利汽车"
+              ],
+              "exactMatches": 0
+            }
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "01211.HK",
+          "name": "比亚迪（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "aPlusH": true,
+          "alsoListedA": true,
+          "duplicateOf": "002594.SZ",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225531835.PDF",
+            "publishedAt": "2026-08-29",
+            "sha256": "2648a8c4ebf637da4eeb79e58791c1faf457daa687914e325ff37d1b9676a48c",
+            "page": 6,
+            "locator": "A股）、比亚迪股份（H股）股票代码002594、01211"
+          },
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告",
+            "companyTicker": "01211.HK",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225045351.PDF",
+            "page": 13,
+            "locator": "露要求本集团主要从事新能源汽车业务,手机部件及组装业务,",
+            "publishedAt": "2026-03-28",
+            "sha256": "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "01810.HK",
+          "name": "小米集团-W",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "role": "overseas-peer",
+          "shareType": "ordinary-foreign",
+          "aPlusH": false,
+          "alsoListedA": false,
+          "source": {
+            "document": "XIAOMI-W — 2026 Interim Report",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0923/2026092300296.pdf",
+            "publishedAt": "2026-09-23",
+            "sha256": "e27b604854c08d2ca3eefffebabef647ae2a8dde92d4e08d5580746ab4dbfdce",
+            "standard": "公司官方信息披露",
+            "companyTicker": "01810.HK",
+            "page": 67,
+            "locator": "The Company and its subsidiaries, including controlled structured entities (together, the “Group”) are principally engaged in development and sales of smartphones, internet of things (“IoT”) and lifestyle products, provision of internet services, development, manufacture and sales of smart electric vehicles (“EV”)"
+          },
+          "listingEvidence": {
+            "document": "XIAOMI-W — 2026 Interim Report",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0923/2026092300296.pdf",
+            "publishedAt": "2026-09-23",
+            "sha256": "e27b604854c08d2ca3eefffebabef647ae2a8dde92d4e08d5580746ab4dbfdce",
+            "page": 1,
+            "locator": "Stock Codes: 1810 (HKD counter) and 81810 (RMB counter)",
+            "jurisdictionPage": 67,
+            "jurisdictionLocator": "Xiaomi Corporation (the “Company”) was incorporated in the Cayman Islands on January 5, 2010",
+            "jurisdiction": "开曼群岛",
+            "ordinaryShareEvidence": {
+              "document": "XIAOMI-W — 2026 Interim Report",
+              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0923/2026092300296.pdf",
+              "publishedAt": "2026-09-23",
+              "sha256": "e27b604854c08d2ca3eefffebabef647ae2a8dde92d4e08d5580746ab4dbfdce",
+              "page": 87,
+              "locator": "weighted average number of ordinary shares that are outstanding during the periods."
+            },
+            "aShareDirectoryCheck": {
+              "url": "https://www.cninfo.com.cn/new/data/szse_stock.json",
+              "checkedAt": "2026-11-20",
+              "sha256": "7c99bd9b5bd2a7bbfeed9ab57a5dd13a2aeb1958238f49e5d3b3090e9ef1a317",
+              "issuerNameQueries": [
+                "小米集团"
+              ],
+              "exactMatches": 0
+            }
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "02015.HK",
+          "name": "理想汽车-W",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "role": "overseas-peer",
+          "shareType": "ordinary-foreign",
+          "aPlusH": false,
+          "alsoListedA": false,
+          "source": {
+            "document": "LI AUTO-W — 2026 INTERIM REPORT",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0908/2026090800186.pdf",
+            "publishedAt": "2026-09-08",
+            "sha256": "38ef7cfa263f6151f8d2e99b87c5ad7de28722c11684857586a5dd36c9a88926",
+            "standard": "公司官方信息披露",
+            "companyTicker": "02015.HK",
+            "page": 44,
+            "locator": "The Company, through its consolidated subsidiaries and the consolidated variable interest entities (the “VIEs”) and the VIEs’ subsidiaries (collectively, the “Group”), is primarily engaged in the design, development, manufacturing, and sales of new energy vehicles and providing other sales and services mainly in the People’s Republic of China (the “PRC”)."
+          },
+          "listingEvidence": {
+            "document": "LI AUTO-W — 2026 INTERIM REPORT",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0908/2026090800186.pdf",
+            "publishedAt": "2026-09-08",
+            "sha256": "38ef7cfa263f6151f8d2e99b87c5ad7de28722c11684857586a5dd36c9a88926",
+            "page": 3,
+            "locator": "HONG KONG STOCK CODE 2015 NASDAQ SYMBOL LI",
+            "jurisdictionPage": 36,
+            "jurisdictionLocator": "Li Auto Inc. (incorporated in the Cayman Islands with limited liability)",
+            "jurisdiction": "开曼群岛",
+            "ordinaryShareEvidence": {
+              "document": "LI AUTO-W — 2026 INTERIM REPORT",
+              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0908/2026090800186.pdf",
+              "publishedAt": "2026-09-08",
+              "sha256": "38ef7cfa263f6151f8d2e99b87c5ad7de28722c11684857586a5dd36c9a88926",
+              "page": 14,
+              "locator": "the Company’s share capital comprises Class A Ordinary Shares and Class B Ordinary Shares."
+            },
+            "aShareDirectoryCheck": {
+              "url": "https://www.cninfo.com.cn/new/data/szse_stock.json",
+              "checkedAt": "2026-11-20",
+              "sha256": "7c99bd9b5bd2a7bbfeed9ab57a5dd13a2aeb1958238f49e5d3b3090e9ef1a317",
+              "issuerNameQueries": [
+                "理想汽车"
+              ],
+              "exactMatches": 0
+            }
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "02238.HK",
+          "name": "广汽集团（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "aPlusH": true,
+          "alsoListedA": true,
+          "duplicateOf": "601238.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047493.PDF",
+            "publishedAt": "2026-03-28",
+            "sha256": "0c25eae394acda997272df1b6b16fbeacff9d814d4537ba93f84da32ce634c64",
+            "page": 2,
+            "locator": "A股上海证券交易所广汽集团601238H股香港联合交易所广汽集团02238"
+          },
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "广汽集团2025年年度报告",
+            "companyTicker": "02238.HK",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047542.PDF",
+            "page": 20,
+            "locator": "告期内,本集团节能与新能源汽车销量比例提升至51.60%",
+            "publishedAt": "2026-03-28",
+            "sha256": "fb3ce0149e4307360f658dd703500acdc652296e1b9306a4f5f5623e4059f043"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "02333.HK",
+          "name": "长城汽车（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "aPlusH": true,
+          "alsoListedA": true,
+          "duplicateOf": "601633.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225048081.PDF",
+            "publishedAt": "2026-03-28",
+            "sha256": "8f76a187dd51bbbd9f96ddb08169e378b939f17cda475d5bab90b23639d567d3",
+            "page": 2,
+            "locator": "A股上交所长城汽车601633—H股（港币柜台）香港联交所长城汽车02333"
+          },
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "长城汽车股份有限公司2025年年度报告",
+            "companyTicker": "02333.HK",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047452.PDF",
+            "page": 13,
+            "locator": "公司新能源车型全球销量",
+            "publishedAt": "2026-03-28",
+            "sha256": "5f1ef188878af8d585bd6fb8151146a720fe1a943f04d2090a29905c15457cdb"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "09866.HK",
+          "name": "蔚来-SW",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "role": "overseas-peer",
+          "shareType": "ordinary-foreign",
+          "aPlusH": false,
+          "alsoListedA": false,
+          "source": {
+            "document": "NIO-SW — Annual Report 2025",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0410/2026041001291.pdf",
+            "publishedAt": "2026-04-10",
+            "sha256": "c0726b2c4c8532a4062da996bbdd0f490d900f15bf4826e80a873368678f6305",
+            "standard": "公司官方信息披露",
+            "companyTicker": "09866.HK",
+            "page": 121,
+            "locator": "We design, develop, manufacture and sell smart electric vehicles, driving innovations in next-generation core technologies."
+          },
+          "listingEvidence": {
+            "document": "NIO-SW — Annual Report 2025",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0410/2026041001291.pdf",
+            "publishedAt": "2026-04-10",
+            "sha256": "c0726b2c4c8532a4062da996bbdd0f490d900f15bf4826e80a873368678f6305",
+            "page": 236,
+            "locator": "Our Class A ordinary shares have been listed on the Hong Kong Stock Exchange, by way of introduction, since March 10, 2022 under the stock code “9866.”",
+            "jurisdictionPage": 3,
+            "jurisdictionLocator": "NIO Inc. (Exact Name of Registrant as Specified in Its Charter) N/A (Translation of Registrant’s Name into English) Cayman Islands (Jurisdiction of Incorporation or Organization)",
+            "jurisdiction": "开曼群岛",
+            "ordinaryShareEvidence": {
+              "document": "NIO-SW — Annual Report 2025",
+              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0410/2026041001291.pdf",
+              "publishedAt": "2026-04-10",
+              "sha256": "c0726b2c4c8532a4062da996bbdd0f490d900f15bf4826e80a873368678f6305",
+              "page": 236,
+              "locator": "Our Class A ordinary shares have been listed on the Hong Kong Stock Exchange, by way of introduction, since March 10, 2022 under the stock code “9866.”"
+            },
+            "aShareDirectoryCheck": {
+              "url": "https://www.cninfo.com.cn/new/data/szse_stock.json",
+              "checkedAt": "2026-11-20",
+              "sha256": "7c99bd9b5bd2a7bbfeed9ab57a5dd13a2aeb1958238f49e5d3b3090e9ef1a317",
+              "issuerNameQueries": [
+                "蔚来"
+              ],
+              "exactMatches": 0
+            }
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "09868.HK",
+          "name": "小鹏汽车-W",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "role": "overseas-peer",
+          "shareType": "ordinary-foreign",
+          "aPlusH": false,
+          "alsoListedA": false,
+          "source": {
+            "document": "XPENG-W — 2026 INTERIM REPORT",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0928/2026092800844.pdf",
+            "publishedAt": "2026-09-28",
+            "sha256": "4ed6c6ed028d0f3593ccbc699c5a41907bd3f3e9163777db4840f4dcb26ba76e",
+            "standard": "公司官方信息披露",
+            "companyTicker": "09868.HK",
+            "page": 25,
+            "locator": "Powered by its full-stack technology capabilities, XPeng develops an expansive product portfolio spanning smart EVs, robotaxis, and humanoid robots for future mobility and smart living. The company manufactures its vehicles through its own plants in Zhaoqing, Guangzhou, and its manufacturing base in Wuhan."
+          },
+          "listingEvidence": {
+            "document": "XPENG-W — 2026 INTERIM REPORT",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0928/2026092800844.pdf",
+            "publishedAt": "2026-09-28",
+            "sha256": "4ed6c6ed028d0f3593ccbc699c5a41907bd3f3e9163777db4840f4dcb26ba76e",
+            "page": 1,
+            "locator": "XPeng Inc. 小鵬集團* （於開曼群島註冊成立以不同投票權控制的有限公司） (A company controlled through weighted voting rights and incorporated in the Cayman Islands with limited liability) 紐交所代號 NYSE : XPEV 港交所代號 HKEX : 9868",
+            "jurisdictionPage": 14,
+            "jurisdictionLocator": "XPeng Inc. (incorporated in the Cayman Islands with limited liability)",
+            "jurisdiction": "开曼群岛",
+            "ordinaryShareEvidence": {
+              "document": "XPENG-W — 2026 INTERIM REPORT",
+              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0928/2026092800844.pdf",
+              "publishedAt": "2026-09-28",
+              "sha256": "4ed6c6ed028d0f3593ccbc699c5a41907bd3f3e9163777db4840f4dcb26ba76e",
+              "page": 111,
+              "locator": "On July 7, 2021, the Company successfully listed its Class A ordinary shares on the Main Board of the Hong Kong Stock Exchange."
+            },
+            "aShareDirectoryCheck": {
+              "url": "https://www.cninfo.com.cn/new/data/szse_stock.json",
+              "checkedAt": "2026-11-20",
+              "sha256": "7c99bd9b5bd2a7bbfeed9ab57a5dd13a2aeb1958238f49e5d3b3090e9ef1a317",
+              "issuerNameQueries": [
+                "小鹏汽车"
+              ],
+              "exactMatches": 0
+            }
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "09927.HK",
+          "name": "赛力斯（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "aPlusH": true,
+          "alsoListedA": true,
+          "duplicateOf": "601127.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225052750.PDF",
+            "publishedAt": "2026-03-31",
+            "sha256": "8bfed19571a72b47b70f5e5d089034461f1271142d543c3df6ec2c0400108d86",
+            "page": 3,
+            "locator": "A股上交所赛力斯601127小康股份H股联交所赛力斯9927"
+          },
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告",
+            "companyTicker": "09927.HK",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225053031.PDF",
+            "page": 8,
+            "locator": "13.69%,主要系新能源汽车销量增加10.63%",
+            "publishedAt": "2026-03-31",
+            "sha256": "4329532024a092c0ea02995a73ef15b9aa9d87325d461c0ecb28d46fc95b90fd"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "F",
+          "name": "福特汽车",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025 财年发行人年度报告（Form 10-K 业务章节）",
+            "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000037996/8a075ffe-0da4-4714-bc15-d097bf0c3ba0.pdf",
+            "publishedAt": "2026-03-27",
+            "companyTicker": "F",
+            "page": 8,
+            "locator": "manufactures certain EVs, including for Ford Pro",
+            "sha256": "eecfea4fc8264a3c805efc45298b351891c9eb2c3d8e367069dc8c1919b98d87"
+          },
+          "role": "overseas-peer",
+          "shareType": "ordinary-us",
+          "listingEvidence": {
+            "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000037996/8a075ffe-0da4-4714-bc15-d097bf0c3ba0.pdf",
+            "sha256": "eecfea4fc8264a3c805efc45298b351891c9eb2c3d8e367069dc8c1919b98d87",
+            "publishedAt": "2026-03-27",
+            "page": 3,
+            "locator": "F New York Stock Exchange",
+            "jurisdiction": "Delaware, United States",
+            "jurisdictionPage": 3,
+            "jurisdictionLocator": "Delaware 38-0549190 (State of incorporation)",
+            "ordinaryShareEvidence": {
+              "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000037996/8a075ffe-0da4-4714-bc15-d097bf0c3ba0.pdf",
+              "sha256": "eecfea4fc8264a3c805efc45298b351891c9eb2c3d8e367069dc8c1919b98d87",
+              "publishedAt": "2026-03-27",
+              "page": 3,
+              "locator": "Common Stock, par value $.01 per share"
+            }
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "charging",
+      "criterion": "运营充换电网络或生产充电桩和充电模块",
+      "tickers": [
+        {
+          "ticker": "000400.SZ",
+          "name": "许继电气",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "000400.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-11/1225096176.PDF",
+            "page": 3,
+            "locator": "、新能源及系统集成、充换电设备及其它制造服务六类",
+            "publishedAt": "2026-04-11",
+            "sha256": "cec93d7855cc3330aa1a75e453197d2876248a23e0a4d96a4c3e9a9de8ec923d"
+          },
+          "corroboration": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告",
+            "companyTicker": "000400.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-11/1225096177.PDF",
+            "page": 10,
+            "locator": "、新能源及系统集成、充换电设备及其它制造服务六类",
+            "publishedAt": "2026-04-11",
+            "sha256": "518288c88fd02a3d996a17048a258843f60ef9705dc05687ff795269cccdaa9b"
+          }
+        },
+        {
+          "ticker": "300001.SZ",
+          "name": "特锐德",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "300001.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-09/1225086348.PDF",
+            "page": 13,
+            "locator": "研发生产的“电动汽车充电模块产品”被工信部认定为国",
+            "publishedAt": "2026-04-09",
+            "sha256": "9a0cb9a9b69b978557ab7443a119239529d9e09d2b1886b5a8efc50114f66c7a"
+          }
+        },
+        {
+          "ticker": "300693.SZ",
+          "name": "盛弘股份",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告",
+            "companyTicker": "300693.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-10/1225089821.PDF",
+            "page": 19,
+            "locator": "025年,公司全系列充电桩产品顺利完成3C认证审核,",
+            "publishedAt": "2026-04-10",
+            "sha256": "d3e11f7a3ffe6410679fb65f5cdb9d34f013688b7a9fc26147b3598dfd865954"
+          }
+        },
+        {
+          "ticker": "300491.SZ",
+          "name": "通合科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "companyTicker": "300491.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225518910.PDF",
+            "page": 10,
+            "locator": "太行系列40kW充电模块太行系列80kW充电模块",
+            "publishedAt": "2026-08-28",
+            "sha256": "b4c73d0075e083f73c4d2f08748878e07174e219a75326886697fe89251ce353"
+          },
+          "admittedAt": "2026-11-20"
+        },
+        {
+          "ticker": "002358.SZ",
+          "name": "森源电气",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "companyTicker": "002358.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225530822.PDF",
+            "page": 9,
+            "locator": "交、直流智能充电桩(站)等产品",
+            "publishedAt": "2026-08-29",
+            "sha256": "f89f04a27ddf04428af6ebd4333ee4ebf2b2bc43b7f32cd8409d778a4ab317c0"
+          },
+          "admittedAt": "2026-11-20"
+        },
+        {
+          "ticker": "600212.SH",
+          "name": "绿能慧充",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "绿能慧充2026年半年度报告",
+            "companyTicker": "600212.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225501429.PDF",
+            "page": 27,
+            "locator": "公司主要提供充电桩产品",
+            "publishedAt": "2026-08-26",
+            "sha256": "5700cfaee9943b65b7deb45424fe2cf4935c5b01bfadaca83eb49e9b33cc8a76"
+          },
+          "admittedAt": "2026-11-20"
+        },
+        {
+          "ticker": "002276.SZ",
+          "name": "万马股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "companyTicker": "002276.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225482128.PDF",
+            "page": 10,
+            "locator": "公司拥有从家用慢充桩到大功率充电桩的全产品线布局",
+            "publishedAt": "2026-08-20",
+            "sha256": "542f6c59282c34a71696caf4c7a4fcfcef49e7d326b7160b731d313b35e84074"
+          },
+          "admittedAt": "2026-11-20"
+        },
+        {
+          "ticker": "002927.SZ",
+          "name": "泰永长征",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "companyTicker": "002927.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225486505.PDF",
+            "page": 18,
+            "locator": "公司已完成了欧标交流充电桩的海外批量交付及落地应用",
+            "publishedAt": "2026-08-21",
+            "sha256": "fdb84e9b398958ea31bacfc621f1af26714e82f3dce4718f21c45a68b008317a"
+          },
+          "admittedAt": "2026-11-20"
+        },
+        {
+          "ticker": "300444.SZ",
+          "name": "双杰电气",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "companyTicker": "300444.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225511860.PDF",
+            "page": 13,
+            "locator": "交流充电桩产品取得3C认证",
+            "publishedAt": "2026-08-27",
+            "sha256": "3cfdba44021a0dbd33141a901d78cd14a9bb4243dcd9f998c9144998b1e6c044"
+          },
+          "admittedAt": "2026-11-20"
+        },
+        {
+          "ticker": "300510.SZ",
+          "name": "金冠股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "吉林省金冠电气股份有限公司2026年半年度报告",
+            "companyTicker": "300510.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225522173.PDF",
+            "page": 29,
+            "locator": "南京能瑞自动化设备股份有限公司子公司智能电表、用电信息采集系统和充电桩产品的生产、销售、研发",
+            "publishedAt": "2026-08-28",
+            "sha256": "b33812435271ad66afe7373a6972a5a72a792880094aaf0508c2bf42fc3593c6"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "603105.SH",
+          "name": "芯能科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "浙江芯能光伏科技股份有限公司2025年年度报告摘要",
+            "companyTicker": "603105.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225185685.PDF",
+            "page": 4,
+            "locator": "在业主产业园区及网点投资、铺设并持有、运营直流快充充电桩",
+            "publishedAt": "2026-04-25",
+            "sha256": "ce099f28ade4d308a0f5d72e0d0dae49d5a30630e4f4c314a3f2598afd7470b9"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "000421.SZ",
+          "name": "南京公用",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "南京公用发展股份有限公司2025年年度报告",
+            "companyTicker": "000421.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-13/1225091928.PDF",
+            "page": 12,
+            "locator": "截至2025年12月底，公司累计在线运营充电站点231个，配备充电终端3315个",
+            "publishedAt": "2026-04-13",
+            "sha256": "020bc6606fe2f27a760767b1c9409c45f4d3a0e1a76085a2b903eac3c6a2618e"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "002139.SZ",
+          "name": "拓邦股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "拓邦股份2025年年度报告摘要",
+            "companyTicker": "002139.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-02/1225073214.PDF",
+            "page": 3,
+            "locator": "产品覆盖储能变流器（PCS）、光伏逆变器、大功率直流充电桩及面向AI数据中心的高效服务器电源",
+            "publishedAt": "2026-04-02",
+            "sha256": "5e29a24e82df735124a736e7f4509d0971b91ee74d0fe9c4e997ba19ba9906e0"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "002298.SZ",
+          "name": "中电鑫龙",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "安徽中电鑫龙科技股份有限公司2026年半年度报告",
+            "companyTicker": "002298.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225503583.PDF",
+            "page": 16,
+            "locator": "公司聚焦充电业务及其相关产品，拥有两轮充电桩、7/14kW交流充电桩、80kW-400kW直流充电桩、480kW-960kW充电堆四大系列产品",
+            "publishedAt": "2026-08-26",
+            "sha256": "317db239b79457b3c95b87f3d8ca75f98c11e905dff56055339ac8e16efbcfc6"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "002339.SZ",
+          "name": "积成电子",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "积成电子股份有限公司2025年年度报告",
+            "companyTicker": "002339.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225167564.PDF",
+            "page": 11,
+            "locator": "充电桩产品已销往海外，海外市场开拓稳步推进",
+            "publishedAt": "2026-04-24",
+            "sha256": "dea0e3d355d25eba2e69afd8c74edee940e7fe2327aeb1e0e929ce93974fe17a"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "002364.SZ",
+          "name": "中恒电气",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "杭州中恒电气股份有限公司2026年半年度报告",
+            "companyTicker": "002364.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225514125.PDF",
+            "page": 12,
+            "locator": "公司专注于大功率直流充电设备的研发、制造与销售，目前已形成ACDC全系列直流快充解决方案",
+            "publishedAt": "2026-08-27",
+            "sha256": "945e07b7c68d582078dacf56b3922681641fc61b4819ab687d9bcf1ee7768439"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "002518.SZ",
+          "name": "科士达",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "深圳科士达科技股份有限公司2026年半年度报告",
+            "companyTicker": "002518.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225518833.PDF",
+            "page": 13,
+            "locator": "公司新能源汽车充电桩产品系列齐全，主要包括：直流分体式充电机、IP65充电模块、高防护直流一体式充电机",
+            "publishedAt": "2026-08-28",
+            "sha256": "f49465a476e9b425d82f71d31caddb26504cb166e3206f62b5975fe1b771567d"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "002583.SZ",
+          "name": "海能达",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "海能达2025年年度报告摘要",
+            "companyTicker": "002583.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-08/1225083402.PDF",
+            "page": 10,
+            "locator": "驱动电机控制器（MCU）、发电机控制器(GCU）、充电模块、车联网硬件等，客户覆盖大部分全球领先的动力电池厂商以及国内领先的新能源汽车厂商",
+            "publishedAt": "2026-04-08",
+            "sha256": "3b1d6dfec55b34c5e4faa3228cdc473c2c5f0e688f705c7f40b20cef80d92b33"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "002682.SZ",
+          "name": "龙洲股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "龙洲集团股份有限公司2025年年度报告",
+            "companyTicker": "002682.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225258522.PDF",
+            "page": 12,
+            "locator": "公司开展车辆卫星定位运营服务、新能源汽车充电站建设及运营和交通职业教育培训等业务，相关业务主要依托下属公司经营",
+            "publishedAt": "2026-04-30",
+            "sha256": "33b2e1c5de03341a234e66ce14bfb78c76f88b781216223c89941fb8a931d71f"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "002922.SZ",
+          "name": "伊戈尔",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "伊戈尔电气股份有限公司2026年半年度报告",
+            "companyTicker": "002922.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225487742.PDF",
+            "page": 12,
+            "locator": "公司的新能源汽车充电桩可在多种应用场景下实现高效充电及能源管理",
+            "publishedAt": "2026-08-21",
+            "sha256": "d9a37e631bf114cf7a0c0d6489265dab330a958b93a0a1084c432a0358eb824c"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "300274.SZ",
+          "name": "阳光电源",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "阳光电源2026年半年度报告",
+            "companyTicker": "300274.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225526948.PDF",
+            "page": 24,
+            "locator": "全球首发欧标ChargePowerOne储充一体机、欧标IDC80E直流充电桩和欧标CDC120/160E一体式超充",
+            "publishedAt": "2026-08-29",
+            "sha256": "7a77d3a439619a41450c9aba5be39a2dbe93b9ec81bb1fad212a00674a54307f"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "300376.SZ",
+          "name": "易事特",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "易事特集团股份有限公司2026年半年度报告",
+            "companyTicker": "300376.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225525651.PDF",
+            "page": 29,
+            "locator": "公司直流/交流充电桩产品依托领先的产品与技术优势，公司加大国内市场拓展",
+            "publishedAt": "2026-08-29",
+            "sha256": "c1952455419dcc2f31fbb0d2a3c3f1a74dee65980cfcd3bcf2f8e0452920da59"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "300880.SZ",
+          "name": "迦南智能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "宁波迦南智能电气股份有限公司2026年半年度报告",
+            "companyTicker": "300880.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225511448.PDF",
+            "page": 11,
+            "locator": "公司新能源业务产品覆盖充电桩整机、充电模块、液冷/风冷终端、储能系统及配套电气设备等多个品类",
+            "publishedAt": "2026-08-27",
+            "sha256": "e7660b56ddf0dbff9de3430543e98ca0818778809577cf2ce7bae21ac11350cf"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "301590.SZ",
+          "name": "优优绿能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "优优绿能2026年半年度报告",
+            "companyTicker": "301590.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225503616.PDF",
+            "page": 12,
+            "locator": "公司推出第三代60kW、80kW大功率充电模块并实现批量上市",
+            "publishedAt": "2026-08-26",
+            "sha256": "23490cd9175fc080020755c52676b59a419a202e51da89b0944a4ffd5852c842"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "301609.SZ",
+          "name": "山大电力",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "山东山大电力技术股份有限公司2026年半年度报告",
+            "companyTicker": "301609.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225484756.PDF",
+            "page": 16,
+            "locator": "公司拥有7kW-800kW功率的充电桩产品，涵盖交流充电桩、直流充电桩、交直流一体充电桩等系列",
+            "publishedAt": "2026-08-21",
+            "sha256": "335a83e37f49bbe4e5f215d1223c47ceffeff8f5e9f4ad77429ef242347f05f2"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "600377.SH",
+          "name": "宁沪高速",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "江苏宁沪高速公路股份有限公司2026年半年度报告",
+            "companyTicker": "600377.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225519779.PDF",
+            "page": 13,
+            "locator": "2025年4月起公司自营充电桩陆续上线运营，报告期内充电业务实现收入约14,741千元",
+            "publishedAt": "2026-08-28",
+            "sha256": "c834d8c05c8e6eaeaf3828758603bc2dcb0951028413acd6921d1d5979c76510"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "600733.SH",
+          "name": "北汽蓝谷",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "北汽蓝谷新能源科技股份有限公司2025年年度报告",
+            "companyTicker": "600733.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225165304.PDF",
+            "page": 11,
+            "locator": "公司累计建设并运营极狐自营充电站145座，面向全品牌用户开放",
+            "publishedAt": "2026-04-24",
+            "sha256": "696f357d2401a3f3ccf4e319cebde0fbe52002c3cf0465cca26866e788478e40"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "601567.SH",
+          "name": "三星电气",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "三星电气2026年半年度报告",
+            "companyTicker": "601567.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225534423.PDF",
+            "page": 12,
+            "locator": "新能源产品，公司已涵盖逆变器、户储电池包、充电桩等相关产品",
+            "publishedAt": "2026-08-31",
+            "sha256": "4d7e747d56195bff6f11fe0f103a4e1599e78aa587904ab24eee0a1117f8ad97"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "688208.SH",
+          "name": "道通科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "道通科技2025年年度报告摘要",
+            "companyTicker": "688208.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-21/1225022998.PDF",
+            "page": 8,
+            "locator": "充电桩的生产按照“以销定产”的模式，通常根据公司的销售预测及在手订单数据制定生产计划并进行适量备货",
+            "publishedAt": "2026-03-21",
+            "sha256": "a57be71853d94cbb847cdd353e735cecb62a92e7528cdd31cc6295138982dc59"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "688275.SH",
+          "name": "万润新能",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "湖北万润新能源科技股份有限公司2026年半年度报告",
+            "companyTicker": "688275.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225524978.PDF",
+            "page": 23,
+            "locator": "已具备全液冷超级充电桩、直流分体式充电桩、直流一体式充电桩等产品的研发、生产能力，先后通过多项权威管理体系认证，报告期内试验线的样品实现销售收入约520.05万元",
+            "publishedAt": "2026-08-29",
+            "sha256": "3348891f6a656ccfdfb3e0f56f6e4c17e67ff4bf066b489612f3ea92646054f1"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "688717.SH",
+          "name": "艾罗能源",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "浙江艾罗网络能源技术股份有限公司2026年半年度报告",
+            "companyTicker": "688717.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225499358.PDF",
+            "page": 9,
+            "locator": "向全球客户提供光伏逆变器、储能系统、充电桩、热泵及AI驱动的智慧能源管理解决方案",
+            "publishedAt": "2026-08-25",
+            "sha256": "db7f9a68e640a0221e275b10e87afaf80de9e040e12e07d8443fde16cd028da4"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "920375.BJ",
+          "name": "派诺科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "派诺科技2025年年度报告摘要",
+            "companyTicker": "920375.BJ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225247918.PDF",
+            "page": 3,
+            "locator": "感知层产品主要包括测量测控类、保护分析类、电气安全类智能电力产品、新能源汽车充电桩、储能系统",
+            "publishedAt": "2026-04-28",
+            "sha256": "eb4be02668e4a06007a0180df55be3f00977e9d7cd421fe6f5b22fa2fb6c0fb9"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "300141.SZ",
+          "name": "和顺电气",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "苏州工业园区和顺电气股份有限公司2026年半年度报告",
+            "companyTicker": "300141.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225517007.PDF",
+            "page": 10,
+            "locator": "作为国内较早进入充电桩领域公司之一，经过多年技术积累，公司已经成功研发并规模化生产多种规格交、直流充电设备",
+            "publishedAt": "2026-08-28",
+            "sha256": "bdf37bfed444f7701818d60fda049886b579bcd07577dd26e4e26a78dd8e5353"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "02015.HK",
+          "name": "理想汽车-W",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "role": "overseas-peer",
+          "shareType": "ordinary-foreign",
+          "aPlusH": false,
+          "alsoListedA": false,
+          "source": {
+            "document": "LI AUTO-W — 2026 INTERIM REPORT",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0908/2026090800186.pdf",
+            "publishedAt": "2026-09-08",
+            "sha256": "38ef7cfa263f6151f8d2e99b87c5ad7de28722c11684857586a5dd36c9a88926",
+            "standard": "公司官方信息披露",
+            "companyTicker": "02015.HK",
+            "page": 8,
+            "locator": "As of June 30, 2026, we had 4,097 Li Auto super charging stations in operation across China, equipped with 22,593 charging stalls."
+          },
+          "listingEvidence": {
+            "document": "LI AUTO-W — 2026 INTERIM REPORT",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0908/2026090800186.pdf",
+            "publishedAt": "2026-09-08",
+            "sha256": "38ef7cfa263f6151f8d2e99b87c5ad7de28722c11684857586a5dd36c9a88926",
+            "page": 3,
+            "locator": "HONG KONG STOCK CODE 2015 NASDAQ SYMBOL LI",
+            "jurisdictionPage": 36,
+            "jurisdictionLocator": "Li Auto Inc. (incorporated in the Cayman Islands with limited liability)",
+            "jurisdiction": "开曼群岛",
+            "ordinaryShareEvidence": {
+              "document": "LI AUTO-W — 2026 INTERIM REPORT",
+              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0908/2026090800186.pdf",
+              "publishedAt": "2026-09-08",
+              "sha256": "38ef7cfa263f6151f8d2e99b87c5ad7de28722c11684857586a5dd36c9a88926",
+              "page": 14,
+              "locator": "the Company’s share capital comprises Class A Ordinary Shares and Class B Ordinary Shares."
+            },
+            "aShareDirectoryCheck": {
+              "url": "https://www.cninfo.com.cn/new/data/szse_stock.json",
+              "checkedAt": "2026-11-20",
+              "sha256": "7c99bd9b5bd2a7bbfeed9ab57a5dd13a2aeb1958238f49e5d3b3090e9ef1a317",
+              "issuerNameQueries": [
+                "理想汽车"
+              ],
+              "exactMatches": 0
+            }
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "09866.HK",
+          "name": "蔚来-SW",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "role": "overseas-peer",
+          "shareType": "ordinary-foreign",
+          "aPlusH": false,
+          "alsoListedA": false,
+          "source": {
+            "document": "NIO-SW — Annual Report 2025",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0410/2026041001291.pdf",
+            "publishedAt": "2026-04-10",
+            "sha256": "c0726b2c4c8532a4062da996bbdd0f490d900f15bf4826e80a873368678f6305",
+            "standard": "公司官方信息披露",
+            "companyTicker": "09866.HK",
+            "page": 131,
+            "locator": "As of December 31, 2025, we had 3,737 Power Swap Stations covering urban areas and expressways globally, through which we had completed over 96 million battery swaps cumulatively."
+          },
+          "listingEvidence": {
+            "document": "NIO-SW — Annual Report 2025",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0410/2026041001291.pdf",
+            "publishedAt": "2026-04-10",
+            "sha256": "c0726b2c4c8532a4062da996bbdd0f490d900f15bf4826e80a873368678f6305",
+            "page": 236,
+            "locator": "Our Class A ordinary shares have been listed on the Hong Kong Stock Exchange, by way of introduction, since March 10, 2022 under the stock code “9866.”",
+            "jurisdictionPage": 3,
+            "jurisdictionLocator": "NIO Inc. (Exact Name of Registrant as Specified in Its Charter) N/A (Translation of Registrant’s Name into English) Cayman Islands (Jurisdiction of Incorporation or Organization)",
+            "jurisdiction": "开曼群岛",
+            "ordinaryShareEvidence": {
+              "document": "NIO-SW — Annual Report 2025",
+              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0410/2026041001291.pdf",
+              "publishedAt": "2026-04-10",
+              "sha256": "c0726b2c4c8532a4062da996bbdd0f490d900f15bf4826e80a873368678f6305",
+              "page": 236,
+              "locator": "Our Class A ordinary shares have been listed on the Hong Kong Stock Exchange, by way of introduction, since March 10, 2022 under the stock code “9866.”"
+            },
+            "aShareDirectoryCheck": {
+              "url": "https://www.cninfo.com.cn/new/data/szse_stock.json",
+              "checkedAt": "2026-11-20",
+              "sha256": "7c99bd9b5bd2a7bbfeed9ab57a5dd13a2aeb1958238f49e5d3b3090e9ef1a317",
+              "issuerNameQueries": [
+                "蔚来"
+              ],
+              "exactMatches": 0
+            }
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "09868.HK",
+          "name": "小鹏汽车-W",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "role": "overseas-peer",
+          "shareType": "ordinary-foreign",
+          "aPlusH": false,
+          "alsoListedA": false,
+          "source": {
+            "document": "XPENG-W — 2026 INTERIM REPORT",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0928/2026092800844.pdf",
+            "publishedAt": "2026-09-28",
+            "sha256": "4ed6c6ed028d0f3593ccbc699c5a41907bd3f3e9163777db4840f4dcb26ba76e",
+            "standard": "公司官方信息披露",
+            "companyTicker": "09868.HK",
+            "page": 4,
+            "locator": "XPENG self-operated charging station network reached 3,780 stations, including 2,720 XPENG ultra-fast charging stations as of June 30, 2026."
+          },
+          "listingEvidence": {
+            "document": "XPENG-W — 2026 INTERIM REPORT",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0928/2026092800844.pdf",
+            "publishedAt": "2026-09-28",
+            "sha256": "4ed6c6ed028d0f3593ccbc699c5a41907bd3f3e9163777db4840f4dcb26ba76e",
+            "page": 1,
+            "locator": "XPeng Inc. 小鵬集團* （於開曼群島註冊成立以不同投票權控制的有限公司） (A company controlled through weighted voting rights and incorporated in the Cayman Islands with limited liability) 紐交所代號 NYSE : XPEV 港交所代號 HKEX : 9868",
+            "jurisdictionPage": 14,
+            "jurisdictionLocator": "XPeng Inc. (incorporated in the Cayman Islands with limited liability)",
+            "jurisdiction": "开曼群岛",
+            "ordinaryShareEvidence": {
+              "document": "XPENG-W — 2026 INTERIM REPORT",
+              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0928/2026092800844.pdf",
+              "publishedAt": "2026-09-28",
+              "sha256": "4ed6c6ed028d0f3593ccbc699c5a41907bd3f3e9163777db4840f4dcb26ba76e",
+              "page": 111,
+              "locator": "On July 7, 2021, the Company successfully listed its Class A ordinary shares on the Main Board of the Hong Kong Stock Exchange."
+            },
+            "aShareDirectoryCheck": {
+              "url": "https://www.cninfo.com.cn/new/data/szse_stock.json",
+              "checkedAt": "2026-11-20",
+              "sha256": "7c99bd9b5bd2a7bbfeed9ab57a5dd13a2aeb1958238f49e5d3b3090e9ef1a317",
+              "issuerNameQueries": [
+                "小鹏汽车"
+              ],
+              "exactMatches": 0
+            }
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "002168.SZ",
+          "name": "ST惠程",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-29",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225527054.PDF",
+            "companyTicker": "002168.SZ",
+            "page": 11,
+            "locator": "主要产品包括 7KW 交流充电桩、20~360KW 一体式充电桩",
+            "sha256": "f14ec01a69f02da38de0416317b9da4c5104c85ad16581752c166969367e45db"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002771.SZ",
+          "name": "真视通",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225512058.PDF",
+            "companyTicker": "002771.SZ",
+            "page": 15,
+            "locator": "新能源充电桩业务,公司充电桩产品方案丰富",
+            "sha256": "e1ac4fa076d9a977371c1703f8d510d1f4de75a9d4153ad5c3625c9277960805"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002870.SZ",
+          "name": "香山股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225504014.PDF",
+            "companyTicker": "002870.SZ",
+            "page": 10,
+            "locator": "公司旗下品牌均悦充致力于智能充电桩的生产销售以及目的地充 电场站的建设运维",
+            "sha256": "31ac2ba7bfa274d2a9a67528b115ab4c9cf0d21870e220d98ce239b0d85d07f5"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300713.SZ",
+          "name": "英可瑞",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告（更正后）",
+            "publishedAt": "2026-09-18",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-09-18/1225572516.PDF",
+            "companyTicker": "300713.SZ",
+            "page": 10,
+            "locator": "公司的电动汽车充电电源产品包括:电动汽车充电电源模块、电动汽车充电监控模块、电动汽车充电电源系统",
+            "sha256": "49d080627715eea2a9cc23c79cb3796985db13d33b68eba153d866e7196936b6"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300745.SZ",
+          "name": "欣锐科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225509011.PDF",
+            "companyTicker": "300745.SZ",
+            "page": 12,
+            "locator": "核心产品包括大功率直流充电桩模块(SCM)",
+            "sha256": "fae4f8777d2a43f9347b73e54ea1ee56a188d5bebf50dda91652eef162405584"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600386.SH",
+          "name": "北巴传媒",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "北京巴士传媒股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225512588.PDF",
+            "companyTicker": "600386.SH",
+            "page": 8,
+            "locator": "公交充电强化保 障运营,满足不断增长的新能源公交车充电需求",
+            "sha256": "93c64cb9842348da593966dc83087df5e8a6109f3a85968737943a8e20976df2"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601107.SH",
+          "name": "四川成渝",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "四川成渝2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225520060.PDF",
+            "companyTicker": "601107.SH",
+            "page": 22,
+            "locator": "多省市充电站相继投运,覆盖全国 31 省的干支联网一张 网雏形初显",
+            "sha256": "113c59f2839a3ce685a9d3282440082ffec5a0f9ee67044fe35acb4ab1a484b8"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "EVGO",
+          "name": "EVgo",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025 财年发行人年度报告（Form 10-K 业务章节）",
+            "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001821159/50d5e6f0-0363-414b-847b-1a53c72b20d9.pdf",
+            "publishedAt": "2026-03-09",
+            "companyTicker": "EVGO",
+            "page": 5,
+            "locator": "chargers and charging stations that we own and operate on our network",
+            "sha256": "0b7520e7acd40a94e901090f4a33d3144ade3725d6c564fb225c4ff0d511ef6c"
+          },
+          "role": "overseas-peer",
+          "shareType": "ordinary-us",
+          "listingEvidence": {
+            "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001821159/50d5e6f0-0363-414b-847b-1a53c72b20d9.pdf",
+            "sha256": "0b7520e7acd40a94e901090f4a33d3144ade3725d6c564fb225c4ff0d511ef6c",
+            "publishedAt": "2026-03-09",
+            "page": 1,
+            "locator": "Trading Symbol(s) EVGO EVGOW",
+            "jurisdiction": "Delaware, United States",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "Delaware 85-2326098 (State or other jurisdiction of incorporation or organization)",
+            "ordinaryShareEvidence": {
+              "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001821159/50d5e6f0-0363-414b-847b-1a53c72b20d9.pdf",
+              "sha256": "0b7520e7acd40a94e901090f4a33d3144ade3725d6c564fb225c4ff0d511ef6c",
+              "publishedAt": "2026-03-09",
+              "page": 1,
+              "locator": "Class A common stock, $0.0001 par value per share"
+            }
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "CHPT",
+          "name": "ChargePoint",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026 财年发行人年度报告（Form 10-K 业务章节）",
+            "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001777393/67d13536-705c-4ab3-8be1-08efc4449d28.pdf",
+            "publishedAt": "2026-04-02",
+            "companyTicker": "CHPT",
+            "page": 6,
+            "locator": "Networked Charging Systems including Level 2, alternating current (AC) and Level 3, direct current",
+            "sha256": "4f513248678284952a9d775277a7278acbb41a38a2d63522b5ed315fed55e9b3"
+          },
+          "role": "overseas-peer",
+          "shareType": "ordinary-us",
+          "listingEvidence": {
+            "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001777393/67d13536-705c-4ab3-8be1-08efc4449d28.pdf",
+            "sha256": "4f513248678284952a9d775277a7278acbb41a38a2d63522b5ed315fed55e9b3",
+            "publishedAt": "2026-04-02",
+            "page": 1,
+            "locator": "Common Stock, par value $0.0001 Trading Symbol(s) CHPT",
+            "jurisdiction": "Delaware, United States",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "Delaware 84-1747686 (State or other jurisdiction of incorporation or organization)"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "vehicle-use",
+      "criterion": "披露实际经营新能源车队或使用端补能服务",
+      "tickers": [
+        {
+          "ticker": "300001.SZ",
+          "name": "特锐德",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "companyTicker": "300001.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225498964.PDF",
+            "page": 21,
+            "locator": "公司运营公共充电终端",
+            "publishedAt": "2026-08-25",
+            "sha256": "d110ffcd18bc7a3e03cef0d9776a17af1de3c58744da5d9806edcdb023a3d3d1"
+          },
+          "admittedAt": "2026-11-20"
+        },
+        {
+          "ticker": "002357.SZ",
+          "name": "富临运业",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "companyTicker": "002357.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225520399.PDF",
+            "page": 10,
+            "locator": "新能源车辆保有量占比提升至36%",
+            "publishedAt": "2026-08-28",
+            "sha256": "638a5fb829f23fe9e39075edc64a9978c480d5ee9fa8fddcf69c10222f950019"
+          },
+          "admittedAt": "2026-11-20"
+        },
+        {
+          "ticker": "603105.SH",
+          "name": "芯能科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "浙江芯能光伏科技股份有限公司2025年年度报告摘要",
+            "companyTicker": "603105.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225185685.PDF",
+            "page": 4,
+            "locator": "充电桩对外部运营车辆及企业员工提供充电服务，并根据电网购电价格向电动车主收取相应的充电电费及服务费",
+            "publishedAt": "2026-04-25",
+            "sha256": "ce099f28ade4d308a0f5d72e0d0dae49d5a30630e4f4c314a3f2598afd7470b9"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "000421.SZ",
+          "name": "南京公用",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "南京公用发展股份有限公司2025年年度报告",
+            "companyTicker": "000421.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-13/1225091928.PDF",
+            "page": 13,
+            "locator": "客运产业中，公司在运新能源出租车占在运出租车辆运营总数的97.64%",
+            "publishedAt": "2026-04-13",
+            "sha256": "020bc6606fe2f27a760767b1c9409c45f4d3a0e1a76085a2b903eac3c6a2618e"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "002682.SZ",
+          "name": "龙洲股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "龙洲集团股份有限公司2025年年度报告",
+            "companyTicker": "002682.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225258522.PDF",
+            "page": 12,
+            "locator": "公司开展车辆卫星定位运营服务、新能源汽车充电站建设及运营和交通职业教育培训等业务，相关业务主要依托下属公司经营",
+            "publishedAt": "2026-04-30",
+            "sha256": "33b2e1c5de03341a234e66ce14bfb78c76f88b781216223c89941fb8a931d71f"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "002927.SZ",
+          "name": "泰永长征",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "贵州泰永长征技术股份有限公司2026年半年度报告",
+            "companyTicker": "002927.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225486505.PDF",
+            "page": 20,
+            "locator": "公司在充电场站实施总包、运营、运维等业务方面取得了一定的进展，并在深圳、遵义投建、运营了一批充电场站",
+            "publishedAt": "2026-08-21",
+            "sha256": "fdb84e9b398958ea31bacfc621f1af26714e82f3dce4718f21c45a68b008317a"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "600377.SH",
+          "name": "宁沪高速",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "江苏宁沪高速公路股份有限公司2026年半年度报告",
+            "companyTicker": "600377.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225519779.PDF",
+            "page": 13,
+            "locator": "2025年4月起公司自营充电桩陆续上线运营，报告期内充电业务实现收入约14,741千元",
+            "publishedAt": "2026-08-28",
+            "sha256": "c834d8c05c8e6eaeaf3828758603bc2dcb0951028413acd6921d1d5979c76510"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "600733.SH",
+          "name": "北汽蓝谷",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "北汽蓝谷新能源科技股份有限公司2025年年度报告",
+            "companyTicker": "600733.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225165304.PDF",
+            "page": 11,
+            "locator": "公司累计建设并运营极狐自营充电站145座，面向全品牌用户开放",
+            "publishedAt": "2026-04-24",
+            "sha256": "696f357d2401a3f3ccf4e319cebde0fbe52002c3cf0465cca26866e788478e40"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "09866.HK",
+          "name": "蔚来-SW",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "role": "overseas-peer",
+          "shareType": "ordinary-foreign",
+          "aPlusH": false,
+          "alsoListedA": false,
+          "source": {
+            "document": "NIO-SW — Annual Report 2025",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0410/2026041001291.pdf",
+            "publishedAt": "2026-04-10",
+            "sha256": "c0726b2c4c8532a4062da996bbdd0f490d900f15bf4826e80a873368678f6305",
+            "standard": "公司官方信息披露",
+            "companyTicker": "09866.HK",
+            "page": 131,
+            "locator": "As of December 31, 2025, we had 3,737 Power Swap Stations covering urban areas and expressways globally, through which we had completed over 96 million battery swaps cumulatively."
+          },
+          "listingEvidence": {
+            "document": "NIO-SW — Annual Report 2025",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0410/2026041001291.pdf",
+            "publishedAt": "2026-04-10",
+            "sha256": "c0726b2c4c8532a4062da996bbdd0f490d900f15bf4826e80a873368678f6305",
+            "page": 236,
+            "locator": "Our Class A ordinary shares have been listed on the Hong Kong Stock Exchange, by way of introduction, since March 10, 2022 under the stock code “9866.”",
+            "jurisdictionPage": 3,
+            "jurisdictionLocator": "NIO Inc. (Exact Name of Registrant as Specified in Its Charter) N/A (Translation of Registrant’s Name into English) Cayman Islands (Jurisdiction of Incorporation or Organization)",
+            "jurisdiction": "开曼群岛",
+            "ordinaryShareEvidence": {
+              "document": "NIO-SW — Annual Report 2025",
+              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0410/2026041001291.pdf",
+              "publishedAt": "2026-04-10",
+              "sha256": "c0726b2c4c8532a4062da996bbdd0f490d900f15bf4826e80a873368678f6305",
+              "page": 236,
+              "locator": "Our Class A ordinary shares have been listed on the Hong Kong Stock Exchange, by way of introduction, since March 10, 2022 under the stock code “9866.”"
+            },
+            "aShareDirectoryCheck": {
+              "url": "https://www.cninfo.com.cn/new/data/szse_stock.json",
+              "checkedAt": "2026-11-20",
+              "sha256": "7c99bd9b5bd2a7bbfeed9ab57a5dd13a2aeb1958238f49e5d3b3090e9ef1a317",
+              "issuerNameQueries": [
+                "蔚来"
+              ],
+              "exactMatches": 0
+            }
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "09868.HK",
+          "name": "小鹏汽车-W",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "role": "overseas-peer",
+          "shareType": "ordinary-foreign",
+          "aPlusH": false,
+          "alsoListedA": false,
+          "source": {
+            "document": "XPENG-W — 2026 INTERIM REPORT",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0928/2026092800844.pdf",
+            "publishedAt": "2026-09-28",
+            "sha256": "4ed6c6ed028d0f3593ccbc699c5a41907bd3f3e9163777db4840f4dcb26ba76e",
+            "standard": "公司官方信息披露",
+            "companyTicker": "09868.HK",
+            "page": 50,
+            "locator": "Other services included services embedded in sales contracts, supercharging service, maintenance service, technical support services, technical research and development services and second-hand vehicle sales service."
+          },
+          "listingEvidence": {
+            "document": "XPENG-W — 2026 INTERIM REPORT",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0928/2026092800844.pdf",
+            "publishedAt": "2026-09-28",
+            "sha256": "4ed6c6ed028d0f3593ccbc699c5a41907bd3f3e9163777db4840f4dcb26ba76e",
+            "page": 1,
+            "locator": "XPeng Inc. 小鵬集團* （於開曼群島註冊成立以不同投票權控制的有限公司） (A company controlled through weighted voting rights and incorporated in the Cayman Islands with limited liability) 紐交所代號 NYSE : XPEV 港交所代號 HKEX : 9868",
+            "jurisdictionPage": 14,
+            "jurisdictionLocator": "XPeng Inc. (incorporated in the Cayman Islands with limited liability)",
+            "jurisdiction": "开曼群岛",
+            "ordinaryShareEvidence": {
+              "document": "XPENG-W — 2026 INTERIM REPORT",
+              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0928/2026092800844.pdf",
+              "publishedAt": "2026-09-28",
+              "sha256": "4ed6c6ed028d0f3593ccbc699c5a41907bd3f3e9163777db4840f4dcb26ba76e",
+              "page": 111,
+              "locator": "On July 7, 2021, the Company successfully listed its Class A ordinary shares on the Main Board of the Hong Kong Stock Exchange."
+            },
+            "aShareDirectoryCheck": {
+              "url": "https://www.cninfo.com.cn/new/data/szse_stock.json",
+              "checkedAt": "2026-11-20",
+              "sha256": "7c99bd9b5bd2a7bbfeed9ab57a5dd13a2aeb1958238f49e5d3b3090e9ef1a317",
+              "issuerNameQueries": [
+                "小鹏汽车"
+              ],
+              "exactMatches": 0
+            }
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "002870.SZ",
+          "name": "香山股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225504014.PDF",
+            "companyTicker": "002870.SZ",
+            "page": 10,
+            "locator": "公司旗下品牌均悦充致力于智能充电桩的生产销售以及目的地充 电场站的建设运维",
+            "sha256": "31ac2ba7bfa274d2a9a67528b115ab4c9cf0d21870e220d98ce239b0d85d07f5"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "EVGO",
+          "name": "EVgo",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025 财年发行人年度报告（Form 10-K 业务章节）",
+            "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001821159/50d5e6f0-0363-414b-847b-1a53c72b20d9.pdf",
+            "publishedAt": "2026-03-09",
+            "companyTicker": "EVGO",
+            "page": 5,
+            "locator": "chargers and charging stations that we own and operate on our network",
+            "sha256": "0b7520e7acd40a94e901090f4a33d3144ade3725d6c564fb225c4ff0d511ef6c"
+          },
+          "role": "overseas-peer",
+          "shareType": "ordinary-us",
+          "listingEvidence": {
+            "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001821159/50d5e6f0-0363-414b-847b-1a53c72b20d9.pdf",
+            "sha256": "0b7520e7acd40a94e901090f4a33d3144ade3725d6c564fb225c4ff0d511ef6c",
+            "publishedAt": "2026-03-09",
+            "page": 1,
+            "locator": "Trading Symbol(s) EVGO EVGOW",
+            "jurisdiction": "Delaware, United States",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "Delaware 85-2326098 (State or other jurisdiction of incorporation or organization)",
+            "ordinaryShareEvidence": {
+              "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001821159/50d5e6f0-0363-414b-847b-1a53c72b20d9.pdf",
+              "sha256": "0b7520e7acd40a94e901090f4a33d3144ade3725d6c564fb225c4ff0d511ef6c",
+              "publishedAt": "2026-03-09",
+              "page": 1,
+              "locator": "Class A common stock, $0.0001 par value per share"
+            }
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "battery-recycle",
+      "criterion": "企业开展退役动力电池回收、再利用或梯次利用业务",
+      "tickers": [
+        {
+          "ticker": "002340.SZ",
+          "name": "格林美",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2025年年度报告摘要",
+            "companyTicker": "002340.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-22/1225142249.PDF",
+            "page": 4,
+            "locator": "动力锂电池回收业务实现盈利",
+            "publishedAt": "2026-04-22",
+            "sha256": "42e7563bc96b45199790ffc9b5e2160406e22db4095c394bb0badc30b48c1ab7"
+          }
+        },
+        {
+          "ticker": "002460.SZ",
+          "name": "赣锋锂业",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "江西赣锋锂业集团股份有限公司2026年半年度报告",
+            "companyTicker": "002460.SZ",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225528829.PDF",
+            "page": 13,
+            "locator": "公司回收退役锂电池业务为电池生产商及电动汽车生产商提供了可持续的增值解决方案",
+            "publishedAt": "2026-08-29",
+            "sha256": "48964866c58578aea600a4247a51744b5d0ab8443e263982725b1b78dccd63db"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "01772.HK",
+          "name": "赣锋锂业（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "aPlusH": true,
+          "alsoListedA": true,
+          "duplicateOf": "002460.SZ",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225528829.PDF",
+            "publishedAt": "2026-08-29",
+            "sha256": "48964866c58578aea600a4247a51744b5d0ab8443e263982725b1b78dccd63db",
+            "page": 8,
+            "locator": "A股）；贛鋒鋰業（H股）股票代码002460（A股）；01772",
+            "document": "江西赣锋锂业集团股份有限公司2026年半年度报告"
+          },
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "江西赣锋锂业集团股份有限公司2026年半年度报告",
+            "companyTicker": "01772.HK",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225528829.PDF",
+            "page": 13,
+            "locator": "公司回收退役锂电池业务为电池生产商及电动汽车生产商提供了可持续的增值解决方案",
+            "publishedAt": "2026-08-29",
+            "sha256": "48964866c58578aea600a4247a51744b5d0ab8443e263982725b1b78dccd63db"
+          },
+          "admittedAt": "2026-11-20",
+          "admissionBatch": 4
+        },
+        {
+          "ticker": "002009.SZ",
+          "name": "天奇股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "天奇股份:2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608250006748888_1.pdf",
+            "companyTicker": "002009.SZ",
+            "page": 10,
+            "locator": "公司锂电池循环业务核心子公司天奇金泰阁深耕锂电池资源化利用行业二十余年,为工信部认可的符合《新能源汽车废旧动力蓄电池综合利用行业规范条件》的再生利用企业",
+            "sha256": "0d27b129dea5cca6d5b1ec5a83f5200e883fcaa154ee16adbfe696d39e041b86"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "301049.SZ",
+          "name": "超越科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "超越科技:2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608240006746264_1.pdf",
+            "companyTicker": "301049.SZ",
+            "page": 55,
+            "locator": "安徽惠宏科技有限公司主营新能源汽车动力蓄电池回收利用",
+            "sha256": "ffce490f5ba4acd6fbcce9ca854342e275ede628fd9b27af1eb286b13b10930a"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "ticker": "002645.SZ",
+      "from": "battery-recycle",
+      "to": null,
+      "reason": "年报经营板块为再生资源装备、报废机动车拆解等，未确认退役动力电池回收运营。",
+      "source": {
+        "standard": "公司官方信息披露",
+        "document": "2025年年度报告",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-22/1225141099.PDF",
+        "page": 10,
+        "companyTicker": "002645.SZ",
+        "publishedAt": "2026-04-22",
+        "sha256": "0a3fb2460c1eb44599f6a6ff7e52b796a7d909e863ac2c1a68e7aaba12ac2e38"
+      }
+    }
+  ]
+}

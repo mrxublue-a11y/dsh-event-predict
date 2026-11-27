@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "lenses": [
+    {
+      "id": "supply-chain-operator",
+      "mandate": "只看交期、产能、认证周期；从供应侧证据出发",
+      "mustRefute": false
+    },
+    {
+      "id": "domain-expert",
+      "mandate": "只看工艺与技术可行性；判断技术依赖是否真实",
+      "mustRefute": false
+    },
+    {
+      "id": "policy-analyst",
+      "mandate": "只看政策工具、生效日与豁免条款；区分表态与正式文件",
+      "mustRefute": false
+    },
+    {
+      "id": "data-auditor",
+      "mandate": "只用财报数字对账；收入占比、客户集中度、库存与 capex",
+      "mustRefute": false
+    },
+    {
+      "id": "devils-advocate",
+      "mandate": "唯一任务是为该判断找出可证伪的反例；找不到反例也必须说明曾检索过什么、为什么证据不足以排除",
+      "mustRefute": true
+    }
+  ]
+}

@@ -1,0 +1,1007 @@
+[
+  {
+    "id": "gemini3",
+    "title": "Gemini 3 发布",
+    "date": "2025-11-18",
+    "criteria": [
+      [
+        "大模型",
+        "gemini",
+        "算力集群",
+        "训练集群",
+        "推理算力",
+        "AI算力"
+      ],
+      [
+        "发布",
+        "推出",
+        "训练",
+        "推理",
+        "互联",
+        "资本开支",
+        "集群扩张"
+      ]
+    ],
+    "similarity": "模型需求怎样传到算力投入和高速互联",
+    "limit": "集群建设节奏、架构和供应商份额可能不同，需核对实际出货。",
+    "source": {
+      "title": "Google：Gemini 3 发布",
+      "url": "https://blog.google/products-and-platforms/products/gemini/gemini-3/",
+      "date": "2025-11-18"
+    },
+    "securities": [
+      {
+        "ticker": "300308.SZ",
+        "name": "中际旭创",
+        "source": {
+          "title": "东方财富：中际旭创 后复权历史日线",
+          "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.300308&klt=101&fqt=2&beg=20251101&end=20260715&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61"
+        },
+        "anchor": {
+          "date": "2025-11-19",
+          "close": 3096.16
+        }
+      },
+      {
+        "ticker": "300502.SZ",
+        "name": "新易盛",
+        "source": {
+          "title": "东方财富：新易盛 后复权历史日线",
+          "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.300502&klt=101&fqt=2&beg=20251101&end=20260715&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61"
+        },
+        "anchor": {
+          "date": "2025-11-19",
+          "close": 3725.41
+        }
+      },
+      {
+        "ticker": "002463.SZ",
+        "name": "沪电股份",
+        "source": {
+          "title": "东方财富：沪电股份 后复权历史日线",
+          "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.002463&klt=101&fqt=2&beg=20251101&end=20260715&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61"
+        },
+        "anchor": {
+          "date": "2025-11-19",
+          "close": 174.96
+        }
+      },
+      {
+        "ticker": "000300.SH",
+        "name": "沪深300",
+        "source": {
+          "title": "东方财富：沪深300 不复权历史日线",
+          "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000300&klt=101&fqt=0&beg=20251101&end=20260715&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61"
+        },
+        "anchor": {
+          "date": "2025-11-19",
+          "close": 4588.29
+        }
+      }
+    ],
+    "windows": [
+      {
+        "label": "90天后",
+        "published": "2026-02-17",
+        "periodEnd": "2026-02-17",
+        "observation": "截至本批收录资料，业务关联成立，不能只凭这90天股价变化宣称已验证新增订单。尚未纳入完整的同期公告集，缺披露覆盖应保留。",
+        "disclosures": [],
+        "closes": {
+          "300308.SZ": {
+            "date": "2026-02-13",
+            "close": 3363.84
+          },
+          "300502.SZ": {
+            "date": "2026-02-13",
+            "close": 4229.25
+          },
+          "002463.SZ": {
+            "date": "2026-02-13",
+            "close": 189.84
+          },
+          "000300.SH": {
+            "date": "2026-02-13",
+            "close": 4660.41
+          }
+        }
+      },
+      {
+        "label": "180天后",
+        "published": "2026-05-18",
+        "periodEnd": "2026-05-18",
+        "observation": "中际旭创、新易盛与沪电股份的一季报支持经营改善；沪电现金流提醒我们利润和回款并不同步。股价大幅变化不能反向证明Google客户关系。",
+        "disclosures": [
+          {
+            "title": "中际旭创 2026 一季报",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-17/1225111941.PDF",
+            "date": "2026-04-17"
+          },
+          {
+            "title": "沪电股份 2026 一季报",
+            "url": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-04-23/02948974-acd7-4c7c-8b27-b3e0159c2f01.PDF",
+            "date": "2026-04-23"
+          },
+          {
+            "title": "新易盛 2026 一季报",
+            "url": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-04-24/68cd6d83-7fd9-41bf-9928-c87505dca396.PDF",
+            "date": "2026-04-24"
+          }
+        ],
+        "closes": {
+          "300308.SZ": {
+            "date": "2026-05-18",
+            "close": 6615.2
+          },
+          "300502.SZ": {
+            "date": "2026-05-18",
+            "close": 6924.35
+          },
+          "002463.SZ": {
+            "date": "2026-05-18",
+            "close": 284.55
+          },
+          "000300.SH": {
+            "date": "2026-05-18",
+            "close": 4833.52
+          }
+        }
+      }
+    ],
+    "mechanism": {
+      "criteria": [
+        [
+          "资本开支",
+          "基础设施投资"
+        ],
+        [
+          "算力投入",
+          "配套设备",
+          "交付瓶颈",
+          "扩建集群"
+        ]
+      ],
+      "question": "投入扩张要通过哪些设备交付和收入确认信号才能验证"
+    }
+  },
+  {
+    "id": "crucial",
+    "title": "美光退出 Crucial 消费业务",
+    "date": "2025-12-03",
+    "criteria": [
+      [
+        "内存",
+        "存储芯片",
+        "美光",
+        "dram",
+        "nand",
+        "crucial",
+        "内存模组"
+      ],
+      [
+        "退出",
+        "收缩",
+        "减产",
+        "扩产",
+        "涨价",
+        "供给",
+        "资源转移"
+      ]
+    ],
+    "similarity": "原厂资源调整怎样传到存储价格与模组库存",
+    "limit": "当时涉及消费品牌与渠道，不能直接类推晶圆产能或库存成本。",
+    "source": {
+      "title": "Micron：退出 Crucial 消费业务",
+      "url": "https://micron.gcs-web.com/news-releases/news-release-details/micron-announces-exit-crucial-consumer-business",
+      "date": "2025-12-03"
+    },
+    "securities": [
+      {
+        "ticker": "603986.SH",
+        "name": "兆易创新",
+        "source": {
+          "title": "东方财富：兆易创新 后复权历史日线",
+          "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.603986&klt=101&fqt=2&beg=20251101&end=20260715&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61"
+        },
+        "anchor": {
+          "date": "2025-12-04",
+          "close": 1171.19
+        }
+      },
+      {
+        "ticker": "301308.SZ",
+        "name": "江波龙",
+        "source": {
+          "title": "东方财富：江波龙 后复权历史日线",
+          "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.301308&klt=101&fqt=2&beg=20251101&end=20260715&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61"
+        },
+        "anchor": {
+          "date": "2025-12-04",
+          "close": 239.46
+        }
+      },
+      {
+        "ticker": "688008.SH",
+        "name": "澜起科技",
+        "source": {
+          "title": "东方财富：澜起科技 后复权历史日线",
+          "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.688008&klt=101&fqt=2&beg=20251101&end=20260715&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61"
+        },
+        "anchor": {
+          "date": "2025-12-04",
+          "close": 121.78
+        }
+      },
+      {
+        "ticker": "000300.SH",
+        "name": "沪深300",
+        "source": {
+          "title": "东方财富：沪深300 不复权历史日线",
+          "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000300&klt=101&fqt=0&beg=20251101&end=20260715&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61"
+        },
+        "anchor": {
+          "date": "2025-12-04",
+          "close": 4546.57
+        }
+      }
+    ],
+    "windows": [
+      {
+        "label": "90天后",
+        "published": "2026-03-04",
+        "periodEnd": "2026-03-04",
+        "observation": "价格对照可以揭开，但本批尚未收录足够的公司期内利润桥。兆易、江波龙、澜起的传导位置不同，不能沿用美光的涨幅或盈利弹性。",
+        "disclosures": [],
+        "closes": {
+          "603986.SH": {
+            "date": "2026-03-04",
+            "close": 1547.99
+          },
+          "301308.SZ": {
+            "date": "2026-03-04",
+            "close": 302.72
+          },
+          "688008.SH": {
+            "date": "2026-03-04",
+            "close": 152.39
+          },
+          "000300.SH": {
+            "date": "2026-03-04",
+            "close": 4602.62
+          }
+        }
+      },
+      {
+        "label": "180天后",
+        "published": "2026-06-02",
+        "periodEnd": "2026-06-02",
+        "observation": "兆易与江波龙经营增长支持部分传导；江波龙经营现金净流出28.75亿元，与库存/采购资金占用假设并存。澜起应继续验证升级产品贡献，不能冒充DRAM涨价的直接受益。",
+        "disclosures": [
+          {
+            "title": "江波龙 2026 一季报",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225214140.PDF",
+            "date": "2026-04-28"
+          },
+          {
+            "title": "澜起科技 2026 一季报",
+            "url": "https://web.montage-tech.com/sites/default/files/regular_report/688008_2026_Q1_20260428_0.pdf",
+            "date": "2026-04-28"
+          },
+          {
+            "title": "兆易创新 2026 一季报",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225257883.PDF",
+            "date": "2026-04-30"
+          }
+        ],
+        "closes": {
+          "603986.SH": {
+            "date": "2026-06-02",
+            "close": 2625.67
+          },
+          "301308.SZ": {
+            "date": "2026-06-02",
+            "close": 521.22
+          },
+          "688008.SH": {
+            "date": "2026-06-02",
+            "close": 239.08
+          },
+          "000300.SH": {
+            "date": "2026-06-02",
+            "close": 4914.56
+          }
+        }
+      }
+    ],
+    "mechanism": {
+      "criteria": [
+        [
+          "退出消费",
+          "退出零售",
+          "停止零售",
+          "终止零售"
+        ],
+        [
+          "品牌",
+          "业务",
+          "渠道",
+          "供给"
+        ]
+      ],
+      "question": "厂商退出一个渠道，供给转移是否真的改变其他企业的库存或利润"
+    }
+  },
+  {
+    "id": "h200",
+    "title": "H200 对华出口许可调整",
+    "date": "2026-01-13",
+    "criteria": [
+      [
+        "芯片",
+        "h200",
+        "gpu",
+        "英伟达",
+        "算力",
+        "先进制程"
+      ],
+      [
+        "出口",
+        "管制",
+        "许可",
+        "禁运",
+        "解禁",
+        "制裁"
+      ]
+    ],
+    "similarity": "出口规则怎样传到实际交付与国产替代",
+    "limit": "许可条件、产品适配和交付节奏可能不同，应分别核实。",
+    "source": {
+      "title": "BIS：对华半导体出口许可调整",
+      "url": "https://www.bis.gov/press-release/department-commerce-revises-license-review-policy-semiconductors-exported-china",
+      "date": "2026-01-13"
+    },
+    "securities": [
+      {
+        "ticker": "688256.SH",
+        "name": "寒武纪",
+        "source": {
+          "title": "东方财富：寒武纪 后复权历史日线",
+          "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.688256&klt=101&fqt=2&beg=20251101&end=20260715&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61"
+        },
+        "anchor": {
+          "date": "2026-01-15",
+          "close": 1415
+        }
+      },
+      {
+        "ticker": "688041.SH",
+        "name": "海光信息",
+        "source": {
+          "title": "东方财富：海光信息 后复权历史日线",
+          "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.688041&klt=101&fqt=2&beg=20251101&end=20260715&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61"
+        },
+        "anchor": {
+          "date": "2026-01-15",
+          "close": 250.32
+        }
+      },
+      {
+        "ticker": "000977.SZ",
+        "name": "浪潮信息",
+        "source": {
+          "title": "东方财富：浪潮信息 后复权历史日线",
+          "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.000977&klt=101&fqt=2&beg=20251101&end=20260715&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61"
+        },
+        "anchor": {
+          "date": "2026-01-15",
+          "close": 382.34
+        }
+      },
+      {
+        "ticker": "000300.SH",
+        "name": "沪深300",
+        "source": {
+          "title": "东方财富：沪深300 不复权历史日线",
+          "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000300&klt=101&fqt=0&beg=20251101&end=20260715&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61"
+        },
+        "anchor": {
+          "date": "2026-01-15",
+          "close": 4751.43
+        }
+      }
+    ],
+    "windows": [
+      {
+        "label": "90天后",
+        "published": "2026-04-15",
+        "periodEnd": "2026-04-15",
+        "observation": "2月25日的NVIDIA披露尚无相关许可收入；4月8日海光的一季报显示整体经营增长。它们没有证明同一个工作负载的进口替代已造成丢单。",
+        "disclosures": [
+          {
+            "title": "NVIDIA FY2026 10-K：许可与收入",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+            "date": "2026-02-25"
+          },
+          {
+            "title": "海光信息 2026 一季报（公司原文，新浪镜像）",
+            "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12066607",
+            "date": "2026-04-08"
+          }
+        ],
+        "closes": {
+          "688256.SH": {
+            "date": "2026-04-15",
+            "close": 1274
+          },
+          "688041.SH": {
+            "date": "2026-04-15",
+            "close": 252.41
+          },
+          "000977.SZ": {
+            "date": "2026-04-15",
+            "close": 386.71
+          },
+          "000300.SH": {
+            "date": "2026-04-15",
+            "close": 4685.25
+          }
+        }
+      },
+      {
+        "label": "180天后",
+        "published": "2026-07-14",
+        "periodEnd": "2026-07-14",
+        "observation": "本批最新已核实H200状态停在5月20日披露，至7月14日仍有资料空窗。寒武纪、海光经营增长，浪潮信息收入与利润分化，都不能单凭股价证明政策净影响。",
+        "disclosures": [
+          {
+            "title": "NVIDIA FY2026 10-K：许可与收入",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+            "date": "2026-02-25"
+          },
+          {
+            "title": "海光信息 2026 一季报（公司原文，新浪镜像）",
+            "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12066607",
+            "date": "2026-04-08"
+          },
+          {
+            "title": "寒武纪 2025 年度权益分派实施公告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225239047.PDF",
+            "date": "2026-04-29"
+          },
+          {
+            "title": "寒武纪 2026 一季报",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225264337.PDF",
+            "date": "2026-04-30"
+          },
+          {
+            "title": "浪潮信息 2026 一季报",
+            "url": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-04-30/70d730a7-b368-4b75-9350-8a2455851718.PDF",
+            "date": "2026-04-30"
+          },
+          {
+            "title": "NVIDIA FY2027 Q1 10-Q：许可与收入",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/nvda-20260426.htm",
+            "date": "2026-05-20"
+          }
+        ],
+        "closes": {
+          "688256.SH": {
+            "date": "2026-07-14",
+            "close": 2103.89
+          },
+          "688041.SH": {
+            "date": "2026-07-14",
+            "close": 341.41
+          },
+          "000977.SZ": {
+            "date": "2026-07-14",
+            "close": 480.53
+          },
+          "000300.SH": {
+            "date": "2026-07-14",
+            "close": 4796.5
+          }
+        }
+      }
+    ],
+    "mechanism": {
+      "criteria": [
+        [
+          "出口许可",
+          "出口管制",
+          "出口禁令",
+          "出口限制"
+        ],
+        [
+          "放宽",
+          "收紧",
+          "解除",
+          "逐案",
+          "调整",
+          "生效",
+          "获批"
+        ]
+      ],
+      "question": "许可规则变化与企业实际出货或收入确认之间有什么时滞"
+    }
+  },
+  {
+    "id": "byd-sales-2023",
+    "title": "比亚迪披露 2023 年末产销量",
+    "date": "2024-01-01",
+    "criteria": [
+      [
+        "比亚迪",
+        "新能源车",
+        "新能源汽车",
+        "整车",
+        "乘用车"
+      ],
+      [
+        "销量",
+        "产销",
+        "交付量",
+        "零售量",
+        "销售量"
+      ]
+    ],
+    "similarity": "整车销量的变化能否延续，并传到电池需求",
+    "limit": "车型结构、单车带电量和外购比例会变，整车销量无法证明特定供应商获得订单。",
+    "source": {
+      "title": "比亚迪 · 2023 年 12 月产销公告",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0101/2024010100099.pdf",
+      "date": "2024-01-01"
+    },
+    "securities": [
+      {
+        "ticker": "002594.SZ",
+        "name": "比亚迪",
+        "source": {
+          "title": "腾讯行情 · 比亚迪后复权日线",
+          "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002594,day,2024-01-02,2024-07-02,350,hfq"
+        },
+        "anchor": {
+          "date": "2024-01-02",
+          "close": 194.995
+        }
+      },
+      {
+        "ticker": "000300.SH",
+        "name": "沪深300",
+        "source": {
+          "title": "腾讯行情 · 沪深300价格指数日线",
+          "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000300,day,2024-01-02,2025-01-24,350,"
+        },
+        "anchor": {
+          "date": "2024-01-02",
+          "close": 3386.35
+        }
+      }
+    ],
+    "windows": [
+      {
+        "label": "一季度",
+        "published": "2024-04-01",
+        "periodEnd": "2024-03-31",
+        "observation": "比亚迪一季度新能源车销量 626,263 辆，同比增长 13.44%。",
+        "disclosures": [
+          {
+            "title": "比亚迪三月产销公告",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0401/2024040100494.pdf",
+            "date": "2024-04-01"
+          }
+        ],
+        "closes": {
+          "002594.SZ": {
+            "date": "2024-03-29",
+            "close": 205.455
+          },
+          "000300.SH": {
+            "date": "2024-03-29",
+            "close": 3537.48
+          }
+        }
+      },
+      {
+        "label": "上半年",
+        "published": "2024-07-01",
+        "periodEnd": "2024-06-30",
+        "observation": "上半年新能源车销量 1,612,983 辆，同比增长 28.46%。",
+        "disclosures": [
+          {
+            "title": "比亚迪六月产销公告",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0701/2024070100315.pdf",
+            "date": "2024-07-01"
+          }
+        ],
+        "closes": {
+          "002594.SZ": {
+            "date": "2024-06-28",
+            "close": 252.645
+          },
+          "000300.SH": {
+            "date": "2024-06-28",
+            "close": 3461.66
+          }
+        }
+      }
+    ],
+    "mechanism": {
+      "criteria": [
+        [
+          "批发",
+          "经销商库存",
+          "渠道补库",
+          "终端零售"
+        ],
+        [
+          "销量",
+          "销售量",
+          "出货量",
+          "产销快报"
+        ]
+      ],
+      "question": "企业报出的销量与终端需求是否同步，需要哪些后续披露来区分"
+    }
+  },
+  {
+    "id": "storage-dispatch-2024",
+    "title": "新型储能并网和调度政策公布",
+    "date": "2024-04-12",
+    "criteria": [
+      [
+        "新型储能",
+        "储能",
+        "钠电",
+        "钠离子电池"
+      ],
+      [
+        "政策",
+        "推广",
+        "并网",
+        "调度",
+        "实施方案",
+        "招标",
+        "装机"
+      ]
+    ],
+    "similarity": "支持政策能否经过项目建设，变成实际投运规模",
+    "limit": "当时针对全国并网调度，统计涵盖多种储能路线。具体化学体系、公司订单和利润需单独验证。",
+    "source": {
+      "title": "国家能源局 · 并网和调度政策解读",
+      "url": "https://www.nea.gov.cn/2024-04/12/c_1310770891.htm",
+      "date": "2024-04-12"
+    },
+    "securities": [
+      {
+        "ticker": "300274.SZ",
+        "name": "阳光电源",
+        "source": {
+          "title": "腾讯行情 · 阳光电源后复权日线",
+          "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz300274,day,2024-04-15,2025-01-24,350,hfq"
+        },
+        "anchor": {
+          "date": "2024-04-15",
+          "close": 652.012
+        }
+      },
+      {
+        "ticker": "000300.SH",
+        "name": "沪深300",
+        "source": {
+          "title": "腾讯行情 · 沪深300价格指数日线",
+          "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000300,day,2024-01-02,2025-01-24,350,"
+        },
+        "anchor": {
+          "date": "2024-04-15",
+          "close": 3549.08
+        }
+      }
+    ],
+    "windows": [
+      {
+        "label": "上半年",
+        "published": "2024-07-31",
+        "periodEnd": "2024-06-30",
+        "observation": "全国已投运新型储能累计装机 4,444 万千瓦。",
+        "disclosures": [
+          {
+            "title": "国家能源局上半年发布会",
+            "url": "https://www.nea.gov.cn/2024-07/31/c_1310783380.htm",
+            "date": "2024-07-31"
+          }
+        ],
+        "closes": {
+          "300274.SZ": {
+            "date": "2024-06-28",
+            "close": 573.064
+          },
+          "000300.SH": {
+            "date": "2024-06-28",
+            "close": 3461.66
+          }
+        }
+      },
+      {
+        "label": "前三季度",
+        "published": "2024-10-31",
+        "periodEnd": "2024-09-30",
+        "observation": "截至九月底，已投运新型储能累计装机升至 5,852 万千瓦。",
+        "disclosures": [
+          {
+            "title": "国家能源局前三季度发布会",
+            "url": "https://www.nea.gov.cn/2024-10/31/c_1212406339.htm",
+            "date": "2024-10-31"
+          }
+        ],
+        "closes": {
+          "300274.SZ": {
+            "date": "2024-09-30",
+            "close": 912.734
+          },
+          "000300.SH": {
+            "date": "2024-09-30",
+            "close": 4017.85
+          }
+        }
+      }
+    ],
+    "mechanism": {
+      "criteria": [
+        [
+          "并网",
+          "并网投运",
+          "电网接入"
+        ],
+        [
+          "调度",
+          "新规",
+          "政策",
+          "接入规则"
+        ]
+      ],
+      "question": "接入和调度规则变化后，实际使用能否跟上建设"
+    }
+  },
+  {
+    "id": "byd-sales-2022",
+    "title": "比亚迪披露 2022 年末产销量",
+    "date": "2023-01-02",
+    "criteria": [
+      [
+        "比亚迪",
+        "新能源车",
+        "新能源汽车",
+        "整车",
+        "乘用车"
+      ],
+      [
+        "销量",
+        "产销",
+        "交付量",
+        "零售量",
+        "销售量"
+      ]
+    ],
+    "similarity": "整车销量的变化能否延续，并传到电池需求",
+    "limit": "当年销量基数和车型结构均有差异。销量增长也可能与股价走弱同时出现，电池供应商份额需查公司披露。",
+    "source": {
+      "title": "比亚迪披露 2022 年末产销量",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0102/2023010200048_c.pdf",
+      "date": "2023-01-02"
+    },
+    "securities": [
+      {
+        "ticker": "002594.SZ",
+        "name": "比亚迪",
+        "source": {
+          "title": "腾讯行情 · 比亚迪后复权日线",
+          "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002594,day,2023-01-03,2023-12-29,350,hfq"
+        },
+        "anchor": {
+          "date": "2023-01-03",
+          "close": 261.733
+        }
+      },
+      {
+        "ticker": "000300.SH",
+        "name": "沪深300",
+        "source": {
+          "title": "腾讯行情 · 沪深300价格指数日线",
+          "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000300,day,2023-01-03,2023-12-29,350,"
+        },
+        "anchor": {
+          "date": "2023-01-03",
+          "close": 3887.9
+        }
+      }
+    ],
+    "windows": [
+      {
+        "label": "一季度",
+        "published": "2023-04-02",
+        "periodEnd": "2023-03-31",
+        "observation": "比亚迪一季度新能源车销量 552,076 辆，同比增长 92.81%。",
+        "disclosures": [
+          {
+            "title": "比亚迪三月产销快报",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0402/2023040200050_c.pdf",
+            "date": "2023-04-02"
+          }
+        ],
+        "closes": {
+          "002594.SZ": {
+            "date": "2023-03-31",
+            "close": 257.273
+          },
+          "000300.SH": {
+            "date": "2023-03-31",
+            "close": 4050.93
+          }
+        }
+      },
+      {
+        "label": "上半年",
+        "published": "2023-07-02",
+        "periodEnd": "2023-06-30",
+        "observation": "上半年新能源车销量 1,255,637 辆，同比增长 95.78%。",
+        "disclosures": [
+          {
+            "title": "比亚迪六月产销快报",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0702/2023070200030_c.pdf",
+            "date": "2023-07-02"
+          }
+        ],
+        "closes": {
+          "002594.SZ": {
+            "date": "2023-06-30",
+            "close": 259.523
+          },
+          "000300.SH": {
+            "date": "2023-06-30",
+            "close": 3842.45
+          }
+        }
+      }
+    ],
+    "mechanism": {
+      "criteria": [
+        [
+          "批发",
+          "经销商库存",
+          "渠道补库",
+          "终端零售"
+        ],
+        [
+          "销量",
+          "销售量",
+          "出货量",
+          "产销快报"
+        ]
+      ],
+      "question": "企业报出的销量与终端需求是否同步，需要哪些后续披露来区分"
+    }
+  },
+  {
+    "id": "storage-pilot-2023",
+    "title": "国家能源局启动新型储能试点示范申报",
+    "date": "2023-06-16",
+    "criteria": [
+      [
+        "新型储能",
+        "储能",
+        "钠电",
+        "钠离子电池"
+      ],
+      [
+        "政策",
+        "推广",
+        "并网",
+        "调度",
+        "实施方案",
+        "招标",
+        "装机"
+      ]
+    ],
+    "similarity": "支持政策能否经过项目建设，变成实际投运规模",
+    "limit": "当时是试点申报。全国投运统计涵盖其他项目及多种技术，无法据此确认哪家企业取得试点订单。",
+    "source": {
+      "title": "国家能源局启动新型储能试点示范申报",
+      "url": "https://zfxxgk.nea.gov.cn/2023-06/16/c_1310727975.htm",
+      "date": "2023-06-16"
+    },
+    "securities": [
+      {
+        "ticker": "300274.SZ",
+        "name": "阳光电源",
+        "source": {
+          "title": "腾讯行情 · 阳光电源后复权日线",
+          "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz300274,day,2023-01-03,2023-12-29,350,hfq"
+        },
+        "anchor": {
+          "date": "2023-06-19",
+          "close": 744.157
+        }
+      },
+      {
+        "ticker": "000300.SH",
+        "name": "沪深300",
+        "source": {
+          "title": "腾讯行情 · 沪深300价格指数日线",
+          "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000300,day,2023-01-03,2023-12-29,350,"
+        },
+        "anchor": {
+          "date": "2023-06-19",
+          "close": 3930.91
+        }
+      }
+    ],
+    "windows": [
+      {
+        "label": "前三季度",
+        "published": "2023-10-31",
+        "periodEnd": "2023-09-30",
+        "observation": "国家能源局披露，多种技术路线的储能项目均在增长，包括锂电、压缩空气与液流电池。",
+        "disclosures": [
+          {
+            "title": "国家能源局四季度发布会",
+            "url": "https://www.nea.gov.cn/2023-10/31/c_1310748132.htm",
+            "date": "2023-10-31"
+          }
+        ],
+        "closes": {
+          "300274.SZ": {
+            "date": "2023-09-28",
+            "close": 585.786
+          },
+          "000300.SH": {
+            "date": "2023-09-28",
+            "close": 3689.52
+          }
+        }
+      },
+      {
+        "label": "年末",
+        "published": "2024-01-25",
+        "periodEnd": "2023-12-31",
+        "observation": "全国已建成投运新型储能累计 3,139 万千瓦，平均储能时长 2.1 小时。",
+        "disclosures": [
+          {
+            "title": "国家能源局年度装机说明",
+            "url": "https://www.nea.gov.cn/2024-01/25/c_1310761952.htm",
+            "date": "2024-01-25"
+          }
+        ],
+        "closes": {
+          "300274.SZ": {
+            "date": "2023-12-29",
+            "close": 573.344
+          },
+          "000300.SH": {
+            "date": "2023-12-29",
+            "close": 3431.11
+          }
+        }
+      }
+    ],
+    "mechanism": {
+      "criteria": [
+        [
+          "试点示范",
+          "示范项目",
+          "示范应用",
+          "试点项目"
+        ],
+        [
+          "落地",
+          "招标",
+          "推广",
+          "开工",
+          "申报",
+          "交付",
+          "投运"
+        ]
+      ],
+      "question": "从示范申报到项目实际落地，需要观察什么"
+    }
+  }
+]

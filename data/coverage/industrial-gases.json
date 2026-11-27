@@ -1,0 +1,763 @@
+{
+  "version": 1,
+  "industry": "industrial-gases",
+  "asof": "2026-11-22",
+  "source": {
+    "standard": "公司官方信息披露",
+    "use": "按经营环节核对发行人业务披露和页码；港美证券另核上市身份。"
+  },
+  "segments": [
+    {
+      "nodeId": "equipment",
+      "criterion": "有空分装置的设计、制造或销售披露。",
+      "tickers": [
+        {
+          "ticker": "002430.SZ",
+          "name": "杭氧股份",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225520603.PDF",
+            "publishedAt": "2026-08-28",
+            "document": "杭氧股份 2026年半年度报告",
+            "sha256": "cb0a57ff389b2b150c2b23a74a659baca6bbe67a68b3ef72dfa6dd3f9fd70e9c",
+            "companyTicker": "002430.SZ",
+            "page": 11,
+            "locator": "以本公司为代表的国内空分设备制造企业"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "603173.SH",
+          "name": "福斯达",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "福斯达:2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608261828476011_1.pdf",
+            "companyTicker": "603173.SH",
+            "page": 65,
+            "locator": "本公司实际从事的主要经营活动为:空气分离设备、天然气处理及液化装置、氢气合成气设备等深冷装备的制造销售以及工业气体运营和服务等",
+            "sha256": "4e703445badc5390ccdb06ebb020745a50d366b0705f443d95dc6ff1e3ee9f3a"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601369.SH",
+          "name": "陕鼓动力",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "陕鼓动力:西安陕鼓动力股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828416637_1.pdf",
+            "companyTicker": "601369.SH",
+            "page": 13,
+            "locator": "签订某45,000Nm3/h空分装置总承包工程项目,该项目是公司核心优势技术在绿氢耦合场景的直接落地,规模大、具备标杆示范效应",
+            "sha256": "f89a7848f4bd582352b0a45754b47e2d2b056c1369b1ce174da8f54645cf6b56"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "separation",
+      "criterion": "以空气分离方式实际生产氧、氮、氩等气体。",
+      "tickers": [
+        {
+          "ticker": "301286.SZ",
+          "name": "侨源股份",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485240.PDF",
+            "publishedAt": "2026-08-21",
+            "document": "四川侨源气体股份有限公司2026年半年度报告全文",
+            "sha256": "2fd46df011a10cf02c1ebe766817fd5fbfb162d8c7ba56451956e8f460d20176",
+            "companyTicker": "301286.SZ",
+            "page": 13,
+            "locator": "公司主要产品为通过空分设备分离空气制取的高品质氧气、高纯氮气、高纯氩气"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        }
+      ]
+    },
+    {
+      "nodeId": "recovery",
+      "criterion": "实际回收、提纯工业尾气或火炬气并生产气体产品。",
+      "tickers": [
+        {
+          "ticker": "002549.SZ",
+          "name": "凯美特气",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-07-30/1225446033.PDF",
+            "publishedAt": "2026-07-30",
+            "document": "湖南凯美特气体股份有限公司2026年半年度报告",
+            "sha256": "6d95c7fe09d0ec918e871db33423ff12c2b096e0539d1e992b090154295a7ebd",
+            "companyTicker": "002549.SZ",
+            "page": 10,
+            "locator": "公司成为以石油化工尾气(废气)、火炬气回收利用的专业环保企业"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "002971.SZ",
+          "name": "和远气体",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "和远气体 2026年半年度报告",
+            "publishedAt": "2026-08-21",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225486179.PDF",
+            "companyTicker": "002971.SZ",
+            "page": 11,
+            "locator": "公司氢能业务方向主要产品包括工业氢气、天然气掺氢业务、氢气储运、氢气尾气回收再利用,以及LNG清洁能源等",
+            "sha256": "15401a0201ae90f4352985a542f4b499b38c52d547c3563e12598989ecfe7795"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "onsite",
+      "criterion": "实际提供现场制气或管道长期供气。",
+      "tickers": [
+        {
+          "ticker": "002430.SZ",
+          "name": "杭氧股份",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225520603.PDF",
+            "publishedAt": "2026-08-28",
+            "document": "杭氧股份 2026年半年度报告",
+            "sha256": "cb0a57ff389b2b150c2b23a74a659baca6bbe67a68b3ef72dfa6dd3f9fd70e9c",
+            "companyTicker": "002430.SZ",
+            "page": 22,
+            "locator": "公司气体业务涵盖管道供气与零售气"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "002971.SZ",
+          "name": "和远气体",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225486179.PDF",
+            "publishedAt": "2026-08-21",
+            "document": "和远气体 2026年半年度报告",
+            "sha256": "15401a0201ae90f4352985a542f4b499b38c52d547c3563e12598989ecfe7795",
+            "companyTicker": "002971.SZ",
+            "page": 10,
+            "locator": "管道供气、现场制气、液态气体、瓶装气体"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "LIN",
+          "name": "Linde",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://assets.linde.com/-/media/global/corporate/corporate/documents/investors/full-year-financial-reports/2025-annual-report-to-shareholders.pdf",
+            "publishedAt": "2026-04-29",
+            "document": "Linde plc 2025 Annual Report to Shareholders（含 Form 10-K）",
+            "sha256": "bf5338f9a98ad56c1ba020ed7e6c394baf0602adbc6aa15fe23bdc1531148a05",
+            "companyTicker": "LIN",
+            "page": 10,
+            "locator": "on-site or tonnage; (ii) merchant or bulk liquid"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2,
+          "role": "overseas-peer",
+          "shareType": "ordinary-foreign",
+          "listingEvidence": {
+            "url": "https://assets.linde.com/-/media/global/corporate/corporate/documents/investors/full-year-financial-reports/2025-annual-report-to-shareholders.pdf",
+            "publishedAt": "2026-04-29",
+            "sha256": "bf5338f9a98ad56c1ba020ed7e6c394baf0602adbc6aa15fe23bdc1531148a05",
+            "page": 7,
+            "locator": "Ordinary shares (€0.001 nominal value per share) LIN NASDAQ",
+            "jurisdiction": "Ireland",
+            "jurisdictionPage": 7,
+            "jurisdictionLocator": "Ireland 98-1448883"
+          }
+        },
+        {
+          "ticker": "605090.SH",
+          "name": "九丰能源",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "九丰能源:2026年半年度报告",
+            "publishedAt": "2026-08-14",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608131827941602_1.pdf",
+            "companyTicker": "605090.SH",
+            "page": 22,
+            "locator": "特种气体业务公司特种气体业务主要经营模式为“现场制气”“零售供气”等",
+            "sha256": "568cbd221701366d18e9fa42d06435357c726d90f0a31cbbea7f8a9183b6d804"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "688596.SH",
+          "name": "正帆科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "正帆科技:2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608261828486061_1.pdf",
+            "companyTicker": "688596.SH",
+            "page": 12,
+            "locator": "公司可以实现瓶装送气、槽罐车送气、现场制气、管道送气等多种供应方式,以满足客户的不同需求",
+            "sha256": "7b2572e99b31c65004eea8f0b2479beb4dd7f7fea579353436d01ca1e04ce875"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "merchant",
+      "criterion": "实际销售散装液态气、瓶装气或披露零售气业务。",
+      "tickers": [
+        {
+          "ticker": "002430.SZ",
+          "name": "杭氧股份",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225520603.PDF",
+            "publishedAt": "2026-08-28",
+            "document": "杭氧股份 2026年半年度报告",
+            "sha256": "cb0a57ff389b2b150c2b23a74a659baca6bbe67a68b3ef72dfa6dd3f9fd70e9c",
+            "companyTicker": "002430.SZ",
+            "page": 22,
+            "locator": "公司气体业务涵盖管道供气与零售气"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "002971.SZ",
+          "name": "和远气体",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225486179.PDF",
+            "publishedAt": "2026-08-21",
+            "document": "和远气体 2026年半年度报告",
+            "sha256": "15401a0201ae90f4352985a542f4b499b38c52d547c3563e12598989ecfe7795",
+            "companyTicker": "002971.SZ",
+            "page": 10,
+            "locator": "管道供气、现场制气、液态气体、瓶装气体"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "LIN",
+          "name": "Linde",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://assets.linde.com/-/media/global/corporate/corporate/documents/investors/full-year-financial-reports/2025-annual-report-to-shareholders.pdf",
+            "publishedAt": "2026-04-29",
+            "document": "Linde plc 2025 Annual Report to Shareholders（含 Form 10-K）",
+            "sha256": "bf5338f9a98ad56c1ba020ed7e6c394baf0602adbc6aa15fe23bdc1531148a05",
+            "companyTicker": "LIN",
+            "page": 10,
+            "locator": "on-site or tonnage; (ii) merchant or bulk liquid"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2,
+          "role": "overseas-peer",
+          "shareType": "ordinary-foreign",
+          "listingEvidence": {
+            "url": "https://assets.linde.com/-/media/global/corporate/corporate/documents/investors/full-year-financial-reports/2025-annual-report-to-shareholders.pdf",
+            "publishedAt": "2026-04-29",
+            "sha256": "bf5338f9a98ad56c1ba020ed7e6c394baf0602adbc6aa15fe23bdc1531148a05",
+            "page": 7,
+            "locator": "Ordinary shares (€0.001 nominal value per share) LIN NASDAQ",
+            "jurisdiction": "Ireland",
+            "jurisdictionPage": 7,
+            "jurisdictionLocator": "Ireland 98-1448883"
+          }
+        },
+        {
+          "ticker": "002549.SZ",
+          "name": "凯美特气",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-07-30/1225446033.PDF",
+            "publishedAt": "2026-07-30",
+            "document": "湖南凯美特气体股份有限公司2026年半年度报告",
+            "sha256": "6d95c7fe09d0ec918e871db33423ff12c2b096e0539d1e992b090154295a7ebd",
+            "companyTicker": "002549.SZ",
+            "page": 10,
+            "locator": "公司在生产、销售高纯液体二氧化碳、干冰的基础上"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "688146.SH",
+          "name": "中船特气",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中船特气2026年半年度报告",
+            "publishedAt": "2026-07-18",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-07-18/1225429785.PDF",
+            "companyTicker": "688146.SH",
+            "page": 22,
+            "locator": "可为客户提供液体及瓶装气产品,解决客户储存、气化、调压、纯化、过滤等整体供气解决方案",
+            "sha256": "fb94f0ddb1c8c35e0edb92ed86ec79ccb4f812a545557acb99cb7ff9bd87decc"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601369.SH",
+          "name": "陕鼓动力",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "陕鼓动力:西安陕鼓动力股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828416637_1.pdf",
+            "companyTicker": "601369.SH",
+            "page": 20,
+            "locator": "零售气方面,依托直销模式深耕市场,业务网络不断外延扩张,新增液体直销客户36家",
+            "sha256": "f89a7848f4bd582352b0a45754b47e2d2b056c1369b1ce174da8f54645cf6b56"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "301286.SZ",
+          "name": "侨源股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "四川侨源气体股份有限公司2026年半年度报告全文",
+            "publishedAt": "2026-08-21",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485240.PDF",
+            "companyTicker": "301286.SZ",
+            "page": 14,
+            "locator": "7、多样化的供气模式优势公司目前的主要供气模式分为液态气体模式、管道气体模式、瓶装气体模式等,其中液态气体模式、管道气体模式可满足大型客户持续大量的用气需求",
+            "sha256": "2fd46df011a10cf02c1ebe766817fd5fbfb162d8c7ba56451956e8f460d20176"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "electronic-bulk",
+      "criterion": "发行人明示生产或销售用于电子制造的电子大宗气体。",
+      "tickers": [
+        {
+          "ticker": "688548.SH",
+          "name": "广钢气体",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225534202.PDF",
+            "publishedAt": "2026-08-31",
+            "document": "广钢气体 2026年半年度报告",
+            "sha256": "b9718ff86aef852762016cebd9242706c5ab609cb55e0e5b3d6ce8801cacec7c",
+            "companyTicker": "688548.SH",
+            "page": 12,
+            "locator": "公司的主营业务是研发、生产和销售以电子大宗气体为核心的工业气体"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        }
+      ]
+    },
+    {
+      "nodeId": "specialty",
+      "criterion": "发行人披露电子特种气体的生产或具体电子级产品品种。",
+      "tickers": [
+        {
+          "ticker": "688268.SH",
+          "name": "华特气体",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225501693.PDF",
+            "publishedAt": "2026-08-26",
+            "document": "华特气体 广东华特气体股份有限公司2026年半年度报告",
+            "sha256": "2b44286be7ae48f23ac0cda1ad398dc32df162129c2d10cd220943f9ec1b5f21",
+            "companyTicker": "688268.SH",
+            "page": 8,
+            "locator": "公司的特种气体主要面向集成电路、新型显示面板"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "600378.SH",
+          "name": "昊华科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225170257.PDF",
+            "publishedAt": "2026-04-24",
+            "document": "昊华化工科技集团股份有限公司2025年年度报告",
+            "sha256": "0493a2740fec2746f92a2121b503616b24dc0527b7f8a381b99b2d92e58482e7",
+            "companyTicker": "600378.SH",
+            "page": 10,
+            "locator": "电子化学品业务以含氟电子特气为核心"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "688106.SH",
+          "name": "金宏气体",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225505557.PDF",
+            "publishedAt": "2026-08-26",
+            "document": "金宏气体 金宏气体：2026年半年度报告",
+            "sha256": "081dff1679563d6959ad7c6aca8090d756fb439ed4deddb0bdd14da39e8f1798",
+            "companyTicker": "688106.SH",
+            "page": 19,
+            "locator": "既生产超纯氨、高纯氧化亚氮、高纯二氧化碳、高纯氢、电子级正硅酸乙酯等特种气体"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "688146.SH",
+          "name": "中船特气",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中船特气2026年半年度报告",
+            "publishedAt": "2026-07-18",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-07-18/1225429785.PDF",
+            "companyTicker": "688146.SH",
+            "page": 24,
+            "locator": "电子特种气体是中船特气的主要收入来源,公司致力于为电子特气自主安全稳定供应提供有力支撑",
+            "sha256": "fb94f0ddb1c8c35e0edb92ed86ec79ccb4f812a545557acb99cb7ff9bd87decc"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300346.SZ",
+          "name": "南大光电",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225517020.PDF",
+            "companyTicker": "300346.SZ",
+            "page": 32,
+            "locator": "由于国外的技术封锁,公司在先进前驱体材料板块、电子特气板块、光刻胶及配套材料板块主要依靠自主研发突破技术瓶颈",
+            "sha256": "b815e9a76b4ae208c4aeaeed5bb1a5e7f17ed63bc8c8f94024fd763145340290"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002409.SZ",
+          "name": "雅克科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225503911.PDF",
+            "companyTicker": "002409.SZ",
+            "page": 10,
+            "locator": "12000吨六氟化硫及3000吨四氟化碳电子特气新产能的建设,不仅能满足增量的市场需求扩大销售规模,而且充分利用内蒙古绿电资源禀赋,降低生产电费成本",
+            "sha256": "714dd5849796df3c453e148d7d4130669cd43544c7ace68d3fdc5d59d3ea3f92"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002549.SZ",
+          "name": "凯美特气",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "湖南凯美特气体股份有限公司2026年半年度报告",
+            "publishedAt": "2026-07-30",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-07-30/1225446033.PDF",
+            "companyTicker": "002549.SZ",
+            "page": 9,
+            "locator": "光刻气、激光混配气认证通过有利于公司提高在电子特气领域的认可度和知名度,使公司的电子特气产品走向国际化,对公司拓展相关产品的销售业务具有积极作用",
+            "sha256": "6d95c7fe09d0ec918e871db33423ff12c2b096e0539d1e992b090154295a7ebd"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002971.SZ",
+          "name": "和远气体",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "和远气体 2026年半年度报告",
+            "publishedAt": "2026-08-21",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225486179.PDF",
+            "companyTicker": "002971.SZ",
+            "page": 29,
+            "locator": "6、规范专业的服务能力公司专注于大宗气体和电子特气领域,洞悉客户所需,超越客户所想,为客户提供个性化解决方案,满足客户的多样化需求,持续为客户创造最大价值",
+            "sha256": "15401a0201ae90f4352985a542f4b499b38c52d547c3563e12598989ecfe7795"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "fab",
+      "criterion": "由电子制造工艺实际耗用工艺气体，按用户角色收录。",
+      "tickers": [
+        {
+          "ticker": "688249.SH",
+          "name": "晶合集成",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "688249.SH",
+            "document": "合肥晶合集成电路股份有限公司首次公开发行股票并在科创板上市招股说明书",
+            "publishedAt": "2023-04-26",
+            "url": "https://static.cninfo.com.cn/finalpage/2023-04-26/1216593341.PDF",
+            "sha256": "1c7ce1ee6390bd1b06f71382cd0d9eaa8619904e19833c07f8d4238d11abd43a",
+            "page": 208,
+            "locator": "发行人生产经营所需的原材料主要包括硅片、化学品、气体、靶材、零配件以及光阻等"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "688469.SH",
+          "name": "芯联集成",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "688469.SH",
+            "document": "绍兴中芯集成电路制造股份有限公司首次公开发行股票并在科创板上市招股说明书",
+            "publishedAt": "2023-05-05",
+            "url": "https://static.cninfo.com.cn/finalpage/2023-05-05/1216748225.PDF",
+            "sha256": "c4faed3506d94b09b22a09ec9733905341fc5f0b2edd1839494c90d7d824b9f5",
+            "page": 159,
+            "locator": "公司生产经营的主要原材料包括硅片、化学品、备品备件、光阻、光罩、气体、靶材、石英、研磨液等"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "688981.SH",
+          "name": "中芯国际",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "688981.SH",
+            "document": "中芯国际集成电路制造有限公司2025年度环境、社会及管治报告",
+            "publishedAt": "2026-03-27",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225037068.PDF",
+            "sha256": "f5851a30603cc2859afe4d3641fd92b5251a050f6c87c9650d01e0013056e5d9",
+            "page": 37,
+            "locator": "化学气相沉积与干蚀刻制程全氟化物气体排放"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "688347.SH",
+          "name": "华虹公司",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "688347.SH",
+            "document": "华虹半导体有限公司2025年度环境、社会及管治报告",
+            "publishedAt": "2026-03-27",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039292.PDF",
+            "sha256": "a6977a8b1616ee9fde4be32c9c28f189bd3e6d92b93f22bf8a2b84d7ba0012bc",
+            "page": 39,
+            "locator": "压缩气体和液化气体氢气、甲烷、硅烷、氮气、氧气、氩气、氦气、氨、氯"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "00981.HK",
+          "name": "中芯国际（港）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "00981.HK",
+            "document": "中芯国际集成电路制造有限公司2025年度环境、社会及管治报告",
+            "publishedAt": "2026-03-27",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225037068.PDF",
+            "sha256": "f5851a30603cc2859afe4d3641fd92b5251a050f6c87c9650d01e0013056e5d9",
+            "page": 37,
+            "locator": "化学气相沉积与干蚀刻制程全氟化物气体排放"
+          },
+          "role": "overseas-peer",
+          "shareType": "ordinary-foreign",
+          "alsoListedA": true,
+          "aPlusH": false,
+          "duplicateOf": "688981.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225520297.PDF",
+            "sha256": "6a44b7cfe77129d47089ae71bee8c71d2733ae694b8910485e6c3e444de5cb13",
+            "publishedAt": "2026-08-28",
+            "document": "中芯国际2026年半年度报告",
+            "page": 7,
+            "locator": "A股上交所科创板中芯国际688981不适用港股香港联交所主板中芯国际00981",
+            "jurisdiction": "Cayman Islands",
+            "jurisdictionPage": 6,
+            "jurisdictionLocator": "公司注册地在开曼群岛",
+            "ordinaryShareEvidence": {
+              "standard": "公司官方信息披露",
+              "companyTicker": "00981.HK",
+              "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225520297.PDF",
+              "document": "中芯国际2026年半年度报告",
+              "publishedAt": "2026-08-28",
+              "sha256": "6a44b7cfe77129d47089ae71bee8c71d2733ae694b8910485e6c3e444de5cb13",
+              "page": 32,
+              "locator": "以股支薪奖励计划所授予的受限制股份单位而发行普通股股份"
+            }
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "01347.HK",
+          "name": "华虹半导体（港）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "01347.HK",
+            "document": "华虹半导体有限公司2025年度环境、社会及管治报告",
+            "publishedAt": "2026-03-27",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039292.PDF",
+            "sha256": "a6977a8b1616ee9fde4be32c9c28f189bd3e6d92b93f22bf8a2b84d7ba0012bc",
+            "page": 39,
+            "locator": "压缩气体和液化气体氢气、甲烷、硅烷、氮气、氧气、氩气、氦气、氨、氯"
+          },
+          "role": "overseas-peer",
+          "shareType": "ordinary-hk",
+          "alsoListedA": true,
+          "aPlusH": false,
+          "duplicateOf": "688347.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225514149.PDF",
+            "sha256": "b1e82d737dfef7a6cdbc51622fb0ca4d17374d09dbe8912b59a1df95a58bdd84",
+            "publishedAt": "2026-08-27",
+            "document": "2026年半年度报告",
+            "page": 7,
+            "locator": "A股上交所科创板华虹宏力688347华虹公司港股香港联交所主板华虹宏力01347",
+            "jurisdiction": "Hong Kong",
+            "jurisdictionPage": 6,
+            "jurisdictionLocator": "公司注册地在香港",
+            "ordinaryShareEvidence": {
+              "standard": "公司官方信息披露",
+              "companyTicker": "01347.HK",
+              "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225514149.PDF",
+              "document": "2026年半年度报告",
+              "publishedAt": "2026-08-27",
+              "sha256": "b1e82d737dfef7a6cdbc51622fb0ca4d17374d09dbe8912b59a1df95a58bdd84",
+              "page": 52,
+              "locator": "香港中央结算(代理人)有限公司(HKSCCNOMINEESLIMITED)820,730,212境外上市外资股"
+            }
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        }
+      ]
+    }
+  ],
+  "corrections": []
+}

@@ -1,0 +1,683 @@
+{
+  "version": 1,
+  "note": "外生事件本体：不是所有影响产业链的事件都发生在产业链上。这里把'非产业链事件'映射到它会冲击的环节属性、默认方向、滞后与幅度，并给出放大器与失效条件。signals 是关键词打分（可解释、可审计），不是语义理解；模型只负责抽取与判断，不负责这个映射。",
+  "types": [
+    {
+      "id": "governance-shock",
+      "label": "治理 / 人事冲击",
+      "signals": [
+        {
+          "pattern": "辞职",
+          "weight": 3
+        },
+        {
+          "pattern": "resign",
+          "weight": 3
+        },
+        {
+          "pattern": "罢免",
+          "weight": 3
+        },
+        {
+          "pattern": "fired",
+          "weight": 2
+        },
+        {
+          "pattern": "stepping down",
+          "weight": 3
+        },
+        {
+          "pattern": "CEO",
+          "weight": 1
+        },
+        {
+          "pattern": "董事会",
+          "weight": 1
+        },
+        {
+          "pattern": "临时首席执行官",
+          "weight": 2
+        },
+        {
+          "pattern": "interim ceo",
+          "weight": 2
+        },
+        {
+          "pattern": "创始人",
+          "weight": 1
+        }
+      ],
+      "shockedAttributes": [
+        "决策连续性",
+        "客户与供应商承诺",
+        "认证与订单节奏"
+      ],
+      "defaultDirection": -1,
+      "defaultLag": [
+        1,
+        3
+      ],
+      "defaultMagnitude": 0.5,
+      "directHit": true,
+      "mechanism": "决策链出现空窗 → 大客户认证与订单节奏放缓 → 上游按可替代性依次受损；同时竞争对手获得窗口",
+      "amplifiers": [
+        "创始人强绑定（无第二号人物）",
+        "无明确继任计划",
+        "叠加监管/调查",
+        "客户高度集中",
+        "处于产品换代节点"
+      ],
+      "dampeners": [
+        "有明确继任或临时 CEO 且 COO/供应链负责人留任",
+        "公司声明维持路线图",
+        "关键订单已锁定",
+        "绑定的是体系而非个人"
+      ],
+      "falsifiers": [
+        "临时 CEO 首个财报会明确维持供应商体系且交期无变化",
+        "下一季订单/份额未出现环比下滑"
+      ],
+      "watch": [
+        "下一季采购承诺与库存",
+        "关键供应商交期",
+        "ODM 月度营收环比",
+        "客户认证公告"
+      ]
+    },
+    {
+      "id": "political-electoral",
+      "label": "政治 / 党派 / 选举",
+      "signals": [
+        {
+          "pattern": "民主党",
+          "weight": 3
+        },
+        {
+          "pattern": "共和党",
+          "weight": 3
+        },
+        {
+          "pattern": "democrat",
+          "weight": 3
+        },
+        {
+          "pattern": "republican",
+          "weight": 3
+        },
+        {
+          "pattern": "国会",
+          "weight": 2
+        },
+        {
+          "pattern": "congress",
+          "weight": 2
+        },
+        {
+          "pattern": "听证",
+          "weight": 2
+        },
+        {
+          "pattern": "hearing",
+          "weight": 2
+        },
+        {
+          "pattern": "调查",
+          "weight": 2
+        },
+        {
+          "pattern": "investigation",
+          "weight": 2
+        },
+        {
+          "pattern": "选举",
+          "weight": 2
+        },
+        {
+          "pattern": "election",
+          "weight": 2
+        },
+        {
+          "pattern": "关税",
+          "weight": 3
+        },
+        {
+          "pattern": "tariff",
+          "weight": 3
+        },
+        {
+          "pattern": "补贴",
+          "weight": 3
+        },
+        {
+          "pattern": "subsidy",
+          "weight": 3
+        }
+      ],
+      "shockedAttributes": [
+        "市场准入",
+        "合规成本",
+        "政策预期"
+      ],
+      "defaultDirection": -1,
+      "defaultLag": [
+        1,
+        6
+      ],
+      "defaultMagnitude": 0.4,
+      "directHit": false,
+      "mechanism": "政策工具（关税/管制/调查/补贴）改变市场准入与成本 → 影响收入结构或供应链地理布局 → 按暴露度传导",
+      "amplifiers": [
+        "处于选举周期",
+        "两党罕见一致",
+        "已进入立法/清单流程",
+        "涉及国家安全叙事"
+      ],
+      "dampeners": [
+        "仅有口头表态，无正式文件",
+        "国会分裂导致立法搁置",
+        "已有豁免或过渡期",
+        "跨届延续的框架而非新政策"
+      ],
+      "falsifiers": [
+        "没有正式文件落地（只有表态）",
+        "立法/清单流程被搁置或豁免",
+        "政策生效日晚于你的窗口"
+      ],
+      "watch": [
+        "联邦公报/BIS 清单更新",
+        "委员会日程与听证安排",
+        "豁免清单",
+        "两党联署情况"
+      ]
+    },
+    {
+      "id": "regulatory-legal",
+      "label": "监管 / 法律 / 诉讼",
+      "signals": [
+        {
+          "pattern": "出口管制",
+          "weight": 3
+        },
+        {
+          "pattern": "export control",
+          "weight": 3
+        },
+        {
+          "pattern": "反垄断",
+          "weight": 3
+        },
+        {
+          "pattern": "antitrust",
+          "weight": 3
+        },
+        {
+          "pattern": "诉讼",
+          "weight": 2
+        },
+        {
+          "pattern": "lawsuit",
+          "weight": 2
+        },
+        {
+          "pattern": "罚款",
+          "weight": 2
+        },
+        {
+          "pattern": "制裁",
+          "weight": 3
+        },
+        {
+          "pattern": "sanction",
+          "weight": 3
+        },
+        {
+          "pattern": "SEC",
+          "weight": 2
+        },
+        {
+          "pattern": "调查",
+          "weight": 1
+        },
+        {
+          "pattern": "合规",
+          "weight": 1
+        },
+        {
+          "pattern": "司法部",
+          "weight": 3
+        },
+        {
+          "pattern": "doj",
+          "weight": 3
+        },
+        {
+          "pattern": "起诉",
+          "weight": 3
+        },
+        {
+          "pattern": "indictment",
+          "weight": 3
+        },
+        {
+          "pattern": "传票",
+          "weight": 2
+        },
+        {
+          "pattern": "subpoena",
+          "weight": 2
+        },
+        {
+          "pattern": "集体诉讼",
+          "weight": 3
+        }
+      ],
+      "shockedAttributes": [
+        "市场准入",
+        "合规成本",
+        "供应链可售范围"
+      ],
+      "defaultDirection": -1,
+      "defaultLag": [
+        1,
+        3
+      ],
+      "defaultMagnitude": 0.5,
+      "directHit": false,
+      "mechanism": "可售市场缩小或成本上升 → 出货量与单价反向变动 → 净效应需分情景，而不是单向判断",
+      "amplifiers": [
+        "涉及国家安全",
+        "已有先例清单",
+        "盟友协同管制"
+      ],
+      "dampeners": [
+        "有过渡期或许可通道",
+        "公司已提前合规改版",
+        "受影响收入占比低",
+        "国会调查尚未进入司法程序时影响有限"
+      ],
+      "falsifiers": [
+        "最终规则比预期宽松或含豁免",
+        "受影响地区收入占比低于预期"
+      ],
+      "watch": [
+        "规则原文与生效日",
+        "许可审批周期",
+        "合规版 SKU 定价",
+        "区域收入结构"
+      ]
+    },
+    {
+      "id": "physical-capacity",
+      "label": "物理产能中断（灾害/事故/停电）",
+      "signals": [
+        {
+          "pattern": "地震",
+          "weight": 3
+        },
+        {
+          "pattern": "earthquake",
+          "weight": 3
+        },
+        {
+          "pattern": "火灾",
+          "weight": 3
+        },
+        {
+          "pattern": "fire",
+          "weight": 2
+        },
+        {
+          "pattern": "停电",
+          "weight": 3
+        },
+        {
+          "pattern": "power outage",
+          "weight": 3
+        },
+        {
+          "pattern": "台风",
+          "weight": 2
+        },
+        {
+          "pattern": "typhoon",
+          "weight": 2
+        },
+        {
+          "pattern": "停产",
+          "weight": 2
+        },
+        {
+          "pattern": "halt",
+          "weight": 2
+        },
+        {
+          "pattern": "缺水",
+          "weight": 2
+        },
+        {
+          "pattern": "事故",
+          "weight": 1
+        },
+        {
+          "pattern": "强震",
+          "weight": 3
+        },
+        {
+          "pattern": "余震",
+          "weight": 2
+        },
+        {
+          "pattern": "产线",
+          "weight": 1
+        }
+      ],
+      "shockedAttributes": [
+        "产能",
+        "交期",
+        "良率"
+      ],
+      "defaultDirection": -1,
+      "defaultLag": [
+        0,
+        2
+      ],
+      "defaultMagnitude": 0.6,
+      "directHit": true,
+      "mechanism": "单点产能受损 → 交期延长 → 下游抢产能、上游订单前移；价格弹性取决于库存与替代产能",
+      "amplifiers": [
+        "该环节集中度高",
+        "库存低",
+        "处于旺季",
+        "无可切换的备用产能"
+      ],
+      "dampeners": [
+        "有多地备份产能",
+        "库存高于 8 周",
+        "可快速切换制程或封测厂"
+      ],
+      "falsifiers": [
+        "复产时间早于预期",
+        "库存足以覆盖交期损失"
+      ],
+      "watch": [
+        "复产公告",
+        "交期变化",
+        "现货价格",
+        "替代产能利用率"
+      ]
+    },
+    {
+      "id": "technology-shift",
+      "label": "技术路线变化",
+      "signals": [
+        {
+          "pattern": "架构",
+          "weight": 2
+        },
+        {
+          "pattern": "architecture",
+          "weight": 2
+        },
+        {
+          "pattern": "良率",
+          "weight": 2
+        },
+        {
+          "pattern": "yield",
+          "weight": 2
+        },
+        {
+          "pattern": "替代技术",
+          "weight": 2
+        },
+        {
+          "pattern": "路线图",
+          "weight": 1
+        },
+        {
+          "pattern": "突破",
+          "weight": 1
+        },
+        {
+          "pattern": "制程",
+          "weight": 2
+        }
+      ],
+      "shockedAttributes": [
+        "技术卡口",
+        "单位成本",
+        "供应链结构"
+      ],
+      "defaultDirection": -1,
+      "defaultLag": [
+        6,
+        18
+      ],
+      "defaultMagnitude": 0.4,
+      "directHit": false,
+      "mechanism": "技术路线切换 → 原有卡口环节价值下降 → 新卡口出现；滞后通常以年计，中频窗口内更多是估值而非业绩",
+      "amplifiers": [
+        "切换发生在主流客户",
+        "旧路线资本开支已沉没"
+      ],
+      "dampeners": [
+        "切换成本高、生态锁定强",
+        "仅实验室成果"
+      ],
+      "falsifiers": [
+        "量产时间表推迟",
+        "客户未跟进采用"
+      ],
+      "watch": [
+        "量产时间表",
+        "客户采用公告",
+        "设备订单结构"
+      ]
+    },
+    {
+      "id": "financial-credit",
+      "label": "财务 / 信用",
+      "signals": [
+        {
+          "pattern": "下调",
+          "weight": 2
+        },
+        {
+          "pattern": "downgrade",
+          "weight": 2
+        },
+        {
+          "pattern": "违约",
+          "weight": 3
+        },
+        {
+          "pattern": "default",
+          "weight": 3
+        },
+        {
+          "pattern": "审计",
+          "weight": 2
+        },
+        {
+          "pattern": "裁员",
+          "weight": 1
+        },
+        {
+          "pattern": "现金流",
+          "weight": 2
+        },
+        {
+          "pattern": "破产",
+          "weight": 3
+        }
+      ],
+      "shockedAttributes": [
+        "扩产能力",
+        "付款能力",
+        "供应链信用"
+      ],
+      "defaultDirection": -1,
+      "defaultLag": [
+        1,
+        6
+      ],
+      "defaultMagnitude": 0.5,
+      "directHit": true,
+      "mechanism": "信用收缩 → 扩产推迟或订单取消 → 上游设备/材料订单先受损",
+      "amplifiers": [
+        "高杠杆",
+        "依赖单一客户",
+        "处于扩产周期"
+      ],
+      "dampeners": [
+        "有大厂背书",
+        "在手现金充足"
+      ],
+      "falsifiers": [
+        "融资到位",
+        "订单未取消"
+      ],
+      "watch": [
+        "评级与展望",
+        "资本开支指引",
+        "应付账款周期"
+      ]
+    },
+    {
+      "id": "demand-shock",
+      "label": "需求侧冲击（砍单/指引下修）",
+      "signals": [
+        {
+          "pattern": "砍单",
+          "weight": 3
+        },
+        {
+          "pattern": "cut orders",
+          "weight": 3
+        },
+        {
+          "pattern": "指引",
+          "weight": 2
+        },
+        {
+          "pattern": "guidance",
+          "weight": 2
+        },
+        {
+          "pattern": "capex",
+          "weight": 2
+        },
+        {
+          "pattern": "下修",
+          "weight": 2
+        },
+        {
+          "pattern": "库存",
+          "weight": 1
+        },
+        {
+          "pattern": "去库存",
+          "weight": 2
+        }
+      ],
+      "shockedAttributes": [
+        "订单",
+        "产能利用率",
+        "价格"
+      ],
+      "defaultDirection": -1,
+      "defaultLag": [
+        1,
+        6
+      ],
+      "defaultMagnitude": 0.6,
+      "directHit": false,
+      "mechanism": "最终需求下修 → 沿链向上放大（牛鞭效应）→ 越靠上游、越标准化，波动越大",
+      "amplifiers": [
+        "渠道库存高",
+        "上游产能刚扩完"
+      ],
+      "dampeners": [
+        "长协锁定",
+        "供给仍紧缺"
+      ],
+      "falsifiers": [
+        "下一季订单回升",
+        "库存周转改善"
+      ],
+      "watch": [
+        "云厂商 capex 指引",
+        "渠道库存周数",
+        "交期与价格"
+      ]
+    },
+    {
+      "id": "social-reputation",
+      "label": "声誉 / 舆情",
+      "signals": [
+        {
+          "pattern": "丑闻",
+          "weight": 3
+        },
+        {
+          "pattern": "scandal",
+          "weight": 3
+        },
+        {
+          "pattern": "抵制",
+          "weight": 3
+        },
+        {
+          "pattern": "boycott",
+          "weight": 3
+        },
+        {
+          "pattern": "婚外情",
+          "weight": 2
+        },
+        {
+          "pattern": "affair",
+          "weight": 2
+        },
+        {
+          "pattern": "舆情",
+          "weight": 2
+        },
+        {
+          "pattern": "道歉",
+          "weight": 1
+        }
+      ],
+      "shockedAttributes": [
+        "管理层稳定性",
+        "品牌与客户关系"
+      ],
+      "defaultDirection": -1,
+      "defaultLag": [
+        0,
+        3
+      ],
+      "defaultMagnitude": 0.3,
+      "directHit": true,
+      "mechanism": "舆情本身不改变产能，它通过'管理层是否稳固'与'客户是否迟疑'间接传导；多数情况是短期估值冲击",
+      "amplifiers": [
+        "涉及国家安全叙事",
+        "创始人即品牌",
+        "叠加诉讼或监管"
+      ],
+      "dampeners": [
+        "公司治理健全、董事会独立",
+        "客户关系是 B2B 长约"
+      ],
+      "falsifiers": [
+        "事件平息且管理层留任",
+        "客户公开表态继续合作"
+      ],
+      "watch": [
+        "董事会动作",
+        "客户公开表态",
+        "员工与渠道反应"
+      ]
+    }
+  ]
+}

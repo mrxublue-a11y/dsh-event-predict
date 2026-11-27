@@ -1,0 +1,1377 @@
+{
+  "version": 1,
+  "industry": "water-utilities",
+  "asof": "2026-11-22",
+  "source": {
+    "standard": "公司官方信息披露",
+    "use": "按经营环节核对发行人业务披露和页码；港美证券另核上市身份。"
+  },
+  "segments": [
+    {
+      "nodeId": "intake",
+      "criterion": "披露实际取水水源、水库或引水业务，限饮用水分支。",
+      "tickers": [
+        {
+          "ticker": "601158.SH",
+          "name": "重庆水务",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-02/1225073467.PDF",
+            "publishedAt": "2026-04-02",
+            "document": "重庆水务集团股份有限公司2025年年度报告",
+            "sha256": "22156ec861c304934ec4c7b806924f1afa1b4dee9dc3948cfef9be3f5e2e3a42",
+            "companyTicker": "601158.SH",
+            "page": 10,
+            "locator": "本集团下属水厂以长江、嘉陵江为主要水源,按照自来水常规(或深度)处理工艺对原水进行处理"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "600283.SH",
+          "name": "钱江水利",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600283.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225508122.PDF",
+            "document": "钱江水利开发股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "sha256": "018aa3433cf64e065411cb6dfd6bad0b967f349e34e0c984c93051993699cc40",
+            "page": 10,
+            "locator": "原水供应:将水库原水通过供水管网直接输送给制水企业,业务主要分布在嵊州及兰溪"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "600323.SH",
+          "name": "瀚蓝环境",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600323.SH",
+            "document": "瀚蓝环境 瀚蓝环境股份有限公司2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225510953.PDF",
+            "publishedAt": "2026-08-27",
+            "sha256": "23fa0cccd253e61445bedf4b5649428728cd6fda400b005fda7357682173e62a",
+            "page": 8,
+            "locator": "供水业务:拥有供水服务全产业链,包括取水、制水、输水到终端客户服务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "CWT",
+          "name": "加州水务",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "shareType": "ordinary-us",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://www.calwatergroup.com/investors/financials-filings-reports/sec-filings/content/0001628280-26-012444/0001628280-26-012444.pdf",
+            "sha256": "ab071f371072e5b2dddd2bb5fd77d59c8d65b8a7e8573145a353a8565329fbc4",
+            "publishedAt": "2026-02-27",
+            "document": "California Water Service Group 2025 Form 10-K",
+            "page": 1,
+            "locator": "Common Stock, $0.01 par value per share CWT New York Stock Exchange",
+            "jurisdiction": "United States (Delaware)",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "Delaware 77-0448994 (State or Other Jurisdiction of Incorporation or Organization)"
+          },
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "CWT",
+            "document": "California Water Service Group 2025 Form 10-K",
+            "publishedAt": "2026-02-27",
+            "url": "https://www.calwatergroup.com/investors/financials-filings-reports/sec-filings/content/0001628280-26-012444/0001628280-26-012444.pdf",
+            "sha256": "ab071f371072e5b2dddd2bb5fd77d59c8d65b8a7e8573145a353a8565329fbc4",
+            "page": 15,
+            "locator": "approximately half of our annual water supply is pumped from wells"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "000605.SZ",
+          "name": "渤海股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-19",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-19/1225480908.PDF",
+            "companyTicker": "000605.SZ",
+            "page": 9,
+            "locator": "公司业务涵盖原水供应、分质供水,污水处理、水环境治理、中水回用,固废危废,以及供热、清洁能源等领域",
+            "sha256": "886942ad28f63be0293819d636fcb5c3c9e3ea72a23a61d1ff2188b0f449d3e2"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "potable",
+      "criterion": "披露自来水净化制水的生产活动或处理收入。",
+      "tickers": [
+        {
+          "ticker": "600461.SH",
+          "name": "洪城环境",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225510827.PDF",
+            "publishedAt": "2026-08-27",
+            "document": "江西洪城环境股份有限公司2026年半年度报告",
+            "sha256": "ed2df1855e2ed9a3e71295522a2e651978354220c210bccd47ec626dd766fc36",
+            "companyTicker": "600461.SH",
+            "page": 8,
+            "locator": "公司的供水业务主要从事水的生产和供应,拥有南昌市城市供水特许经营权"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "601368.SH",
+          "name": "绿城水务",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225501921.PDF",
+            "publishedAt": "2026-08-26",
+            "document": "广西绿城水务集团股份有限公司2026年半年度报告",
+            "sha256": "6e5009e5ed991ebc17f39a4fdbf594e8c134b6d3b9a35b167dc9b94e89e65649",
+            "companyTicker": "601368.SH",
+            "page": 7,
+            "locator": "公司主要从事自来水生产供应及生活污水处理业务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "600168.SH",
+          "name": "武汉控股",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-14/1225472308.PDF",
+            "publishedAt": "2026-08-14",
+            "document": "武汉三镇实业控股股份有限公司2026年半年度报告",
+            "sha256": "924f372ecc356283737a6b7549bbbd6138c5e4b8649863708bc5c2a134d9e839",
+            "companyTicker": "600168.SH",
+            "page": 6,
+            "locator": "公司本期污水处理、水务工程建设、自来水生产业务销售商品、提供劳务收到的现金均有所增加"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "601158.SH",
+          "name": "重庆水务",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-02/1225073467.PDF",
+            "publishedAt": "2026-04-02",
+            "document": "重庆水务集团股份有限公司2025年年度报告",
+            "sha256": "22156ec861c304934ec4c7b806924f1afa1b4dee9dc3948cfef9be3f5e2e3a42",
+            "companyTicker": "601158.SH",
+            "page": 10,
+            "locator": "本集团下属水厂以长江、嘉陵江为主要水源,按照自来水常规(或深度)处理工艺对原水进行处理"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "600008.SH",
+          "name": "首创环保",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-11/1225095393.PDF",
+            "publishedAt": "2026-04-11",
+            "document": "北京首创生态环保集团股份有限公司2025年年度报告",
+            "sha256": "1540fcaf4ae3cb08a63b9f2d2245956361b6ce20b4c2e5c891f040d23e9697a4",
+            "companyTicker": "600008.SH",
+            "page": 16,
+            "locator": "供水水处理业务实现主营业务收入34.02亿元"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "600283.SH",
+          "name": "钱江水利",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600283.SH",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225508122.PDF",
+            "document": "钱江水利开发股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "sha256": "018aa3433cf64e065411cb6dfd6bad0b967f349e34e0c984c93051993699cc40",
+            "page": 10,
+            "locator": "自来水供应:将原水通过自来水处理工艺后,将符合国家标准的自来水通过城市供水管网销售并输送给用户"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "600323.SH",
+          "name": "瀚蓝环境",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600323.SH",
+            "document": "瀚蓝环境 瀚蓝环境股份有限公司2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225510953.PDF",
+            "publishedAt": "2026-08-27",
+            "sha256": "23fa0cccd253e61445bedf4b5649428728cd6fda400b005fda7357682173e62a",
+            "page": 8,
+            "locator": "供水业务:拥有供水服务全产业链,包括取水、制水、输水到终端客户服务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "CWT",
+          "name": "加州水务",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "shareType": "ordinary-us",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://www.calwatergroup.com/investors/financials-filings-reports/sec-filings/content/0001628280-26-012444/0001628280-26-012444.pdf",
+            "sha256": "ab071f371072e5b2dddd2bb5fd77d59c8d65b8a7e8573145a353a8565329fbc4",
+            "publishedAt": "2026-02-27",
+            "document": "California Water Service Group 2025 Form 10-K",
+            "page": 1,
+            "locator": "Common Stock, $0.01 par value per share CWT New York Stock Exchange",
+            "jurisdiction": "United States (Delaware)",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "Delaware 77-0448994 (State or Other Jurisdiction of Incorporation or Organization)"
+          },
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "CWT",
+            "document": "California Water Service Group 2025 Form 10-K",
+            "publishedAt": "2026-02-27",
+            "url": "https://www.calwatergroup.com/investors/financials-filings-reports/sec-filings/content/0001628280-26-012444/0001628280-26-012444.pdf",
+            "sha256": "ab071f371072e5b2dddd2bb5fd77d59c8d65b8a7e8573145a353a8565329fbc4",
+            "page": 7,
+            "locator": "The bulk of our business consists of the production, purchase, storage, treatment, testing, distribution, and sale of water for domestic, industrial, public, and irrigation uses"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "000605.SZ",
+          "name": "渤海股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-19",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-19/1225480908.PDF",
+            "companyTicker": "000605.SZ",
+            "page": 9,
+            "locator": "区域间调水,粗质水,自来水生产及输送,优质地下水高附加值经营",
+            "sha256": "886942ad28f63be0293819d636fcb5c3c9e3ea72a23a61d1ff2188b0f449d3e2"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600969.SH",
+          "name": "郴电国际",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "郴电国际2026年半年度报告",
+            "publishedAt": "2026-08-21",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485143.PDF",
+            "companyTicker": "600969.SH",
+            "page": 13,
+            "locator": "469.27952.42470.61353.03郴州市自来水有限责任公司子公司自来水生产和供应16,676.00385",
+            "sha256": "ed192a1284289fd55d310c7f2f30c11eef57db7966a1ec12629b32a3c632be79"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000598.SZ",
+          "name": "兴蓉环境",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "成都兴蓉环境股份有限公司 2026 年半年度报告全文",
+            "publishedAt": "2026-08-26",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225506544.PDF",
+            "companyTicker": "000598.SZ",
+            "page": 20,
+            "locator": "公司类型主要业务注册资本总资产净资产营业收入营业利润净利润成都市自来水有限责任公司子公司自来水生产与销售2,780,000",
+            "sha256": "45ac966551ed8fa362efa0707e35ef9fe8d6894cb3a1ef37dd5fe30bfca33f28"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600874.SH",
+          "name": "创业环保",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "创业环保:创业环保2026年半年度报告全文",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828422324_1.pdf",
+            "companyTicker": "600874.SH",
+            "page": 75,
+            "locator": "2月31日芜湖市住房和城乡建设局(2.2)自来水供水业务本集团依照特许经营协议,通过以下自来水厂从事自来水服务业务,以初始约定价格提供自来水供水服务",
+            "sha256": "c1d2f66bea7eee5ff0edb6af337ead826d7710903df8266c11a061e34503ec50"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "01065.HK",
+          "name": "天津创业环保股份（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "创业环保:创业环保2026年半年度报告全文",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828422324_1.pdf",
+            "companyTicker": "01065.HK",
+            "page": 75,
+            "locator": "2月31日芜湖市住房和城乡建设局(2.2)自来水供水业务本集团依照特许经营协议,通过以下自来水厂从事自来水服务业务,以初始约定价格提供自来水供水服务",
+            "sha256": "c1d2f66bea7eee5ff0edb6af337ead826d7710903df8266c11a061e34503ec50"
+          },
+          "newName": "天津创业环保股份（H股）",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "600874.SH",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-26/1225031081.PDF",
+            "publishedAt": "2026-03-26",
+            "sha256": "646c71c675401a60e02cdc23559ae2cd8a183eac998d503e3db95234f408e161",
+            "page": 7,
+            "locator": "A股上海证券交易所创业环保600874渤海化工H股香港联合交易所有限公司天津创业环保股份01065"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "distribution",
+      "criterion": "实际经营城镇供水、管网分销或按水量收费。",
+      "tickers": [
+        {
+          "ticker": "600461.SH",
+          "name": "洪城环境",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225510827.PDF",
+            "publishedAt": "2026-08-27",
+            "document": "江西洪城环境股份有限公司2026年半年度报告",
+            "sha256": "ed2df1855e2ed9a3e71295522a2e651978354220c210bccd47ec626dd766fc36",
+            "companyTicker": "600461.SH",
+            "page": 8,
+            "locator": "公司的供水业务主要从事水的生产和供应,拥有南昌市城市供水特许经营权"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "601158.SH",
+          "name": "重庆水务",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-02/1225073467.PDF",
+            "publishedAt": "2026-04-02",
+            "document": "重庆水务集团股份有限公司2025年年度报告",
+            "sha256": "22156ec861c304934ec4c7b806924f1afa1b4dee9dc3948cfef9be3f5e2e3a42",
+            "companyTicker": "601158.SH",
+            "page": 10,
+            "locator": "本公司从事自来水业务的全资子公司还拥有重庆市有关区政府所授予的当地特许经营区域内的供水业务特许经营权"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "601368.SH",
+          "name": "绿城水务",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225501921.PDF",
+            "publishedAt": "2026-08-26",
+            "document": "广西绿城水务集团股份有限公司2026年半年度报告",
+            "sha256": "6e5009e5ed991ebc17f39a4fdbf594e8c134b6d3b9a35b167dc9b94e89e65649",
+            "companyTicker": "601368.SH",
+            "page": 7,
+            "locator": "公司主要从事自来水生产供应及生活污水处理业务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "000685.SZ",
+          "name": "中山公用",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225526551.PDF",
+            "publishedAt": "2026-08-29",
+            "document": "中山公用事业集团股份有限公司2026年半年度报告全文",
+            "sha256": "d93676d859c2fe9adb830816f85b59cb81f1af03d2ec7b1c48051e2620419116",
+            "companyTicker": "000685.SZ",
+            "page": 9,
+            "locator": "供水业务收入5.17亿元"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "601199.SH",
+          "name": "江南水务",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225501455.PDF",
+            "publishedAt": "2026-08-26",
+            "document": "江苏江南水务股份有限公司2026年半年度报告",
+            "sha256": "a215f1b55a27340f3a5d232ce1e5d753c34c43870e141b6ef311ed340fe8152c",
+            "companyTicker": "601199.SH",
+            "page": 10,
+            "locator": "江阴市政府同意授予公司供水特许经营权"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "600283.SH",
+          "name": "钱江水利",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225508122.PDF",
+            "publishedAt": "2026-08-27",
+            "document": "钱江水利开发股份有限公司2026年半年度报告",
+            "sha256": "018aa3433cf64e065411cb6dfd6bad0b967f349e34e0c984c93051993699cc40",
+            "companyTicker": "600283.SH",
+            "page": 10,
+            "locator": "公司控股子公司舟山自来水公司系浙江省内首批推行城乡供水一体化的水务企业"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "AWK",
+          "name": "美国水业",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://s26.q4cdn.com/750150140/files/doc_financials/2025/ar/American-Water-2025-Annual-Report.pdf",
+            "publishedAt": "2026-03-24",
+            "document": "American Water Works Company, Inc. 2025 Annual Report（含 Form 10-K）",
+            "sha256": "1e8ec6347e0f0127fd6f0082479b10651ce98c1109e680a898c7ec2f39e30fcd",
+            "companyTicker": "AWK",
+            "page": 57,
+            "locator": "an essential business that provides water and wastewater services"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2,
+          "role": "overseas-peer",
+          "shareType": "ordinary-us",
+          "listingEvidence": {
+            "url": "https://s26.q4cdn.com/750150140/files/doc_financials/2025/ar/American-Water-2025-Annual-Report.pdf",
+            "publishedAt": "2026-03-24",
+            "sha256": "1e8ec6347e0f0127fd6f0082479b10651ce98c1109e680a898c7ec2f39e30fcd",
+            "page": 7,
+            "locator": "is traded on the New York Stock Exchange (NYSE) under the symbol AWK",
+            "jurisdiction": "Delaware, United States",
+            "jurisdictionPage": 9,
+            "jurisdictionLocator": "Delaware 51-0063696"
+          }
+        },
+        {
+          "ticker": "600323.SH",
+          "name": "瀚蓝环境",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600323.SH",
+            "document": "瀚蓝环境 瀚蓝环境股份有限公司2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225510953.PDF",
+            "publishedAt": "2026-08-27",
+            "sha256": "23fa0cccd253e61445bedf4b5649428728cd6fda400b005fda7357682173e62a",
+            "page": 20,
+            "locator": "供水业务供水量(万吨),含外购水23,559.96"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "CWT",
+          "name": "加州水务",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "shareType": "ordinary-us",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://www.calwatergroup.com/investors/financials-filings-reports/sec-filings/content/0001628280-26-012444/0001628280-26-012444.pdf",
+            "sha256": "ab071f371072e5b2dddd2bb5fd77d59c8d65b8a7e8573145a353a8565329fbc4",
+            "publishedAt": "2026-02-27",
+            "document": "California Water Service Group 2025 Form 10-K",
+            "page": 1,
+            "locator": "Common Stock, $0.01 par value per share CWT New York Stock Exchange",
+            "jurisdiction": "United States (Delaware)",
+            "jurisdictionPage": 1,
+            "jurisdictionLocator": "Delaware 77-0448994 (State or Other Jurisdiction of Incorporation or Organization)"
+          },
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "CWT",
+            "document": "California Water Service Group 2025 Form 10-K",
+            "publishedAt": "2026-02-27",
+            "url": "https://www.calwatergroup.com/investors/financials-filings-reports/sec-filings/content/0001628280-26-012444/0001628280-26-012444.pdf",
+            "sha256": "ab071f371072e5b2dddd2bb5fd77d59c8d65b8a7e8573145a353a8565329fbc4",
+            "page": 7,
+            "locator": "distribution, and sale of water for domestic, industrial, public, and irrigation uses"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "000605.SZ",
+          "name": "渤海股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "2026年半年度报告",
+            "publishedAt": "2026-08-19",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-19/1225480908.PDF",
+            "companyTicker": "000605.SZ",
+            "page": 49,
+            "locator": "996年9月10日至长期公司行业性质:水的生产和供应业本报告期公司主要经营业务为:原水、自来水销售",
+            "sha256": "886942ad28f63be0293819d636fcb5c3c9e3ea72a23a61d1ff2188b0f449d3e2"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600874.SH",
+          "name": "创业环保",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "创业环保:创业环保2026年半年度报告全文",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828422324_1.pdf",
+            "companyTicker": "600874.SH",
+            "page": 75,
+            "locator": "住房和城乡建设局安徽省芜湖市2024年12月31日芜湖市住房和城乡建设局(2.2)自来水供水业务本集团依照特许经营协议,通过以下自来水厂从事自来水服务业务",
+            "sha256": "c1d2f66bea7eee5ff0edb6af337ead826d7710903df8266c11a061e34503ec50"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "000598.SZ",
+          "name": "兴蓉环境",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "成都兴蓉环境股份有限公司 2026 年半年度报告全文",
+            "publishedAt": "2026-08-26",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225506544.PDF",
+            "companyTicker": "000598.SZ",
+            "page": 83,
+            "locator": "(1)自来水制售收入本集团自来水制售收入根据营业部门统计的实际销售水量确认当月销售数量,以此销售数量乘以物价部门核定的执行单价(不含增值税",
+            "sha256": "45ac966551ed8fa362efa0707e35ef9fe8d6894cb3a1ef37dd5fe30bfca33f28"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "01065.HK",
+          "name": "天津创业环保股份（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "创业环保:创业环保2026年半年度报告全文",
+            "publishedAt": "2026-08-26",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828422324_1.pdf",
+            "companyTicker": "01065.HK",
+            "page": 75,
+            "locator": "住房和城乡建设局安徽省芜湖市2024年12月31日芜湖市住房和城乡建设局(2.2)自来水供水业务本集团依照特许经营协议,通过以下自来水厂从事自来水服务业务",
+            "sha256": "c1d2f66bea7eee5ff0edb6af337ead826d7710903df8266c11a061e34503ec50"
+          },
+          "newName": "天津创业环保股份（H股）",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "600874.SH",
+          "role": "overseas-peer",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-26/1225031081.PDF",
+            "publishedAt": "2026-03-26",
+            "sha256": "646c71c675401a60e02cdc23559ae2cd8a183eac998d503e3db95234f408e161",
+            "page": 7,
+            "locator": "A股上海证券交易所创业环保600874渤海化工H股香港联合交易所有限公司天津创业环保股份01065"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "collection",
+      "criterion": "负责市政污水收集、管道输送或泵站，须核实资产或运营主体。",
+      "tickers": [
+        {
+          "ticker": "600168.SH",
+          "name": "武汉控股",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-14/1225472308.PDF",
+            "publishedAt": "2026-08-14",
+            "document": "武汉三镇实业控股股份有限公司2026年半年度报告",
+            "sha256": "924f372ecc356283737a6b7549bbbd6138c5e4b8649863708bc5c2a134d9e839",
+            "companyTicker": "600168.SH",
+            "page": 8,
+            "locator": "自管污水泵站45座、自管污水收集管网约339公里"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "600323.SH",
+          "name": "瀚蓝环境",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600323.SH",
+            "document": "瀚蓝环境 瀚蓝环境股份有限公司2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225510953.PDF",
+            "publishedAt": "2026-08-27",
+            "sha256": "23fa0cccd253e61445bedf4b5649428728cd6fda400b005fda7357682173e62a",
+            "page": 8,
+            "locator": "拥有水质净化厂运营、雨水和污水管网维护、排水户管理、泵站管理、入河排口管理等排水服务全产业链"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "603797.SH",
+          "name": "联泰环保",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "603797.SH",
+            "document": "联泰环保 广东联泰环保股份有限公司2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-07-31/1225449331.PDF",
+            "publishedAt": "2026-07-31",
+            "sha256": "7ed04559df3850ce1d15e1e17d7873647fd0f816466b0b53b8f49da76089dbf1",
+            "page": 10,
+            "locator": "已建成及进入运营维护的污水收集管网长近1,000公里;已运营的中途提升泵站17座"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "000685.SZ",
+          "name": "中山公用",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中山公用事业集团股份有限公司2026年半年度报告全文",
+            "publishedAt": "2026-08-29",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225526551.PDF",
+            "companyTicker": "000685.SZ",
+            "page": 27,
+            "locator": "V部分西区、南区农村污水收集管网完善工程建设与运营",
+            "sha256": "d93676d859c2fe9adb830816f85b59cb81f1af03d2ec7b1c48051e2620419116"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "wastewater",
+      "criterion": "披露污水厂运营、处理业务、实际处理或服务收入。",
+      "tickers": [
+        {
+          "ticker": "601368.SH",
+          "name": "绿城水务",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225501921.PDF",
+            "publishedAt": "2026-08-26",
+            "document": "广西绿城水务集团股份有限公司2026年半年度报告",
+            "sha256": "6e5009e5ed991ebc17f39a4fdbf594e8c134b6d3b9a35b167dc9b94e89e65649",
+            "companyTicker": "601368.SH",
+            "page": 7,
+            "locator": "公司主要从事自来水生产供应及生活污水处理业务"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "600168.SH",
+          "name": "武汉控股",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-14/1225472308.PDF",
+            "publishedAt": "2026-08-14",
+            "document": "武汉三镇实业控股股份有限公司2026年半年度报告",
+            "sha256": "924f372ecc356283737a6b7549bbbd6138c5e4b8649863708bc5c2a134d9e839",
+            "companyTicker": "600168.SH",
+            "page": 6,
+            "locator": "公司本期污水处理、水务工程建设、自来水生产业务销售商品、提供劳务收到的现金均有所增加"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "000598.SZ",
+          "name": "兴蓉环境",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225506544.PDF",
+            "publishedAt": "2026-08-26",
+            "document": "成都兴蓉环境股份有限公司 2026 年半年度报告全文",
+            "sha256": "45ac966551ed8fa362efa0707e35ef9fe8d6894cb3a1ef37dd5fe30bfca33f28",
+            "companyTicker": "000598.SZ",
+            "page": 11,
+            "locator": "公司污水处理项目分布在四川、甘肃、宁夏、陕西、江苏、河北、山东和西藏"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "600874.SH",
+          "name": "创业环保",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-26/1225031081.PDF",
+            "publishedAt": "2026-03-26",
+            "document": "天津创业环保集团股份有限公司2025年年度报告",
+            "sha256": "646c71c675401a60e02cdc23559ae2cd8a183eac998d503e3db95234f408e161",
+            "companyTicker": "600874.SH",
+            "page": 10,
+            "locator": "聚焦污水处理、再生水利用、污泥资源化"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "01065.HK",
+          "name": "天津创业环保股份（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-26/1225031081.PDF",
+            "publishedAt": "2026-03-26",
+            "document": "天津创业环保集团股份有限公司2025年年度报告",
+            "sha256": "646c71c675401a60e02cdc23559ae2cd8a183eac998d503e3db95234f408e161",
+            "companyTicker": "01065.HK",
+            "page": 10,
+            "locator": "聚焦污水处理、再生水利用、污泥资源化"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "600874.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-26/1225031081.PDF",
+            "publishedAt": "2026-03-26",
+            "sha256": "646c71c675401a60e02cdc23559ae2cd8a183eac998d503e3db95234f408e161",
+            "page": 7,
+            "locator": "A股上海证券交易所创业环保600874渤海化工H股香港联合交易所有限公司天津创业环保股份01065"
+          }
+        },
+        {
+          "ticker": "000685.SZ",
+          "name": "中山公用",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225526551.PDF",
+            "publishedAt": "2026-08-29",
+            "document": "中山公用事业集团股份有限公司2026年半年度报告全文",
+            "sha256": "d93676d859c2fe9adb830816f85b59cb81f1af03d2ec7b1c48051e2620419116",
+            "companyTicker": "000685.SZ",
+            "page": 9,
+            "locator": "污水处理业务收入4.79亿元"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "601158.SH",
+          "name": "重庆水务",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-02/1225073467.PDF",
+            "publishedAt": "2026-04-02",
+            "document": "重庆水务集团股份有限公司2025年年度报告",
+            "sha256": "22156ec861c304934ec4c7b806924f1afa1b4dee9dc3948cfef9be3f5e2e3a42",
+            "companyTicker": "601158.SH",
+            "page": 10,
+            "locator": "本公司下属在重庆市内从事污水处理业务的全资子公司"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "600283.SH",
+          "name": "钱江水利",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225508122.PDF",
+            "publishedAt": "2026-08-27",
+            "document": "钱江水利开发股份有限公司2026年半年度报告",
+            "sha256": "018aa3433cf64e065411cb6dfd6bad0b967f349e34e0c984c93051993699cc40",
+            "companyTicker": "600283.SH",
+            "page": 10,
+            "locator": "公司污水处理业务系从城市污水管网收集生活污水、工商业污水及其他污水进行无害化处理"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "600008.SH",
+          "name": "首创环保",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-04-11/1225095393.PDF",
+            "publishedAt": "2026-04-11",
+            "document": "北京首创生态环保集团股份有限公司2025年年度报告",
+            "sha256": "1540fcaf4ae3cb08a63b9f2d2245956361b6ce20b4c2e5c891f040d23e9697a4",
+            "companyTicker": "600008.SH",
+            "page": 16,
+            "locator": "污水水处理业务实现主营业务收入66.17亿元"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "AWK",
+          "name": "美国水业",
+          "market": "US",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://s26.q4cdn.com/750150140/files/doc_financials/2025/ar/American-Water-2025-Annual-Report.pdf",
+            "publishedAt": "2026-03-24",
+            "document": "American Water Works Company, Inc. 2025 Annual Report（含 Form 10-K）",
+            "sha256": "1e8ec6347e0f0127fd6f0082479b10651ce98c1109e680a898c7ec2f39e30fcd",
+            "companyTicker": "AWK",
+            "page": 57,
+            "locator": "an essential business that provides water and wastewater services"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2,
+          "role": "overseas-peer",
+          "shareType": "ordinary-us",
+          "listingEvidence": {
+            "url": "https://s26.q4cdn.com/750150140/files/doc_financials/2025/ar/American-Water-2025-Annual-Report.pdf",
+            "publishedAt": "2026-03-24",
+            "sha256": "1e8ec6347e0f0127fd6f0082479b10651ce98c1109e680a898c7ec2f39e30fcd",
+            "page": 7,
+            "locator": "is traded on the New York Stock Exchange (NYSE) under the symbol AWK",
+            "jurisdiction": "Delaware, United States",
+            "jurisdictionPage": 9,
+            "jurisdictionLocator": "Delaware 51-0063696"
+          }
+        },
+        {
+          "ticker": "600323.SH",
+          "name": "瀚蓝环境",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "600323.SH",
+            "document": "瀚蓝环境 瀚蓝环境股份有限公司2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225510953.PDF",
+            "publishedAt": "2026-08-27",
+            "sha256": "23fa0cccd253e61445bedf4b5649428728cd6fda400b005fda7357682173e62a",
+            "page": 15,
+            "locator": "主要是污水处理量增加,以及管网及泵站等轻资产运营收入增加"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "603797.SH",
+          "name": "联泰环保",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "603797.SH",
+            "document": "联泰环保 广东联泰环保股份有限公司2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-07-31/1225449331.PDF",
+            "publishedAt": "2026-07-31",
+            "sha256": "7ed04559df3850ce1d15e1e17d7873647fd0f816466b0b53b8f49da76089dbf1",
+            "page": 9,
+            "locator": "公司投资建成并进入商业运营污水处理厂共25座"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "603817.SH",
+          "name": "海峡环保",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "603817.SH",
+            "document": "海峡环保 海峡环保2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225517118.PDF",
+            "publishedAt": "2026-08-28",
+            "sha256": "03af3c6b0c20ac532dea858e1f1087e99fa616da00f85ebc120750518495eafd",
+            "page": 12,
+            "locator": "报告期内,公司污水处理量23,674.60万吨"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "000544.SZ",
+          "name": "中原环保",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "000544.SZ",
+            "document": "中原环保股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-24",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-24/1225488934.PDF",
+            "sha256": "cf21f807e2c4f1d085dbfb6ec20151f0f0e54d58752dbebfea5f3f51271af958",
+            "page": 9,
+            "locator": "公司2026年上半年累计处理污水4.66亿立方米"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "603903.SH",
+          "name": "中持股份",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "603903.SH",
+            "document": "中持股份 中持水务股份有限公司2026年半年度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225532390.PDF",
+            "publishedAt": "2026-08-29",
+            "sha256": "35adf0255efaaee026660aa445f9ca20348f6d4e27475e56cce6a387f9c017a7",
+            "page": 27,
+            "locator": "江山中持目前运营江山二污,宜兴中持运营宜兴概念厂。沁阳项目主要处理生活污水和部分工业废水"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "003039.SZ",
+          "name": "顺控发展",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "顺控发展:2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608240006746531_1.pdf",
+            "companyTicker": "003039.SZ",
+            "page": 58,
+            "locator": "(二)业务性质和主要经营活动本公司主营业务为自来水制售及污水处理业务、固废处理业务和包装印刷业务,同时配套提供市政工程、环境安装工程服务等",
+            "sha256": "fd3b4248e3c19cbbc86b06b9f1584cb793461154f70e0ec713af6d0754685e18"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300070.SZ",
+          "name": "碧水源",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "碧水源:2026年半年度报告",
+            "publishedAt": "2026-08-25",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608241828368552_1.pdf",
+            "companyTicker": "300070.SZ",
+            "page": 45,
+            "locator": "不发展与碧水源的城乡供水厂及污水处理厂的投资、建设、运营、膜设备的生产和销售",
+            "sha256": "cc75181f3d86256065d394c529dfe0e3d93071dd4ddc4219b7b176d196fe4979"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300388.SZ",
+          "name": "节能国祯",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "节能国祯:2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608260006751358_1.pdf",
+            "companyTicker": "300388.SZ",
+            "page": 10,
+            "locator": "BOO以及托管运营等方式取得水务领域所包括的排水管网及泵站、城镇及农村污水处理厂、流域综合治理、工业废水处理等项目的经营权,并根据情况设立项目公司,对其进行投资运营管理",
+            "sha256": "3818513ae71a0c6d5a7581ce9c072be9624e9ae15f79b197b73c4e5048fc5cfa"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300692.SZ",
+          "name": "中赋科技",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中赋科技:2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608260006752028_1.pdf",
+            "companyTicker": "300692.SZ",
+            "page": 9,
+            "locator": "EOD等多种模式,提供污水处理厂的设计、投资、建设及运营全流程服务",
+            "sha256": "7dc438c7becd4bb18422c54998ffb71f3d2f6055e9267027375abd0fc8e914f4"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300437.SZ",
+          "name": "清水源",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "清水源:2026年半年度报告",
+            "publishedAt": "2026-08-11",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608101827814326_1.pdf",
+            "companyTicker": "300437.SZ",
+            "page": 10,
+            "locator": "人员及技术储备,主要从事污水处理厂托管运营业务、市政环保工程建设",
+            "sha256": "76d9e34f1562d1c8267be2e94e1d410fa6da3cb972ba0ed1ed2abdc9ea3f53ec"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "002778.SZ",
+          "name": "中晟高科",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中晟高科:2026年半年度报告",
+            "publishedAt": "2026-08-28",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608270006754089_1.pdf",
+            "companyTicker": "002778.SZ",
+            "page": 10,
+            "locator": "污水处理设施运营的结算模式为:中晟环境按照合同约定的污水处理量、污水管网公里数以及相应的结算单价或服务价格,按月或按季度与委托方进行结算并收取相应的运营费用",
+            "sha256": "64717b8a7283a7a03da2faf00de3514790df8a7feec9276af90d127aac2d0c1b"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "300172.SZ",
+          "name": "中电环保",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中电环保:2026年半年度报告",
+            "publishedAt": "2026-08-11",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608101827813937_1.pdf",
+            "companyTicker": "300172.SZ",
+            "page": 15,
+            "locator": "城镇水环境,南京九龙湖分布式智慧水体/水质净化项目、银川第七污水处理厂,登封旅游新城污水厂等稳定商业运行",
+            "sha256": "ae18606b5e5d0485bbc8717eb34a0028172f8a7d17765aa37adba454b45710db"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "601199.SH",
+          "name": "江南水务",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "江苏江南水务股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-26",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225501455.PDF",
+            "companyTicker": "601199.SH",
+            "page": 12,
+            "locator": "报告期内,公司委托运营污水处理厂有四家,分别为青阳镇-江阴市城南污水处理厂(规模为2万吨/日)",
+            "sha256": "a215f1b55a27340f3a5d232ce1e5d753c34c43870e141b6ef311ed340fe8152c"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        },
+        {
+          "ticker": "600461.SH",
+          "name": "洪城环境",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "江西洪城环境股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-27",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225510827.PDF",
+            "companyTicker": "600461.SH",
+            "page": 8,
+            "locator": "公司通过取得当地政府授予的特许经营权来开展污水处理业务,依据物价指数变化、投资金额等协议约定条款,与政府进行协商制定或调整污水处理服务费价格",
+            "sha256": "ed2df1855e2ed9a3e71295522a2e651978354220c210bccd47ec626dd766fc36"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    },
+    {
+      "nodeId": "reuse",
+      "criterion": "披露再生水或中水生产、销售或有偿供水服务。",
+      "tickers": [
+        {
+          "ticker": "600874.SH",
+          "name": "创业环保",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-26/1225031081.PDF",
+            "publishedAt": "2026-03-26",
+            "document": "天津创业环保集团股份有限公司2025年年度报告",
+            "sha256": "646c71c675401a60e02cdc23559ae2cd8a183eac998d503e3db95234f408e161",
+            "companyTicker": "600874.SH",
+            "page": 10,
+            "locator": "再生水业务经营模式以生产销售再生水获得销售收入及提供再生水管道接驳工程服务获得收入为主"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "01065.HK",
+          "name": "天津创业环保股份（H股）",
+          "market": "HK",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-26/1225031081.PDF",
+            "publishedAt": "2026-03-26",
+            "document": "天津创业环保集团股份有限公司2025年年度报告",
+            "sha256": "646c71c675401a60e02cdc23559ae2cd8a183eac998d503e3db95234f408e161",
+            "companyTicker": "01065.HK",
+            "page": 10,
+            "locator": "再生水业务经营模式以生产销售再生水获得销售收入及提供再生水管道接驳工程服务获得收入为主"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2,
+          "role": "overseas-peer",
+          "shareType": "h-share",
+          "alsoListedA": true,
+          "aPlusH": true,
+          "duplicateOf": "600874.SH",
+          "listingEvidence": {
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-26/1225031081.PDF",
+            "publishedAt": "2026-03-26",
+            "sha256": "646c71c675401a60e02cdc23559ae2cd8a183eac998d503e3db95234f408e161",
+            "page": 7,
+            "locator": "A股上海证券交易所创业环保600874渤海化工H股香港联合交易所有限公司天津创业环保股份01065"
+          }
+        },
+        {
+          "ticker": "000598.SZ",
+          "name": "兴蓉环境",
+          "market": "CN",
+          "level": 1,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225506544.PDF",
+            "publishedAt": "2026-08-26",
+            "document": "成都兴蓉环境股份有限公司 2026 年半年度报告全文",
+            "sha256": "45ac966551ed8fa362efa0707e35ef9fe8d6894cb3a1ef37dd5fe30bfca33f28",
+            "companyTicker": "000598.SZ",
+            "page": 11,
+            "locator": "公司从事中水利用业务,拥有在特许经营权范围内提供相应服务并收取中水服务费的权利"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 2
+        },
+        {
+          "ticker": "000544.SZ",
+          "name": "中原环保",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "companyTicker": "000544.SZ",
+            "document": "中原环保股份有限公司2026年半年度报告",
+            "publishedAt": "2026-08-24",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-08-24/1225488934.PDF",
+            "sha256": "cf21f807e2c4f1d085dbfb6ec20151f0f0e54d58752dbebfea5f3f51271af958",
+            "page": 9,
+            "locator": "公司2026年上半年累计供应再生水2688.56万立方米"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 3
+        },
+        {
+          "ticker": "300172.SZ",
+          "name": "中电环保",
+          "market": "CN",
+          "level": 2,
+          "basis": "verified",
+          "source": {
+            "standard": "公司官方信息披露",
+            "document": "中电环保:2026年半年度报告",
+            "publishedAt": "2026-08-11",
+            "url": "https://pdf.dfcfw.com/pdf/H2_AN202608101827813937_1.pdf",
+            "companyTicker": "300172.SZ",
+            "page": 10,
+            "locator": "核心业务涵盖:工业废污水处理、零排放、中水回用、再生水利用",
+            "sha256": "ae18606b5e5d0485bbc8717eb34a0028172f8a7d17765aa37adba454b45710db"
+          },
+          "admittedAt": "2026-11-22",
+          "admissionBatch": 5
+        }
+      ]
+    }
+  ],
+  "corrections": []
+}

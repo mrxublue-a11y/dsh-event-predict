@@ -1,0 +1,198 @@
+{
+  "version": 2,
+  "industry": "water-utilities",
+  "name": "城镇供水、污水与再生水",
+  "asof": "2026-11-22",
+  "keywords": [
+    "城镇供水、污水与再生水",
+    "城镇供水、污水与再生水产业链",
+    "城镇水务",
+    "水务产业链",
+    "城镇供水",
+    "城市供水",
+    "自来水价格",
+    "自来水调价",
+    "污水处理费",
+    "污水处理厂",
+    "再生水供水",
+    "市政水价",
+    "原水取水"
+  ],
+  "status": "template",
+  "meta": {
+    "scope": "分别跟踪饮用水的取、制、配和污水的收集、处理、资源化。居民售水和污水结算各有计量口径。",
+    "watch": "核对核价生效日、分类售水量、漏损、污水结算量、应收账款以及实收现金。",
+    "falsifier": "调价若尚未生效，或结算周期延长，批复价格不能证明本期回款增加。",
+    "needs_calibration": true,
+    "exampleEvent": {
+      "text": "若自来水调价获批，多久能在回款中看到变化",
+      "nodeId": "distribution"
+    }
+  },
+  "nodes": [
+    {
+      "id": "intake",
+      "name": "原水取水与水源",
+      "segment": "upstream",
+      "basis": "industry-consensus",
+      "aliases": [
+        "原水取水"
+      ]
+    },
+    {
+      "id": "potable",
+      "name": "自来水制水处理",
+      "segment": "processing",
+      "basis": "industry-consensus",
+      "aliases": [
+        "自来水制水"
+      ]
+    },
+    {
+      "id": "distribution",
+      "name": "市政管网供水与售水",
+      "segment": "distribution",
+      "basis": "industry-consensus",
+      "aliases": [
+        "自来水价格",
+        "自来水调价",
+        "市政水价",
+        "城市供水"
+      ]
+    },
+    {
+      "id": "collection",
+      "name": "市政污水收集",
+      "segment": "infrastructure",
+      "basis": "industry-consensus",
+      "aliases": [
+        "污水收集"
+      ]
+    },
+    {
+      "id": "wastewater",
+      "name": "市政污水处理",
+      "segment": "processing",
+      "basis": "industry-consensus",
+      "aliases": [
+        "污水处理厂",
+        "污水处理费"
+      ]
+    },
+    {
+      "id": "reuse",
+      "name": "再生水生产与供应",
+      "segment": "services",
+      "basis": "industry-consensus",
+      "aliases": [
+        "再生水供水",
+        "中水回用"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "intake",
+      "to": "potable",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "公共供水技术资料｜美国环保署《How Does Your Water System Work?》取水、处理与输配",
+      "source_url": "https://www.epa.gov/ground-water-and-drinking-water/how-does-your-water-system-work-text-only",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "potable",
+      "to": "distribution",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "公共供水技术资料｜美国环保署《How Does Your Water System Work?》取水、处理与输配",
+      "source_url": "https://www.epa.gov/ground-water-and-drinking-water/how-does-your-water-system-work-text-only",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "collection",
+      "to": "wastewater",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "发行人披露｜钱江水利开发股份有限公司2026年半年度报告，第10页 城市污水管网收集与污水厂处理",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225508122.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "wastewater",
+      "to": "reuse",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "再生水技术资料｜美国环保署《Basic Information about Water Reuse》再生水处理与用途",
+      "source_url": "https://www.epa.gov/waterreuse/basic-information-about-water-reuse",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    }
+  ],
+  "instruments": [
+    {
+      "ticker": "601158.SH",
+      "name": "重庆水务",
+      "market": "CN",
+      "node": "intake",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600461.SH",
+      "name": "洪城环境",
+      "market": "CN",
+      "node": "potable",
+      "mapping": "example"
+    },
+    {
+      "ticker": "601368.SH",
+      "name": "绿城水务",
+      "market": "CN",
+      "node": "potable",
+      "mapping": "example"
+    },
+    {
+      "ticker": "601199.SH",
+      "name": "江南水务",
+      "market": "CN",
+      "node": "distribution",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600168.SH",
+      "name": "武汉控股",
+      "market": "CN",
+      "node": "collection",
+      "mapping": "example"
+    },
+    {
+      "ticker": "000598.SZ",
+      "name": "兴蓉环境",
+      "market": "CN",
+      "node": "wastewater",
+      "mapping": "example"
+    },
+    {
+      "ticker": "600874.SH",
+      "name": "创业环保",
+      "market": "CN",
+      "node": "wastewater",
+      "mapping": "example"
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "version": 2,
+  "industry": "solid-state-battery",
+  "name": "固态电池",
+  "asof": "2026-11-22",
+  "keywords": [
+    "固态电池",
+    "固态电池产业链",
+    "全固态电池",
+    "半固态电池",
+    "固体电解质",
+    "硫化物电解质",
+    "固液混合电池"
+  ],
+  "status": "template",
+  "meta": {
+    "needs_calibration": true,
+    "scope": "全固态与固液混合路线分别建档，试验线、送样及装车验证分别记录。",
+    "watch": "核对材料送样、样品测试、试验线验收和整车验证公告。",
+    "falsifier": "半固态量产或上车测试，不能单独证实全固态电芯商业量产。"
+  },
+  "nodes": [
+    {
+      "id": "electrolyte",
+      "name": "固态电解质材料",
+      "segment": "materials",
+      "basis": "industry-consensus",
+      "aliases": [
+        "固态电解质",
+        "固体电解质"
+      ]
+    },
+    {
+      "id": "cathode",
+      "name": "固态电池正极材料",
+      "segment": "materials",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "equipment",
+      "name": "全固态制备设备",
+      "segment": "equipment",
+      "basis": "industry-consensus"
+    },
+    {
+      "id": "prototype",
+      "name": "全固态电芯与试验线",
+      "segment": "research",
+      "basis": "industry-consensus",
+      "aliases": [
+        "全固态电池试验线",
+        "全固态试验线"
+      ]
+    },
+    {
+      "id": "vehicle",
+      "name": "全固态整车测试",
+      "segment": "validation",
+      "basis": "industry-consensus",
+      "aliases": [
+        "全固态装车测试"
+      ]
+    },
+    {
+      "id": "hybrid",
+      "name": "固液混合电芯",
+      "segment": "manufacturing",
+      "basis": "industry-consensus",
+      "aliases": [
+        "半固态电池",
+        "固液混合电池"
+      ]
+    },
+    {
+      "id": "hybrid-use",
+      "name": "固液混合电池应用",
+      "segment": "demand",
+      "basis": "industry-consensus"
+    }
+  ],
+  "edges": [
+    {
+      "from": "electrolyte",
+      "to": "prototype",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "企业产品资料｜Solid Power硫化物固态电解质产品与电芯应用",
+      "source_url": "https://ir.solidpowerbattery.com/sulfide-solid-electrolytes/default.aspx",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "cathode",
+      "to": "prototype",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "公司公开披露｜当升科技2026年半年度报告，固态正极材料及电解质测试",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225502782.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "equipment",
+      "to": "prototype",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "公司公开披露｜先导智能2026年半年度报告，全固态电极制备设备",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225528023.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "prototype",
+      "to": "vehicle",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "车企测试公告｜BMW与Solid Power的全固态电池宝马i7道路验证",
+      "source_url": "https://www.press.bmwgroup.com/latin-america-caribbean/article/attachment/T0450288EN/632098",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "hybrid",
+      "to": "hybrid-use",
+      "relation": "serves",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "公司公开披露｜赣锋锂业2026年半年度报告，第一代固液混合电池进展",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225528829.PDF",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    }
+  ],
+  "instruments": [
+    {
+      "ticker": "300073.SZ",
+      "name": "当升科技",
+      "market": "CN",
+      "node": "electrolyte",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688005.SH",
+      "name": "容百科技",
+      "market": "CN",
+      "node": "cathode",
+      "mapping": "example"
+    },
+    {
+      "ticker": "688778.SH",
+      "name": "厦钨新能",
+      "market": "CN",
+      "node": "cathode",
+      "mapping": "example"
+    },
+    {
+      "ticker": "300450.SZ",
+      "name": "先导智能",
+      "market": "CN",
+      "node": "equipment",
+      "mapping": "example"
+    },
+    {
+      "ticker": "002460.SZ",
+      "name": "赣锋锂业",
+      "market": "CN",
+      "node": "hybrid",
+      "mapping": "example"
+    }
+  ]
+}

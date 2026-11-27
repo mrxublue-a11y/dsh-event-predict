@@ -1,0 +1,181 @@
+{
+  "version": 2,
+  "industry": "commercial-aerospace",
+  "name": "商业航天",
+  "asof": "2026-11-27",
+  "keywords": [
+    "商业航天",
+    "商业航天产业链",
+    "运载火箭",
+    "可重复使用火箭",
+    "液氧甲烷火箭",
+    "商业卫星",
+    "低轨卫星",
+    "卫星互联网",
+    "卫星制造",
+    "相控阵",
+    "星载",
+    "航天测控",
+    "火箭发射"
+  ],
+  "status": "template",
+  "meta": {
+    "needs_calibration": true,
+    "scope": "覆盖商业火箭与商业卫星研制发射、关键材料、载荷电子、测控地面站及卫星通信/遥感应用。",
+    "watch": "区分实际运载火箭及低轨卫星在轨批产交付与概念配套、地面基建、频轨申请与商业运营进展。",
+    "falsifier": "可回收火箭首飞失利、低轨星座组网发射延期或商业应用付费意愿不足，会直接拉低中游制造与上游配套弹性。"
+  },
+  "nodes": [
+    {
+      "id": "aero-materials",
+      "name": "火箭与卫星关键材料及推进剂",
+      "segment": "materials",
+      "basis": "industry-consensus",
+      "aliases": [
+        "航天特种材料",
+        "航天高温合金",
+        "航天碳纤维",
+        "液体火箭推进剂"
+      ]
+    },
+    {
+      "id": "rocket-parts",
+      "name": "运载火箭箭体、发动机与配套",
+      "segment": "components",
+      "basis": "industry-consensus",
+      "aliases": [
+        "运载火箭结构件",
+        "液体火箭发动机",
+        "火箭配套",
+        "航天伺服与阀门"
+      ]
+    },
+    {
+      "id": "satellite-payload",
+      "name": "卫星平台与载荷部件",
+      "segment": "components",
+      "basis": "industry-consensus",
+      "aliases": [
+        "星载相控阵",
+        "星载电子",
+        "卫星载荷",
+        "T/R组件"
+      ]
+    },
+    {
+      "id": "satellite-mfg",
+      "name": "商业卫星总体研制与发射服务",
+      "segment": "manufacturing",
+      "basis": "industry-consensus",
+      "aliases": [
+        "卫星总装",
+        "商业卫星研制",
+        "商业航天发射"
+      ]
+    },
+    {
+      "id": "ground-tt-c",
+      "name": "航天测控、地面终端与仿真测运控",
+      "segment": "software",
+      "basis": "industry-consensus",
+      "aliases": [
+        "卫星测控",
+        "地面信关站",
+        "卫星通信终端",
+        "数字太空仿真"
+      ]
+    },
+    {
+      "id": "satellite-ops",
+      "name": "卫星通信与遥感数据应用",
+      "segment": "services",
+      "basis": "industry-consensus",
+      "aliases": [
+        "卫星运营",
+        "卫星通信服务",
+        "卫星遥感数据"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "aero-materials",
+      "to": "rocket-parts",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国家航天局｜《国家航天局推进商业航天高质量安全发展行动计划（2025—2027年）》，提升商业航天材料与基础配套供给能力",
+      "source_url": "https://www.cnsa.gov.cn/n6758823/n6758839/c10719382/content.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "aero-materials",
+      "to": "satellite-mfg",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国家航天局｜《国家航天局推进商业航天高质量安全发展行动计划（2025—2027年）》，推进卫星批量化研发制造与先进材料应用",
+      "source_url": "https://www.cnsa.gov.cn/n6758823/n6758839/c10719382/content.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "rocket-parts",
+      "to": "satellite-mfg",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国家航天局｜《国家航天局推进商业航天高质量安全发展行动计划（2025—2027年）》，加快可重复使用运载火箭与发射配套能力建设",
+      "source_url": "https://www.cnsa.gov.cn/n6758823/n6758839/c10719382/content.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "satellite-payload",
+      "to": "satellite-mfg",
+      "relation": "supplies",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国家航天局｜《国家航天局推进商业航天高质量安全发展行动计划（2025—2027年）》，围绕先进卫星平台与载荷技术开展攻关与批量化生产",
+      "source_url": "https://www.cnsa.gov.cn/n6758823/n6758839/c10719382/content.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "satellite-mfg",
+      "to": "ground-tt-c",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国家航天局｜《国家航天局推进商业航天高质量安全发展行动计划（2025—2027年）》，提升航天测控站网与在轨测运控保障能力",
+      "source_url": "https://www.cnsa.gov.cn/n6758823/n6758839/c10719382/content.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    },
+    {
+      "from": "ground-tt-c",
+      "to": "satellite-ops",
+      "relation": "enables",
+      "status": "template",
+      "basis": "industry-consensus",
+      "tier": "B",
+      "source": "国家航天局｜《国家航天局推进商业航天高质量安全发展行动计划（2025—2027年）》，拓展卫星通信、遥感应用及通导遥一体化空间信息服务",
+      "source_url": "https://www.cnsa.gov.cn/n6758823/n6758839/c10719382/content.html",
+      "lag_months": null,
+      "elasticity": null,
+      "needs_calibration": true
+    }
+  ],
+  "instruments": []
+}
