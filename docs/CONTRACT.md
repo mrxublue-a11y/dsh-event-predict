@@ -127,3 +127,39 @@
 扫描回执上的 `publicResearch` 保存实际检索词、时间、状态、覆盖说明和取得的各篇原文短引。综合搜索无法执行时可查询路透社精选报道索引。该索引范围有限，索引命中后仍须读到原文。正式工具保留本次扫描回执，并用它校验本次报告；同一请求重试沿用已取得的材料。管理员可以在插件配置的 `trustedPublishers` 中以 `{host, name}` 登记额外公开出版物，每项只授权具体域名。扩展目录与内置来源遵循同一原文、归属、时间和引用要求。
 
 新请求的 `factChecks` 分别标明“证据支持”“据来源报道”“来源说法有分歧”“尚缺证据”“题设假设”。有公开原文时至少须说明一份材料能支持什么或留下什么疑问。公开原文对应 S 编号，本地人事披露对应 G 编号。已支持的主张保留原语言的完整陈述；匿名说法、未决磋商和截断摘录保留报道归属。冲突项须列出不同原始出处的具体异议。系统可以识别部分明显的时态和否定冲突。跨语言、不同日期或匿名消息源是否独立仍需研究判断。经营净方向与公司入榜继续使用各自的经营证据规则。
+
+## 0.6.0 榜单分级、宏观流动性水位、盈利桥与交互契约
+
+保持既有工具名（`event_predict_scan`、`event_predict_perspective`、`event_predict_result`）、`request_id` 前缀规则及 `presentationMeta.kind`（`event-predict/scan@1`、`event-predict/perspective@1`、`event-predict/result@1`、`event-predict/review@1`、`event-predict/unresolved@1`）不变；所有新增字段均向后兼容，旧版历史报告缺省时在 UI 显式回退为 `—`、`本报告无此项` 或 `本报告无水位快照`。
+
+### 1. 榜单分级与 `ep-r4` 证据护栏恢复
+
+- **`scenarioCandidates`（情景推演区，可选数组，最多 50 项）**：
+  - 每项包含 `{ ticker, name, market?, direction: 'bull'|'bear', mechanism, shockType?: 'S'|'P'|'L', regimeNote?, watch?, perspectives? }`，**严禁携带 `score`**。
+  - 允许收录本轮全链扩展覆盖公司（`expandScanUniverse(scan, true)` 中不在 24 家展示候选 `scan.candidates` 内的证券）及“逻辑成立但尚缺公司级可定位敞口披露”的观察标的。
+- **正式榜单（`bullish` / `bearish`）在 `ep-r4` 下恢复与 `ep-r3` 一致的护栏**：
+  - 仅允许来自本轮扫描的 24 家展示候选（`scan.candidates` 及其非历史模式下的同发行人证券）；全链扩展公司进入 `bullish` / `bearish` 返回 `EP_UNIVERSE`。
+  - 移除 `!deep` 豁免：中高方向置信（`medium` / `high`）必须附可定位的 `scope: 'exposure'` 披露；强影响若仅为条件推论须标 `confidence: 'low'` 并说明缺口与反证。
+  - `ep-r4` 提交中只要 `bullish` 或 `bearish` 非空，宿主先签发 `stage: 'review'` 与 `reviewTicket`（`reasoningProtocol: 'ep-r4'`），复核范围聚焦上榜公司；通过 `logicReview` 后方签发 `stage: 'final'`。当 `bullish` 与 `bearish` 均为空时可直接签发 `stage: 'final'`。
+  - 正式榜单行可由模型提交结构化强度档 `impactTier: 'strong'|'medium'|'weak'`，由宿主代码确定性计算 `score`（`-100..100`）；向后兼容读取既有数字 `score`。
+
+### 2. 冻结宏观流动性水位快照与确定性注入
+
+- **数据层（`data/macro-regime/index.json`、`data/macro-regime/2026-W48.json`）**：
+  - 每个指标为 `{ value, unit, pct5y, observedAt, provenance: 'real'|'simulated', source }`。规则引擎仅消费 `provenance === 'real'` 字段。
+- **时点加载与扫描冻结（`src/core/macro-regime.js`）**：
+  - 指定 `researchCutoff` 时选取 `asOf <= cutoff` 的最新一期；无截至日时取最新一期；距离截至日（或当前参考日）超过 10 天时标记 `stale: true`；无早于截至日的快照时返回 `null` 并在扫描 `missing` / `dataGaps` 中说明。
+  - `event_predict_scan` 输出与会话冻结快照新增 `macroRegime`（含 `snapshotId`、`asOf`、`stale` 及完整分组指标），`event_predict_result` 使用同一冻结快照并写入 `presentationMeta.macroRegime`。
+- **公司行新增字段（`bullish`、`bearish`、`scenarioCandidates`）**：
+  - 模型可填写：`shockType`（`'S'` 供给/基本面 | `'P'` 风格偏好 | `'L'` 总流动性）、`regimeNote`（1..240 字说明）。
+  - 宿主代码计算并强制覆盖：`regimeAlignment`（`'tailwind'` | `'headwind'` | `'liquidity_suppressed'` | `'neutral'`）、`regimeReason`、`multipleCap`（`0` | `'p60'` | `'p80'` | `null`，仅展示不反推股价）、`crowdedBeforeEvent`（`boolean | null`，基于 28 条链到申万一级行业的常量映射）。
+
+### 3. 盈利桥（`earningsBridge`）
+
+- 正式榜单行可选携带 `earningsBridge`，输入结构化假设 `{ exposureShare, volumeChangePct, priceChangePct, passThrough, segmentMargin? }`（数值或 `[min, max]` / `{ min, max, citation }`，其中 `exposureShare` 范围 `0..1` 且缺出处时按 `unknown` 处理，`passThrough` 范围 `0..1`，`segmentMargin` 范围 `(0, 1]`）。
+- 非法数值范围由宿主拒绝（`EP_VALIDATION`）；必需项齐全且均附出处时由 `computeEarningsBridge` 输出 `{ status: 'complete', deltaRevenuePct: { min, max }, deltaGrossProfitPct: { min, max }, ... }`，否则输出 `{ status: 'incomplete', missing: [...] }`。不计算股价或集团净利润。
+
+### 4. 未解决降级与本机历史分级
+
+- `event-predict/unresolved@1` 回执在不包含正式 `report` 或 `summary` 的前提下附带 `unresolvedProblems` 与 `degraded`（含已完成视角与 `scenarioCandidates`），供前端降级展示「未通过终稿复核」与「可补充的材料」清单；此类结果严禁存入本机历史。
+- 历史记录条目新增 `tier: 'evidence' | 'scenario'`：正式榜单非空时为 `'evidence'`（完成后自动入库），正式榜单为空时为 `'scenario'`（仅在用户手动点击保存时入库）。

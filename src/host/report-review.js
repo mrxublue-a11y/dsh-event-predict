@@ -1,10 +1,11 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { SlError } from './errors.js'
 import { companyImpactPassages } from '../shared/impact-periods.js'
+import { requiresDeepDeduction } from '../shared/logic-review.js'
 import { requiresImpactHorizons } from '../shared/perspective-reasoning.js'
 import { requiresPerspectiveCritique } from '../shared/perspective-critique.js'
 
-const editable = new Set(['summary', 'perspectives', 'bullish', 'bearish', 'lowConfidence', 'falsifiers', 'openQuestions', 'verificationPlan', 'dataGaps', 'disclaimers', 'factChecks'])
+const editable = new Set(['summary', 'perspectives', 'bullish', 'bearish', 'scenarioCandidates', 'premiseAudit', 'userThesis', 'lowConfidence', 'falsifiers', 'openQuestions', 'verificationPlan', 'dataGaps', 'disclaimers', 'factChecks'])
 const fail = message => { throw new SlError('EP_REVIEW', message) }
 
 function keyOf(report, enforceCapacity = true) {
@@ -19,7 +20,29 @@ function keyOf(report, enforceCapacity = true) {
 }
 
 function prompts(report) {
+  const isDeep = requiresDeepDeduction(report.request_id)
   const rows = [...report.bullish, ...report.bearish]
+  if (isDeep) {
+    const tickers = rows.map(row => row.ticker + '（' + row.name + '）').join('、')
+    return [
+      {
+        id: 'rankedExposures',
+        prompt: '复核正式榜单上榜公司（' + (tickers || '当前上榜标的') + '）的直接敞口依据：请通过 logicReview.companyExposures（单家可用 exposureQuote / exposureAnchor）逐家提供题设原句或与本轮已核披露（scope=exposure）共有的具体地区/产品/客户锚点；若某家缺乏公司级敞口实证，请将其从 bullish/bearish 移入 changes.scenarioCandidates。',
+      },
+      {
+        id: 'netTest',
+        prompt: '针对上榜公司，哪项经营指标与事件前基期或未受影响同业对照能检验净效应？请核实实际成交价、销量、履约确认条件与新增成本，不把行业涨价或新签意向直接等同于当期收入或净利改善。',
+      },
+      {
+        id: 'recoveryAndCarryover',
+        prompt: '区分冲击持续时长、预定复查节点与经营恢复用时（无披露原文时 recoveryBasis 填 unknown），并分别说明窗口内已实现损益与后续可能回补或递延的累计净结果 carryover。',
+      },
+      {
+        id: 'samePremiseFalsifier',
+        prompt: '在原题前提保持不变的情况下，给出足以推翻上榜公司净方向判断的可观测经营反例 samePremiseFalsifier。',
+      },
+    ]
+  }
   const sections = [
     ['摘要', report.summary.overall],
     ['置信理由', report.summary.confidenceRationale],
@@ -111,9 +134,19 @@ export function createReportReview({ now = Date.now, ticket = randomUUID, capaci
     const reason = (unchanged ? '连续2次提交了完全相同的未通过修订。' :
       repeated ? '连续3次修订仍有同一校验问题。' : '本次6次修订均未通过。') +
       '尚未解决：' + (repeated || problems[0] || message).slice(0, 380)
-    const { request_id, reviewTicket, researchCutoff } = entry.receipt
+    const { request_id, reviewTicket, researchCutoff, reasoningProtocol } = entry.receipt
+    const unresolvedProblems = [...new Set(problems)].map(p => String(p).trim().slice(0, 380)).filter(Boolean).slice(0, 8)
+    const degraded = {
+      event: entry.draft.event,
+      perspectives: structuredClone(entry.draft.perspectives ?? []),
+      scenarioCandidates: structuredClone(entry.draft.scenarioCandidates ?? []),
+      lowConfidence: structuredClone(entry.draft.lowConfidence ?? []),
+      dataGaps: structuredClone(entry.draft.dataGaps ?? []),
+      macroRegime: entry.frozenScan?.macroRegime ? structuredClone(entry.frozenScan.macroRegime) : (entry.draft.macroRegime ?? null),
+    }
     entry.unresolved = { ok:false, kind:'event-predict/unresolved@1', stage:'unresolved', reason,
-      request_id, reviewTicket, reasoningProtocol:'ep-r3', ...(researchCutoff && {researchCutoff}) }
+      unresolvedProblems, degraded,
+      request_id, reviewTicket, reasoningProtocol: reasoningProtocol || 'ep-r3', ...(researchCutoff && {researchCutoff}) }
     return structuredClone(entry.unresolved)
   }
 
@@ -127,7 +160,8 @@ export function createReportReview({ now = Date.now, ticket = randomUUID, capaci
         return structuredClone(existing.unresolved ?? existing.receipt)
       }
       if (entries.size >= capacity) discard(entries.keys().next().value)
-      const receipt = { ok: false, stage: 'review', request_id: result.request_id, reasoningProtocol: 'ep-r3',
+      const protocol = requiresDeepDeduction(result.request_id) ? 'ep-r4' : 'ep-r3'
+      const receipt = { ok: false, stage: 'review', request_id: result.request_id, reasoningProtocol: protocol,
         reviewTicket: ticket(), questions: [...(frozenScan?.publicResearch ? [{id:'facts', prompt:'逐项对照原题、事实卡和各栏目：报道是否具名或匿名，计划是否已生效，争议的两方有无共用信源？去掉摘要、各视角、核验卡与已引原文相反或扩大的表述。'}] : []), ...prompts(result)], ...(cutoff ? { researchCutoff: cutoff } : {}) }
       const timer = setTimeout(() => discard(key), ttlMs)
       timer.unref?.()

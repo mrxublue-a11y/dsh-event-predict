@@ -428,21 +428,21 @@ test('多智能体 4+1 靶向红蓝对抗：严格并发 <= 3、先产业政治�
         })
         emit(sessionId, 'turn/end', { turn: 2 })
       } else {
-        // Synthesis stage attempt 2 (Turn 3 on coordinator): ep-r4 single-pass verdict + premiseAudit + moat/priceRange
+        // Synthesis stage attempt 2 (Turn 3 on coordinator): ep-r4 draft -> reviewTicket -> logicReview -> final
         // Still omit perspectives & lowConfidence so Host auto-merges frozen Stage 2 deliverables!
         assert.ok(promptText.includes('上一次提交草稿失败原因'))
         emit(sessionId, 'turn/start', { turn: 3 })
         emit(sessionId, 'user/message', { turn: 3, source: { rpcId } })
         const doc = savedScanOut.publicResearch.documents[0]
-        const leadStock = savedScanOut.candidates[0]
+        const leadStock = savedScanOut.candidates.find(c => c.source?.locator?.includes('晶圆')) || savedScanOut.candidates[0]
         const finalReport = {
           request_id: reqId,
           event: EVENT,
           summary: {
-            overall: '海外晶圆设备出口许可收紧短期形成90天抢装窗口，中长期加速成熟与核心制程自主可控；具备不可替代蚀刻/薄膜壁垒与强定价权的龙头公司将显著受益并兑现估值弹性。',
+            overall: '海外晶圆设备出口许可收紧短期形成90天抢装窗口，中长期加速成熟与核心制程自主可控；具备不可替代蚀刻/薄膜壁垒与强定价权的龙头公司有望在替代验证中受益。',
             horizonDays: 90,
-            confidence: 'medium',
-            confidenceRationale: '公开报道S1确认90天许可过渡期方向，叠加半导体设备替代链路清晰与龙头订单追踪指标明确，按情景推演评定为中置信。',
+            confidence: 'low',
+            confidenceRationale: '公开报道S1确认90天许可过渡期方向，但单家公司受控机型与客户合同敞口仍属条件观察，评定为低置信。',
           },
           premiseAudit: [{
             target: 'adversarial',
@@ -454,15 +454,23 @@ test('多智能体 4+1 靶向红蓝对抗：严格并发 <= 3、先产业政治�
           bullish: [{
             ticker: leadStock.ticker,
             name: leadStock.name || '样本设备龙头',
-            market: leadStock.market || 'A',
+            market: leadStock.market || 'CN',
             direction: 'bull',
             score: 76,
-            confidence: 'medium',
-            mechanism: '90天豁免窗口催化短期备货加速，中长期围绕关键工艺自主可控提升认证份额与高毛利整机占比。',
+            confidence: 'low',
+            mechanism: '如果下游在90天豁免窗口加快国产验证，公司高壁垒工艺与晶圆产线协同有望提升认证份额。',
             moat: '核心腔体与高选择比工艺壁垒高、客户端切换验证周期长，具备稀缺可替代性与议价能力。',
             priceRange: '情景测算（不构成目标价）：若国产替代订单带来 +15%~+25% 盈利上修，叠加自主可控估值中枢抬升，对应未来3–6个月潜在波动区间约 +15%~+30%。',
             watch: '新增在手订单环比、发出商品周转及客户端终验收机台数量',
             perspectives: ['industry', 'politics', 'history'],
+            evidence: [{
+              source: leadStock.source.document,
+              date: leadStock.source.publishedAt,
+              url: leadStock.source.url,
+              locator: '第 ' + leadStock.source.page + ' 页',
+              scope: 'exposure',
+              detail: leadStock.source.locator,
+            }],
           }],
           bearish: [],
           falsifiers: ['主要晶圆厂公布完整资本开支计划未受出口许可限制影响且维持原定验收期。'],
@@ -481,9 +489,31 @@ test('多智能体 4+1 靶向红蓝对抗：严格并发 <= 3、先产业政治�
             citations: [{ sourceId: doc.id, quote: '新规对海外晶圆设备出口实施许可管理并给出90天窗口期' }],
           }],
         }
-        emit(sessionId, 'tool/call', { callId: 'c-final', name: RESULT_TOOL, arguments: JSON.stringify({ result: finalReport }), turn: 3 })
-        const finalReceipt = await resultTool.execute({ result: finalReport }, { agent: { id: sessionId }, callId: 'c-final' })
-        const finalMeta = resultTool.output.presentationMeta({ result: finalReport }, finalReceipt)
+        emit(sessionId, 'tool/call', { callId: 'c-draft', name: RESULT_TOOL, arguments: JSON.stringify({ result: finalReport }), turn: 3 })
+        const reviewReceipt = await resultTool.execute({ result: finalReport }, { agent: { id: sessionId }, callId: 'c-draft' })
+        assert.equal(reviewReceipt.stage, 'review')
+        const reviewMeta = resultTool.output.presentationMeta({ result: finalReport }, reviewReceipt)
+        emit(sessionId, 'tool/result', { message: { source: { callId: 'c-draft' }, isError: false, content: [] }, meta: reviewMeta })
+
+        const reviewedSubmission = {
+          request_id: reqId,
+          event: EVENT,
+          logicReview: {
+            ticket: reviewReceipt.reviewTicket,
+            netDirection: 'conditional',
+            exposureAnchor: '晶圆',
+            upside: '若下游晶圆厂在90天过渡期内加快本土机台并机验证并签署批量订单，公司订单与验收量有望增长。',
+            downside: '若下游整线关键进口机台受阻导致产线整体推迟验收，公司短期收入确认也将同步延后。',
+            netTest: '对比90天过渡期前后公司新签合同负债、发出商品周转及同业晶圆厂招标验收节奏。',
+            recoveryBasis: 'unknown',
+            recoveryTest: '跟踪规则附录生效后下一份季报的发出商品结转与客户端终验收进度。',
+            carryover: '过渡期内的备货发运需待客户终验收后方确认收入，期满后仍取决于产线整线通线进度。',
+            samePremiseFalsifier: '在90天许可收紧前提不变时，若主要晶圆厂下修扩产预算且公司新增订单环比下滑，则替代利好推断不成立。',
+          },
+        }
+        emit(sessionId, 'tool/call', { callId: 'c-final', name: RESULT_TOOL, arguments: JSON.stringify({ result: reviewedSubmission }), turn: 3 })
+        const finalReceipt = await resultTool.execute({ result: reviewedSubmission }, { agent: { id: sessionId }, callId: 'c-final' })
+        const finalMeta = resultTool.output.presentationMeta({ result: reviewedSubmission }, finalReceipt)
         emit(sessionId, 'tool/result', { message: { source: { callId: 'c-final' }, isError: false, content: [] }, meta: finalMeta })
         emit(sessionId, 'turn/end', { turn: 3 })
       }
@@ -518,7 +548,10 @@ test('多智能体 4+1 靶向红蓝对抗：严格并发 <= 3、先产业政治�
   const accepted = await controller.send(EVENT, { verifyPublic: true, multiAgent: true })
   assert.equal(accepted, true)
 
-  // Flush microtasks so Stage 0 completes and Stage 1 opens up to 3 concurrent slots
+  // Flush microtasks so Stage 1 scan completes and pauses at intent confirmation (F0.1), then confirm to launch Stage 2
+  for (let i = 0; i < 8; i++) await new Promise(r => setTimeout(r, 0))
+  assert.equal(controller.getSnapshot().phase, 'confirming')
+  assert.equal(controller.confirmScan(), true)
   for (let i = 0; i < 12; i++) await new Promise(r => setTimeout(r, 0))
   // First wave launches at most 3 concurrent agents (industry, politics, history); adversarial MUST stay blocked
   assert.ok(maxConcurrentWorkers <= 3, '并发超限：' + maxConcurrentWorkers)
@@ -598,7 +631,9 @@ test('多智能体 4+1 靶向红蓝对抗：严格并发 <= 3、先产业政治�
   assert.ok(textContent(takeawaysSection[0]).includes('阶段性初步发现'))
   assert.ok(textContent(takeawaysSection[0]).includes('产业链与盈利分析'))
   assert.ok(textContent(takeawaysSection[0]).includes('产业链正分化为海外受阻链与本土高壁垒替代赢家'))
-  assert.ok(textContent(takeawaysSection[0]).includes(savedScanOut.candidates[0].ticker))
+  assert.ok(textContent(takeawaysSection[0]).includes(
+    savedScanOut.candidates[0].name + ' ' + savedScanOut.candidates[0].ticker.replace(/\.(?:SH|SZ|BJ)$/i, '')
+  ))
 
   let forwardedThesis = null
   const ResultView = createResultView({ createElement })
@@ -747,6 +782,17 @@ test('ep-r4 深度推演支持扩展产业链标的、主策略师纠正视角�
   const overriddenIndustry = validLensPayload(requestId, deepEvent, 'industry', leadCandidate.ticker)
   overriddenIndustry.critique.quote = deepQuote
   overriddenIndustry.narrative = '总策略师修正后的产业链推演：顺着国产昇腾替代加速向下游穿透，真正受益并具备盈利上修弹性的并非低门槛同质化组装，而是光通信高速互联/特种散热/高密度载板等可替代性最低、具提价权的卡位环节。'
+  const ascendCandidates = scanOut.candidates.filter(c => c.source?.locator?.includes('昇腾'))
+  const bullCandidate = ascendCandidates[0] || leadCandidate
+  const bearCandidate = ascendCandidates[1] || scanOut.candidates.find(c => c.ticker !== bullCandidate.ticker) || leadCandidate
+  const makeCandidateEvidence = cand => cand.source ? [{
+    source: cand.source.document,
+    date: cand.source.publishedAt,
+    url: cand.source.url,
+    locator: cand.source.page ? '第 ' + cand.source.page + ' 页' : cand.source.section || '正文',
+    scope: 'exposure',
+    detail: cand.source.locator,
+  }] : []
   const deepSubmission = {
     request_id: requestId,
     event: deepEvent,
@@ -756,44 +802,55 @@ test('ep-r4 深度推演支持扩展产业链标的、主策略师纠正视角�
       verdict: 'adopted',
       agentClaim: '易被替代的供应链长期承压，昇腾链中低可替代性与强定价权公司将受益并带来估值重估。',
       ruling: '该前提与半导体自主可控二阶传导一致，予以采信；进一步剔除低壁垒纯题材跟涨标的，防止伪替代逻辑混淆。',
-      continuation: '沿昇腾链向下游液冷、高速光互联、核心基板与测试接口下钻，优先锁定独供/双供格局与毛利率扩张标的计算情景股价弹性。',
+      continuation: '沿昇腾链向下游液冷、高速光互联、核心基板与测试接口下钻，将不在24家展示候选内的扩展标的放入情景推演区跟踪。',
     }],
     perspectiveOverrides: [overriddenIndustry],
     summary: {
-      overall: '海外算力管制倒逼国内AI基础设施向昇腾生态迁移；顺着产业链向下传导，易被替代的纯外协加工环节承压，而昇腾链内可替代性低、议价权强的核心组件与封装配套企业具备盈利与估值双击空间。',
+      overall: '海外算力管制倒逼国内AI基础设施向昇腾生态迁移；顺着产业链向下传导，易被替代的纯外协加工环节承压，而昇腾链内可替代性低、议价权强的核心组件与封装配套企业具备订单与盈利改善空间。',
       horizonDays: 90,
-      confidence: 'medium',
-      confidenceRationale: '多步因果链条与昇腾配套壁垒格局清晰，具备情景推演支撑但仍需跟踪单家公司实际订单兑现节奏。',
+      confidence: 'low',
+      confidenceRationale: '多步因果链条与昇腾配套壁垒格局清晰，但单家公司客户排他份额仍属条件推演，评定为低置信。',
     },
     bullish: [{
+      ticker: bullCandidate.ticker,
+      name: bullCandidate.name,
+      market: bullCandidate.market,
+      direction: 'bull',
+      score: 74,
+      confidence: 'low',
+      mechanism: '如果昇腾算力招标加快放量，公司核心高壁垒配套环节有望提升认证份额与高毛利产品占比。',
+      moat: '具备核心认证壁垒与低可替代性，国内仅极少数供应商达标，具备较强单价与毛利率防守能力。',
+      watch: '昇腾整机厂招标份额、相关产品分部毛利率及季度发出商品变化',
+      perspectives: ['industry', 'politics'],
+      evidence: makeCandidateEvidence(bullCandidate),
+    }],
+    bearish: bearCandidate.ticker !== bullCandidate.ticker ? [{
+      ticker: bearCandidate.ticker,
+      name: bearCandidate.name,
+      market: bearCandidate.market,
+      direction: 'bear',
+      score: -48,
+      confidence: 'low',
+      mechanism: '若海外配套路径收紧且下游集采压价，通用整机组装与低壁垒配套环节毛利率面临承压风险。',
+      moat: '技术壁垒与切换成本偏低、缺乏统一定价掌控力，面临下游集采压价与份额流失。',
+      watch: '下游国产主线替代后的季度排产份额变化',
+      evidence: makeCandidateEvidence(bearCandidate),
+    }] : [],
+    scenarioCandidates: [{
       ticker: extraCompany.ticker,
       name: extraCompany.name,
       market: extraCompany.market,
       direction: 'bull',
-      score: 82,
-      confidence: 'medium',
-      mechanism: '昇腾算力放量直接拉动核心高壁垒配套单机价值量与认证排他份额，同业扩产与客户切线成本极高形成持续溢价。',
-      moat: '具备核心认证壁垒与低可替代性，国内仅极少数供应商达标，具备较强单价与毛利率防守及提价能力。',
-      priceRange: '按保守/中性/乐观订单增量测算：未来3–6个月对应业绩弹性约 +18%~+30%，情景估值重估区间约 +20%~+38%（仅情景测算，非目标价）。',
-      watch: '昇腾整机厂招标份额、相关产品分部毛利率及季度发出商品变化',
-      perspectives: ['industry', 'politics'],
-    }],
-    bearish: [{
-      ticker: bearCompany.ticker,
-      name: bearCompany.name,
-      market: bearCompany.market,
-      direction: 'bear',
-      score: -68,
-      confidence: 'medium',
-      mechanism: '海外配套路径收紧导致传统通用代工与低壁垒配套环节订单面临转单替代，毛利率承压。',
-      moat: '技术壁垒与切换成本偏低、缺乏统一定价掌控力，面临下游集采压价与份额流失。',
-      priceRange: '情景估值下修区间：若订单下滑 15%~25%，未来 3–6 个月对应盈利与股价承压约 -15%~-28%。',
-      watch: '下游国产主线替代后的季度排产份额变化',
+      mechanism: '全链扩展推演：若下游液冷与高速互联同步扩容，该扩展环节可能间接受益，待后续披露核实敞口。',
+      shockType: 'S',
+      regimeNote: '久期成长链面临综合流动性逆风，暂列情景推演区跟踪订单兑现。',
+      watch: '下一期定期报告AI算力相关业务收入占比披露',
+      perspectives: ['industry'],
     }],
     falsifiers: ['海外放开高端AI训练与推理芯片对华供货许可，或昇腾新一代产能良率低于预期导致整机交付停滞。'],
     openQuestions: ['核心卡位环节下一季度在昇腾供应链的实际单机价值量与独供份额是否上调？'],
     dataGaps: ['公开财报尚未拆分单个大客户的季度排他供货份额与毛利率明细。'],
-    disclaimers: ['本推演包含情景股价空间测算与未证实前提分支，仅供参考，不构成投资建议。'],
+    disclaimers: ['本推演包含条件观察与情景推演初稿，仅供参考，不构成投资建议。'],
     verificationPlan: {
       question: '昇腾新一代节点扩产是否按期放量且核心卡位供应商保持高毛利独供份额？',
       source: '供应链招标中标公告及公司定期报告分部毛利率数据。',
@@ -806,15 +863,42 @@ test('ep-r4 深度推演支持扩展产业链标的、主策略师纠正视角�
       citations: [{ sourceId: scanOut.publicResearch.documents[0].id, quote: '受外部先进算力芯片出口管制收紧影响，国内智算中心加快评估华为昇腾算力方案' }],
     }],
   }
-  const finalOut = await resultTool.execute({ result: deepSubmission }, { agent: { id: coordId }, callId: 'c-deep-final' })
+  const reviewOut = await resultTool.execute({ result: deepSubmission }, { agent: { id: coordId }, callId: 'c-deep-draft' })
+  assert.equal(reviewOut.stage, 'review')
+  assert.equal(reviewOut.reasoningProtocol, 'ep-r4')
+  assert.ok(reviewOut.reviewTicket)
+
+  const deepReviewed = {
+    request_id: requestId,
+    event: deepEvent,
+    logicReview: {
+      ticket: reviewOut.reviewTicket,
+      netDirection: 'conditional',
+      companyExposures: [
+        { ticker: bullCandidate.ticker, exposureAnchor: '昇腾' },
+        ...(bearCandidate.ticker !== bullCandidate.ticker ? [{ ticker: bearCandidate.ticker, exposureAnchor: '昇腾' }] : []),
+      ],
+      upside: '若国内智算中心加快昇腾整机招标且核心高壁垒配套率先通过批量验收，核心配套订单与毛利有望提升。',
+      downside: '若下游整机交付延迟或通用配套环节遭遇集采压价，短期收入确认与毛利率可能不及预期。',
+      netTest: '对比下一季度智算中心昇腾招标规模、公司合同负债及分部毛利率环比变动。',
+      recoveryBasis: 'unknown',
+      recoveryTest: '跟踪下一份定期报告算力相关订单结转与发出商品周转情况。',
+      carryover: '季度内新签订单需经交付与终验收后确认收入，未验收部分延续至后续季度观察。',
+      samePremiseFalsifier: '在海外芯片限制前提不变时，若昇腾招标放缓且公司相关分部订单环比下降，则正向条件推论失效。',
+    },
+  }
+  const finalOut = await resultTool.execute({ result: deepReviewed }, { agent: { id: coordId }, callId: 'c-deep-final' })
 
   assert.equal(finalOut.ok, true)
   assert.equal(finalOut.stage, 'final')
   assert.equal(finalOut.reasoningProtocol, 'ep-r4')
-  const finalMeta = resultTool.output.presentationMeta({ result: deepSubmission }, finalOut)
-  assert.equal(finalMeta.bullish[0].ticker, extraCompany.ticker)
-  assert.equal(finalMeta.bearish[0].ticker, bearCompany.ticker)
-  assert.deepEqual(finalMeta.bearish[0].perspectives, ['industry'])
+  const finalMeta = resultTool.output.presentationMeta({ result: deepReviewed }, finalOut)
+  assert.equal(finalMeta.bullish[0].ticker, bullCandidate.ticker)
+  assert.equal(finalMeta.scenarioCandidates[0].ticker, extraCompany.ticker)
+  if (finalMeta.bearish.length) {
+    assert.equal(finalMeta.bearish[0].ticker, bearCandidate.ticker)
+    assert.deepEqual(finalMeta.bearish[0].perspectives, ['industry'])
+  }
   assert.ok(finalMeta.perspectives.find(p => p.id === 'industry').narrative.includes('总策略师修正'))
   assert.equal(finalMeta.premiseAudit[0].verdict, 'adopted')
 

@@ -1,5 +1,7 @@
 import { defineTool } from '../dsl.js'
-import { RESULT_TOOL, PERSPECTIVE_IDS, PERSPECTIVE_TITLES, validateSubmission, validateCompanyUniverse } from '../../shared/contract.js'
+import { RESULT_TOOL, PERSPECTIVE_IDS, PERSPECTIVE_TITLES, canonicalMarket, validateSubmission, validateCompanyUniverse } from '../../shared/contract.js'
+import { computeEarningsBridge, computeImpactScore } from '../../shared/earnings-bridge.js'
+import { CHAIN_STYLE_MAP, evaluateCompanyRegime } from '../../shared/regime-rules.js'
 import { perspectiveSourceProblems, prepareCompanyPeriods, requiresPerspectiveReasoning } from '../../shared/perspective-reasoning.js'
 import { preparePerspectiveCritique, requiresPerspectiveCritique } from '../../shared/perspective-critique.js'
 import { perspectiveSourceRefs } from '../../shared/impact-periods.js'
@@ -12,6 +14,28 @@ import { expandScanUniverse } from '../industry-map.js'
 import { unpackResultArguments } from '../../shared/result-arguments.js'
 
 import { contradictedGovernance, reviewFactChecks, unsupportedDenial } from '../fact-review.js'
+
+const enrichedReceipts = new WeakMap()
+
+function enrichRowsWithRegime(rows, scan, companyChainByTicker, macroRegime) {
+  if (!Array.isArray(rows)) return rows
+  const fallbackChain = scan?.industries?.[0]?.id ?? null
+  return rows.map(row => {
+    if (!row || typeof row !== 'object' || Array.isArray(row)) return row
+    const ticker = typeof row.ticker === 'string' ? row.ticker.toUpperCase() : ''
+    const chainId = companyChainByTicker.get(ticker) ??
+      (typeof row.industry === 'string' && Object.hasOwn(CHAIN_STYLE_MAP, row.industry) ? row.industry : fallbackChain)
+    const market = typeof row.market === 'string' ? canonicalMarket(row.market) : 'CN'
+    const computed = evaluateCompanyRegime({ chainId, direction: row.direction, market, regime: macroRegime })
+    return {
+      ...row,
+      regimeAlignment: computed.regimeAlignment,
+      regimeReason: computed.regimeReason,
+      multipleCap: computed.multipleCap,
+      crowdedBeforeEvent: computed.crowdedBeforeEvent,
+    }
+  })
+}
 
 export const makeTool = (services, review = createReportReview()) => defineTool({
   name: RESULT_TOOL,
@@ -32,6 +56,8 @@ export const makeTool = (services, review = createReportReview()) => defineTool(
         stage: { type: 'string', enum: ['review', 'final', 'unresolved'] },
         kind: { type: 'string', enum: ['event-predict/unresolved@1'] },
         reason: { type: 'string' },
+        unresolvedProblems: { type: 'array', items: { type: 'string' } },
+        degraded: { type: 'object', additionalProperties: true },
         reviewTicket: { type: 'string' },
         questions: { type: 'array', items: { type: 'object', properties: { id: { type: 'string' }, prompt: { type: 'string' } }, required: ['id','prompt'] } },
         report: { type: 'object', additionalProperties: true },
@@ -43,14 +69,14 @@ export const makeTool = (services, review = createReportReview()) => defineTool(
       ...receipt, requestId: receipt.request_id,
     } : receipt?.stage === 'review' ? {
       kind: 'event-predict/review@1', stage: 'review', requestId: receipt.request_id, request_id: receipt.request_id,
-      reasoningProtocol: 'ep-r3', reviewTicket: receipt.reviewTicket,
+      reasoningProtocol: receipt.reasoningProtocol || 'ep-r3', reviewTicket: receipt.reviewTicket,
       ...(receipt.researchCutoff ? { researchCutoff: receipt.researchCutoff } : {}),
     } : receipt?.stage === 'final' ? {
       ...structuredClone(receipt.report), reasoningProtocol: receipt.reasoningProtocol || 'ep-r3',
       ...(receipt.reviewTicket ? { reviewTicket: receipt.reviewTicket } : {}),
       ...(receipt.researchCutoff ? { researchCutoff: receipt.researchCutoff } : {}),
     } : ({
-      ...buildResultMeta(args.result),
+      ...(enrichedReceipts.get(receipt) ?? buildResultMeta(args.result)),
       ...(receipt?.report?.industryMap && {industryMap:receipt.report.industryMap}),
       ...(receipt?.governanceDisclosures && {governanceDisclosures:receipt.governanceDisclosures}),
       ...(receipt?.researchCutoff ? { researchCutoff: receipt.researchCutoff } : {}),
@@ -85,11 +111,15 @@ export const makeTool = (services, review = createReportReview()) => defineTool(
       }
       return receipt
     }
-    const prepared = needsReview && input.logicReview !== undefined ? review.prepare(input, exec) : null
+    const prepared = (needsReview || isDeep) && input.logicReview !== undefined ? review.prepare(input, exec) : null
     if (prepared?.previous) return terminal(prepared.previous)
     const submitted = prepared?.result ?? input
     const frozenScan = prepared ? prepared.frozenScan : services.snapshots?.lookup(submitted,exec)
     let result = submitted
+    if (Object.hasOwn(result, 'macroRegime')) {
+      const { macroRegime: _ignoredMacroRegime, ...withoutMacro } = result
+      result = withoutMacro
+    }
     if (!prepared) {
       const frozenPerspectives = services.snapshots?.getPerspectives?.(submitted, exec)
       if (frozenPerspectives && PERSPECTIVE_IDS.every(id => frozenPerspectives.has(id))) {
@@ -128,27 +158,63 @@ export const makeTool = (services, review = createReportReview()) => defineTool(
         ...result,
         bullish: normalizeDeepRows(result.bullish),
         bearish: normalizeDeepRows(result.bearish),
+        ...(Array.isArray(result.scenarioCandidates) ? { scenarioCandidates: normalizeDeepRows(result.scenarioCandidates) } : {}),
       }
+    }
+    function invalid(code, message, problems) {
+      if (prepared) return terminal(review.reject(input, exec, code, message, problems))
+      throw new SlError(code, message)
+    }
+    // Deterministically evaluate earningsBridge and structured impactTier scores before validation.
+    for (const side of ['bullish', 'bearish']) {
+      if (!Array.isArray(result[side])) continue
+      const dir = side === 'bullish' ? 'bull' : 'bear'
+      let computedAnyScore = false
+      const nextRows = []
+      for (const [idx, rawRow] of result[side].entries()) {
+        if (!rawRow || typeof rawRow !== 'object' || Array.isArray(rawRow)) {
+          nextRows.push(rawRow)
+          continue
+        }
+        let row = rawRow
+        if (row.earningsBridge !== undefined) {
+          let bridge
+          try {
+            bridge = computeEarningsBridge(row.earningsBridge)
+          } catch (err) {
+            const msg = side + '[' + idx + '].earningsBridge 参数不合法：' + err.message
+            return invalid('EP_VALIDATION', '结果校验失败：' + msg, [msg])
+          }
+          row = { ...row, earningsBridge: bridge }
+        }
+        const needsAutoScore = row.impactTier !== undefined || row.score === undefined || typeof row.score === 'string'
+        if (needsAutoScore && (row.direction === dir || row.direction === undefined)) {
+          row = { ...row, direction: row.direction ?? dir, score: computeImpactScore({ ...row, direction: row.direction ?? dir }) }
+          computedAnyScore = true
+        }
+        nextRows.push(row)
+      }
+      if (computedAnyScore) {
+        nextRows.sort((a, b) => dir === 'bull' ? (b?.score ?? 0) - (a?.score ?? 0) : (a?.score ?? 0) - (b?.score ?? 0))
+      }
+      result = { ...result, [side]: nextRows }
     }
     if (requiresPerspectiveCritique(result.request_id) && frozenScan && Array.isArray(result.perspectives)) {
       const refs = perspectiveSourceRefs(frozenScan)
       const scopedPool = expandScanUniverse(frozenScan, isDeep)
       const scopedScan = scopedPool === frozenScan.candidates ? frozenScan : { ...frozenScan, candidates: scopedPool }
-      const prepared = prepareCompanyPeriods(result, scopedScan, refs, { deepMode: isDeep })
-      result = prepared
+      const preparedPeriods = prepareCompanyPeriods(result, scopedScan, refs, { deepMode: isDeep })
+      result = preparedPeriods
       result.perspectives = result.perspectives.map(lens => Object.hasOwn(PERSPECTIVE_TITLES,lens?.id)
         ? {...lens,title:PERSPECTIVE_TITLES[lens.id],critique:preparePerspectiveCritique(lens,refs)} : lens)
-    }
-    function invalid(code, message, problems) {
-      if (prepared) return terminal(review.reject(input, exec, code, message, problems))
-      throw new SlError(code, message)
     }
     const check = validateSubmission(result, frozenScan?.precedents)
     if (!check.ok) return invalid('EP_VALIDATION', '结果校验失败：' + check.errors.join('；'), check.errors)
     if (requiresFactScan && !frozenScan?.publicResearch) return invalid('EP_VALIDATION',
       '本次事实核验缺少同一请求和原题的扫描回执，请先扫描。', ['缺少冻结的资料清单'])
     const scan = frozenScan ?? await services.scan(result.event)
-    const pool = expandScanUniverse(scan, isDeep)
+    const candidatePool = scan.candidates ?? []
+    const expandedPool = expandScanUniverse(scan, true)
     const disclosures = frozenScan?.governanceDisclosures ?? []
     const governance = disclosures.length ? {governanceDisclosures: structuredClone(disclosures)} : {}
     const research = frozenScan?.publicResearch
@@ -158,26 +224,38 @@ export const makeTool = (services, review = createReportReview()) => defineTool(
       if (problem) return invalid('EP_VALIDATION', problem, [problem])
       facts = {publicResearch: structuredClone(research), factChecks: structuredClone(result.factChecks)}
     }
-    const reasonSources = perspectiveSourceProblems(result.perspectives, pool, disclosures,
+    const lensPool = isDeep ? expandedPool : candidatePool
+    const reasonSources = perspectiveSourceProblems(result.perspectives, lensPool, disclosures,
       [...result.bullish, ...result.bearish], research?.documents, scan.researchCutoff ?? undefined, frozenScan?.precedents)
     if (reasonSources.length) return invalid('EP_VALIDATION', reasonSources.join('；'), reasonSources)
     const contradiction = contradictedGovernance(result, disclosures)
     if (contradiction) return invalid('EP_VALIDATION', contradiction, [contradiction])
-    const companies = new Map(pool.map(company => [company.ticker.toUpperCase(), company]))
+    const candidateCompanies = new Map(candidatePool.map(company => [company.ticker.toUpperCase(), company]))
+    const expandedCompanies = new Map(expandedPool.map(company => [company.ticker.toUpperCase(), company]))
     // Other listings are named in the emitted scan, but its dated document belongs
     // to the representative ticker. Historical rankings need that ticker’s own filing.
     if (!scan.researchCutoff) {
-      for (const candidate of pool) {
-        for (const listing of candidate.otherListings ?? []) companies.set(listing.ticker.toUpperCase(), listing)
+      for (const candidate of candidatePool) {
+        for (const listing of candidate.otherListings ?? []) {
+          candidateCompanies.set(listing.ticker.toUpperCase(), { ...listing, industry: listing.industry ?? candidate.industry })
+          expandedCompanies.set(listing.ticker.toUpperCase(), { ...listing, industry: listing.industry ?? candidate.industry })
+        }
+      }
+      for (const company of expandedPool) {
+        for (const listing of company.otherListings ?? []) {
+          if (!expandedCompanies.has(listing.ticker.toUpperCase())) {
+            expandedCompanies.set(listing.ticker.toUpperCase(), { ...listing, industry: listing.industry ?? company.industry })
+          }
+        }
       }
     }
-    const missing = validateCompanyUniverse(result, companies)
+    const missing = validateCompanyUniverse(result, candidateCompanies, expandedCompanies)
     if (missing.length) return invalid('EP_UNIVERSE', '本次扫描的展示候选校验失败：' + missing.join('、'), missing)
-    const issuers = new Map(pool.map(candidate => [candidate.ticker.toUpperCase(), candidate]))
+    const issuers = new Map(candidatePool.map(candidate => [candidate.ticker.toUpperCase(), candidate]))
     for (const row of [...result.bullish, ...result.bearish]) {
       if (!row.evidence?.length) continue
       const ticker = row.ticker.toUpperCase()
-      const issuer = issuers.get(ticker) ?? scan.candidates.find(candidate =>
+      const issuer = issuers.get(ticker) ?? candidatePool.find(candidate =>
         candidate.otherListings?.some(listing => listing.ticker.toUpperCase() === ticker))
       const anchors = result.logicReview?.companyExposures
       const companyAnchor = Array.isArray(anchors) ? anchors.find(item => item.ticker?.trim().toUpperCase() === ticker)?.exposureAnchor :
@@ -185,11 +263,52 @@ export const makeTool = (services, review = createReportReview()) => defineTool(
       for (const [index, entry] of row.evidence.entries()) {
         const identityProblem = scan.researchCutoff ? historicalEvidenceProblem(entry, issuer, issuers) : currentEvidenceProblem(entry, issuer, issuers)
         const anchor = typeof companyAnchor === 'string' && entry.detail.includes(companyAnchor) ? companyAnchor : undefined
-        const problem = identityProblem || (requiresPerspectiveReasoning(result.request_id) && exposureExcerptProblem(entry, issuer, anchor, needsReview))
+        const problem = identityProblem || (requiresPerspectiveReasoning(result.request_id) && exposureExcerptProblem(entry, issuer, anchor, needsReview || isDeep))
         if (problem) return invalid('EP_VALIDATION', row.ticker + ' 第 ' + (index + 1) + ' 条引文：' + problem, [row.ticker + '：' + problem])
       }
     }
+
+    // Issue review tickets from the raw validated draft (preserving frozenScan semantics and compact patch digest parity),
+    // then deterministically inject macro regime and overwrite company regime fields for final / legacy receipts.
     if (isDeep) {
+      const hasFormalRankings = (result.bullish?.length || 0) + (result.bearish?.length || 0) > 0
+      if (!prepared && hasFormalRankings) {
+        return terminal(review.issue(result, exec, scan.researchCutoff, frozenScan))
+      }
+      if (prepared) {
+        const problems = logicReviewSourceProblems(result, candidatePool)
+        if (problems.length) return invalid('EP_VALIDATION', problems.join('；'), problems)
+      }
+    } else if (needsReview) {
+      if (!prepared) return terminal(review.issue(result, exec, scan.researchCutoff, frozenScan))
+      const problems = logicReviewSourceProblems(result, candidatePool)
+      if (problems.length) return invalid('EP_VALIDATION', problems.join('；'), problems)
+    }
+
+    const macroRegime = scan.macroRegime !== undefined ? (scan.macroRegime ? structuredClone(scan.macroRegime) : null) : null
+    const companyChainByTicker = new Map()
+    for (const [key, item] of expandedCompanies.entries()) {
+      if (item?.industry) companyChainByTicker.set(key, item.industry)
+    }
+    result = {
+      ...result,
+      macroRegime,
+      bullish: enrichRowsWithRegime(result.bullish, scan, companyChainByTicker, macroRegime),
+      bearish: enrichRowsWithRegime(result.bearish, scan, companyChainByTicker, macroRegime),
+      ...(Array.isArray(result.scenarioCandidates)
+        ? { scenarioCandidates: enrichRowsWithRegime(result.scenarioCandidates, scan, companyChainByTicker, macroRegime) }
+        : {}),
+    }
+
+    if (isDeep) {
+      if (prepared) {
+        return terminal(review.finish(result, exec, prepared.digest, {
+          ok: true, stage: 'final', request_id: result.request_id,
+          reviewTicket: result.logicReview.ticket, reasoningProtocol: 'ep-r4', ...governance,
+          report: { ...buildResultMeta(result), ...governance, ...facts, ...(frozenScan?.industryMap && { industryMap: frozenScan.industryMap }) },
+          ...(scan.researchCutoff ? { researchCutoff: scan.researchCutoff } : {}),
+        }))
+      }
       return terminal({
         ok: true, stage: 'final', request_id: result.request_id, reasoningProtocol: 'ep-r4', ...governance,
         report: { ...buildResultMeta(result), ...governance, ...facts, ...(frozenScan?.industryMap && { industryMap: frozenScan.industryMap }) },
@@ -197,16 +316,15 @@ export const makeTool = (services, review = createReportReview()) => defineTool(
       })
     }
     if (needsReview) {
-      if (!prepared) return terminal(review.issue(result, exec, scan.researchCutoff, frozenScan))
-      const problems = logicReviewSourceProblems(result, scan.candidates)
-      if (problems.length) return invalid('EP_VALIDATION', problems.join('；'), problems)
       return terminal(review.finish(result, exec, prepared.digest, { ok: true, stage: 'final', request_id: result.request_id,
         reviewTicket: result.logicReview.ticket, reasoningProtocol: 'ep-r3', ...governance, report: { ...buildResultMeta(result), ...governance, ...facts, ...(frozenScan?.industryMap && { industryMap:frozenScan.industryMap }) },
         ...(scan.researchCutoff ? { researchCutoff: scan.researchCutoff } : {}) }))
     }
-    return { ok: true, request_id: result.request_id, ...governance,
+    const legacyReceipt = { ok: true, request_id: result.request_id, ...governance,
       ...(scan.researchCutoff ? { researchCutoff: scan.researchCutoff } : {}),
       ...(requiresPerspectiveReasoning(result.request_id) ? { reasoningProtocol: 'ep-r2' } : {}),
       ...(frozenScan?.industryMap && {report:{industryMap:frozenScan.industryMap}}) }
+    enrichedReceipts.set(legacyReceipt, buildResultMeta(result))
+    return legacyReceipt
   },
 })

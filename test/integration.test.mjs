@@ -107,6 +107,13 @@ test('包入口注册 scan、result，客户端可读取同一请求的结果', 
   const view = readResultMeta(meta, requestId)
   assert.ok(view)
   assert.equal(view.event, event)
-  assert.deepEqual(view.bearish, result.bearish)
+  assert.equal(view.macroRegime?.snapshotId, '2026-W48')
+  assert.deepEqual(view.bearish, result.bearish.map(row => ({
+    ...row,
+    regimeAlignment: 'tailwind',
+    regimeReason: '综合流动性分 -5.5 ≤ -5，流动性收紧对高估值成长空头构成顺风',
+    multipleCap: 0,
+    crowdedBeforeEvent: true,
+  })))
   assert.equal(readResultMeta(meta, 'unrelated-request'), null)
 })

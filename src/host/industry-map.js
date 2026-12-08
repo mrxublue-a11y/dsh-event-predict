@@ -184,7 +184,7 @@ export function createScanSnapshots({now=Date.now,capacity=48,ttlMs=30*60000}={}
       const precedents=context?.precedents?.length ? structuredClone(context.precedents) : undefined
       entries.set(ref,{id,map,context,perspectives:new Map(),expires:now()+ttlMs,
         ...(scan.publicResearch && {response:{...structuredClone(scan),industryMapRef:ref}}),
-        scan:{candidates:structuredClone(scan.candidates),universe:structuredClone(scan.companies ?? []),researchCutoff:scan.researchCutoff ?? null,industryMap:map,
+        scan:{candidates:structuredClone(scan.candidates),universe:structuredClone(scan.companies ?? []),industries:structuredClone(scan.industries ?? []),macroRegime:scan.macroRegime ? structuredClone(scan.macroRegime) : null,researchCutoff:scan.researchCutoff ?? null,industryMap:map,
           ...(precedents && {precedents}),
           ...(scan.publicResearch && {publicResearch:structuredClone(scan.publicResearch)}),
           ...(scan.governanceDisclosures?.length && {governanceDisclosures:structuredClone(scan.governanceDisclosures)})}})

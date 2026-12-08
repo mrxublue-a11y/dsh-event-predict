@@ -7,7 +7,7 @@
 **An evidence-grounded industry-chain event impact research plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), powered by a `4+1` targeted red-blue multi-agent pipeline.**
 
 [![简体中文](https://img.shields.io/badge/lang-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-843044.svg)](README.md) [![English](https://img.shields.io/badge/lang-English-34454f.svg)](README.en.md)
-[![version](https://img.shields.io/badge/version-0.5.5-24604e.svg)](package.json) [![dsh](https://img.shields.io/badge/DSH-%3E%3D0.2.0%20%3C0.3.0-23313b.svg)](package.json) [![license](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
+[![version](https://img.shields.io/badge/version-0.6.0-24604e.svg)](package.json) [![dsh](https://img.shields.io/badge/DSH-%3E%3D0.2.0%20%3C0.3.0-23313b.svg)](package.json) [![license](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
 
 </div>
 
@@ -17,23 +17,25 @@
 
 `dsh-event-predict` transforms the standard chat client into a dedicated vertical investment research workbench inside the **事件预测 (Event Predict)** sidebar panel. Instead of letting a single LLM improvise freely, it enforces a three-stage **evidence-first, multi-agent red-blue deduction** pipeline:
 
-1. **Stage 1 · Unified Scan & Evidence Freeze**: Deterministically scans **28 industry chains, 199 segments, 191 template edges, 1,671 deduplicated tickers across CN/HK/US/TW/KR**, and local SEC Form 8-K governance disclosures, while optionally fetching live public articles from an **80-publisher authoritative domain whitelist**. The retrieved evidence and candidate universe are frozen in a session-bound snapshot.
-2. **Stage 2 · `4+1` Targeted Red-Blue Deduction**: The client controller orchestrates isolated specialist sessions (up to 3 concurrent). Four specialists (**Industry**, **Politics**, **History**, and **Non-consensus / Conspiracy**) run independently first; once **Industry** and **Politics** finish, the **Adversarial Red-Team Agent** receives their claims and stock picks to challenge weak assumptions and trace counter-scenarios. Each stock is evaluated separately over **short-term (Days 1–90)** and **long-term (Days 91–365)** horizons.
-3. **Stage 3 · Chief Strategist Premise Audit & Guardrails**: The coordinator session audits each specialist (and any user-submitted thesis override) with explicit `adopted` / `partially_adopted` / `corrected` rulings, synthesizes `bullish` and `bearish` rankings with competitive moat and scenario valuation ranges, and passes strict Host-side semantic, accounting, citation, and point-in-time (`researchCutoff`) checks before rendering.
+1. **Stage 1 · Unified Scan, Macro Regime Freeze & Intent Confirmation**: Deterministically scans **28 industry chains, 199 segments, 191 template edges, 1,671 deduplicated tickers across CN/HK/US/TW/KR**, freezes the point-in-time **Macro Liquidity Regime Snapshot** (`data/macro-regime/2026-W48.json`), checks SEC Form 8-K governance disclosures, and optionally fetches live public articles from an **80-publisher authoritative domain whitelist**. Pauses by default at an **Intent Confirmation Card** before launching multi-agent workers (can be skipped via persisted local settings).
+2. **Stage 2 · `4+1` Targeted Red-Blue Deduction**: The client controller orchestrates isolated specialist sessions (up to 3 concurrent). Four specialists (**Industry**, **Politics**, **History**, and **Non-consensus / Conspiracy**) run independently first with the frozen scan and macro liquidity digest; once **Industry** and **Politics** finish, the **Adversarial Red-Team Agent** challenges their claims and stock picks. Each stock is evaluated over **short-term (Days 1–90)** and **long-term (Days 91–365)** horizons.
+3. **Stage 3 · Chief Strategist Premise Audit, Tiered Rankings & Logic Review**: The coordinator session audits specialist premises, separates **Formal Rankings (`bullish` / `bearish`)** from **Scenario Candidates (`scenarioCandidates`)**, and—whenever formal rankings are non-empty—completes a mandatory `reviewTicket → logicReview → final` company-exposure verification pass while Host code deterministically computes scores, earnings-bridge intervals, and macro tailwind/headwind tags.
 
 ---
 
 ## Key Features
 
 - **Tool-Restricted Research Preset**: [cordis.patch.yml](cordis.patch.yml) registers an isolated `event-predict-research` preset restricted to `event_predict_scan`, `event_predict_perspective`, and `event_predict_result`—no shell or arbitrary filesystem access.
-- **Code-Enforced Anti-Hallucination & Accounting Guardrails**:
-  - Conspiracy / non-consensus hypotheses are isolated into `lowConfidence` and strictly barred from entering company rankings;
-  - Rejects common analytical leaps such as equating new orders or contract liabilities with immediate revenue recognition, treating sector price hikes as guaranteed company net-profit gains, equating stable group totals with zero net impact, extrapolating single-contract gross profit as a group net-profit cap, or guessing unverified recovery durations;
-  - Supports **Point-in-Time historical backtesting** via `资料截至日：YYYY-MM-DD`, filtering local disclosures, chain edges, web publication/modification dates, and market quote versions.
-- **Interactive Human-in-the-Loop UX**:
-  - **Live 4+1 Kanban & Early Takeaways**: Streams one-sentence specialist conclusions and affected tickers as each agent settles;
-  - **Continue With Your Own Thesis**: Users can challenge any conclusion directly on the report page to trigger a re-run centered on their premise;
-  - **Instant Zero-LLM Contract Gross Profit Calculator**: Automatically computes exact gross profit and accounting boundary reminders when an unambiguous single contract's ex-tax revenue and matching cost are entered.
+- **Formal Rankings Guardrails vs Scenario Candidates (v0.6.0)**:
+  - **Formal Rankings (`bullish` / `bearish`)**: Restricted strictly to the **24 display candidates** of the current scan; empty rankings are valid conclusions; medium/high confidence requires locatable company-exposure disclosures (`scope: "exposure"`), and conditional strong-impact rows must be marked `low` confidence; non-empty formal rankings (including on the default `ep-r4` multi-agent path) must pass `logicReview` exposure-anchor, recovery-duration, and accounting checks. Supports structured **`earningsBridge`** inputs for deterministic revenue and gross-profit interval math.
+  - **Scenario Candidates (`scenarioCandidates`)**: Holds full-chain expanded tickers (outside the 24 display candidates) or strong-logic / weak-disclosure watchlist ideas **without numeric `score`**, rendered in a visually subordinate AI-draft section exempt from formal ranking exposure review and excluded from hit-rate tracking.
+- **Frozen Macro Liquidity Regime & Deterministic Rules (v0.6.0)**:
+  - Point-in-time loader (`asOf <= cutoff`, marked `stale: true` when older than 10 days, `null` + `dataGaps` when no earlier snapshot exists) backed by real-only (`provenance === "real"`) seed data (`2026-W48`, as of `2026-11-27`);
+  - Pure deterministic rules map all **28 industry chains** to styles and SW Level-1 sectors, injecting and overwriting `regimeAlignment` (`tailwind` / `headwind` / `liquidity_suppressed` / `neutral`), `multipleCap` (`0` / `p60` / `p80`, display-only), and `crowdedBeforeEvent` on every company row.
+- **Evidence-First UX (v0.6.0)**:
+  - Prominent amber **Hypothesis Scenario Banner** on both report top and home card whenever public search reads 0 articles, formal rankings are empty with scenario candidates only, or no perspective is `documented`;
+  - Default **Company × Perspective Matrix** (`Politics / Industry / History / Adversarial × Short / Long Term`) highlighting **Perspective Divergence (`视角分歧`)** with expandable cell citations and a Card View toggle;
+  - Reworked company tags (`▲/▼ + Name + Strength Tier + Evidence Grade + Regime/Crowded Icons`, numeric scores shown only in detail tables), persisted **Red-Up / Green-Up** color toggle, `Cmd/Ctrl + Enter` submit, degraded view on unresolved review (blocked from saving to history), and history `tier: "evidence" | "scenario"` badges.
 - **Local Transaction Persistence & Post-Facto Review**: Stores up to 50 reports in `IndexedDB` with cross-window `BroadcastChannel` sync (auto-migrating legacy `localStorage` data), plus built-in **Operational Fact Follow-Up** ledgers and **26 archived / manual relative market return benchmarks**.
 
 ---
@@ -93,7 +95,8 @@ To extend the live web verification whitelist with additional domains, override 
 ## Scope & Limitations
 
 - Local knowledge snapshot ([data/coverage-manifest.json](data/coverage-manifest.json), as of `2026-11-27`) covers **28 industry chains, 199 nodes, 191 template edges, 1,671 deduplicated tickers (CN/HK/US/TW/KR)**, 59 entity aliases, 8 exogenous event types, 7 historical precedents, and SEC 8-K governance disclosures.
-- Scenario impact scores (`-100` to `+100`), confidence ratings, and valuation ranges are conditioned on retrieved evidence and stated assumptions. They are **for research reference only and do not constitute investment advice**.
+- Macro liquidity regime snapshot ([data/macro-regime/2026-W48.json](data/macro-regime/2026-W48.json), as of `2026-11-27`) provides 5 liquidity scores, USD/CNY funding metrics, dominant shock classification, SW Level-1 sector returns/percentiles, northbound sector weights, and copper/crude/gold inventory states (`provenance: "real"`).
+- Scenario impact scores (`-100` to `+100`), earnings-bridge intervals, multiple expansion caps, and regime alignments are deterministically computed from retrieved evidence and stated assumptions. They are **for research reference only and do not constitute investment advice or target stock prices**.
 
 ---
 
@@ -103,7 +106,7 @@ To extend the live web verification whitelist with additional domains, override 
 npm test
 ```
 
-Runs `npm run build:client` (`pretest`) and executes all 28 test suites (283 automated tests), ending with `✓ all green`.
+Runs `npm run build:client` (`pretest`) and executes all 29 test suites (298 automated tests), ending with `✓ all green`.
 
 ---
 

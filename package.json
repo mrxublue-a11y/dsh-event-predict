@@ -1,6 +1,6 @@
 {
   "name": "dsh-event-predict",
-  "version": "0.5.5",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "description": "核验公开报道与披露，从五个视角研究产业链公司的经营影响。",

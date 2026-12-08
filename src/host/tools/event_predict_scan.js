@@ -3,6 +3,7 @@ import { SCAN_META_KIND, SCAN_TOOL } from '../../shared/contract.js'
 import { SlError } from '../errors.js'
 import { readScanContext } from '../../core/scan.js'
 import { requiresDeepDeduction } from '../../shared/logic-review.js'
+import { formatMacroRegimeDigest } from '../../shared/regime-rules.js'
 import { templateEdges } from '../industry-map.js'
 
 const text = { type: 'string' }
@@ -149,6 +150,9 @@ function renderScan(event, scan, { includeUniverse = false } = {}) {
     }
     lines.push(...research.notes.map(note=>'检索说明：'+note))
   }
+  if (scan.macroRegime) {
+    lines.push(formatMacroRegimeDigest(scan.macroRegime, industries))
+  }
   for (const row of industries) {
     const reasons = [...row.matchedKeywords.slice(0, 4), ...row.reasons].join('；')
     lines.push(`${row.name}（${matchLabels[row.matchType]}） ${reasons}`)
@@ -169,7 +173,7 @@ function renderScan(event, scan, { includeUniverse = false } = {}) {
     const shown = new Set(candidates.map(row => row.ticker.toUpperCase()))
     const extra = scan.companies.filter(row => !shown.has(row.ticker.toUpperCase())).slice(0, 60)
     if (extra.length) {
-      lines.push('扩展产业链覆盖标的（可结合环节卡位与可替代性深入挖掘受益/承压标的）：\n' +
+      lines.push('扩展产业链覆盖标的（未在本轮展示候选内，仅可放入 scenarioCandidates 情景推演区，不得放入正式榜单 bullish/bearish）：\n' +
         extra.map(row => `${row.ticker} ${row.name}（${row.market} / ${row.segment || row.nodeId} / ${row.basis}）`).join('；'))
     }
   }
@@ -201,6 +205,7 @@ export const makeTool = (services) => defineTool({
       properties: {
         kind: { type: 'string', enum: [SCAN_META_KIND] },
         researchCutoff: text,
+        macroRegime: { oneOf: [{ type: 'object', additionalProperties: true }, { type: 'null' }] },
         governanceDisclosures: { type: 'array', items: governanceDisclosure },
         publicResearch,
         industryMapRef: text,
@@ -223,6 +228,14 @@ export const makeTool = (services) => defineTool({
       ...(v.governanceDisclosures && { governanceDisclosures: v.governanceDisclosures }),
       ...(v.publicResearch && { publicResearch: v.publicResearch }),
       ...(v.researchCutoff ? { researchCutoff: v.researchCutoff } : {}),
+      macroRegime: v.macroRegime ?? null,
+      industries: v.industries.map((i) => ({ id: i.id, name: i.name, matchType: i.matchType ?? 'direct', matchedKeywords: i.matchedKeywords ?? [] })),
+      nodeNames: v.nodes.slice(0, 24).map((n) => n.name).filter(Boolean),
+      missing: v.missing ?? [],
+      companyNames: Object.fromEntries([
+        ...v.candidates.flatMap((c) => [[c.ticker.toUpperCase(), c.name], ...(c.otherListings ?? []).map((l) => [l.ticker.toUpperCase(), l.name])]),
+        ...v.companies.slice(0, 120).map((c) => [c.ticker.toUpperCase(), c.name]),
+      ]),
       ...(args.scan_only ? { scanOnly: true, scanBrief: renderScan(args.event, v, { includeUniverse: requiresDeepDeduction(args.request_id) || Boolean(args.scan_only) })[0]?.text || '' } : {}),
       request_id: args.request_id ?? null,
       requestId: args.request_id ?? null,

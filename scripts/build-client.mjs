@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const clientDir = 'src/client'
 const entry = 'src/client/index.js'
-const sharedFiles = ['src/shared/industry-map.js', 'src/shared/contract-gross-profit.js', 'src/shared/result-arguments.js', 'src/shared/cutoff.js', 'src/shared/horizon.js', 'src/shared/impact-periods.js', 'src/shared/perspective-critique.js', 'src/shared/perspective-reasoning.js', 'src/shared/exposure-statement.js', 'src/shared/operating-inference.js', 'src/shared/logic-review.js', 'src/shared/contract.js', 'src/shared/multi-agent.js']
+const sharedFiles = ['src/shared/industry-map.js', 'src/shared/contract-gross-profit.js', 'src/shared/regime-rules.js', 'src/shared/earnings-bridge.js', 'src/shared/result-arguments.js', 'src/shared/cutoff.js', 'src/shared/horizon.js', 'src/shared/impact-periods.js', 'src/shared/perspective-critique.js', 'src/shared/perspective-reasoning.js', 'src/shared/exposure-statement.js', 'src/shared/operating-inference.js', 'src/shared/logic-review.js', 'src/shared/contract.js', 'src/shared/multi-agent.js']
 const clientFiles = readdirSync(join(root, clientDir), { recursive: true })
   .filter(file => file.endsWith('.js'))
   .map(file => posix.join(clientDir, file.split(sep).join('/')))

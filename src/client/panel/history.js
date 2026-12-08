@@ -8,6 +8,30 @@ import { checkCorrection, readReviews, reviewCalendarDates, reviewInput, sameRev
 
 export const HISTORY_LIMIT = 50
 
+export function isUnresolvedResult(value) {
+  return Boolean(
+    value && (
+      value.degraded === true ||
+      value.unsaveable === true ||
+      value.unresolved === true ||
+      value.stage === 'unresolved' ||
+      value.kind === 'event-predict/unresolved@1'
+    )
+  )
+}
+
+export function inferHistoryTier(fullResult, entry = {}) {
+  if (fullResult) {
+    const formalCount = (fullResult.bullish?.length || 0) + (fullResult.bearish?.length || 0)
+    if (formalCount === 0 || fullResult.tier === 'scenario') return 'scenario'
+    return entry?.tier === 'scenario' ? 'scenario' : 'evidence'
+  }
+  if (entry?.tier === 'evidence' || entry?.tier === 'scenario') return entry.tier
+  const countSum = (Number.isSafeInteger(entry?.bullishCount) ? entry.bullishCount : 0) +
+    (Number.isSafeInteger(entry?.bearishCount) ? entry.bearishCount : 0)
+  return countSum > 0 ? 'evidence' : 'scenario'
+}
+
 export function samePrediction(first, second) {
   const id = first?.requestId ?? first?.request_id
   return !!id && id === (second?.requestId ?? second?.request_id) && first.event === second.event
@@ -52,7 +76,7 @@ function readObservations(values, result) {
 }
 
 function historySnapshot(value) {
-  if (!value || (value.kind !== undefined && value.kind !== RESULT_META_KIND)) return null
+  if (!value || isUnresolvedResult(value) || (value.kind !== undefined && value.kind !== RESULT_META_KIND)) return null
   // The session stores presentation metadata with requestId; the contract uses request_id.
   const request_id = value.request_id ?? value.requestId
   try {
@@ -82,6 +106,7 @@ function historyEntry(entry, id, timestamp, fullResult) {
     id,
     createAt: timestamp,
     createdAt: timestamp, // Existing v1 records and callers use this spelling.
+    tier: inferHistoryTier(fullResult, entry),
     event: text(entry.event, fullResult?.event),
     overall: text(entry.overall, fullResult?.summary.overall),
     topBull: text(entry.topBull, fullResult?.bullish[0]?.name),
@@ -151,6 +176,9 @@ export function createHistoryStore(storage, key = HISTORY_STORAGE_KEY, limit = H
   }
 
   function makeEntry(entry) {
+    if (isUnresolvedResult(entry) || isUnresolvedResult(entry?.fullResult)) {
+      throw new Error('未通过终稿复核的结果不能存入历史。')
+    }
     const fullResult = historySnapshot(entry.fullResult)
     if (entry.fullResult != null && !fullResult) throw new Error('结果格式无效，无法存入历史。')
     const time = now()

@@ -30,6 +30,7 @@ const suites = [
   'integration.test.mjs',
   'host.test.mjs',
   'client.test.mjs',
+  'v060.test.mjs',
 ]
 
 const directory = new URL('.', import.meta.url)

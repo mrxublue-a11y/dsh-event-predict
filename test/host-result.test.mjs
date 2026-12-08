@@ -202,8 +202,28 @@ test('完整合法结果返回回执，展示元数据仅含契约字段', async
 
   const receipt = await tool.execute({ result })
   assert.deepEqual(receipt, { ok: true, request_id: expected.request_id })
-  assert.deepEqual(tool.output.presentationMeta({ result }, receipt), {
-    kind: 'event-predict/result@1', requestId: expected.request_id, ...expected,
+  const meta = tool.output.presentationMeta({ result }, receipt)
+  assert.equal(meta.macroRegime?.snapshotId, '2026-W48')
+  assert.equal(meta.macroRegime?.asOf, '2026-11-27')
+  const { macroRegime: _macroRegime, ...metaWithoutMacro } = meta
+  assert.deepEqual(metaWithoutMacro, {
+    kind: 'event-predict/result@1',
+    requestId: expected.request_id,
+    ...expected,
+    bullish: expected.bullish.map(row => ({
+      ...row,
+      regimeAlignment: 'headwind',
+      regimeReason: '综合流动性分 -5.5 ≤ -5，久期成长类多头面临流动性与估值逆风',
+      multipleCap: 0,
+      crowdedBeforeEvent: true,
+    })),
+    bearish: expected.bearish.map(row => ({
+      ...row,
+      regimeAlignment: 'tailwind',
+      regimeReason: '综合流动性分 -5.5 ≤ -5，流动性收紧对高估值成长空头构成顺风',
+      multipleCap: 0,
+      crowdedBeforeEvent: true,
+    })),
   })
 })
 
@@ -221,7 +241,13 @@ test('已展示候选标记 needsVerify 并给出理由时接受并保留标记'
   })
   const receipt = await tool.execute({ result })
   assert.deepEqual(receipt, { ok: true, request_id: result.request_id })
-  assert.deepEqual(tool.output.presentationMeta({ result }, receipt).bearish, result.bearish)
+  assert.deepEqual(tool.output.presentationMeta({ result }, receipt).bearish, result.bearish.map(row => ({
+    ...row,
+    regimeAlignment: 'tailwind',
+    regimeReason: '综合流动性分 -5.5 ≤ -5，流动性收紧对高估值成长空头构成顺风',
+    multipleCap: 0,
+    crowdedBeforeEvent: true,
+  })))
 })
 
 test('needsVerify 缺少 verifyReason 时拒绝', async () => {

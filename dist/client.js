@@ -736,8 +736,13 @@ function namedComparator(sentence, proofs) {
   return null
 }
 
-function operatingInferenceProblems(report, precedents = []) {
-  const sections = [
+function operatingInferenceProblems(report, precedents = [], { rankedOnly = false } = {}) {
+  const sections = rankedOnly ? [
+    ['净效应对照', report.logicReview?.netTest], ['累计损益', report.logicReview?.carryover], ['同前提反证', report.logicReview?.samePremiseFalsifier],
+    ['恢复核验', report.logicReview?.recoveryTest], ['另行情景', report.logicReview?.changedPremise],
+    ...[...(report.bullish || []), ...(report.bearish || [])].flatMap(row => [row.mechanism, row.watch, row.verifyReason].map(value => [row.ticker || '公司行', value])),
+    ['有利条件', report.logicReview?.upside], ['不利条件', report.logicReview?.downside],
+  ] : [
     ['摘要', report.summary?.overall], ['置信依据', report.summary?.confidenceRationale],
     ...['question', 'overturn'].map(key => ['核验卡', report.verificationPlan?.[key]]),
     ['净效应对照', report.logicReview?.netTest], ['累计损益', report.logicReview?.carryover], ['同前提反证', report.logicReview?.samePremiseFalsifier],
@@ -844,7 +849,7 @@ function operatingInferenceProblems(report, precedents = []) {
       }
     }
   }
-  const history = report.perspectives?.find(p => p.id === 'history')
+  const history = rankedOnly ? null : report.perspectives?.find(p => p.id === 'history')
   if (history?.reasoning?.supportMode === 'conditional') {
     const text = [history.narrative, history.reasoning.basis, history.reasoning.mechanism].join('。')
     const examples = text.match(/(?:19|20)\d{2}年[^，；。]{0,12}(?:暴雨|洪灾|洪涝|管制|禁令|制裁|疫情|停产|封锁|危机)/gu) || []
@@ -1116,8 +1121,12 @@ function isTestableZero(sentence, context, role) {
     !/(?:规则未(?:出|落地)|期限已到|政策不生效|正式生效|仅凭|所以必然)/u.test(sentence)
 }
 
-function temporalProblems(result, review) {
-  const sections = [
+function temporalProblems(result, review, { rankedOnly = false } = {}) {
+  const sections = rankedOnly ? [
+    ...coreFields.map(key => ['logicReview.' + key, review[key]]),
+    ...(result.bullish || []).map(row => [row.ticker, row.mechanism]),
+    ...(result.bearish || []).map(row => [row.ticker, row.mechanism]),
+  ] : [
     ['summary.overall', result.summary?.overall], ['summary.confidenceRationale', result.summary?.confidenceRationale],
     ...coreFields.map(key => ['logicReview.' + key, review[key]]),
     ['verificationPlan.overturn', result.verificationPlan?.overturn], ['verificationPlan.timing', result.verificationPlan?.timing],
@@ -1125,16 +1134,18 @@ function temporalProblems(result, review) {
     ...(result.falsifiers || []).map((value, i) => ['falsifiers[' + i + ']', value]),
   ]
   const lensContext = new Map()
-  for (const p of result.perspectives || []) {
-    if (p.reasoning?.supportMode === 'conditional') lensContext.set(p.id, [p.narrative,p.reasoning.basis,p.reasoning.mechanism,p.reasoning.countercase,...(p.mechanisms || [])].join('。'))
-    sections.push([p.id + '.narrative', p.narrative])
-    if (p.critique) for (const field of ['question','ifConfirmed','ifRefuted']) sections.push([p.id + '.critique.' + field, p.critique[field]])
-    for (const key of ['basis', 'mechanism', 'countercase', 'difference']) sections.push([p.id + '.reasoning.' + key, p.reasoning?.[key]])
-    for (const mechanism of p.mechanisms || []) sections.push([p.id + '.mechanisms', mechanism])
-    for (const company of p.companyImpacts ?? []) for (const [field,value] of companyImpactPassages(company)) {
-      sections.push([p.id + '.companyImpacts.' + company.ticker + '.' + field, value])
+  if (!rankedOnly) {
+    for (const p of result.perspectives || []) {
+      if (p.reasoning?.supportMode === 'conditional') lensContext.set(p.id, [p.narrative,p.reasoning.basis,p.reasoning.mechanism,p.reasoning.countercase,...(p.mechanisms || [])].join('。'))
+      sections.push([p.id + '.narrative', p.narrative])
+      if (p.critique) for (const field of ['question','ifConfirmed','ifRefuted']) sections.push([p.id + '.critique.' + field, p.critique[field]])
+      for (const key of ['basis', 'mechanism', 'countercase', 'difference']) sections.push([p.id + '.reasoning.' + key, p.reasoning?.[key]])
+      for (const mechanism of p.mechanisms || []) sections.push([p.id + '.mechanisms', mechanism])
+      for (const company of p.companyImpacts ?? []) for (const [field,value] of companyImpactPassages(company)) {
+        sections.push([p.id + '.companyImpacts.' + company.ticker + '.' + field, value])
+      }
+      if (p.companyGap) sections.push([p.id + '.companyGap', p.companyGap])
     }
-    if (p.companyGap) sections.push([p.id + '.companyGap', p.companyGap])
   }
   const processSources = supportedProcessTimes(result)
   const eventWindows = statements(result.event).flatMap(milestoneWindows).filter(window => window.conditional && !window.definite)
@@ -1244,7 +1255,12 @@ function docExposure(row, review, event) {
 }
 
 function logicReviewProblems(result, precedents = []) {
-  if (!requiresLogicReview(result?.request_id ?? result?.requestId)) return []
+  const reqId = result?.request_id ?? result?.requestId
+  const isR3 = requiresLogicReview(reqId)
+  const isDeep = requiresDeepDeduction(reqId)
+  if (!isR3 && !isDeep) return []
+  const ranks = [...(result.bullish || []), ...(result.bearish || [])]
+  if (isDeep && !ranks.length && result.logicReview === undefined) return []
   const review = readLogicReview(result.logicReview)
   if (!review && result.logicReview && typeof result.logicReview === 'object') {
     const missing = ['netDirection', 'recoveryBasis', ...coreFields].filter(key => result.logicReview[key] == null || result.logicReview[key] === '')
@@ -1257,7 +1273,6 @@ function logicReviewProblems(result, precedents = []) {
   }
   if (!review) return ['logicReview 需完整写明 netDirection、双向路径、净效应对照、恢复口径和观察方法、累计损益、同前提反证；有来源的恢复估计还需原文网址、时长短引及可比条件。']
   const issues = []
-  const ranks = [...(result.bullish || []), ...(result.bearish || [])]
   if (review.netDirection === 'undetermined' && ranks.length) issues.push('公司地域、产品或客户敞口等关键条件未确定时，两边公司榜须为空；可在视角或核验卡具名研究，勿填净影响分')
   if (review.netDirection !== 'undetermined' && !ranks.length) issues.push('没有能作净方向判断的公司行，请填写 netDirection=undetermined；行业层面的双向传导可继续保留')
   if (!comparison.test(review.netTest) || !measured.test(review.netTest)) issues.push('netTest 须说明把公司实际经营量与哪个基准、原计划或未受影响对象比较，以区分共同变化')
@@ -1276,7 +1291,10 @@ function logicReviewProblems(result, precedents = []) {
   const policyOrMarket = /(?:行业|全国|市场|区域|猪|金|铜|油|煤|商品)(?:均?价|价格).{0,12}(?:上涨|上行|走高|上升|下跌)|(?:价格|猪价).{0,10}(?:上涨|上行|走高|推升)|(?:推升|推高)(?:行业)?(?:均价|价格|猪价)|(?:外国|海外|进口|竞争[对手方]*).{0,12}(?:受限|限制|禁运)|(?:限制|禁止).{0,14}(?:外国|进口|竞争对手|本国.{0,6}出口|设备对外出口)/u
   const netAssertion = /净(?:影响|利[润]?|收益|效应).{0,14}(?:转正|转负|改善|上升|反转)|(?:改为|转为|构成|必然|变成|带来)[^，,；。]{0,30}(?:利好|偏多|正面)|(?:方向|结论).{0,8}反转/u
   const companyBridge = /(?:自身|本公司|公司|实际|已签|已实现|已确认|其|中标|验收).{0,14}(?:毛利|净利|损失|销量|销售量|成本|单位费用|验收|回款|交付|客户验证|替代能力)|(?:死亡损失|出栏损失|成交价|实现售价|单位成本|可用产能|客户认证|已验收|已实现利润|替代型号)/u
-  const assertions = [result.summary?.overall, result.verificationPlan?.overturn, review.upside, review.downside, ...(result.falsifiers || []),
+  const assertions = isDeep ? [
+    review.upside, review.downside,
+    ...(result.bullish || []).map(row => row.mechanism), ...(result.bearish || []).map(row => row.mechanism),
+  ] : [result.summary?.overall, result.verificationPlan?.overturn, review.upside, review.downside, ...(result.falsifiers || []),
     ...(result.perspectives || []).flatMap(p => [p.narrative, p.reasoning?.mechanism, ...(p.mechanisms || []),
       ...(p.companyImpacts || []).flatMap(row => companyImpactPassages(row).filter(([field]) => field.endsWith('why')).map(([,value]) => value))]),
     ...(result.bullish || []).map(row => row.mechanism), ...(result.bearish || []).map(row => row.mechanism)]
@@ -1325,13 +1343,14 @@ function logicReviewProblems(result, precedents = []) {
       if (!matched) issues.push('总量平稳不能确认内部或省内渠道已吸收受阻订单。请用同批次原定去向和实际签收、入库记录核验，缺少匹配时只记录尚未辨认出净变化。')
     }
   }
-  issues.push(...temporalProblems(result, review))
-  issues.push(...operatingInferenceProblems(result, precedents))
+  issues.push(...temporalProblems(result, review, { rankedOnly: isDeep }))
+  issues.push(...operatingInferenceProblems(result, precedents, { rankedOnly: isDeep }))
   return [...new Set(issues)]
 }
 
 function logicReviewSourceProblems(result, candidates) {
-  if (!requiresLogicReview(result?.request_id ?? result?.requestId)) return []
+  const reqId = result?.request_id ?? result?.requestId
+  if (!requiresLogicReview(reqId) && !requiresDeepDeduction(reqId)) return []
   const review = readLogicReview(result.logicReview)
   if (!review || review.recoveryBasis !== 'sourced') return []
   const quote = comparableText(review.recoveryQuote)
@@ -1345,8 +1364,563 @@ function logicReviewSourceProblems(result, candidates) {
 return { LOGIC_REQUEST_PREFIX, DEEP_REQUEST_PREFIX, requiresLogicReview, requiresDeepDeduction, readLogicReview, logicReviewProblems, logicReviewSourceProblems };
 })();
 
-/* src/shared/perspective-reasoning.js */
+/* src/shared/earnings-bridge.js */
 const clientModule7 = (() => {
+// 盈利桥（最小可用版）：由代码从有出处的结构化假设确定性计算营收与毛利变动区间，不计算股价或净利润。
+
+const DEFAULT_SEGMENT_MARGIN_BAND = [0.15, 0.4]
+const REQUIRED_BRIDGE_KEYS = ['exposureShare', 'volumeChangePct', 'priceChangePct', 'passThrough']
+
+function roundPct(value) {
+  return Math.round((value + Number.EPSILON) * 100) / 100
+}
+
+function makeRangeError(message) {
+  const err = new RangeError(message)
+  err.code = 'EP_EARNINGS_BRIDGE_RANGE'
+  return err
+}
+
+function readCitationText(raw) {
+  if (typeof raw === 'string') return raw.trim()
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return ''
+  const parts = [raw.source, raw.sourceId, raw.sourceRef, raw.url, raw.locator, raw.quote]
+    .filter(v => typeof v === 'string' && v.trim())
+    .map(v => v.trim())
+  return parts.join(' · ')
+}
+
+function parseNumericBand(raw, field, minAllowed, maxAllowed, strictLower = false) {
+  if (raw === undefined || raw === null || raw === 'unknown' || raw === '') return null
+  let low, high
+  if (typeof raw === 'number') {
+    if (!Number.isFinite(raw)) throw makeRangeError(field + ' 必须是有限数值')
+    low = raw
+    high = raw
+  } else if (Array.isArray(raw)) {
+    if (raw.length !== 2 || typeof raw[0] !== 'number' || typeof raw[1] !== 'number' ||
+        !Number.isFinite(raw[0]) || !Number.isFinite(raw[1])) {
+      throw makeRangeError(field + ' 区间必须是包含两个有限数值的 [min, max]')
+    }
+    low = raw[0]
+    high = raw[1]
+  } else if (typeof raw === 'object') {
+    if (raw.value !== undefined) {
+      return parseNumericBand(raw.value, field, minAllowed, maxAllowed, strictLower)
+    }
+    if (raw.min === undefined && raw.max === undefined) return null
+    if (typeof raw.min !== 'number' || typeof raw.max !== 'number' ||
+        !Number.isFinite(raw.min) || !Number.isFinite(raw.max)) {
+      throw makeRangeError(field + ' 的 min/max 必须是有限数值')
+    }
+    low = raw.min
+    high = raw.max
+  } else {
+    throw makeRangeError(field + ' 类型不合法')
+  }
+
+  if (low > high) {
+    throw makeRangeError(field + ' 区间下界不能大于上界（' + low + ' > ' + high + '）')
+  }
+  const lowerFail = strictLower ? (low <= minAllowed || high <= minAllowed) : (low < minAllowed || high < minAllowed)
+  if (lowerFail || low > maxAllowed || high > maxAllowed) {
+    const bracket = strictLower ? '(' : '['
+    throw makeRangeError(field + ' 超出合法范围 ' + bracket + minAllowed + ', ' + maxAllowed + ']：[' + low + ', ' + high + ']')
+  }
+  return { min: low, max: high }
+}
+
+function extractFieldInput(input, field, minAllowed, maxAllowed, { strictLower = false, allowSharedCitation = false } = {}) {
+  const raw = input[field]
+  const isObj = raw !== null && typeof raw === 'object' && !Array.isArray(raw)
+  const band = parseNumericBand(raw, field, minAllowed, maxAllowed, strictLower)
+  const directCitation = isObj ? readCitationText(raw.citation ?? raw.source ?? raw.basisSource) : ''
+  const namedCitation = readCitationText(input[field + 'Citation'] ?? input.citations?.[field])
+  const sharedCitation = !isObj && allowSharedCitation
+    ? readCitationText(field === 'exposureShare' ? input.citation : (input.assumptionCitation ?? input.assumptionsCitation ?? input.citation))
+    : ''
+  const citation = directCitation || namedCitation || sharedCitation
+  return { band, citation }
+}
+
+function computeEarningsBridge(input) {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) {
+    throw makeRangeError('earningsBridge 必须是对象')
+  }
+  // If re-evaluating an already-incomplete receipt without raw input fields, preserve incomplete status cleanly.
+  if (input.status === 'incomplete' && Array.isArray(input.missing) &&
+      REQUIRED_BRIDGE_KEYS.every(k => input[k] === undefined)) {
+    return {
+      status: 'incomplete',
+      missing: input.missing.filter(x => typeof x === 'string' && x.trim()).slice(0, 10),
+    }
+  }
+
+  const exposure = extractFieldInput(input, 'exposureShare', 0, 1, { allowSharedCitation: true })
+  const volume = extractFieldInput(input, 'volumeChangePct', -100, 500, { allowSharedCitation: true })
+  const price = extractFieldInput(input, 'priceChangePct', -100, 500, { allowSharedCitation: true })
+  const pass = extractFieldInput(input, 'passThrough', 0, 1, { allowSharedCitation: true })
+  const margin = extractFieldInput(input, 'segmentMargin', 0, 1, { strictLower: true, allowSharedCitation: true })
+
+  const missing = []
+  if (!exposure.band) missing.push('exposureShare')
+  else if (!exposure.citation) missing.push('exposureShare（缺出处，按 unknown 处理）')
+
+  if (!volume.band) missing.push('volumeChangePct')
+  else if (!volume.citation) missing.push('volumeChangePct（缺出处）')
+
+  if (!price.band) missing.push('priceChangePct')
+  else if (!price.citation) missing.push('priceChangePct（缺出处）')
+
+  if (!pass.band) missing.push('passThrough')
+  else if (!pass.citation) missing.push('passThrough（缺出处）')
+
+  if (margin.band && !margin.citation && input.segmentMargin !== undefined &&
+      typeof input.segmentMargin === 'object' && input.segmentMargin !== null &&
+      !Array.isArray(input.segmentMargin) && input.segmentMargin.min === undefined) {
+    // Optional segmentMargin provided without citation: use default sensitivity band rather than unverified single point.
+    margin.band = null
+  }
+
+  if (missing.length > 0) {
+    return {
+      status: 'incomplete',
+      missing,
+    }
+  }
+
+  const sVals = [exposure.band.min, exposure.band.max]
+  const vVals = [volume.band.min / 100, volume.band.max / 100]
+  const pVals = [price.band.min / 100, price.band.max / 100]
+  const kVals = [pass.band.min, pass.band.max]
+  const marginBand = margin.band ?? { min: DEFAULT_SEGMENT_MARGIN_BAND[0], max: DEFAULT_SEGMENT_MARGIN_BAND[1] }
+  const mVals = [marginBand.min, marginBand.max]
+
+  const revOutcomes = []
+  const gpOutcomes = []
+  for (const s of sVals) {
+    for (const v of vVals) {
+      for (const p of pVals) {
+        for (const k of kVals) {
+          const effPrice = p * k
+          const deltaRev = s * ((1 + v) * (1 + effPrice) - 1) * 100
+          revOutcomes.push(deltaRev)
+          for (const m of mVals) {
+            const deltaGp = s * (v + ((1 + v) * effPrice) / m) * 100
+            gpOutcomes.push(deltaGp)
+          }
+        }
+      }
+    }
+  }
+
+  const deltaRevenuePct = {
+    min: roundPct(Math.min(...revOutcomes)),
+    max: roundPct(Math.max(...revOutcomes)),
+  }
+  const deltaGrossProfitPct = {
+    min: roundPct(Math.min(...gpOutcomes)),
+    max: roundPct(Math.max(...gpOutcomes)),
+  }
+
+  return {
+    status: 'complete',
+    exposureShare: { ...exposure.band, citation: exposure.citation },
+    volumeChangePct: { ...volume.band, citation: volume.citation },
+    priceChangePct: { ...price.band, citation: price.citation },
+    passThrough: { ...pass.band, citation: pass.citation },
+    ...(margin.band ? { segmentMargin: { ...margin.band, ...(margin.citation ? { citation: margin.citation } : {}) } } : {}),
+    deltaRevenuePct,
+    deltaGrossProfitPct,
+    missing: [],
+    ...(!margin.band ? { note: '未提供分部毛利率，毛利区间按 15%–40% 基准毛利率敏感度估算' } : {}),
+  }
+}
+
+function readEarningsBridge(value) {
+  if (value === undefined || value === null) return undefined
+  try {
+    return computeEarningsBridge(value)
+  } catch {
+    return null
+  }
+}
+
+function formatPctInterval(interval) {
+  if (!interval || typeof interval.min !== 'number' || typeof interval.max !== 'number') return '—'
+  const fmt = n => (n > 0 ? '+' + n : String(n)) + '%'
+  return interval.min === interval.max ? fmt(interval.min) : fmt(interval.min) + ' ~ ' + fmt(interval.max)
+}
+
+// 由结构化强度档、证据等级、视角共识与盈利桥完整度确定性计算公司影响分（-100..100），替代模型手填数字。
+function computeImpactScore(row) {
+  if (!row || typeof row !== 'object') return 0
+  const direction = row.direction === 'bear' ? -1 : 1
+  const tier = ['strong', 'medium', 'weak'].includes(row.impactTier) ? row.impactTier : 'medium'
+  const ranges = {
+    strong: { base: 78, min: 70, max: 96 },
+    medium: { base: 52, min: 40, max: 69 },
+    weak: { base: 24, min: 8, max: 39 },
+  }
+  const band = ranges[tier]
+  const confAdj = row.confidence === 'high' ? 6 : row.confidence === 'low' ? -5 : 0
+  const bridgeAdj = row.earningsBridge?.status === 'complete' ? 4 : 0
+  const lensAdj = Array.isArray(row.perspectives) ? Math.min(4, row.perspectives.length) : 1
+  const verifyAdj = row.needsVerify ? -4 : 0
+  const rawMag = Math.round(band.base + confAdj + bridgeAdj + lensAdj + verifyAdj)
+  const clamped = Math.max(band.min, Math.min(band.max, rawMag))
+  return direction * clamped
+}
+
+return { DEFAULT_SEGMENT_MARGIN_BAND, computeEarningsBridge, readEarningsBridge, formatPctInterval, computeImpactScore };
+})();
+
+/* src/shared/regime-rules.js */
+const clientModule8 = (() => {
+// 宏观流动性水位确定性规则引擎（纯函数，不调用 LLM，仅消费 provenance === 'real' 的冻结字段）。
+
+// 以下阈值常量均为经验先验，待回测校准。
+const COMPOSITE_TIGHT_THRESHOLD = -5 // 待回测校准：综合流动性分收紧阈值
+const COMPOSITE_LOOSE_THRESHOLD = 5 // 待回测校准：综合流动性分宽松阈值
+const CNY_TAILWIND_THRESHOLD = 3 // 待回测校准：人民币流动性分充裕阈值
+const CNY_NEUTRAL_THRESHOLD = 0 // 待回测校准：人民币流动性分中性阈值
+const DEFENSIVE_RISK_OFF_THRESHOLD = -5 // 待回测校准：风险偏好避险阈值
+const CROWDED_RETURN_1W_THRESHOLD = 8 // 待回测校准：申万一级行业 1 周涨幅拥挤阈值（%）
+const CROWDED_PCT5Y_THRESHOLD = 80 // 待回测校准：申万一级行业 5 年分位拥挤阈值
+
+const CHAIN_STYLES = ['long_duration_growth', 'value_dividend', 'commodity', 'defensive_consumer', 'other']
+
+// 28 条产业链风格映射表。参考列表外的 8 条链均在注释中说明分类依据。
+const CHAIN_STYLE_MAP = {
+  // 久期成长类（对全球/市场风险偏好与折现率敏感）
+  'ai-compute': 'long_duration_growth',
+  semiconductor: 'long_duration_growth',
+  ascend: 'long_duration_growth',
+  'innovative-drug': 'long_duration_growth',
+  'brain-computer-interface': 'long_duration_growth',
+  robotics: 'long_duration_growth',
+  'solid-state-battery': 'long_duration_growth',
+  'commercial-aerospace': 'long_duration_growth',
+  gaming: 'long_duration_growth',
+  cybersecurity: 'long_duration_growth',
+  // 补充归入成长：消费电子由终端 AI 硬件升级与换机弹性驱动，估值久期偏长
+  'consumer-electronics': 'long_duration_growth',
+  // 补充归入成长：民用无人机属低空经济新兴场景，远期商业化预期权重高
+  'civil-drones': 'long_duration_growth',
+  // 补充归入成长：数字货币与稳定币基础设施对全球风险偏好及科技主题流动性高度敏感
+  'digital-currency': 'long_duration_growth',
+
+  // 大宗商品与资源周期类（受实物库存供需与美元/全球流动性双重定价）
+  copper: 'commodity',
+  gold: 'commodity',
+  'oil-gas': 'commodity',
+  'industrial-gases': 'commodity',
+
+  // 价值与红利类（现金流稳定、对境内无风险利率与配置资金敏感）
+  'electric-power': 'value_dividend',
+  'water-utilities': 'value_dividend',
+  'nonbank-finance': 'value_dividend',
+
+  // 防御与必选消费类（内需民生刚需，避险轮动期具相对防御属性）
+  pork: 'defensive_consumer',
+  agriculture: 'defensive_consumer',
+  'prepared-food': 'defensive_consumer',
+
+  // 其他独立周期/计划驱动类（不宜简单归入纯久期成长或纯大宗商品）
+  // 补充归入 other：新能源车与动力电池兼具制造业产能周期、锂盐成本传导与可选消费特征
+  'ev-battery': 'other',
+  // 补充归入 other：光伏与储能主要受硅料组件产能出清周期与装机消纳政策驱动
+  'pv-storage': 'other',
+  // 补充归入 other：风电兼具上游装备招标制造周期与下游重资产风场运营特征
+  'wind-power': 'other',
+  // 补充归入 other：军工航空装备主要由国防采购计划与型号批产节奏驱动，与商业流动性相关性弱
+  defense: 'other',
+  // 补充归入 other：集装箱航运与港口受地缘航线运价周期与高股息港口现金流混合驱动
+  'container-shipping': 'other',
+}
+
+// 产业链到申万一级行业映射常量（仅映射快照可核对或明确对应的申万一级行业，未命中或无快照行业返回 null）。
+const CHAIN_SW_SECTOR_MAP = {
+  'ai-compute': '通信',
+  'commercial-aerospace': '通信',
+  semiconductor: '电子',
+  'consumer-electronics': '电子',
+  ascend: '计算机',
+  cybersecurity: '计算机',
+  'digital-currency': '计算机',
+  'prepared-food': '食品饮料',
+  'ev-battery': '电力设备',
+  'pv-storage': '电力设备',
+  'solid-state-battery': '电力设备',
+  'wind-power': '电力设备',
+  'nonbank-finance': '非银金融',
+}
+
+const CHAIN_COMMODITY_MAP = {
+  copper: 'copper',
+  gold: 'gold',
+  'oil-gas': 'crude',
+}
+
+const REGIME_ALIGNMENT_LABELS = {
+  tailwind: '顺风',
+  headwind: '逆风',
+  neutral: '中性',
+  liquidity_suppressed: '流动性压制',
+}
+
+const SHOCK_TYPE_LABELS = {
+  S: '供给/基本面 (S)',
+  P: '风格偏好 (P)',
+  L: '总流动性 (L)',
+}
+
+function realMetric(entry) {
+  if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return null
+  if (entry.provenance !== 'real') return null
+  if (entry.value === null || entry.value === undefined) return null
+  return entry
+}
+
+function realNumber(entry) {
+  const m = realMetric(entry)
+  return m && typeof m.value === 'number' && Number.isFinite(m.value) ? m.value : null
+}
+
+function realString(entry) {
+  const m = realMetric(entry)
+  return m && typeof m.value === 'string' && m.value.trim() ? m.value.trim() : null
+}
+
+function resolveChainStyle(chainOrStyle) {
+  if (typeof chainOrStyle !== 'string') return 'other'
+  if (Object.hasOwn(CHAIN_STYLE_MAP, chainOrStyle)) return CHAIN_STYLE_MAP[chainOrStyle]
+  if (CHAIN_STYLES.includes(chainOrStyle)) return chainOrStyle
+  return 'other'
+}
+
+function regimeAlignment(chainOrStyle, direction, regime, options = {}) {
+  if (!regime || typeof regime !== 'object') {
+    return { alignment: 'neutral', reason: '无可用宏观流动性水位快照，按中性处理' }
+  }
+  const chainId = Object.hasOwn(CHAIN_STYLE_MAP, chainOrStyle) ? chainOrStyle : (options.chainId ?? null)
+  const style = resolveChainStyle(chainOrStyle)
+  const market = options.market ?? 'CN'
+  const comp = realNumber(regime.scores?.compositeLiquidityScore)
+  const cny = realNumber(regime.scores?.cnyLiquidityScore)
+  const risk = realNumber(regime.scores?.riskAppetiteScore)
+
+  if (direction !== 'bull' && direction !== 'bear') {
+    return { alignment: 'neutral', reason: '方向未定，宏观水位按中性处理' }
+  }
+
+  if (style === 'commodity') {
+    const commodityKey = options.commodityKey ?? (chainId ? CHAIN_COMMODITY_MAP[chainId] : null)
+    const commodity = commodityKey ? regime.commodities?.[commodityKey] : null
+    const supplyState = realString(commodity?.supplyState)
+    const priceChange4w = realNumber(commodity?.priceChange4w)
+
+    if (direction === 'bull' && supplyState === 'tight' && priceChange4w !== null && priceChange4w < 0 &&
+        comp !== null && comp <= COMPOSITE_TIGHT_THRESHOLD) {
+      return {
+        alignment: 'liquidity_suppressed',
+        reason: '供给逻辑成立但价格受流动性压制（供给状态 tight，4周价格变化 ' + priceChange4w + '%，综合流动性分 ' + comp + ' ≤ ' + COMPOSITE_TIGHT_THRESHOLD + '）',
+      }
+    }
+    if (commodityKey === 'gold') {
+      const goldMapping = realString(regime.macroMapping?.['黄金'])
+      if (goldMapping === 'headwind') {
+        return direction === 'bull'
+          ? { alignment: 'headwind', reason: '跨资产水位映射黄金为逆风（水源收紧与避险轮动并存）' }
+          : { alignment: 'tailwind', reason: '跨资产水位映射黄金为逆风，对空头方向构成顺风' }
+      }
+      if (goldMapping === 'tailwind') {
+        return direction === 'bull'
+          ? { alignment: 'tailwind', reason: '跨资产水位映射黄金为顺风' }
+          : { alignment: 'headwind', reason: '跨资产水位映射黄金为顺风，对空头方向构成逆风' }
+      }
+    }
+    if (supplyState === 'loose' && priceChange4w !== null && priceChange4w < 0 && comp !== null && comp <= COMPOSITE_TIGHT_THRESHOLD) {
+      return direction === 'bull'
+        ? { alignment: 'headwind', reason: '商品库存宽松且4周价格下行，叠加综合流动性收紧构成逆风' }
+        : { alignment: 'tailwind', reason: '商品库存宽松且流动性收紧，对空头方向构成顺风' }
+    }
+    if (comp === null) {
+      return { alignment: 'neutral', reason: '缺少实测综合流动性分（或字段为 simulated），按中性处理' }
+    }
+    return { alignment: 'neutral', reason: '商品供需与当前流动性水位未触发单边顺逆风阈值' }
+  }
+
+  if (style === 'long_duration_growth') {
+    if (comp === null) {
+      return { alignment: 'neutral', reason: '缺少实测综合流动性分（或字段为 simulated），按中性处理' }
+    }
+    if (comp <= COMPOSITE_TIGHT_THRESHOLD) {
+      return direction === 'bull'
+        ? { alignment: 'headwind', reason: '综合流动性分 ' + comp + ' ≤ ' + COMPOSITE_TIGHT_THRESHOLD + '，久期成长类多头面临流动性与估值逆风' }
+        : { alignment: 'tailwind', reason: '综合流动性分 ' + comp + ' ≤ ' + COMPOSITE_TIGHT_THRESHOLD + '，流动性收紧对高估值成长空头构成顺风' }
+    }
+    if (comp >= COMPOSITE_LOOSE_THRESHOLD) {
+      return direction === 'bull'
+        ? { alignment: 'tailwind', reason: '综合流动性分 ' + comp + ' ≥ +' + COMPOSITE_LOOSE_THRESHOLD + '，流动性宽松对久期成长多头构成顺风' }
+        : { alignment: 'headwind', reason: '综合流动性分 ' + comp + ' ≥ +' + COMPOSITE_LOOSE_THRESHOLD + '，流动性宽松对成长空头构成逆风' }
+    }
+    return { alignment: 'neutral', reason: '综合流动性分处于中性区间，未触发成长类顺逆风阈值' }
+  }
+
+  if (style === 'value_dividend') {
+    if (market === 'CN' || !market) {
+      if (cny === null) {
+        return { alignment: 'neutral', reason: '缺少实测人民币流动性分（或字段为 simulated），按中性处理' }
+      }
+      if (cny >= CNY_TAILWIND_THRESHOLD) {
+        return direction === 'bull'
+          ? { alignment: 'tailwind', reason: '人民币流动性分 +' + cny + ' ≥ +' + CNY_TAILWIND_THRESHOLD + '，境内资金充裕对A股价值/红利类多头构成顺风' }
+          : { alignment: 'headwind', reason: '人民币流动性分 +' + cny + ' ≥ +' + CNY_TAILWIND_THRESHOLD + '，境内资金充裕对A股价值/红利类空头构成逆风' }
+      }
+    }
+    if (comp === null && cny === null) {
+      return { alignment: 'neutral', reason: '缺少实测流动性打分，按中性处理' }
+    }
+    return { alignment: 'neutral', reason: '当前流动性水位对价值/红利类未触发顺逆风阈值' }
+  }
+
+  if (style === 'defensive_consumer') {
+    if ((market === 'CN' || !market) && risk !== null && risk <= DEFENSIVE_RISK_OFF_THRESHOLD &&
+        cny !== null && cny >= CNY_TAILWIND_THRESHOLD) {
+      return direction === 'bull'
+        ? { alignment: 'tailwind', reason: '风险偏好分 ' + risk + ' ≤ ' + DEFENSIVE_RISK_OFF_THRESHOLD + ' 且人民币流动性充裕，避险轮动对防御消费多头构成顺风' }
+        : { alignment: 'headwind', reason: '避险轮动与人民币流动性充裕对防御消费空头构成逆风' }
+    }
+    if (risk === null && cny === null) {
+      return { alignment: 'neutral', reason: '缺少实测风险偏好或人民币流动性分，按中性处理' }
+    }
+    return { alignment: 'neutral', reason: '当前水位对防御消费类呈中性影响' }
+  }
+
+  if (comp === null && cny === null) {
+    return { alignment: 'neutral', reason: '缺少实测流动性水位字段，按中性处理' }
+  }
+  return { alignment: 'neutral', reason: '该链条属混合周期/独立驱动（other），宏观水位按中性处理' }
+}
+
+function multipleExpansionCap(chainOrStyle, regime) {
+  if (!regime || typeof regime !== 'object') return null
+  const style = resolveChainStyle(chainOrStyle)
+  const comp = realNumber(regime.scores?.compositeLiquidityScore)
+  const cny = realNumber(regime.scores?.cnyLiquidityScore)
+  if (comp === null) return null
+
+  if (comp <= COMPOSITE_TIGHT_THRESHOLD) {
+    if (style === 'long_duration_growth') return 0
+    if ((style === 'value_dividend' || style === 'defensive_consumer') && cny !== null && cny >= CNY_TAILWIND_THRESHOLD) {
+      return 'p60'
+    }
+    return 0
+  }
+  if (comp >= COMPOSITE_LOOSE_THRESHOLD) return 'p80'
+  if (cny !== null && cny >= CNY_NEUTRAL_THRESHOLD) return 'p60'
+  return 0
+}
+
+function checkCrowdedBeforeEvent(chainId, regime) {
+  if (!chainId || typeof chainId !== 'string' || !regime || typeof regime !== 'object') return null
+  const sectorName = Object.hasOwn(CHAIN_SW_SECTOR_MAP, chainId) ? CHAIN_SW_SECTOR_MAP[chainId] : null
+  if (!sectorName) return null
+  const sector = regime.swSectors?.[sectorName]
+  if (!sector || typeof sector !== 'object') return null
+
+  const ret1wMetric = realMetric(sector.return1w)
+  const ret4wMetric = realMetric(sector.return4w)
+  const pctMetric = realMetric(sector.pct5y)
+  const ret1w = ret1wMetric && typeof ret1wMetric.value === 'number' ? ret1wMetric.value : null
+  const pct5y = typeof ret1wMetric?.pct5y === 'number'
+    ? ret1wMetric.pct5y
+    : typeof pctMetric?.value === 'number'
+      ? pctMetric.value
+      : typeof ret4wMetric?.pct5y === 'number'
+        ? ret4wMetric.pct5y
+        : null
+
+  if (ret1w === null && pct5y === null) return null
+  return (ret1w !== null && ret1w >= CROWDED_RETURN_1W_THRESHOLD) ||
+    (pct5y !== null && pct5y >= CROWDED_PCT5Y_THRESHOLD)
+}
+
+function evaluateCompanyRegime({ chainId, direction, market = 'CN', regime }) {
+  const { alignment, reason } = regimeAlignment(chainId || 'other', direction, regime, { chainId, market })
+  const multipleCap = multipleExpansionCap(chainId || 'other', regime)
+  const crowdedBeforeEvent = checkCrowdedBeforeEvent(chainId, regime)
+  return {
+    regimeAlignment: alignment,
+    regimeReason: reason,
+    multipleCap,
+    crowdedBeforeEvent,
+  }
+}
+
+function formatMacroRegimeDigest(regime, industryEntries = []) {
+  if (!regime || typeof regime !== 'object') {
+    return '【冻结宏观流动性水位】：当前截至日下无可用宏观水位快照，顺逆风按中性处理。'
+  }
+  const fmt = m => {
+    const n = realNumber(m)
+    if (n === null) return '缺失'
+    return (n > 0 ? '+' + n : String(n))
+  }
+  const s = regime.scores || {}
+  const shock = realMetric(regime.shock?.dominantShock)
+  const shockText = shock ? (shock.label ? shock.label + ' (' + shock.value + ')' : String(shock.value)) : '未知'
+  const lines = [
+    '【冻结宏观流动性水位快照】期次：' + (regime.snapshotId || '—') + '（截至 ' + (regime.asOf || '—') +
+      (regime.stale ? '，距本次研究日已超 10 天 [stale]' : '') + '，来源：' + (regime.source || '周报快照') + '）',
+    '- 五项水位打分（-10~+10）：水源=' + fmt(s.waterSourceScore) +
+      '，抵押品压力=' + fmt(s.collateralStressScore) +
+      '，风险偏好=' + fmt(s.riskAppetiteScore) +
+      '，综合流动性=' + fmt(s.compositeLiquidityScore) +
+      '，人民币流动性=' + fmt(s.cnyLiquidityScore),
+    '- 主导冲击：' + shockText,
+  ]
+  const chains = Array.isArray(industryEntries) ? industryEntries : []
+  const chainNotes = []
+  for (const item of chains) {
+    const id = typeof item === 'string' ? item : item?.id
+    const name = typeof item === 'object' && item?.name ? item.name : id
+    if (!id) continue
+    const bullEval = evaluateCompanyRegime({ chainId: id, direction: 'bull', market: 'CN', regime })
+    const sector = CHAIN_SW_SECTOR_MAP[id]
+    const crowdText = bullEval.crowdedBeforeEvent === true
+      ? '事件前拥挤（申万' + sector + '触发拥挤阈值）'
+      : bullEval.crowdedBeforeEvent === false
+        ? '未拥挤（申万' + sector + '）'
+        : '无申万拥挤映射'
+    chainNotes.push(name + '（' + id + '）：多头水位=' + (REGIME_ALIGNMENT_LABELS[bullEval.regimeAlignment] || bullEval.regimeAlignment) +
+      '（' + bullEval.regimeReason + '），估值扩张上限=' + (bullEval.multipleCap ?? '—') + '，' + crowdText)
+  }
+  if (chainNotes.length) {
+    lines.push('- 本次命中链条确定性水位判定：\n  ' + chainNotes.join('\n  '))
+  }
+  lines.push('- 推演约束：模型只需填写每家标的的 shockType（"S" 供给/基本面 | "P" 风格偏好 | "L" 总流动性）与 regimeNote（一句解释），切勿手写顺逆风或估值上限（宿主会自动计算并覆盖）。若标的处于逆风（headwind）或流动性压制（liquidity_suppressed），须在 regimeNote 与机制中说明为何逆风下个体逻辑仍成立，或将该标的降入 scenarioCandidates（情景推演区）。')
+  return lines.join('\n')
+}
+
+function readMacroRegime(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null
+  if (typeof value.snapshotId !== 'string' || !value.snapshotId.trim() ||
+      typeof value.asOf !== 'string' || !/^\d{4}-\d{2}-\d{2}$/u.test(value.asOf)) return null
+  return {
+    ...value,
+    snapshotId: value.snapshotId.trim(),
+    asOf: value.asOf,
+    stale: Boolean(value.stale),
+  }
+}
+
+return { COMPOSITE_TIGHT_THRESHOLD, COMPOSITE_LOOSE_THRESHOLD, CNY_TAILWIND_THRESHOLD, CNY_NEUTRAL_THRESHOLD, DEFENSIVE_RISK_OFF_THRESHOLD, CROWDED_RETURN_1W_THRESHOLD, CROWDED_PCT5Y_THRESHOLD, CHAIN_STYLES, CHAIN_STYLE_MAP, CHAIN_SW_SECTOR_MAP, CHAIN_COMMODITY_MAP, REGIME_ALIGNMENT_LABELS, SHOCK_TYPE_LABELS, realMetric, realNumber, realString, resolveChainStyle, regimeAlignment, multipleExpansionCap, checkCrowdedBeforeEvent, evaluateCompanyRegime, formatMacroRegimeDigest, readMacroRegime };
+})();
+
+/* src/shared/perspective-reasoning.js */
+const clientModule9 = (() => {
 // The request identifies the protocol expected by the active panel. Reading an old report does not upgrade it.
 const { requiresDeepDeduction, requiresLogicReview } = clientModule6;
 const { impactPeriods, perspectiveSourceRefs } = clientModule4;
@@ -1809,7 +2383,7 @@ return { REASONING_REQUEST_PREFIX, reasoningModes, companyImpactLabels, requires
 })();
 
 /* src/shared/perspective-critique.js */
-const clientModule8 = (() => {
+const clientModule10 = (() => {
 const critiqueRoles = {
   politics: '谁有权改变结果，谁付出代价。区分决定权、执行权、利益冲突与真实约束。题目没有政策或治理冲击时，点出哪个实际参与方有变更权，缺什么授权记录。',
   industry: '指出传导最容易断在哪一环。找出瓶颈、替代或议价权，把变化落实到具体订单、销量、售价、交付或成本。',
@@ -1924,14 +2498,16 @@ return { critiqueRoles, requiresPerspectiveCritique, preparePerspectiveCritique,
 })();
 
 /* src/shared/contract.js */
-const clientModule9 = (() => {
+const clientModule11 = (() => {
 // 事件预测插件共享契约：工具名、结果 schema、五视角 prompt 与本地历史键。
 // 本文件是 Host 与 Client 之间唯一的共享缝，双方只读不改。
 const { researchCutoff } = clientModule0;
 const { explicitResearchHorizonDays } = clientModule1;
 const { logicReviewProblems, requiresDeepDeduction, requiresLogicReview } = clientModule6;
-const { perspectiveReasoningProblems, readPerspectiveCompanyImpacts, requiresPerspectiveCompanyImpacts, requiresImpactHorizons } = clientModule7;
-const { critiqueRoles, perspectiveCritiqueProblems, readPerspectiveCritique, requiresPerspectiveCritique } = clientModule8;
+const { computeEarningsBridge, readEarningsBridge } = clientModule7;
+const { REGIME_ALIGNMENT_LABELS } = clientModule8;
+const { perspectiveReasoningProblems, readPerspectiveCompanyImpacts, requiresPerspectiveCompanyImpacts, requiresImpactHorizons } = clientModule9;
+const { critiqueRoles, perspectiveCritiqueProblems, readPerspectiveCritique, requiresPerspectiveCritique } = clientModule10;
 
 const PLUGIN_NAME = 'dsh-event-predict'
 const PANEL_ID = 'event-predict'
@@ -2050,6 +2626,14 @@ const uniqueArr = (check, max = 20) => v => {
   return true
 }
 
+const isRegimeFields = v =>
+  (v.shockType === undefined || oneOf('S', 'P', 'L')(v.shockType)) &&
+  (v.regimeNote === undefined || isStr(v.regimeNote, 1, 300)) &&
+  (v.regimeAlignment === undefined || oneOf(...Object.keys(REGIME_ALIGNMENT_LABELS))(v.regimeAlignment)) &&
+  (v.regimeReason === undefined || isStr(v.regimeReason, 1, 300)) &&
+  (v.multipleCap === undefined || v.multipleCap === null || oneOf(0, 'p60', 'p80')(v.multipleCap)) &&
+  (v.crowdedBeforeEvent === undefined || v.crowdedBeforeEvent === null || isBool(v.crowdedBeforeEvent))
+
 function isImpact(v) {
   return !!v && typeof v === 'object' && !Array.isArray(v) &&
     ticker(v.ticker) && name(v.name) &&
@@ -2064,9 +2648,89 @@ function isImpact(v) {
     (v.watch === undefined || isStr(v.watch, 1, 240)) &&
     (v.moat === undefined || isStr(v.moat, 1, 400)) &&
     (v.priceRange === undefined || isStr(v.priceRange, 1, 400)) &&
+    (v.impactTier === undefined || oneOf('strong', 'medium', 'weak')(v.impactTier)) &&
+    (v.earningsBridge === undefined || readEarningsBridge(v.earningsBridge) !== null) &&
+    isRegimeFields(v) &&
     (v.perspectives === undefined || uniqueArr(oneOf(...PERSPECTIVE_IDS), 5)(v.perspectives)) &&
     (v.needsVerify === undefined || isBool(v.needsVerify)) &&
     (v.verifyReason === undefined || isStr(v.verifyReason, 1, 120))
+}
+
+function isScenarioCandidate(v) {
+  return !!v && typeof v === 'object' && !Array.isArray(v) &&
+    v.score === undefined &&
+    ticker(v.ticker) && name(v.name) &&
+    (v.market === undefined || oneOf(...MARKETS)(v.market)) &&
+    (v.industry === undefined || isStr(v.industry, 1, 64)) &&
+    (v.segment === undefined || isStr(v.segment, 1, 96)) &&
+    oneOf('bull', 'bear')(v.direction) &&
+    meaningfulText(v.mechanism, 800) &&
+    (v.watch === undefined || isStr(v.watch, 1, 240)) &&
+    isRegimeFields(v) &&
+    (v.perspectives === undefined || uniqueArr(oneOf(...PERSPECTIVE_IDS), 5)(v.perspectives))
+}
+
+function companyStrengthTier(score, { isScenario = false } = {}) {
+  if (isScenario || !Number.isFinite(score)) return null
+  const abs = Math.abs(score)
+  if (abs >= STRONG_IMPACT_SCORE) return '强'
+  if (abs >= 40) return '中'
+  return '弱'
+}
+
+function companyEvidenceGrade(row, perspectives = []) {
+  if (!row || typeof row !== 'object') return '缺证'
+  if (row.evidence?.some(item => item.scope === 'exposure' && evidenceReference(item).locatable)) {
+    return '已披露'
+  }
+  if (row.needsVerify) return '缺证'
+  const hasBusinessEvidence = Array.isArray(row.evidence) && row.evidence.length > 0
+  const hasConditionalLens = Array.isArray(perspectives) && perspectives.some(p =>
+    p && p.id !== 'conspiracy' &&
+    (row.perspectives?.includes(p.id) || p.affectedTickers?.some(t => t.toUpperCase() === row.ticker?.toUpperCase())) &&
+    ['documented', 'conditional'].includes(p.reasoning?.supportMode))
+  if (hasBusinessEvidence || hasConditionalLens || (!row.needsVerify && Array.isArray(row.perspectives) && row.perspectives.length > 0 && !perspectives.length)) {
+    return '条件推断'
+  }
+  return '缺证'
+}
+
+function companyTagDescriptor(row, { isScenario = false, perspectives = [] } = {}) {
+  const direction = row?.direction === 'bear' ? 'bear' : 'bull'
+  return {
+    direction,
+    arrow: direction === 'bull' ? '▲' : '▼',
+    name: row?.name || row?.ticker || '—',
+    ticker: row?.ticker || '',
+    strengthTier: companyStrengthTier(row?.score, { isScenario }),
+    evidenceBadge: isScenario && !row?.evidence?.length ? '条件推断' : companyEvidenceGrade(row, perspectives),
+    regimeAlignment: row?.regimeAlignment ?? null,
+    crowdedBeforeEvent: row?.crowdedBeforeEvent === true,
+  }
+}
+
+function directionToneClass(direction, colorScheme = 'red-up') {
+  const greenUp = colorScheme === 'green-up'
+  if (direction === 'bull') return greenUp ? 'ep-tone-green' : 'ep-tone-red'
+  if (direction === 'bear') return greenUp ? 'ep-tone-red' : 'ep-tone-green'
+  return 'ep-tone-neutral'
+}
+
+function evaluateEvidenceBanner(result) {
+  if (!result || typeof result !== 'object') return { triggered: false, reasons: [] }
+  const reasons = []
+  if (result.publicResearch && (!Array.isArray(result.publicResearch.documents) || result.publicResearch.documents.length === 0)) {
+    reasons.push('公开检索未读到外部报道原文')
+  }
+  const formalEmpty = !(result.bullish?.length > 0) && !(result.bearish?.length > 0)
+  if (formalEmpty && Array.isArray(result.scenarioCandidates) && result.scenarioCandidates.length > 0) {
+    reasons.push('正式榜单为空，当前仅含情景推演候选')
+  }
+  if (Array.isArray(result.perspectives) && result.perspectives.length > 0 &&
+      result.perspectives.every(p => (p?.reasoning?.supportMode ?? p?.supportMode) !== 'documented')) {
+    reasons.push('五个视角均无已披露（documented）直接证据支撑')
+  }
+  return { triggered: reasons.length > 0, reasons }
 }
 
 function readPremiseAudit(values) {
@@ -2145,6 +2809,8 @@ function validateResult(result) {
           errors.push(field + '.market 应为 CN/HK/US/TW/KR；新提交也接受 A股/港股/美股/台股/韩股')
         } else if (row?.evidence !== undefined && !arr(isEvidence, 6)(row.evidence)) {
           errors.push(field + '.evidence 最多6项，每项需 source、有效公开日期 YYYY-MM-DD 和 detail；scope 可用 business 或 exposure，url 为单个完整 HTTP(S) 地址，页码或章节另填 locator')
+        } else if (row?.earningsBridge !== undefined && readEarningsBridge(row.earningsBridge) === null) {
+          try { computeEarningsBridge(row.earningsBridge) } catch (err) { errors.push(field + '.earningsBridge 不合法：' + err.message) }
         } else {
           errors.push(field + ' 包含不合法公司条目，请核对证券信息、方向、分数、机制与可选字段')
         }
@@ -2160,6 +2826,30 @@ function validateResult(result) {
   }
   checkList(result.bullish, 'bull', 'bullish')
   checkList(result.bearish, 'bear', 'bearish')
+  if (result.scenarioCandidates !== undefined) {
+    if (!Array.isArray(result.scenarioCandidates) || result.scenarioCandidates.length > 50) {
+      errors.push('scenarioCandidates 必须是数组且最多 50 条')
+    } else {
+      for (const [index, row] of result.scenarioCandidates.entries()) {
+        const field = 'scenarioCandidates[' + index + ']'
+        if (row?.score !== undefined) {
+          errors.push(field + ' 不得包含 score 分数（情景推演区不打分）')
+          continue
+        }
+        if (!isScenarioCandidate(row)) {
+          if (row?.market !== undefined && !MARKETS.includes(row.market)) {
+            errors.push(field + '.market 应为 CN/HK/US/TW/KR；新提交也接受 A股/港股/美股/台股/韩股')
+          } else {
+            errors.push(field + ' 格式不合法，需含 ticker、name、direction(bull|bear)、mechanism，且不含 score')
+          }
+          continue
+        }
+        if (row.perspectives?.includes('conspiracy')) {
+          errors.push(field + ' 不得引用阴谋论视角')
+        }
+      }
+    }
+  }
   if (!Array.isArray(result.lowConfidence) || result.lowConfidence.length > 10) errors.push('lowConfidence 不合法')
   else for (const item of result.lowConfidence) {
     if (!item || !isStr(item.assumption, 1, 600) || !isStr(item.why, 1, 500) || !isStr(item.watch, 1, 240) ||
@@ -2205,8 +2895,9 @@ function hasDirectionalSupport(row, result) {
 }
 
 function highSummarySupported(result, rows) {
-  if (requiresDeepDeduction(result.request_id)) return rows.length > 0
-  if (!requiresLogicReview(result.request_id)) return rows.length > 0 && rows.every(row => !isObservationImpact(row))
+  if (!requiresLogicReview(result.request_id) && !requiresDeepDeduction(result.request_id)) {
+    return rows.length > 0 && rows.every(row => !isObservationImpact(row))
+  }
   const supported = rows.filter(row => hasDirectionalSupport(row, result))
   if (!supported.length) return false
   if (supported.length === rows.length) return true
@@ -2224,7 +2915,12 @@ function validateSubmission(input, precedents = []) {
   const normalizeRows = rows => Array.isArray(rows)
     ? rows.map(row => typeof row?.market === 'string' ? { ...row, market: canonicalMarket(row.market) } : row)
     : rows
-  const result = input && { ...input, bullish: normalizeRows(input.bullish), bearish: normalizeRows(input.bearish) }
+  const result = input && {
+    ...input,
+    bullish: normalizeRows(input.bullish),
+    bearish: normalizeRows(input.bearish),
+    ...(input.scenarioCandidates !== undefined ? { scenarioCandidates: normalizeRows(input.scenarioCandidates) } : {}),
+  }
   const check = validateResult(result)
   const horizonProblem = researchHorizonProblem(result?.event, result?.summary?.horizonDays)
   if (horizonProblem) return { ok: false, errors: [...check.errors, horizonProblem] }
@@ -2232,7 +2928,9 @@ function validateSubmission(input, precedents = []) {
   let cutoff
   try { cutoff = researchCutoff(result.event) } catch (error) { return { ok: false, errors: [error.message] } }
   const errors = [...perspectiveReasoningProblems(result), ...perspectiveCritiqueProblems(result)]
-  if (requiresLogicReview(result.request_id) && result.logicReview !== undefined) errors.push(...logicReviewProblems(result, precedents))
+  if ((requiresLogicReview(result.request_id) || requiresDeepDeduction(result.request_id)) && result.logicReview !== undefined) {
+    errors.push(...logicReviewProblems(result, precedents))
+  }
   if (result.verificationPlan !== undefined && !readVerificationPlan(result.verificationPlan)) {
     errors.push('verificationPlan 应为单一对象，question（首要问题）、source（拟查来源）、timing（核查时点）、overturn（推翻条件）均需填写 1–300 字的可读文本')
   }
@@ -2259,18 +2957,25 @@ function validateSubmission(input, precedents = []) {
       }
     }
     if (!meaningfulText(row.mechanism, 800)) errors.push(key + ' 缺少实际影响机制')
-    if (!deep && (row.confidence === 'high' || row.confidence === 'medium') && isObservationImpact(row)) {
-      errors.push(key + ' 公司敞口需有可定位的披露（scope=exposure，原文 URL 或具体文件名和页码/章节）；若只知道业务归类或出处不清，保留低置信或未评定的条件观察')
+    if ((row.confidence === 'high' || row.confidence === 'medium') && isObservationImpact(row)) {
+      errors.push(key + ' 公司敞口需有可定位的披露（scope=exposure，原文 URL 或具体文件名和页码/章节）；若只知道业务归类或出处不清，保留低置信或移入 scenarioCandidates 情景推演区')
     }
-    if (requiresLogicReview(result.request_id) && row.confidence === 'high' && !hasDirectionalSupport(row, result)) {
+    if ((requiresLogicReview(result.request_id) || deep) && row.confidence === 'high' && !hasDirectionalSupport(row, result)) {
       errors.push(key + ' 的高置信方向缺少同一公司、已实际引用且能支撑方向的材料视角。若所有材料视角都把这条推断评为低置信，请修正矛盾或补充依据，不靠分数或公告数量提高置信。')
     }
     if (row.confidence === 'high' || Math.abs(row.score) >= STRONG_IMPACT_SCORE) {
       if (!meaningfulText(row.watch, 240)) errors.push(key + ' 高置信或强影响需要给出应跟踪的具体指标')
-      if (!deep && isObservationImpact(row) && !(row.confidence === 'low' && hasGap && hasFalsifier)) {
-        errors.push(key + ' 若强影响仅为条件推论，保留原影响强度，明确低置信、缺失的敞口依据及失效条件；无法估计则移到待核验问题')
+      if (isObservationImpact(row) && !(row.confidence === 'low' && hasGap && hasFalsifier)) {
+        errors.push(key + ' 若强影响仅为条件推论，保留原影响强度，明确低置信、缺失的敞口依据及失效条件；无法估计则移入 scenarioCandidates 或待核验问题')
       }
     }
+  }
+  const scenarioSeen = new Set()
+  for (const row of result.scenarioCandidates || []) {
+    const key = row.ticker.toUpperCase()
+    if (seen.has(key)) errors.push(key + ' 已在正式榜单中，请勿在 scenarioCandidates 重复列出')
+    else if (scenarioSeen.has(key)) errors.push(key + ' 在 scenarioCandidates 中重复出现，请合并为一个净方向')
+    scenarioSeen.add(key)
   }
   if (result.summary.confidence === 'high') {
     const hasSupport = highSummarySupported(result, rows)
@@ -2319,26 +3024,37 @@ function omittedHighConfidenceTarget(result, companies, rows) {
   return null
 }
 
-function validateCompanyUniverse(result, universeTickers) {
+function validateCompanyUniverse(result, universeTickers, expandedTickers = universeTickers) {
   const rows = [...(result.bullish || []), ...(result.bearish || [])]
   const missing = []
   const omitted = omittedHighConfidenceTarget(result, universeTickers, rows)
   if (omitted) missing.push('总体高置信未覆盖原题明确要求判断的' + omitted + '；应保留该对象的未知并限定总体评级，不为通过校验补造公司方向')
   const cutoff = researchCutoff(result.event)
   const absent = cutoff ? ' 不在截至 ' + cutoff + ' 的合格公司候选中' : ' 不在本次扫描展示的公司候选中'
+  const absentExpanded = cutoff ? ' 不在截至 ' + cutoff + ' 的合格公司候选中' : ' 不在本次扫描覆盖的产业链公司范围内'
+  const lensPool = requiresDeepDeduction(result.request_id) ? expandedTickers : universeTickers
+  const lensAbsent = requiresDeepDeduction(result.request_id) ? absentExpanded : absent
   for (const p of result.perspectives || []) {
     for (const ticker of p.affectedTickers || []) {
-      if (!universeTickers.has(ticker.toUpperCase())) missing.push(p.title + ' 中的 ' + ticker + absent)
+      if (!lensPool.has(ticker.toUpperCase())) missing.push(p.title + ' 中的 ' + ticker + lensAbsent)
     }
   }
   for (const row of rows) {
     const key = row.ticker.toUpperCase()
-    if (!universeTickers.has(key)) missing.push(row.ticker + absent)
+    if (!universeTickers.has(key)) missing.push(row.ticker + absent + '（全链扩展公司请改放 scenarioCandidates）')
     if (row.needsVerify && !meaningfulText(row.verifyReason, 120)) missing.push(row.ticker + '(needsVerify 缺原因)')
     // Older callers may supply just a Set. The Host always supplies the snapshot company map.
     const canonical = universeTickers instanceof Map ? universeTickers.get(key) : null
     if (canonical && (row.name !== canonical.name || (row.market !== undefined && canonicalMarket(row.market) !== canonical.market))) {
       missing.push(row.ticker + ' 的名称或市场与快照不符，应为 ' + canonical.name + ' / ' + canonical.market)
+    }
+  }
+  for (const row of result.scenarioCandidates || []) {
+    const key = row.ticker.toUpperCase()
+    if (!expandedTickers.has(key)) missing.push('scenarioCandidates 中的 ' + row.ticker + absentExpanded)
+    const canonical = expandedTickers instanceof Map ? expandedTickers.get(key) : null
+    if (canonical && (row.name !== canonical.name || (row.market !== undefined && canonicalMarket(row.market) !== canonical.market))) {
+      missing.push('scenarioCandidates 中的 ' + row.ticker + ' 名称或市场与快照不符，应为 ' + canonical.name + ' / ' + canonical.market)
     }
   }
   return missing
@@ -2349,13 +3065,13 @@ function criticalPredictionPrompt(event, requestId) {
   const horizon = explicitResearchHorizonDays(event)
   const live = requestId.startsWith('ep-r3-web-')
   return [
-    '你为专业投研写一份有血有肉、可证伪的事件影响研究。用简体中文，先调用 ' + SCAN_TOOL + '({event:原题,request_id:"' + requestId + '"' +
+    '你为专业投研撰写一份逻辑严谨、可证伪的事件影响研究。用简体中文，先调用 ' + SCAN_TOOL + '({event:原题,request_id:"' + requestId + '"' +
       (live ? ',public_query:公开主体、动作、时期的简短关键词（纯情景填空字符串）' : '') + '})。' +
       (live ? '公开检索词省略私有资料与网址。' : '本轮仅用本地材料。') +
-      '认真消化扫描返回的产业链传导路径、环节归属标准、候选公司披露片段、可参考历史先例及公开报道/人事材料，只使用本轮回执与题设作答，不编造未见文件或股价预测。',
-    cutoff ? '这是按 ' + cutoff + ' 当时材料重建。不得使用晚于该日的资料或事后结果；若缺少截至日内披露，仍用 conditional 开展机理与公司传导推演（citations 留 []），不敷衍留空。' : '事件发生日期和公开日期分别理解。',
-    '一、五个视角要做出扎实、有穿透力、不可互换的演绎（禁止一句话敷衍或五次复述同一风险）：',
-    '每个视角 `narrative` 建议写 250–800 字，分段展开：先直说核心结论或打破哪条流行误判，再推演传导链、利益方博弈、关键张力与时滞节奏。只要该视角能开展机理或情景推演（包括行业/宏观推演），优先用 `conditional`（或引本轮扫描 URL+原句用 `documented`），不要动辄用 `insufficient` 跳过。',
+      '认真消化扫描返回的产业链传导路径、宏观流动性水位快照、环节归属标准、候选公司披露片段、可参考历史先例及公开报道/人事材料，只使用本轮回执与题设作答，不编造未见文件或股价预测。',
+    cutoff ? '这是按 ' + cutoff + ' 当时材料重建。不得使用晚于该日的资料或事后结果；若缺少截至日内披露，可用 conditional 开展机理与公司传导推演（citations 留 []）。' : '事件发生日期和公开日期分别理解。',
+    '一、五个视角需要做出具体、不可互换的演绎（避免单句带过或五次复述同一风险）：',
+    '每个视角 `narrative` 建议写 250–800 字，分段展开：先说明核心结论或常见误判，再推演传导链、利益方博弈、关键张力与时滞节奏。可依据实际材料选用 `documented`（引本轮扫描 URL+原句）、`conditional`（交代关键假设）或 `insufficient`（证据不足时如实说明缺口）。',
     '- politics（政治视角）' + critiqueRoles.politics + ' 拆解政策工具箱、决策权与执行尺度、豁免/游说窗口及反制升级与缓和两条路径。',
     '- industry（产业链视角）' + critiqueRoles.industry + ' 结合扫描的上下游拓扑链，拆解供需缺口、库存缓冲、替代弹性、议价权与毛利率在“上游→中游→下游”之间的再分配。',
     '- history（历史回顾视角）' + critiqueRoles.history + ' 若扫描匹配到历史先例，结合其原文 URL/机制与窗口表现复盘演变节奏；无直接先例时也可通过 conditional 拆解同类周期/冲击的经典传导阶段，并在 reasoning.difference 写清本次在产能、库存或制度上的结构差异。',
@@ -2368,7 +3084,7 @@ function criticalPredictionPrompt(event, requestId) {
     '`confidenceIndex` 为研究信心（1–100 整数，方向待定填 `null`），并写清 `confidenceBasis`（证据强在哪步、薄弱在哪步、何种事实会调级）：引用本轮扫描给该公司的披露 `url` 与连续 `locator`（放入 `citations:[{sourceRef,quote}]`，至多 3 条）并说明待核变量可评 `40–74`；仅作产业链条件推导且 `citations:[]` 时可评 `15–39`（不要随便留空或无引文给 40+）；有覆盖本期的经营实证披露可评 `75–100`。`watch` 写出具体的财务、订单、产能或价差核验指标。',
     '三、正式提交与防跳步边界：',
     '先提交完整草稿 ' + RESULT_TOOL + '({result:{request_id:"' + requestId + '",event,summary,perspectives,bullish,bearish,lowConfidence,falsifiers,openQuestions,dataGaps,disclaimers,verificationPlan,factChecks}})。`summary={overall,horizonDays:' + (horizon ?? '30–183的整数') + ',confidence:high/medium/low,confidenceRationale}`，三档置信度均须用 `confidenceRationale` 写明理由。`verificationPlan={question,source,timing,overturn}`。',
-    '`factChecks` 每项 `{claim,status,citations:[{sourceId,quote}]}`（supported/reported/disputed/unverified/hypothetical）。`bullish`/`bearish` 仅在题设或已核敞口原文（`scope:"exposure"`）明确连到具体公司时入榜；若题设未锁定具体公司敞口，两榜可留 `[]`（`netDirection:"undetermined"`），**但五视角中的 `companyImpacts` 仍须对 4–8 家候选公司给出详尽分析**。',
+    '`factChecks` 每项 `{claim,status,citations:[{sourceId,quote}]}`（supported/reported/disputed/unverified/hypothetical）。`bullish`/`bearish` 仅在题设或已核敞口原文（`scope:"exposure"`）或合规条件观察范围内且属于本轮展示候选时入榜；允许空榜，空榜本身就是有效结论。证据不足但逻辑清晰的标的，可放入 `scenarioCandidates`（不含 score）。正式榜单行可提供结构化的 `earningsBridge` 假设与出处，由宿主代码计算区间。',
     '拿到草稿 `reviewTicket` 后提交 `result={request_id,event,logicReview:{ticket,netDirection,upside,downside,netTest,recoveryBasis,recoveryTest,carryover,samePremiseFalsifier,changes?}}`。恢复时长无本轮明确原文时 `recoveryBasis` 填 `"unknown"`，正文写复核时点与检验数据而不猜测“预计几周消退/恢复”；描述订单或交付节奏时只写逻辑先后（如“需经客户验证、交付并验收后方确认收入”）或明示“若……”条件假设，避免把未经披露的经验时长写成“通常需要几个月”；不把单笔合同毛利外推为集团净利润上限，不把总量平稳直接等同于累计影响归零。拿到 `ok:true` 后再结束。',
     JSON.stringify({event}),
   ].join('\n')
@@ -2431,7 +3147,7 @@ function buildPredictionPrompt(event, requestId) {
     '入榜的每行须在 perspectives 引用真正分析该代码的至少一个视角，该视角 affectedTickers 写本证券代码。缺证和非主流视角均不能支撑排序；仅有条件视角时只可作低置信或未评定的条件观察。中高公司方向须有覆盖本证券的 documented 视角及实际公司敞口，勿为了入榜编造证据；空榜允许。',
     ...(reviewed ? [
       '本次分两次调用结果工具。同一 request_id 和 event 提交完整草稿且暂不带 logicReview。收到 stage=review 后阅读实际复核问题与 reviewTicket；草稿不是最终报告。按问题重新审视原稿，必要时删除公司分数、缩回无依据的数字、改写摘要和核验卡。再调用结果工具，可交完整修订稿与 logicReview，或 {result:{request_id,event,logicReview:{ticket,...以下复核字段,changes:{summary:完整新摘要,bullish:完整新榜,bearish:完整新榜,verificationPlan:完整新卡,...}}}}。changes 只填确实改过的顶层字段。ticket 原样用回执中的 reviewTicket，不能自填。收到最终 ok:true 后结束。',
-      '首次草稿请展开有血有肉的五视角逻辑推演与代表性公司的短中长期传导，避免一句套话敷衍；同时保持条理清晰，若观察结果也可能由季节性、原有订单或其他同步变化造成，说明需要哪项更贴近受影响业务的对照。终稿优先沿用工具返回的参数外层，只补 logicReview 与确实改动的字段。',
+      '首次草稿请展开扎实具体的五视角逻辑推演与代表性公司的短中长期传导，避免套话；同时保持条理清晰，若观察结果也可能由季节性、原有订单或其他同步变化造成，说明需要哪项更贴近受影响业务的对照。终稿优先沿用工具返回的参数外层，只补 logicReview 与确实改动的字段。',
       '多家公司上榜时在 logicReview 填 companyExposures:[{ticker,exposureQuote 或 exposureAnchor}, ...]，每家只用自己的题设或披露，每个入榜代码一项。使用该表时省略全局 exposureQuote/exposureAnchor。单家公司可沿用全局字段。',
       '如果工具返回 stage=unresolved，本轮已结束，请将仍缺的依据告诉用户并停止调用。',
       '原事件名单、型号或地域敞口日后查清，是补全未知事实。只有实际状态改变才是 changedPremise，例如断运延长或新规生效。反证针对可观察的经营命题；“目前不清楚”是资料状态，应说明哪种新材料会提高可判断性。',
@@ -2452,11 +3168,11 @@ function buildPredictionPrompt(event, requestId) {
   ].join('\n')
 }
 
-return { PLUGIN_NAME, PANEL_ID, PANEL_KEY, PANEL_TITLE, SCAN_TOOL, RESULT_TOOL, RESULT_META_KIND, SCAN_META_KIND, HISTORY_STORAGE_KEY, PERSPECTIVE_IDS, PERSPECTIVE_TITLES, MARKETS, canonicalMarket, STRONG_IMPACT_SCORE, isStr, isInt, isNum, isBool, readVerificationPlan, evidenceReference, isObservationImpact, isImpact, readPremiseAudit, validateResult, researchHorizonProblem, validateSubmission, validateCompanyUniverse, buildPredictionPrompt };
+return { PLUGIN_NAME, PANEL_ID, PANEL_KEY, PANEL_TITLE, SCAN_TOOL, RESULT_TOOL, RESULT_META_KIND, SCAN_META_KIND, HISTORY_STORAGE_KEY, PERSPECTIVE_IDS, PERSPECTIVE_TITLES, MARKETS, canonicalMarket, STRONG_IMPACT_SCORE, isStr, isInt, isNum, isBool, readVerificationPlan, evidenceReference, isObservationImpact, isImpact, isScenarioCandidate, companyStrengthTier, companyEvidenceGrade, companyTagDescriptor, directionToneClass, evaluateEvidenceBanner, readPremiseAudit, validateResult, researchHorizonProblem, validateSubmission, validateCompanyUniverse, buildPredictionPrompt };
 })();
 
 /* src/shared/industry-map.js */
-const clientModule10 = (() => {
+const clientModule12 = (() => {
 const { researchCutoff } = clientModule0;
 
 const industryMapLimits = { industries: 10, nodes: 72, edges: 96, memberships: 100, bytes: 48 * 1024 }
@@ -2559,7 +3275,7 @@ return { industryMapLimits, industryMapBytes, readIndustryMap };
 })();
 
 /* src/client/panel/public-research.js */
-const clientModule11 = (() => {
+const clientModule13 = (() => {
 const { latestResearchDate, researchCutoff } = clientModule0;
 
 const searchLabels = {
@@ -2730,7 +3446,7 @@ return { publicRequestMode, readPublicResearch, readFactChecks, createPublicRese
 })();
 
 /* src/client/panel/governance-disclosures.js */
-const clientModule12 = (() => {
+const clientModule14 = (() => {
 const { latestResearchDate, researchCutoff } = clientModule0;
 
 const actionLabels = { resignation: '辞任', reinstatement: '复任' }
@@ -2788,7 +3504,7 @@ return { readGovernanceDisclosures, createGovernanceDisclosures };
 })();
 
 /* src/client/panel/market-returns.js */
-const clientModule13 = (() => {
+const clientModule15 = (() => {
 const { latestResearchDate } = clientModule0;
 
 const twoDecimals = new Intl.NumberFormat('en-US', {
@@ -2898,7 +3614,7 @@ return { compareMarketWindow, formatMarketMove };
 })();
 
 /* src/client/panel/review.js */
-const clientModule14 = (() => {
+const clientModule16 = (() => {
 const { latestResearchDate, researchCutoff } = clientModule0;
 
 function calendarDay(value) {
@@ -3047,16 +3763,40 @@ return { reviewCalendarDates, reviewInput, sameReview, checkCorrection, readRevi
 })();
 
 /* src/client/panel/history.js */
-const clientModule15 = (() => {
-const { HISTORY_STORAGE_KEY, RESULT_META_KIND, validateResult } = clientModule9;
-const { readIndustryMap } = clientModule10;
-const { readPublicResearch, readFactChecks, publicRequestMode } = clientModule11;
-const { readGovernanceDisclosures } = clientModule12;
+const clientModule17 = (() => {
+const { HISTORY_STORAGE_KEY, RESULT_META_KIND, validateResult } = clientModule11;
+const { readIndustryMap } = clientModule12;
+const { readPublicResearch, readFactChecks, publicRequestMode } = clientModule13;
+const { readGovernanceDisclosures } = clientModule14;
 const { latestResearchDate, researchCutoff } = clientModule0;
-const { compareMarketWindow } = clientModule13;
-const { checkCorrection, readReviews, reviewCalendarDates, reviewInput, sameReview, visibleReviews } = clientModule14;
+const { compareMarketWindow } = clientModule15;
+const { checkCorrection, readReviews, reviewCalendarDates, reviewInput, sameReview, visibleReviews } = clientModule16;
 
 const HISTORY_LIMIT = 50
+
+function isUnresolvedResult(value) {
+  return Boolean(
+    value && (
+      value.degraded === true ||
+      value.unsaveable === true ||
+      value.unresolved === true ||
+      value.stage === 'unresolved' ||
+      value.kind === 'event-predict/unresolved@1'
+    )
+  )
+}
+
+function inferHistoryTier(fullResult, entry = {}) {
+  if (fullResult) {
+    const formalCount = (fullResult.bullish?.length || 0) + (fullResult.bearish?.length || 0)
+    if (formalCount === 0 || fullResult.tier === 'scenario') return 'scenario'
+    return entry?.tier === 'scenario' ? 'scenario' : 'evidence'
+  }
+  if (entry?.tier === 'evidence' || entry?.tier === 'scenario') return entry.tier
+  const countSum = (Number.isSafeInteger(entry?.bullishCount) ? entry.bullishCount : 0) +
+    (Number.isSafeInteger(entry?.bearishCount) ? entry.bearishCount : 0)
+  return countSum > 0 ? 'evidence' : 'scenario'
+}
 
 function samePrediction(first, second) {
   const id = first?.requestId ?? first?.request_id
@@ -3102,7 +3842,7 @@ function readObservations(values, result) {
 }
 
 function historySnapshot(value) {
-  if (!value || (value.kind !== undefined && value.kind !== RESULT_META_KIND)) return null
+  if (!value || isUnresolvedResult(value) || (value.kind !== undefined && value.kind !== RESULT_META_KIND)) return null
   // The session stores presentation metadata with requestId; the contract uses request_id.
   const request_id = value.request_id ?? value.requestId
   try {
@@ -3132,6 +3872,7 @@ function historyEntry(entry, id, timestamp, fullResult) {
     id,
     createAt: timestamp,
     createdAt: timestamp, // Existing v1 records and callers use this spelling.
+    tier: inferHistoryTier(fullResult, entry),
     event: text(entry.event, fullResult?.event),
     overall: text(entry.overall, fullResult?.summary.overall),
     topBull: text(entry.topBull, fullResult?.bullish[0]?.name),
@@ -3201,6 +3942,9 @@ function createHistoryStore(storage, key = HISTORY_STORAGE_KEY, limit = HISTORY_
   }
 
   function makeEntry(entry) {
+    if (isUnresolvedResult(entry) || isUnresolvedResult(entry?.fullResult)) {
+      throw new Error('未通过终稿复核的结果不能存入历史。')
+    }
     const fullResult = historySnapshot(entry.fullResult)
     if (entry.fullResult != null && !fullResult) throw new Error('结果格式无效，无法存入历史。')
     const time = now()
@@ -3300,13 +4044,13 @@ function createHistoryStore(storage, key = HISTORY_STORAGE_KEY, limit = HISTORY_
   }
 }
 
-return { HISTORY_LIMIT, samePrediction, copyablePrediction, createHistoryStore };
+return { HISTORY_LIMIT, isUnresolvedResult, inferHistoryTier, samePrediction, copyablePrediction, createHistoryStore };
 })();
 
 /* src/client/panel/browser-history.js */
-const clientModule16 = (() => {
-const { HISTORY_STORAGE_KEY } = clientModule9;
-const { createHistoryStore } = clientModule15;
+const clientModule18 = (() => {
+const { HISTORY_STORAGE_KEY } = clientModule11;
+const { createHistoryStore } = clientModule17;
 
 const records = 'history'
 
@@ -3448,7 +4192,7 @@ return { createBrowserHistoryStore };
 })();
 
 /* src/client/panel/industry-map.js */
-const clientModule17 = (() => {
+const clientModule19 = (() => {
 const INDUSTRY_MAP_CSS = `
 [data-industry-map] { min-width:0; border-block:1px solid var(--ep-line); color:var(--ep-text); }
 [data-industry-map] summary { cursor:pointer; padding:5px 2px; overflow-wrap:anywhere; }
@@ -3671,30 +4415,115 @@ return { INDUSTRY_MAP_CSS, createIndustryMap };
 })();
 
 /* src/client/panel/result-view.js */
-const clientModule18 = (() => {
-const { PERSPECTIVE_IDS, PERSPECTIVE_TITLES, evidenceReference, isObservationImpact, readPremiseAudit, readVerificationPlan } = clientModule9;
-const { companyImpactLabels, reasoningModes, readPerspectiveCompanyImpacts, readPerspectiveReasoning } = clientModule7;
+const clientModule20 = (() => {
+const { PERSPECTIVE_IDS, PERSPECTIVE_TITLES, companyTagDescriptor, directionToneClass, evaluateEvidenceBanner, evidenceReference, isObservationImpact, readPremiseAudit, readVerificationPlan } = clientModule11;
+const { companyImpactLabels, reasoningModes, readPerspectiveCompanyImpacts, readPerspectiveReasoning } = clientModule9;
 const { impactPeriods } = clientModule4;
-const { readPerspectiveCritique } = clientModule8;
+const { readPerspectiveCritique } = clientModule10;
 const { readLogicReview, requiresDeepDeduction, requiresLogicReview } = clientModule6;
 const { contractGrossProfit } = clientModule3;
-const { createIndustryMap } = clientModule17;
-const { createPublicResearchView } = clientModule11;
-const { createGovernanceDisclosures } = clientModule12;
+const { CHAIN_SW_SECTOR_MAP, REGIME_ALIGNMENT_LABELS, SHOCK_TYPE_LABELS, evaluateCompanyRegime, readMacroRegime, realMetric } = clientModule8;
+const { formatPctInterval, readEarningsBridge } = clientModule7;
+const { createIndustryMap } = clientModule19;
+const { createPublicResearchView } = clientModule13;
+const { createGovernanceDisclosures } = clientModule14;
 const { researchCutoff } = clientModule0;
 
 const confidenceLabels = { high: '高', medium: '中', low: '低' }
 const horizonDirections = { bull: '潜在利好', bear: '潜在利空', undetermined: '方向待定' }
+const directionSymbols = { bull: '▲', bear: '▼', undetermined: '◆' }
 const directionLabels = { undetermined: '净方向未定', conditional: '经营方向取决于条件', supported: '有公司敞口依据的净方向' }
 const scopeLabels = { exposure: '公司敞口', business: '业务关联' }
 const auditTargetLabels = { ...PERSPECTIVE_TITLES, user: '用户判断分支', consensus: '市场主流共识' }
 const auditVerdictLabels = { adopted: '✓ 采纳并深化', corrected: '✕ 纠偏重构', partially_adopted: '△ 部分采纳并修正' }
+const MATRIX_LENS_IDS = ['politics', 'industry', 'history', 'adversarial']
+const MATRIX_LENS_SHORT = { politics: '政治', industry: '产业链', history: '历史', adversarial: '反方' }
+const REGIME_ICONS = {
+  tailwind: { icon: '↗', short: '顺风' },
+  headwind: { icon: '↘', short: '逆风' },
+  liquidity_suppressed: { icon: '≋', short: '压制' },
+  neutral: { icon: '—', short: '中性' },
+}
+const SCENARIO_SECTION_TITLE = '情景推演 · AI 初稿，未经证据复核，不进入榜单与命中统计'
 const unverifiedNote = '未证实，不进入公司排序'
 const dash = value => value == null || value === '' ? '—' : value
 
 function fmtScore(score) {
   if (!Number.isFinite(score)) return '—'
   return score > 0 ? '+' + score : String(score)
+}
+
+function fmtSigned(value, digits = null) {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return '—'
+  const text = digits === null ? String(value) : value.toFixed(digits)
+  return value > 0 ? '+' + text : text
+}
+
+function extractHeadlineSentence(overall, maxChars = 40) {
+  if (typeof overall !== 'string') return ''
+  const clean = overall.trim()
+  if (!clean) return ''
+  const sentenceEnd = clean.search(/[。！？!?\n]|(?<!\d)\.(?!\d)/u)
+  const first = (sentenceEnd >= 0 ? clean.slice(0, sentenceEnd + 1) : clean).trim()
+  const chars = [...first]
+  if (chars.length <= maxChars) return first
+  return chars.slice(0, Math.max(1, maxChars - 1)).join('') + '…'
+}
+
+function renderCompanyTag(h, row, {
+  isScenario = false,
+  perspectives = [],
+  colorScheme = 'red-up',
+  onClick,
+  key,
+} = {}) {
+  const desc = companyTagDescriptor(row, { isScenario, perspectives })
+  const tone = directionToneClass(desc.direction, colorScheme)
+  const regimeInfo = desc.regimeAlignment ? (REGIME_ICONS[desc.regimeAlignment] || null) : null
+  const labelParts = [
+    desc.arrow,
+    desc.name,
+    desc.strengthTier ? '强度' + desc.strengthTier : null,
+    desc.evidenceBadge,
+    regimeInfo ? '水位' + (REGIME_ALIGNMENT_LABELS[desc.regimeAlignment] || regimeInfo.short) : null,
+    desc.crowdedBeforeEvent ? '事件前行业拥挤' : null,
+  ].filter(Boolean)
+
+  const TagElem = typeof onClick === 'function' ? 'button' : 'span'
+  const props = {
+    key: key ?? ((isScenario ? 'sc-' : desc.direction + '-') + (desc.ticker || desc.name)),
+    className: 'ep-company-tag ' + tone + (isScenario ? ' ep-company-tag-scenario' : ''),
+    'data-company-tag': desc.ticker || desc.name,
+    'data-direction': desc.direction,
+    'data-tone': tone,
+    ...(isScenario ? { 'data-scenario-tag': 'true' } : {}),
+    'aria-label': labelParts.join(' '),
+    title: row?.mechanism || row?.regimeNote || undefined,
+    ...(TagElem === 'button' ? { type: 'button', onClick } : {}),
+  }
+
+  return h(TagElem, props,
+    h('span', { className: 'ep-tag-arrow', 'aria-hidden': true }, desc.arrow),
+    h('strong', { className: 'ep-tag-name' }, desc.name),
+    desc.strengthTier
+      ? h('span', { className: 'ep-tag-strength', 'data-strength-tier': desc.strengthTier }, desc.strengthTier)
+      : null,
+    h('span', { className: 'ep-tag-evidence', 'data-evidence-grade': desc.evidenceBadge }, desc.evidenceBadge),
+    regimeInfo
+      ? h('span', {
+          className: 'ep-tag-regime',
+          'data-regime-icon': desc.regimeAlignment,
+          title: row?.regimeReason || REGIME_ALIGNMENT_LABELS[desc.regimeAlignment] || regimeInfo.short,
+        }, regimeInfo.icon + regimeInfo.short)
+      : null,
+    desc.crowdedBeforeEvent
+      ? h('span', {
+          className: 'ep-tag-crowded',
+          'data-crowded-icon': 'true',
+          title: '事件前对应申万一级行业处于拥挤区间',
+        }, '⚑拥挤')
+      : null
+  )
 }
 
 const SECTION_TITLE_ALIASES = {
@@ -3815,8 +4644,195 @@ function givenCalculation(React, event, { draft = false, onCopy } = {}) {
         ...fields.map(([label, value]) => label + '　' + value)].join('\n')) }, '复制题设核算') : null)
 }
 
+function fmtMetricEntry(entry, signed = false) {
+  const m = realMetric(entry)
+  if (!m) return '—'
+  const val = typeof m.value === 'number'
+    ? (signed ? fmtSigned(m.value) : String(m.value))
+    : String(m.value)
+  const unit = m.unit && m.unit !== 'score' && m.unit !== 'enum' && m.unit !== 'index'
+    ? (m.unit === '%' || m.unit === 'bp' ? m.unit : ' ' + m.unit)
+    : ''
+  const pct = typeof m.pct5y === 'number' ? '（5Y分位 ' + m.pct5y + '）' : ''
+  return val + unit + pct
+}
+
+function renderMacroRegimeCard(h, rawRegime) {
+  const regime = readMacroRegime(rawRegime)
+  if (!regime) {
+    return h('section', {
+      key: 'macro-regime',
+      className: 'ep-macro-card ep-macro-empty',
+      'data-macro-regime-card': 'empty',
+      'aria-label': '宏观水位',
+    },
+      h('div', { className: 'ep-macro-head' }, h('h3', null, '宏观水位')),
+      h('p', { className: 'ep-empty' }, '本报告无水位快照')
+    )
+  }
+
+  const scores = regime.scores || {}
+  const scoreItems = [
+    ['水源', scores.waterSourceScore],
+    ['抵押品压力', scores.collateralStressScore],
+    ['风险偏好', scores.riskAppetiteScore],
+    ['综合流动性', scores.compositeLiquidityScore],
+    ['人民币流动性', scores.cnyLiquidityScore],
+  ]
+  const shock = realMetric(regime.shock?.dominantShock)
+  const spread4w = realMetric(regime.shock?.riskMinusHavenSpread4w)
+  const usd = regime.usd || {}
+  const cny = regime.cny || {}
+  const swSectors = regime.swSectors || {}
+  const indices = regime.indices || {}
+  const nb = regime.northboundWeights || {}
+  const commodities = regime.commodities || {}
+  const mapping = regime.macroMapping || {}
+
+  return h('section', {
+    key: 'macro-regime',
+    className: 'ep-macro-card' + (regime.stale ? ' ep-macro-stale' : ''),
+    'data-macro-regime-card': regime.snapshotId,
+    'aria-label': '宏观水位',
+  },
+    h('div', { className: 'ep-macro-head' },
+      h('div', { className: 'ep-macro-title-group' },
+        h('h3', null, '宏观水位'),
+        h('span', { className: 'ep-mono ep-tag' }, regime.snapshotId),
+        h('time', { className: 'ep-quiet-text', dateTime: regime.asOf }, '截至 ' + regime.asOf)),
+      regime.stale
+        ? h('span', { className: 'ep-amber-badge', 'data-macro-stale': 'true' }, '快照距研究日已超 10 天（stale）')
+        : null),
+    shock ? h('p', { className: 'ep-macro-shock' },
+      h('strong', null, '主导冲击 · '),
+      shock.label ? shock.label + '（' + shock.value + '）' : String(shock.value),
+      spread4w ? ' · 风险-避险 4 周价差 ' + fmtMetricEntry(spread4w, true) : ''
+    ) : null,
+    h('dl', { className: 'ep-macro-scores', 'aria-label': '五项宏观流动性打分' },
+      scoreItems.map(([label, metric]) => {
+        const m = realMetric(metric)
+        const num = m && typeof m.value === 'number' ? m.value : null
+        return h('div', { key: label, className: 'ep-macro-score-cell' },
+          h('dt', null, label),
+          h('dd', { className: 'ep-mono' }, num !== null ? fmtSigned(num) : '—'))
+      })),
+    h('details', { className: 'ep-macro-details' },
+      h('summary', null, '展开全部水位指标与数据出处'),
+      h('div', { className: 'ep-macro-detail-grid' },
+        h('section', { key: 'usd', className: 'ep-macro-group' },
+          h('h4', null, '美元流动性与利率'),
+          h('ul', null, [
+            ['美元净流动性', fmtMetricEntry(usd.netLiquidity) + (realMetric(usd.netLiquidityChange4w) ? '，4周变化 ' + fmtMetricEntry(usd.netLiquidityChange4w, true) : '')],
+            ['TGA 账户', fmtMetricEntry(usd.tga)],
+            ['隔夜逆回购 RRP', fmtMetricEntry(usd.rrp)],
+            ['SOFR - IORB', fmtMetricEntry(usd.sofrMinusIorb, true)],
+            ['VIX / DXY', fmtMetricEntry(usd.vix) + ' / ' + fmtMetricEntry(usd.dxy)],
+            ['美债 10Y / 2Y / 10Y-2Y', fmtMetricEntry(usd.ust10y) + ' / ' + fmtMetricEntry(usd.ust2y) + ' / ' + fmtMetricEntry(usd.spread10y2y)],
+          ].map(([k, v]) => h('li', { key: k }, h('strong', null, k + '：'), v)))),
+        h('section', { key: 'cny', className: 'ep-macro-group' },
+          h('h4', null, '人民币流动性与汇率'),
+          h('ul', null, [
+            ['DR007', fmtMetricEntry(cny.dr007)],
+            ['3M AAA 同业存单', fmtMetricEntry(cny.ncdAaa3m)],
+            ['USD/CNY 中间价 / USD/CNH', fmtMetricEntry(cny.usdcnyMid) + ' / ' + fmtMetricEntry(cny.usdcnh)],
+          ].map(([k, v]) => h('li', { key: k }, h('strong', null, k + '：'), v)))),
+        Object.keys(swSectors).length ? h('section', { key: 'sw', className: 'ep-macro-group' },
+          h('h4', null, '申万一级行业（1周 / 4周 / 5年分位）'),
+          h('ul', null, Object.entries(swSectors).map(([sector, row]) => {
+            const r1 = realMetric(row?.return1w)
+            const r4 = realMetric(row?.return4w)
+            const p5 = realMetric(row?.pct5y)
+            const pctVal = p5?.value ?? r1?.pct5y ?? '—'
+            return h('li', { key: sector },
+              h('strong', null, sector + '：'),
+              (r1 ? fmtSigned(r1.value) + '%' : '—') + ' / ' +
+              (r4 ? fmtSigned(r4.value) + '%' : '—') + ' / 分位 ' + pctVal)
+          }))) : null,
+        Object.keys(commodities).length ? h('section', { key: 'cmd', className: 'ep-macro-group' },
+          h('h4', null, '大宗商品库存与供需状态'),
+          h('ul', null, [
+            commodities.copper ? ['铜 (copper)', '仓单 ' + fmtMetricEntry(commodities.copper.shfeRegisteredWarrants) +
+              '（4周 ' + fmtMetricEntry(commodities.copper.warrantsChange4wPct, true) + '），沪铜 ' +
+              fmtMetricEntry(commodities.copper.shfePrice) + '（4周 ' + fmtMetricEntry(commodities.copper.priceChange4wPct, true) +
+              '），供需状态 ' + dash(realMetric(commodities.copper.supplyState)?.value)] : null,
+            commodities.crude ? ['原油 (crude)', '美商业库存4周 ' + fmtMetricEntry(commodities.crude.usCommercialInventoryChange4wPct, true) +
+              '，WTI 4周 ' + fmtMetricEntry(commodities.crude.priceChange4wPct, true) +
+              '，供需状态 ' + dash(realMetric(commodities.crude.supplyState)?.value)] : null,
+            commodities.gold ? ['黄金 (gold)', 'GLD持仓4周 ' + fmtMetricEntry(commodities.gold.gldHoldingsChange4wPct, true) +
+              '，供需状态 ' + dash(realMetric(commodities.gold.supplyState)?.value)] : null,
+          ].filter(Boolean).map(([k, v]) => h('li', { key: k }, h('strong', null, k + '：'), v)))) : null,
+        (Object.keys(indices).length || Object.keys(nb).length || Object.keys(mapping).length)
+          ? h('section', { key: 'idx', className: 'ep-macro-group' },
+              h('h4', null, '指数、北向权重与跨资产水位映射'),
+              h('ul', null, [
+                ...Object.entries(indices).map(([name, row]) => {
+                  const r1 = realMetric(row?.return1w)
+                  const r4 = realMetric(row?.return4w)
+                  const p5 = realMetric(row?.pct5y)
+                  return [name, (r1 ? fmtSigned(r1.value) + '%' : '—') + ' / ' + (r4 ? fmtSigned(r4.value) + '%' : '—') + ' / 分位 ' + (p5?.value ?? r1?.pct5y ?? '—')]
+                }),
+                ...Object.entries(nb).map(([, row]) => {
+                  const q2 = realMetric(row?.q2)
+                  const q3 = realMetric(row?.q3)
+                  return [row?.label || '北向权重', (q2 ? q2.value + '%' : '—') + ' → ' + (q3 ? q3.value + '%' : '—')]
+                }),
+                Object.keys(mapping).length
+                  ? ['跨资产水位映射', [
+                      realMetric(mapping.usTech) ? '美股科技 ' + realMetric(mapping.usTech).value : null,
+                      realMetric(mapping.gold) ? '黄金 ' + realMetric(mapping.gold).value : null,
+                      realMetric(mapping.ustLong) ? '长端美债 ' + realMetric(mapping.ustLong).value : null,
+                    ].filter(Boolean).join(' · ')]
+                  : null,
+              ].filter(Boolean).map(([k, v]) => h('li', { key: k }, h('strong', null, k + '：'), v))))
+          : null),
+      h('p', { className: 'ep-quiet-text ep-macro-source' },
+        '数据出处：', dash(regime.source), '（截至 ', dash(regime.asOf), ' · 仅使用 provenance=real 实测序列）'))
+  )
+}
+
+function renderScenarioSection(h, scenarioCandidates, { perspectives = [], colorScheme = 'red-up' } = {}) {
+  const isLegacyMissing = scenarioCandidates === undefined
+  const items = Array.isArray(scenarioCandidates) ? scenarioCandidates : []
+  return h('section', {
+    key: 'scenario-section',
+    className: 'ep-scenario-section',
+    'data-scenario-section': '',
+    'aria-label': SCENARIO_SECTION_TITLE,
+  },
+    h('div', { className: 'ep-scenario-head' },
+      h('h3', { className: 'ep-scenario-title' }, SCENARIO_SECTION_TITLE),
+      !isLegacyMissing ? h('span', { className: 'ep-quiet-text' }, items.length + ' 家') : null),
+    isLegacyMissing
+      ? h('p', { className: 'ep-empty' }, '本报告无此项')
+      : items.length === 0
+        ? h('p', { className: 'ep-empty' }, '本次无情景推演候选')
+        : [
+            h('div', { key: 'tags', className: 'ep-tag-wrap' },
+              items.map((row, idx) => renderCompanyTag(h, row, {
+                key: 'sc-tag-' + row.ticker + '-' + idx,
+                isScenario: true,
+                perspectives,
+                colorScheme,
+              }))),
+            h('details', { key: 'details', className: 'ep-scenario-details' },
+              h('summary', null, '查看情景推演传导与观察指标（', items.length, ' 家）'),
+              h('ul', { className: 'ep-scenario-list' }, items.map((row, idx) =>
+                h('li', { key: row.ticker + '-' + idx, className: 'ep-scenario-item', 'data-scenario-row': row.ticker },
+                  h('div', { className: 'ep-scenario-item-head' },
+                    renderCompanyTag(h, row, { isScenario: true, perspectives, colorScheme }),
+                    h('span', { className: 'ep-mono ep-quiet-text' }, row.ticker, row.market ? ' · ' + row.market : ''),
+                    row.shockType ? h('span', { className: 'ep-tag' }, SHOCK_TYPE_LABELS[row.shockType] || row.shockType) : null),
+                  h('p', null, h('strong', null, '推演机制 · '), dash(row.mechanism)),
+                  row.regimeNote ? h('p', { className: 'ep-quiet-text' }, h('strong', null, '宏观水位 · '), row.regimeNote) : null,
+                  row.watch ? h('p', { className: 'ep-quiet-text' }, h('strong', null, '跟踪指标 · '), row.watch) : null)
+              ))),
+          ]
+  )
+}
+
 function createResultView(React) {
   const h = React.createElement
+  const hasHooks = typeof React.useState === 'function'
   const IndustryMap = createIndustryMap(React)
   const PublicResearchView = createPublicResearchView(React)
   const GovernanceDisclosures = createGovernanceDisclosures(React)
@@ -3839,11 +4855,53 @@ function createResultView(React) {
     )
   }
 
-  function companyTable(key, title, rows, compare, perspectives, deepMode = false) {
+  function renderRowRegimeAndBridge(row) {
+    const bridge = readEarningsBridge(row.earningsBridge)
+    const hasRegime = Boolean(row.regimeAlignment || row.crowdedBeforeEvent === true || row.multipleCap !== undefined || row.shockType || row.regimeNote)
+    return [
+      hasRegime ? h('div', { key: 'regime-badges', className: 'ep-row-regime-badges' },
+        row.regimeAlignment
+          ? h('span', {
+              key: 'align',
+              className: 'ep-tag ep-regime-badge',
+              'data-row-regime': row.regimeAlignment,
+              title: row.regimeReason || undefined,
+            }, '水位 · ' + (REGIME_ALIGNMENT_LABELS[row.regimeAlignment] || row.regimeAlignment))
+          : null,
+        row.crowdedBeforeEvent === true
+          ? h('span', { key: 'crowd', className: 'ep-amber-badge', 'data-row-crowded': 'true' }, '⚑ 事件前行业拥挤')
+          : null,
+        row.multipleCap !== undefined && row.multipleCap !== null
+          ? h('span', { key: 'mcap', className: 'ep-tag ep-mono' }, '倍数上限 ' + row.multipleCap)
+          : null,
+        row.shockType
+          ? h('span', { key: 'shock', className: 'ep-tag' }, SHOCK_TYPE_LABELS[row.shockType] || row.shockType)
+          : null,
+        row.regimeNote
+          ? h('p', { key: 'rnote', className: 'ep-quiet-text' }, '水位解释 · ', row.regimeNote)
+          : null
+      ) : null,
+      bridge?.status === 'complete'
+        ? h('div', { key: 'bridge-ok', className: 'ep-earnings-bridge', 'data-earnings-bridge': 'complete' },
+            h('p', null,
+              h('strong', null, '盈利桥区间 · '),
+              '营收 ', h('span', { className: 'ep-mono' }, formatPctInterval(bridge.deltaRevenuePct)),
+              ' / 毛利 ', h('span', { className: 'ep-mono' }, formatPctInterval(bridge.deltaGrossProfitPct))),
+            bridge.note ? h('p', { className: 'ep-quiet-text' }, bridge.note) : null)
+        : bridge?.status === 'incomplete'
+          ? h('div', { key: 'bridge-gap', className: 'ep-earnings-bridge ep-earnings-bridge-incomplete', 'data-earnings-bridge': 'incomplete' },
+              h('p', { className: 'ep-quiet-text' }, '盈利桥未完成 · 缺少：', bridge.missing.join('、')))
+          : null,
+    ]
+  }
+
+  function companyTable(key, title, rows, compare, perspectives, deepMode = false, colorScheme = 'red-up') {
     const ranked = rows.filter(row => !row.perspectives?.includes('conspiracy')).sort(compare)
+    const sideDir = key === 'bullish' ? 'bull' : 'bear'
+    const scoreTone = directionToneClass(sideDir, colorScheme)
     const table = (companies, label) => h('table', { 'aria-label': label },
-      h('thead', null, h('tr', null, ['代码', '名称', '市场', '影响机制', '观察指标', '公司依据', '影响分'].map(label =>
-        h('th', { key: label, scope: 'col' }, label)
+      h('thead', null, h('tr', null, ['代码', '名称', '市场', '影响机制', '观察指标', '公司依据', '影响分'].map(labelText =>
+        h('th', { key: labelText, scope: 'col' }, labelText)
       ))),
       h('tbody', null, companies.map((row, index) =>
         h('tr', { key: row.ticker + '-' + index, 'data-company-row': row.ticker },
@@ -3860,9 +4918,10 @@ function createResultView(React) {
           h('td', { className: 'ep-watch', 'data-label': '观察指标', title: row.watch ? undefined : '尚缺观察指标' }, dash(row.watch)),
           h('td', { className: 'ep-proof', 'data-label': '公司依据' },
             companyEvidence(row),
-            h('p', { className: 'ep-quiet-text' }, '方向置信度 · ', confidenceLabels[row.confidence] || '未评定')
+            h('p', { className: 'ep-quiet-text' }, '方向置信度 · ', confidenceLabels[row.confidence] || '未评定'),
+            ...renderRowRegimeAndBridge(row)
           ),
-          h('td', { className: 'ep-score ep-mono ' + (key === 'bullish' ? 'ep-positive' : 'ep-negative') }, fmtScore(row.score))
+          h('td', { className: 'ep-score ep-mono ' + scoreTone }, fmtScore(row.score))
         )
       ))
     )
@@ -3891,24 +4950,26 @@ function createResultView(React) {
     )
   }
 
-  function companyPeriod(period, impact) {
-    if (!impact) return h('section', {key:period,className:'ep-impact-period','data-impact-period':period},
-      h('div', {className:'ep-impact-head'},h('h4',null,impactPeriods[period]),h('span', {className:'ep-quiet-text'}, '待补判断')))
-    return h('section', {key:period, className:'ep-impact-period', 'data-impact-period':period, 'data-impact-direction':impact.direction},
-      h('div', {className:'ep-impact-head'},
-        h('h4', null, impactPeriods[period]), h('span', {className:'ep-impact-direction'}, horizonDirections[impact.direction]),
-        h('span', {className:'ep-impact-confidence'}, '信心指数 ', h('strong', {className:'ep-mono'},
-          impact.confidenceIndex === null ? '待评定' : impact.confidenceIndex + '/100'))),
+  function companyPeriod(period, impact, colorScheme = 'red-up') {
+    if (!impact) return h('section', { key: period, className: 'ep-impact-period', 'data-impact-period': period },
+      h('div', { className: 'ep-impact-head' }, h('h4', null, impactPeriods[period]), h('span', { className: 'ep-quiet-text' }, '待补判断')))
+    const tone = directionToneClass(impact.direction, colorScheme)
+    return h('section', { key: period, className: 'ep-impact-period', 'data-impact-period': period, 'data-impact-direction': impact.direction },
+      h('div', { className: 'ep-impact-head' },
+        h('h4', null, impactPeriods[period]),
+        h('span', { className: 'ep-impact-direction ' + tone }, (directionSymbols[impact.direction] || '') + ' ' + horizonDirections[impact.direction]),
+        h('span', { className: 'ep-impact-confidence' }, '信心指数 ', h('strong', { className: 'ep-mono' },
+          impact.confidenceIndex === null || impact.confidenceIndex === undefined ? '待评定' : impact.confidenceIndex + '/100'))),
       h('p', null, h('strong', null, '为什么 · '), renderImpactReason(h, impact.why)),
       impact.confidenceBasis ? h('p', null, h('strong', null, '信心依据 · '), impact.confidenceBasis) : null,
       impact.watch ? h('p', null, h('strong', null, '怎么验证 · '), impact.watch) : null,
-      impact.citations.length ? h('details', {className:'ep-impact-sources'},
+      impact.citations?.length ? h('details', { className: 'ep-impact-sources' },
         h('summary', null, '依据原文 · ', impact.citations.length),
-        h('ul', null, impact.citations.map(cite=>h('li', {key:cite.sourceRef}, h('q', null, cite.quote), ' · ',
-          h('a', {href:cite.sourceRef,target:'_blank',rel:'noopener noreferrer'}, '打开原文'))))) : null)
+        h('ul', null, impact.citations.map(cite => h('li', { key: cite.sourceRef }, h('q', null, cite.quote), ' · ',
+          h('a', { href: cite.sourceRef, target: '_blank', rel: 'noopener noreferrer' }, '打开原文'))))) : null)
   }
 
-  function perspectiveCompanyReasons(id, perspective, companies, rankings) {
+  function perspectiveCompanyReasons(id, perspective, companies, rankings, colorScheme = 'red-up') {
     const company = readPerspectiveCompanyImpacts(perspective)
     const legacy = !company
     if (legacy && !perspective.affectedTickers?.length) return null
@@ -3925,18 +4986,18 @@ function createResultView(React) {
           h('div', { className: 'ep-lens-company-title' },
             h('strong', null, info?.name || impact.ticker),
             info?.name && info.name !== impact.ticker ? h('span', { className: 'ep-mono' }, impact.ticker) : null,
-            impact.direction ? h('span', { className: 'ep-lens-mode' }, companyImpactLabels[impact.direction]) : null),
+            impact.direction ? h('span', { className: 'ep-lens-mode ' + directionToneClass(impact.direction, colorScheme) }, companyImpactLabels[impact.direction]) : null),
           info?.link ? h('p', { className: 'ep-quiet-text' }, info.link) : null,
-          Object.hasOwn(impact,'shortTerm') ? h('div', {className:'ep-impact-periods'}, Object.keys(impactPeriods).map(period=>companyPeriod(period, impact[period]))) :
+          Object.hasOwn(impact, 'shortTerm') ? h('div', { className: 'ep-impact-periods' }, Object.keys(impactPeriods).map(period => companyPeriod(period, impact[period], colorScheme))) :
           h('p', null, legacy ? (impact.mechanism
-            ? [h('strong', { key:'label' }, '当时的公司榜判断 · '), impact.mechanism]
+            ? [h('strong', { key: 'label' }, '当时的公司榜判断 · '), impact.mechanism]
             : '原报告只列出了标的，未逐只记录本视角的理由。')
-            : [h('strong', { key:'label' }, '为什么 · '), impact.why]),
+            : [h('strong', { key: 'label' }, '为什么 · '), impact.why]),
           impact.watch ? h('p', null, h('strong', null, '怎么验证 · '), impact.watch) : null)
       })) : null)
   }
 
-  function companySynthesisSection(perspectives, companies, rankings) {
+  function collectCompanyImpactEntries(perspectives, companies, rankings) {
     const grouped = new Map()
     for (const p of perspectives) {
       if (!p || p.id === 'conspiracy') continue
@@ -3947,7 +5008,6 @@ function createResultView(React) {
         grouped.get(ticker).entries.push({ perspective: p, impact })
       }
     }
-    if (!grouped.size) return null
     const maxConfidence = entries => Math.max(0, ...entries.flatMap(({ impact }) =>
       [impact.shortTerm?.confidenceIndex, impact.longTerm?.confidenceIndex].filter(Number.isFinite)))
     const stocks = [...grouped.values()].sort((a, b) => {
@@ -3957,6 +5017,202 @@ function createResultView(React) {
       if (b.entries.length !== a.entries.length) return b.entries.length - a.entries.length
       return maxConfidence(b.entries) - maxConfidence(a.entries) || a.ticker.localeCompare(b.ticker)
     })
+    return stocks.map(stock => ({
+      ...stock,
+      info: companies.get(stock.ticker),
+      rankedRow: rankings.get(stock.ticker),
+    }))
+  }
+
+  function normalizePeriodImpact(impact, period) {
+    if (!impact) return null
+    if (Object.hasOwn(impact, 'shortTerm') || Object.hasOwn(impact, 'longTerm')) {
+      return impact[period] || null
+    }
+    if (period === 'shortTerm' && impact.direction) {
+      return {
+        direction: impact.direction,
+        confidenceIndex: null,
+        why: impact.why || '',
+        confidenceBasis: '',
+        watch: impact.watch || '',
+        citations: [],
+      }
+    }
+    return null
+  }
+
+  function hasPeriodDisagreement(entries, period) {
+    const dirs = new Set()
+    for (const { impact } of entries) {
+      const cell = normalizePeriodImpact(impact, period)
+      if (cell?.direction === 'bull' || cell?.direction === 'bear') {
+        dirs.add(cell.direction)
+      }
+    }
+    return dirs.size > 1
+  }
+
+  function companyMatrixSection(stocks, { colorScheme = 'red-up', expandedCell, onToggleCell, hidden = false } = {}) {
+    if (!stocks.length) return null
+    const periods = ['shortTerm', 'longTerm']
+    const periodShort = { shortTerm: '短期', longTerm: '中长期' }
+
+    const toggleDomCell = (btn, cellKey) => {
+      if (typeof onToggleCell === 'function') {
+        onToggleCell(cellKey)
+      }
+      const root = btn?.closest?.('[data-company-matrix]')
+      if (!root) return
+      for (const panel of root.querySelectorAll('[data-matrix-detail-key]')) {
+        const match = panel.getAttribute('data-matrix-detail-key') === cellKey
+        panel.hidden = match ? !panel.hidden : true
+      }
+    }
+
+    const allPopulatedDetails = []
+    const bodyRows = stocks.map(({ ticker, entries, info, rankedRow }) => {
+      const byLens = new Map(entries.map(e => [e.perspective.id, e]))
+      const stDivergent = hasPeriodDisagreement(entries, 'shortTerm')
+      const ltDivergent = hasPeriodDisagreement(entries, 'longTerm')
+      const divergent = stDivergent || ltDivergent
+      const displayName = info?.name || rankedRow?.name || ticker
+
+      const cells = MATRIX_LENS_IDS.flatMap(lensId => periods.map(period => {
+        const entry = byLens.get(lensId)
+        const cell = entry ? normalizePeriodImpact(entry.impact, period) : null
+        const cellKey = ticker + ':' + lensId + ':' + period
+        if (!cell) {
+          return h('td', { key: cellKey, className: 'ep-matrix-cell ep-matrix-cell-empty' }, '—')
+        }
+        allPopulatedDetails.push({ cellKey, displayName, lensId, period, cell, perspective: entry.perspective })
+        const symbol = directionSymbols[cell.direction] || '◆'
+        const tone = directionToneClass(cell.direction, colorScheme)
+        const confText = Number.isFinite(cell.confidenceIndex) ? String(cell.confidenceIndex) : '—'
+        const isExpanded = expandedCell === cellKey
+        const ariaLabel = [
+          displayName,
+          MATRIX_LENS_SHORT[lensId],
+          periodShort[period],
+          horizonDirections[cell.direction] || '方向待定',
+          Number.isFinite(cell.confidenceIndex) ? '信心指数 ' + cell.confidenceIndex : '信心指数待评定',
+        ].join(' ')
+        return h('td', { key: cellKey, className: 'ep-matrix-cell' },
+          h('button', {
+            type: 'button',
+            className: 'ep-matrix-cell-btn ' + tone + (isExpanded ? ' ep-matrix-cell-open' : ''),
+            'data-matrix-cell': cellKey,
+            'data-direction': cell.direction,
+            'aria-label': ariaLabel,
+            'aria-expanded': isExpanded ? 'true' : 'false',
+            onClick: e => toggleDomCell(e.currentTarget, cellKey),
+          },
+            h('span', { className: 'ep-matrix-sym', 'aria-hidden': true }, symbol),
+            h('span', { className: 'ep-mono ep-matrix-conf' }, confText)))
+      }))
+
+      return h('tr', {
+        key: 'row-' + ticker,
+        className: 'ep-matrix-row' + (divergent ? ' ep-matrix-row-divergent' : ''),
+        'data-matrix-row': ticker,
+        ...(divergent ? { 'data-divergent': 'true' } : {}),
+      },
+        h('th', { scope: 'row', className: 'ep-matrix-company-cell' },
+          h('div', { className: 'ep-matrix-company-head' },
+            h('strong', null, displayName),
+            h('span', { className: 'ep-mono ep-quiet-text' }, ticker)),
+          divergent
+            ? h('span', {
+                className: 'ep-amber-badge ep-divergence-badge',
+                'data-divergence-badge': 'true',
+              }, '视角分歧')
+            : null),
+        ...cells)
+    })
+
+    return h('section', {
+      key: 'company-matrix',
+      className: 'ep-company-matrix',
+      'data-company-matrix': '',
+      'aria-label': '公司 × 视角影响矩阵',
+      hidden: hidden || undefined,
+    },
+      h('p', { className: 'ep-quiet-text' },
+        '默认展示公司 × 视角分期矩阵（点击任意单元格可展开理由与引文；同一公司同一期限多空不一致时整行高亮标注「视角分歧」）。'),
+      h('div', { className: 'ep-matrix-scroll' },
+        h('table', { className: 'ep-matrix-table', 'aria-label': '公司与四视角短中长期影响矩阵' },
+          h('thead', null,
+            h('tr', null,
+              h('th', { rowSpan: 2, scope: 'col', className: 'ep-matrix-company-col' }, '公司'),
+              ...MATRIX_LENS_IDS.map(lensId =>
+                h('th', { key: lensId, colSpan: 2, scope: 'colgroup', className: 'ep-matrix-lens-group' }, MATRIX_LENS_SHORT[lensId])
+              )),
+            h('tr', null,
+              ...MATRIX_LENS_IDS.flatMap(lensId => periods.map(period =>
+                h('th', { key: lensId + '-' + period, scope: 'col', className: 'ep-matrix-period-col' }, periodShort[period])
+              )))),
+          h('tbody', null, bodyRows))),
+      allPopulatedDetails.map(({ cellKey, displayName, lensId, period, cell, perspective }) => {
+        const open = expandedCell === cellKey
+        return h('article', {
+          key: 'detail-' + cellKey,
+          className: 'ep-matrix-detail-drawer',
+          'data-matrix-detail-key': cellKey,
+          hidden: !open || undefined,
+        },
+          h('div', { className: 'ep-matrix-detail-box' },
+            h('div', { className: 'ep-matrix-detail-head' },
+              h('strong', null, displayName + ' · ' + (perspective.title || PERSPECTIVE_TITLES[lensId]) + ' · ' + impactPeriods[period]),
+              h('span', { className: 'ep-lens-mode ' + directionToneClass(cell.direction, colorScheme) },
+                (directionSymbols[cell.direction] || '') + ' ' + horizonDirections[cell.direction]),
+              h('span', { className: 'ep-mono ep-quiet-text' },
+                '信心指数 ', Number.isFinite(cell.confidenceIndex) ? cell.confidenceIndex + '/100' : '待评定')),
+            h('p', null, h('strong', null, '理由 · '), renderImpactReason(h, cell.why)),
+            cell.confidenceBasis ? h('p', null, h('strong', null, '信心依据 · '), cell.confidenceBasis) : null,
+            cell.watch ? h('p', null, h('strong', null, '核验指标 · '), cell.watch) : null,
+            cell.citations?.length ? h('ul', { className: 'ep-matrix-citations' },
+              cell.citations.map((cite, idx) => h('li', { key: cite.sourceRef + '-' + idx },
+                h('q', null, cite.quote), ' · ',
+                h('a', { href: cite.sourceRef, target: '_blank', rel: 'noopener noreferrer' }, '打开原文')))) : null))
+      }))
+  }
+
+  function companySynthesisSection(stocks, { colorScheme = 'red-up', hidden = false, legacyFallbackRows = null } = {}) {
+    if (!stocks.length) {
+      const legacyRows = Array.isArray(legacyFallbackRows) ? legacyFallbackRows : []
+      return h('section', {
+        key: 'synthesis-fallback',
+        className: 'ep-stock-synthesis ep-stock-cards-fallback',
+        'data-company-synthesis': '',
+        'data-matrix-fallback': 'cards',
+        'aria-label': '公司影响卡片视图',
+      },
+        h('div', { className: 'ep-synthesis-header' },
+          h('div', null,
+            h('h3', { className: 'ep-synthesis-title' }, '公司影响卡片视图', legacyRows.length ? ' · ' + legacyRows.length + ' 家' : ''),
+            h('p', { className: 'ep-quiet-text' }, '本报告无分视角公司矩阵记录，已自动退回卡片视图。'))),
+        legacyRows.length
+          ? h('div', { className: 'ep-stock-list' }, legacyRows.map((row, idx) => {
+              const tone = directionToneClass(row.direction, colorScheme)
+              return h('article', {
+                key: row.ticker + '-' + idx,
+                className: 'ep-stock-card',
+                'data-synthesis-company': row.ticker,
+                'data-stock-dir': row.direction,
+              },
+                h('div', { className: 'ep-stock-head' },
+                  h('div', { className: 'ep-stock-identity' },
+                    h('span', { className: 'ep-stock-dir-badge ' + tone },
+                      (row.direction === 'bear' ? '▼ 利空 ' : '▲ 利好 ') + fmtScore(row.score)),
+                    h('strong', null, dash(row.name)),
+                    h('span', { className: 'ep-mono ep-ticker' }, dash(row.ticker)))),
+                h('div', { className: 'ep-stock-body' },
+                  h('p', null, h('strong', null, '影响机制 · '), dash(row.mechanism)),
+                  row.watch ? h('p', { className: 'ep-quiet-text' }, h('strong', null, '观察指标 · '), row.watch) : null))
+            }))
+          : null)
+    }
+
     function periodConsensus(entries, key) {
       const dirs = new Set(entries.map(({ impact }) => Object.hasOwn(impact, 'shortTerm') ? impact[key]?.direction : impact.direction)
         .filter(dir => dir && dir !== 'undetermined'))
@@ -3980,20 +5236,24 @@ function createResultView(React) {
       if (!root) return
       for (const card of root.querySelectorAll('details[data-synthesis-company]')) card.open = open
     }
-    return h('section', { key: 'synthesis', className: 'ep-stock-synthesis', 'data-company-synthesis': '', 'aria-label': '相关个股深度研判' },
+    return h('section', {
+      key: 'synthesis',
+      className: 'ep-stock-synthesis',
+      'data-company-synthesis': '',
+      'aria-label': '相关个股深度研判',
+      hidden: hidden || undefined,
+    },
       h('div', { className: 'ep-synthesis-header' },
         h('div', null,
           h('h3', { className: 'ep-synthesis-title' }, '相关个股深度研判 · ', stocks.length, ' 家'),
-          h('p', { className: 'ep-quiet-text' }, '按红利好（▲）/ 蓝利空（▼）分区，默认展开前 2 家，点击卡片或下方按钮可随时切换。')),
+          h('p', { className: 'ep-quiet-text' }, '按利好（▲）/ 利空（▼）分区，默认展开前 2 家，点击卡片或下方按钮可随时切换。')),
         h('div', { className: 'ep-synthesis-toolbar', 'data-synthesis-toolbar': '' },
           h('button', { type: 'button', 'data-synthesis-filter': 'all', 'data-active': 'true', onClick: e => filterStocks(e.currentTarget, 'all') }, '全部 · ', stocks.length),
-          h('button', { type: 'button', className: 'ep-filter-bull', 'data-synthesis-filter': 'bull', 'data-active': 'false', onClick: e => filterStocks(e.currentTarget, 'bull') }, '▲ 只看利好'),
-          h('button', { type: 'button', className: 'ep-filter-bear', 'data-synthesis-filter': 'bear', 'data-active': 'false', onClick: e => filterStocks(e.currentTarget, 'bear') }, '▼ 只看利空'),
+          h('button', { type: 'button', className: 'ep-filter-bull ' + directionToneClass('bull', colorScheme), 'data-synthesis-filter': 'bull', 'data-active': 'false', onClick: e => filterStocks(e.currentTarget, 'bull') }, '▲ 只看利好'),
+          h('button', { type: 'button', className: 'ep-filter-bear ' + directionToneClass('bear', colorScheme), 'data-synthesis-filter': 'bear', 'data-active': 'false', onClick: e => filterStocks(e.currentTarget, 'bear') }, '▼ 只看利空'),
           h('button', { type: 'button', 'data-action': 'expand-all-stocks', onClick: e => toggleAllStocks(e.currentTarget, true) }, '全部展开'),
           h('button', { type: 'button', 'data-action': 'collapse-all-stocks', onClick: e => toggleAllStocks(e.currentTarget, false) }, '全部收起'))),
-      h('div', { className: 'ep-stock-list' }, stocks.map(({ ticker, entries }, stockIdx) => {
-        const info = companies.get(ticker)
-        const rankedRow = rankings.get(ticker)
+      h('div', { className: 'ep-stock-list' }, stocks.map(({ ticker, entries, info, rankedRow }, stockIdx) => {
         const hasPhased = entries.some(({ impact }) => Object.hasOwn(impact, 'shortTerm'))
         const stDir = periodConsensus(entries, 'shortTerm')
         const ltDir = periodConsensus(entries, 'longTerm')
@@ -4002,9 +5262,10 @@ function createResultView(React) {
           : rankedRow?.direction === 'bear' || (!rankedRow && (ltDir === '潜在利空' || stDir === '潜在利空') && ltDir !== '潜在利好' && stDir !== '潜在利好')
             ? 'bear'
             : 'mixed'
+        const dirTone = stockDir === 'bull' || stockDir === 'bear' ? directionToneClass(stockDir, colorScheme) : 'ep-dir-mixed'
         return h('details', {
           key: ticker,
-          className: 'ep-stock-card',
+          className: 'ep-stock-card ' + dirTone,
           'data-synthesis-company': ticker,
           'data-stock-dir': stockDir,
           open: stockIdx < 2 || undefined,
@@ -4012,9 +5273,9 @@ function createResultView(React) {
           h('summary', { className: 'ep-stock-head' },
             h('div', { className: 'ep-stock-identity' },
               rankedRow
-                ? h('span', { className: 'ep-stock-dir-badge ' + (rankedRow.direction === 'bull' ? 'ep-dir-bull' : 'ep-dir-bear') },
+                ? h('span', { className: 'ep-stock-dir-badge ' + directionToneClass(rankedRow.direction, colorScheme) },
                     (rankedRow.direction === 'bull' ? '▲ 利好 ' : '▼ 利空 ') + fmtScore(rankedRow.score))
-                : h('span', { className: 'ep-stock-dir-badge ' + (stockDir === 'bull' ? 'ep-dir-bull' : stockDir === 'bear' ? 'ep-dir-bear' : 'ep-dir-mixed') },
+                : h('span', { className: 'ep-stock-dir-badge ' + dirTone },
                     stockDir === 'bull' ? '▲ 偏多' : stockDir === 'bear' ? '▼ 偏空' : '◆ 待定'),
               h('strong', null, info?.name || rankedRow?.name || ticker),
               h('span', { className: 'ep-mono ep-ticker' }, ticker),
@@ -4035,7 +5296,7 @@ function createResultView(React) {
                   h('strong', null, perspective.title || PERSPECTIVE_TITLES[perspective.id]),
                   jumpTo('定位到该视角', '[data-perspective-id="' + perspective.id + '"]', true, 'jump-' + perspective.id, ticker)),
                 Object.hasOwn(impact, 'shortTerm')
-                  ? h('div', { className: 'ep-impact-periods' }, Object.keys(impactPeriods).map(period => companyPeriod(period, impact[period])))
+                  ? h('div', { className: 'ep-impact-periods' }, Object.keys(impactPeriods).map(period => companyPeriod(period, impact[period], colorScheme)))
                   : [
                       h('p', { key: 'why' }, h('strong', null, '传导分析 · '), renderImpactReason(h, impact.why)),
                       impact.watch ? h('p', { key: 'watch' }, h('strong', null, '怎么验证 · '), impact.watch) : null,
@@ -4043,14 +5304,14 @@ function createResultView(React) {
       })))
   }
 
-  function perspectiveCard(id, perspective, companies, rankings, initiallyOpen, deepMode = false) {
+  function perspectiveCard(id, perspective, companies, rankings, initiallyOpen, deepMode = false, colorScheme = 'red-up') {
     const speculative = id === 'conspiracy'
     const argument = readPerspectiveReasoning(perspective?.reasoning)
     const critique = readPerspectiveCritique(perspective?.critique)
     const basisLabel = argument?.supportMode === 'documented' ? '已读事实与边界' : argument?.supportMode === 'conditional' ? '成立前提' : '欠缺什么'
     const mechanisms = perspective?.mechanisms || []
     const companyReasons = perspective && (!speculative || perspective.companyGap)
-      ? perspectiveCompanyReasons(id, perspective, companies, rankings) : null
+      ? perspectiveCompanyReasons(id, perspective, companies, rankings, colorScheme) : null
     const auditBlocks = [
       argument ? h('div', { key: 'reasoning', className: 'ep-reasoning' },
         h('p', null, h('strong', null, basisLabel + ' · '), renderStructuredClauses(h, argument.basis)),
@@ -4071,22 +5332,22 @@ function createResultView(React) {
         h('span', { className: 'ep-quiet-text' }, '置信度', dash(confidenceLabels[perspective?.confidence])),
         speculative ? h('span', { className: 'ep-badge' }, unverifiedNote) : null,
         !speculative && perspective?.companyImpacts?.length ? h('span', { className: 'ep-quiet-text' }, '公司理由 · ', perspective.companyImpacts.length) : null,
-        critique ? h('span', {className:'ep-critique-preview'}, perspective.narrative?.replace(/^【[^】]{1,28}】\s*/u, '')) : null
+        critique ? h('span', { className: 'ep-critique-preview' }, perspective.narrative?.replace(/^【[^】]{1,28}】\s*/u, '')) : null
       ),
       h('div', { className: 'ep-perspective-body' },
         renderNarrativeContent(h, perspective?.narrative),
-        critique ? h('section', {className:'ep-critique', 'aria-label':'关键争点和验证'},
+        critique ? h('section', { className: 'ep-critique', 'aria-label': '关键争点和验证' },
           h('h3', null, deepMode ? '关键分歧与验真清单' : '关键争点'),
-          critique.question ? h('p', {className:'ep-critique-question'}, critique.question) : null,
-          h('div', {className:'ep-critique-branches'},
-            h('div', {className:'ep-branch ep-branch-yes'}, h('h4', null, deepMode ? '✓ 什么事实证明判断对了' : '什么支持这个判断'),
+          critique.question ? h('p', { className: 'ep-critique-question' }, critique.question) : null,
+          h('div', { className: 'ep-critique-branches' },
+            h('div', { className: 'ep-branch ep-branch-yes' }, h('h4', null, deepMode ? '✓ 什么事实证明判断对了' : '什么支持这个判断'),
               renderStructuredClauses(h, critique.ifConfirmed || '待补支持该判断的观察')),
-            h('div', {className:'ep-branch ep-branch-no'}, h('h4', null, deepMode ? '✕ 什么信号说明判断错了' : '什么会改变判断'),
+            h('div', { className: 'ep-branch ep-branch-no' }, h('h4', null, deepMode ? '✕ 什么信号说明判断错了' : '什么会改变判断'),
               renderStructuredClauses(h, critique.ifRefuted || '待补能改变判断的观察'))),
-          critique.quote ? h('p', {className:'ep-quiet-text'}, critique.sourceRef
-            ? [h('q', {key:'quote'}, critique.quote), ' · ',
-              h('a', {key:'source',href:critique.sourceRef,target:'_blank',rel:'noopener noreferrer'}, '打开原文')]
-            : ['从原题出发 · ', h('q', {key:'quote'}, critique.quote)]) : null) : null,
+          critique.quote ? h('p', { className: 'ep-quiet-text' }, critique.sourceRef
+            ? [h('q', { key: 'quote' }, critique.quote), ' · ',
+              h('a', { key: 'source', href: critique.sourceRef, target: '_blank', rel: 'noopener noreferrer' }, '打开原文')]
+            : ['从原题出发 · ', h('q', { key: 'quote' }, critique.quote)]) : null) : null,
         companyReasons,
         deepMode
           ? h('details', { className: 'ep-reasoning-drawer', 'data-reasoning-drawer': '' },
@@ -4108,7 +5369,7 @@ function createResultView(React) {
     if (!audit?.length) return null
     return h('section', { className: 'ep-premise-audit', 'data-premise-audit': '', 'aria-label': '总策略师前提裁决与顺延推演' },
       h('h3', null, '总策略师前提裁决与顺延推演'),
-      h('p', { className: 'ep-quiet-text' }, '逐项审视前提是否站得住脚：错则指出漏洞并纠偏，对则沿产业链向下游深挖壁垒标的与股价弹性。'),
+      h('p', { className: 'ep-quiet-text' }, '逐项审视前提是否站得住脚：错则指出漏洞并纠偏，对则沿产业链向下游深挖壁垒标的与盈利弹性。'),
       h('div', { className: 'ep-audit-list' }, audit.map((row, index) =>
         h('article', { key: row.target + '-' + index, className: 'ep-audit-item', 'data-audit-target': row.target, 'data-audit-verdict': row.verdict },
           h('div', { className: 'ep-audit-head' },
@@ -4181,7 +5442,7 @@ function createResultView(React) {
         showSource(disclosures[0]),
         disclosures.length > 1 ? h('details', null, h('summary', null, '其余 ', disclosures.length - 1, ' 家公司披露'),
           disclosures.slice(1).map(showSource)) : null) : null,
-      h('p', { className: 'ep-quiet-text' }, '这个等级评估现有材料对经营判断的支持程度。高置信需要能定位到具体公司的披露、清楚的传导路径和可以推翻判断的条件。股价表现和预测命中率需另行验证。'))
+      h('p', { className: 'ep-quiet-text' }, '这个等级评估现有材料对经营判断的支持程度。高置信需要能定位到具体公司的披露、清楚的传导路径和可以推翻判断的条件。市场定价未评估，股价表现和预测命中率需另行验证。'))
   }
 
   function verificationCard(result) {
@@ -4189,7 +5450,7 @@ function createResultView(React) {
     const question = plan?.question ?? result.openQuestions?.[0]
     const overturn = plan?.overturn ?? result.falsifiers?.[0]
     const item = (label, value) => value ? h('div', { key: label }, h('dt', null, label), h('dd', null, value)) : null
-    return h('section', { className: 'ep-priority', 'data-priority': '', 'aria-label': '优先核验' },
+    return h('section', { className: 'ep-priority ep-priority-amber', 'data-priority': '', 'aria-label': '优先核验' },
       h('h3', null, '优先核验'),
       question ? h('p', { className: 'ep-verification-question' }, question) : null,
       plan || overturn ? h('details', { className: 'ep-verification-detail' },
@@ -4200,41 +5461,83 @@ function createResultView(React) {
         ? '这份报告未单列拟查来源与核验时点。' : '这份报告未列出核验问题或推翻条件。') : null)
   }
 
-  function summaryCompaniesBar(bullish, bearish) {
+  function formalRankingsSection(bullish, bearish, perspectives, colorScheme = 'red-up') {
     const bulls = [...(bullish || [])].sort((a, b) => b.score - a.score)
     const bears = [...(bearish || [])].sort((a, b) => a.score - b.score)
-    if (!bulls.length && !bears.length) return null
-    const pill = (row, isBull) => h('button', {
-      key: (isBull ? 'bull-' : 'bear-') + row.ticker,
-      type: 'button',
-      className: 'ep-stock-pill ' + (isBull ? 'ep-stock-pill-bull' : 'ep-stock-pill-bear'),
-      'data-direction': isBull ? 'bull' : 'bear',
-      title: row.mechanism || row.moat || undefined,
-      onClick: event => {
-        const root = event.currentTarget.closest('[data-event-result-view]')
-        if (!root) return
-        const upper = row.ticker.toUpperCase()
-        const target = root.querySelector('[data-synthesis-company="' + upper + '"]') ||
-          root.querySelector('[data-company-row="' + upper + '"]')
-        if (!target) return
-        if (target.tagName === 'DETAILS' || Object.hasOwn(target, 'open')) target.open = true
-        target.hidden = false
-        target.scrollIntoView({ block: 'start' })
-      },
+    const scrollToCompany = (event, ticker) => {
+      const root = event.currentTarget.closest('[data-event-result-view]')
+      if (!root) return
+      const upper = ticker.toUpperCase()
+      const target = root.querySelector('[data-matrix-row="' + upper + '"]') ||
+        root.querySelector('[data-synthesis-company="' + upper + '"]') ||
+        root.querySelector('[data-company-row="' + upper + '"]')
+      if (!target) return
+      if (target.tagName === 'DETAILS' || Object.hasOwn(target, 'open')) target.open = true
+      target.hidden = false
+      target.scrollIntoView({ block: 'start' })
+    }
+    return h('section', {
+      key: 'formal-rankings',
+      className: 'ep-summary-companies ep-formal-rankings',
+      'data-formal-rankings': '',
+      'data-summary-companies': '',
+      'aria-label': '正式榜单',
     },
-      h('span', { className: 'ep-arrow', 'aria-hidden': true }, isBull ? '▲' : '▼'),
-      h('strong', null, row.name || row.ticker),
-      h('span', { className: 'ep-mono' }, row.ticker),
-      h('span', { className: 'ep-mono ep-pill-score' }, fmtScore(row.score))
-    )
-    return h('section', { className: 'ep-summary-companies', 'data-summary-companies': '', 'aria-label': '核心受影响公司速览' },
       h('div', { className: 'ep-summary-companies-head' },
-        h('strong', null, '受影响核心公司预先速览'),
-        h('span', { className: 'ep-quiet-text' }, '红 ▲ 潜在利好 ', bulls.length, ' 家 · 蓝 ▼ 潜在利空 ', bears.length, ' 家（点击可直达详情）')),
-      h('div', { className: 'ep-summary-pill-wrap' },
-        bulls.map(row => pill(row, true)),
-        bears.map(row => pill(row, false)))
+        h('h3', null, '正式榜单'),
+        h('span', { className: 'ep-quiet-text' },
+          '▲ 利好 ' + bulls.length + ' 家 · ▼ 利空 ' + bears.length + ' 家（数字影响分见下方公司详情）')),
+      bulls.length || bears.length
+        ? h('div', { className: 'ep-summary-pill-wrap' },
+            bulls.map(row => renderCompanyTag(h, row, {
+              key: 'bull-' + row.ticker,
+              isScenario: false,
+              perspectives,
+              colorScheme,
+              onClick: e => scrollToCompany(e, row.ticker),
+            })),
+            bears.map(row => renderCompanyTag(h, row, {
+              key: 'bear-' + row.ticker,
+              isScenario: false,
+              perspectives,
+              colorScheme,
+              onClick: e => scrollToCompany(e, row.ticker),
+            })))
+        : h('p', { className: 'ep-empty' }, '本次正式榜单为空（现有材料不足以支撑公司级净方向排序）')
     )
+  }
+
+  function summarizeRegimeMetric(result) {
+    const regime = readMacroRegime(result.macroRegime)
+    if (!regime) return '—'
+    const allRows = [
+      ...(result.bullish || []),
+      ...(result.bearish || []),
+      ...(Array.isArray(result.scenarioCandidates) ? result.scenarioCandidates : []),
+    ]
+    const alignments = [...new Set(allRows.map(r => r?.regimeAlignment).filter(Boolean))]
+    if (alignments.length) {
+      return alignments.map(a => REGIME_ALIGNMENT_LABELS[a] || a).join(' / ')
+    }
+    const primaryChain = result.industryMap?.industries?.[0]?.id
+    if (primaryChain) {
+      const evaluated = evaluateCompanyRegime({ chainId: primaryChain, direction: 'bull', market: 'CN', regime })
+      return REGIME_ALIGNMENT_LABELS[evaluated.regimeAlignment] || evaluated.regimeAlignment
+    }
+    return '中性'
+  }
+
+  function summarizeNetDirection(bullish, bearish, scenarioCandidates, review) {
+    if (review?.netDirection && directionLabels[review.netDirection]) {
+      return directionLabels[review.netDirection]
+    }
+    const bCount = bullish?.length || 0
+    const sCount = bearish?.length || 0
+    if (bCount > 0 && sCount === 0) return '▲ 偏利好（' + bCount + ' 家）'
+    if (sCount > 0 && bCount === 0) return '▼ 偏利空（' + sCount + ' 家）'
+    if (bCount > 0 && sCount > 0) return '▲' + bCount + ' / ▼' + sCount + ' 分化'
+    if (Array.isArray(scenarioCandidates) && scenarioCandidates.length > 0) return '正式榜空 · 情景推演'
+    return '净方向未定'
   }
 
   function jumpTo(label, selector, expand = false, key, ticker) {
@@ -4275,27 +5578,48 @@ function createResultView(React) {
     for (const btn of root.querySelectorAll('[data-perspective-tab]')) btn.setAttribute('data-active', 'false')
   }
 
-  function ResultView({ result = {}, onCopy, premiseDraft = '', onPremiseDraftChange, onContinueWithThesis, busy = false } = {}) {
+  function ResultView({
+    result = {},
+    colorScheme = 'red-up',
+    onCopy,
+    premiseDraft = '',
+    onPremiseDraftChange,
+    onContinueWithThesis,
+    busy = false,
+  } = {}) {
+    const [companyViewMode, setCompanyViewMode] = hasHooks ? React.useState('matrix') : ['matrix', null]
+    const [expandedMatrixCell, setExpandedMatrixCell] = hasHooks ? React.useState(null) : [null, null]
+
     const { summary = {}, perspectives = [], bullish = [], bearish = [], lowConfidence = [] } = result
-    const firstCompanyLens = perspectives.find(p=>p.companyImpacts?.some(impact=>impact.shortTerm || impact.longTerm))?.id
+    const firstCompanyLens = perspectives.find(p => p.companyImpacts?.some(impact => impact.shortTerm || impact.longTerm))?.id
     const expandRichLenses = Boolean(firstCompanyLens || perspectives.some(p => p?.critique || p?.reasoning))
     const rankings = new Map([...bullish, ...bearish].map(row => [row.ticker.toUpperCase(), row]))
-    const companies = new Map([...rankings].map(([ticker, row]) => [ticker, {name:row.name, link:row.segment}]))
+    const companies = new Map([...rankings].map(([ticker, row]) => [ticker, { name: row.name, link: row.segment }]))
     for (const chain of result.industryMap?.industries ?? []) {
       for (const node of chain.nodes) for (const row of node.companies) {
         const ticker = row.ticker.toUpperCase()
         if (!companies.has(ticker) || row.role === 'candidate') {
-          companies.set(ticker, { name:row.name, link:chain.name + ' / ' + node.name })
+          companies.set(ticker, { name: row.name, link: chain.name + ' / ' + node.name })
         }
       }
     }
     const requestId = result.requestId ?? result.request_id
     const deepMode = result.reasoningProtocol === 'ep-r4' || requiresDeepDeduction(requestId)
-    const review = result.reasoningProtocol === 'ep-r3' && requiresLogicReview(requestId)
-      ? readLogicReview(result.logicReview) : null
+    const review = ((result.reasoningProtocol === 'ep-r3' && requiresLogicReview(requestId)) ||
+      (result.reasoningProtocol === 'ep-r4' && requiresDeepDeduction(requestId)))
+      ? readLogicReview(result.logicReview)
+      : null
     const premiseAudit = readPremiseAudit(result.premiseAudit)
     const userThesis = typeof result.userThesis === 'string' ? result.userThesis.trim() : ''
     const calculation = givenCalculation(React, result.event)
+    const banner = evaluateEvidenceBanner(result)
+    const headline = extractHeadlineSentence(summary.overall, 40)
+    const netDirText = summarizeNetDirection(bullish, bearish, result.scenarioCandidates, review)
+    const regimeMetricText = summarizeRegimeMetric(result)
+    const stocks = collectCompanyImpactEntries(perspectives, companies, rankings)
+    const hasMatrixData = stocks.length > 0
+    const activeCompanyView = hasMatrixData ? companyViewMode : 'cards'
+
     let cutoff = null
     let dateNote = ''
     try {
@@ -4311,51 +5635,115 @@ function createResultView(React) {
     } catch {
       dateNote = '原记录的资料截至日不明确，请核对事件原文。'
     }
-    return h('div', { className: 'ep-result', 'data-event-result-view': '' },
+
+    const switchCompanyView = (event, nextMode) => {
+      if (typeof setCompanyViewMode === 'function') setCompanyViewMode(nextMode)
+      const root = event?.currentTarget?.closest?.('.ep-companies')
+      if (!root) return
+      const matrixEl = root.querySelector('[data-company-matrix]')
+      const cardsEl = root.querySelector('[data-company-synthesis]')
+      if (matrixEl) matrixEl.hidden = nextMode !== 'matrix'
+      if (cardsEl) cardsEl.hidden = nextMode !== 'cards'
+      for (const btn of root.querySelectorAll('[data-company-view-btn]')) {
+        const active = btn.getAttribute('data-company-view-btn') === nextMode
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false')
+        btn.setAttribute('data-active', active ? 'true' : 'false')
+      }
+    }
+
+    const crowdedChains = (result.industryMap?.industries ?? [])
+      .filter(chain => CHAIN_SW_SECTOR_MAP[chain.id])
+      .map(chain => ({ id: chain.id, name: chain.name, sector: CHAIN_SW_SECTOR_MAP[chain.id] }))
+
+    return h('div', { className: 'ep-result', 'data-event-result-view': '', 'data-color-scheme': colorScheme },
       h('section', { className: 'ep-summary', 'data-summary-card': '', 'aria-label': '总体摘要' },
+        // F0.3 #1: 证据状态横幅
+        banner.triggered
+          ? h('aside', {
+              key: 'evidence-banner',
+              className: 'ep-evidence-banner',
+              'data-evidence-banner': 'hypothesis',
+              role: 'note',
+              'aria-label': '证据状态横幅：假设情景推演',
+            },
+              h('div', { className: 'ep-evidence-banner-head' },
+                h('span', { className: 'ep-evidence-banner-pill' }, '证据等级提示'),
+                h('strong', { className: 'ep-evidence-banner-title' }, '假设情景推演')),
+              h('p', { className: 'ep-evidence-banner-desc' }, banner.reasons.join('；') + '。以下推演重在梳理因果条件，不构成已证实公司敞口结论。'))
+          : null,
+
+        // F0.3 #2: 一句话结论（最多 40 字，其余折叠进「阅读完整判断」）
+        h('div', { key: 'headline', className: 'ep-verdict', 'data-headline-conclusion': '' },
+          h('span', { className: 'ep-section-label' }, deepMode ? '深度因果推演 · 一句话结论' : review ? '公司经营影响 · 一句话结论' : '总体摘要 · 一句话结论'),
+          h('h2', { className: 'ep-summary-event', 'data-headline-text': '' },
+            headline || (review ? directionLabels[review.netDirection] : '—')),
+          review?.netDirection === 'undetermined' && !summary.overall
+            ? h('p', { className: 'ep-verdict-boundary' }, '现有依据未能确定哪一方占优。判断影响大小，还要核对公司的量价、成本及履约情况。')
+            : null,
+          h('details', { className: 'ep-overall' },
+            h('summary', { 'aria-label': '阅读完整判断' },
+              calculation ? h('span', { className: 'ep-section-label ep-model-label' }, '模型研究摘要') : null,
+              h('span', { className: 'ep-overview-toggle' }, '阅读完整判断')),
+            h('p', null, dash(summary.overall)))),
+
+        // F0.3 #3: 四格指标（净方向 / 窗口 / 置信度 / 水位顺逆风）
+        h('dl', { key: 'four-metrics', className: 'ep-summary-meta ep-four-metrics', 'data-four-metrics': '' },
+          h('div', { key: 'net' }, h('dt', null, '净方向'), h('dd', null, netDirText)),
+          h('div', { key: 'win' }, h('dt', null, '窗口'), h('dd', { className: 'ep-mono' }, summary.horizonDays ? summary.horizonDays + ' 天' : '—')),
+          h('div', { key: 'conf' }, h('dt', null, '置信度'), h('dd', null, confidenceLabels[summary.confidence] || '—')),
+          h('div', { key: 'regime' }, h('dt', null, '水位顺逆风'), h('dd', null, regimeMetricText))),
+
+        // F0.3 #4: 宏观水位卡
+        renderMacroRegimeCard(h, result.macroRegime),
+
+        // F0.3 #5: 正式榜单
+        formalRankingsSection(bullish, bearish, perspectives, colorScheme),
+
+        // F0.3 #6: 情景推演区
+        renderScenarioSection(h, result.scenarioCandidates, { perspectives, colorScheme }),
+
+        // F0.3 #7: 优先核验
+        verificationCard(result),
+
+        // 补充核查抽屉与背景信息
         h('details', { className: 'ep-source-event' },
           h('summary', null, h('span', null, '事件原文'), h('span', { className: 'ep-event-snippet', 'aria-hidden': true }, dash(result.event))),
           h('p', null, dash(result.event))),
-        result.publicResearch ? h(PublicResearchView, { research: result.publicResearch, checks: result.factChecks, governance: result.governanceDisclosures, deepMode }) : null,
-        result.governanceDisclosures?.length ? h(GovernanceDisclosures, { rows: result.governanceDisclosures, event: result.event, cutoff: result.researchCutoff }) : null,
         userThesis ? h('aside', { className: 'ep-user-thesis', 'data-user-thesis': '' },
           h('strong', null, '本轮指定/纠偏判断：'), h('span', null, userThesis)) : null,
-        h('div', { className: 'ep-verdict' },
-          h('span', { className: 'ep-section-label' }, deepMode ? '深度因果推演 · 策略总览' : review ? '公司经营影响' : '总体摘要'),
-          h('h2', { className: 'ep-summary-event' }, review ? directionLabels[review.netDirection] : deepMode ? '多步传导与投资裁决' : '情景判断'),
-          review?.netDirection === 'undetermined' && !summary.overall ? h('p', { className: 'ep-verdict-boundary' }, '现有依据未能确定哪一方占优。判断影响大小，还要核对公司的量价、成本及履约情况。') : null),
         calculation,
-        h('details', { className: 'ep-overall' },
-          h('summary', { 'aria-label': '阅读完整判断' },
-            calculation ? h('span', { className: 'ep-section-label ep-model-label' }, '模型研究摘要') : null,
-            summary.overall ? h('span', { className: 'ep-overview-snippet' }, summary.overall) : null,
-            h('span', { className: 'ep-overview-toggle' }, '阅读完整判断')),
-          h('p', null, dash(summary.overall))),
-        summaryCompaniesBar(bullish, bearish),
+        result.publicResearch ? h(PublicResearchView, { research: result.publicResearch, checks: result.factChecks, governance: result.governanceDisclosures, deepMode }) : null,
+        result.governanceDisclosures?.length ? h(GovernanceDisclosures, { rows: result.governanceDisclosures, event: result.event, cutoff: result.researchCutoff }) : null,
         confidenceCard(summary, result.dataGaps, result.industryMap),
-        h('dl', { className: 'ep-summary-meta' },
-          h('div', null, h('dt', null, '预测窗口'), h('dd', { className: 'ep-mono' }, summary.horizonDays ? summary.horizonDays + ' 天' : '—')),
-          h('div', null, h('dt', null, '市场定价'), h('dd', null, '未评估')),
-          cutoff ? h('div', null, h('dt', null, result.researchCutoff === cutoff ? '资料截至' : '原文指定日期'), h('dd', null, h('time', { dateTime: cutoff }, cutoff))) : null,
-          cutoff && Number.isFinite(Date.parse(result.reportedAt)) ? h('div', null, h('dt', null, '报告生成于'),
-            h('dd', null, h('time', { dateTime: result.reportedAt }, new Date(result.reportedAt).toLocaleDateString('zh-CN')))) : null
-        ),
+        h('p', { className: 'ep-quiet-text ep-pricing-note' },
+          '市场定价未评估',
+          cutoff ? [' · ', result.researchCutoff === cutoff ? '资料截至 ' : '原文指定日期 ', h('time', { key: 'cutoff', dateTime: cutoff }, cutoff)] : null,
+          cutoff && Number.isFinite(Date.parse(result.reportedAt))
+            ? [' · 报告生成于 ', h('time', { key: 'rep', dateTime: result.reportedAt }, new Date(result.reportedAt).toLocaleDateString('zh-CN'))]
+            : null,
+          crowdedChains.length ? ' · 申万映射：' + crowdedChains.map(c => c.name + '→' + c.sector).join('、') : null),
         dateNote ? h('p', { className: 'ep-quiet-text', 'data-cutoff-note': '' }, dateNote) : null,
         h(IndustryMap, { graph: result.industryMap }),
-        verificationCard(result),
         premiseAuditCard(premiseAudit),
         logicCard(result, review),
         typeof onContinueWithThesis === 'function' ? h('section', { className: 'ep-premise-override', 'data-premise-override': '', 'aria-label': '按你的判断继续推演' },
           h('div', { className: 'ep-premise-override-head' },
             h('strong', null, '对结论有不同看法？输入你的判断让团队顺延重构'),
-            h('span', { className: 'ep-quiet-text' }, '策略师会先评估你的前提是否成立：若不成立会指出反例并纠偏，若成立则沿你的方向深挖上下游高壁垒标的与股价空间。')),
+            h('span', { className: 'ep-quiet-text' }, '策略师会先评估你的前提是否成立：若不成立会指出反例并纠偏，若成立则沿你的方向深挖上下游高壁垒标的与盈利弹性。')),
           h('textarea', {
             className: 'ep-premise-input',
+            'aria-label': '输入补充或纠偏判断',
             value: premiseDraft,
             maxLength: 1200,
             disabled: busy,
-            placeholder: '例如：我认为本土自主可控将更快兑现，顺延推导昇腾链中可替代性最低、提价权最强的配套公司及未来股价弹性区间…',
+            placeholder: '例如：我认为本土自主可控将更快兑现，顺延推导昇腾链中可替代性最低、提价权最强的配套公司…',
             onChange: e => onPremiseDraftChange?.(e.target.value),
+            onKeyDown: e => {
+              if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && !busy && typeof premiseDraft === 'string' && premiseDraft.trim()) {
+                e.preventDefault()
+                onContinueWithThesis(premiseDraft.trim())
+              }
+            },
           }),
           h('div', { className: 'ep-premise-actions' },
             h('button', {
@@ -4379,7 +5767,7 @@ function createResultView(React) {
             : null),
         h('p', { className: 'ep-quiet-text' }, result.pipelineMode === 'multi-agent-4+1'
           ? (deepMode
-            ? '四位专家先沿多步因果独立推演、反方靶向挑刺，最后由总策略师审查核心前提（错则纠偏、对则顺推高壁垒高定价权标的与股价区间）。'
+            ? '四位专家先沿多步因果独立推演、反方靶向挑刺，最后由总策略师审查核心前提并划分正式榜单与情景推演区。'
             : '由五位独立视角 Agent 分别推演（产业与政治先定主论点，反方 Agent 靶向证伪，最后由主裁决官综合定榜），信心指数最高 100。')
           : firstCompanyLens
             ? '信心指数衡量证据对该期限经营判断的支持程度，最高 100。'
@@ -4399,15 +5787,54 @@ function createResultView(React) {
         PERSPECTIVE_IDS.map(id => {
           const lens = perspectives.find(p => p.id === id)
           const open = id === firstCompanyLens || (expandRichLenses && Boolean(lens?.critique || lens?.reasoning || lens?.companyImpacts?.length))
-          return perspectiveCard(id, lens, companies, rankings, open, deepMode)
+          return perspectiveCard(id, lens, companies, rankings, open, deepMode, colorScheme)
         })
       ),
-      h('section', { className: 'ep-companies', 'aria-label': '公司影响排序' },
-        h('h2', { className: 'ep-section-heading' }, '公司影响'),
-        h('p', { className: 'ep-quiet-text' }, '影响分（−100 至 +100）衡量情景影响强弱，不代表涨跌幅或概率。条件观察的方向仍待核验。'),
-        companySynthesisSection(perspectives, companies, rankings),
-        companyTable('bullish', '潜在利好', bullish, (a, b) => b.score - a.score, perspectives, deepMode),
-        companyTable('bearish', '潜在利空', bearish, (a, b) => a.score - b.score, perspectives, deepMode)
+      h('section', {
+        className: 'ep-companies',
+        'aria-label': '公司影响排序',
+        'data-active-company-view': activeCompanyView,
+      },
+        h('div', { className: 'ep-companies-head' },
+          h('div', null,
+            h('h2', { className: 'ep-section-heading' }, '公司影响'),
+            h('p', { className: 'ep-quiet-text' }, '影响分（−100 至 +100）由代码根据结构化强度与依据计算，仅在详情展示，不代表涨跌幅或概率。')),
+          hasMatrixData ? h('div', { className: 'ep-view-switcher', role: 'group', 'aria-label': '公司影响视图切换' },
+            h('button', {
+              type: 'button',
+              'data-action': 'view-company-matrix',
+              'data-company-view-btn': 'matrix',
+              'data-active': activeCompanyView === 'matrix' ? 'true' : 'false',
+              'aria-pressed': activeCompanyView === 'matrix' ? 'true' : 'false',
+              onClick: e => switchCompanyView(e, 'matrix'),
+            }, '矩阵视图'),
+            h('button', {
+              type: 'button',
+              'data-action': 'view-company-cards',
+              'data-company-view-btn': 'cards',
+              'data-active': activeCompanyView === 'cards' ? 'true' : 'false',
+              'aria-pressed': activeCompanyView === 'cards' ? 'true' : 'false',
+              onClick: e => switchCompanyView(e, 'cards'),
+            }, '卡片视图')) : null),
+        hasMatrixData
+          ? companyMatrixSection(stocks, {
+              colorScheme,
+              expandedCell: expandedMatrixCell,
+              onToggleCell: cellKey => {
+                if (typeof setExpandedMatrixCell === 'function') {
+                  setExpandedMatrixCell(prev => prev === cellKey ? null : cellKey)
+                }
+              },
+              hidden: activeCompanyView !== 'matrix',
+            })
+          : null,
+        companySynthesisSection(stocks, {
+          colorScheme,
+          hidden: hasMatrixData && activeCompanyView !== 'cards',
+          legacyFallbackRows: !hasMatrixData ? [...bullish, ...bearish] : null,
+        }),
+        companyTable('bullish', '潜在利好', bullish, (a, b) => b.score - a.score, perspectives, deepMode, colorScheme),
+        companyTable('bearish', '潜在利空', bearish, (a, b) => a.score - b.score, perspectives, deepMode, colorScheme)
       ),
       h('section', { className: 'ep-note-block', 'data-low-confidence': '' },
         h('h2', null, '待验证的假设'),
@@ -4430,100 +5857,244 @@ function createResultView(React) {
   return ResultView
 }
 
-return { givenCalculation, createResultView };
+return { extractHeadlineSentence, renderCompanyTag, givenCalculation, renderMacroRegimeCard, renderScenarioSection, createResultView };
 })();
 
 /* src/client/panel/styles.js */
-const clientModule19 = (() => {
+const clientModule21 = (() => {
 // Local tokens and selectors keep this sidebar independent of the surrounding app.
 const PANEL_CSS = `
 [data-event-predict-panel] {
   --ep-bg:#e9edef; --ep-surface:#fdfdfb; --ep-inset:#f0f3f3;
   --ep-text:#18242c; --ep-subtle:#34454f; --ep-muted:#52636e;
-  --ep-line:#bbc5c8; --ep-red:#942d3d; --ep-green:#24604e;
-  --ep-ink:#23313b; --ep-accent:#843044;
+  --ep-line:#bbc5c8; --ep-red:#b4232c; --ep-green:#186a4b;
+  --ep-ink:#23313b; --ep-accent:#1f4f63;
+  --ep-amber-bg:#fff8e6; --ep-amber-pill:#fde68a; --ep-amber-border:#d97706; --ep-amber-ink:#854d0e;
   --ep-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --ep-serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
   container:event-predict / inline-size; color-scheme:light;
-  display:flex; flex-direction:column; height:100%; min-height:0;
+  display:flex; flex-direction:column; height:100%; min-height:0; max-width:100%; overflow-x:hidden;
   background:var(--ep-bg); color:var(--ep-text);
   font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
   font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
 }
 [data-event-predict-panel], [data-event-predict-panel] * { box-sizing:border-box; }
-[data-event-predict-panel] .ep-page { width:100%; max-width:1060px; min-height:0; flex:1; margin:auto; overflow:auto; padding:22px clamp(18px,4%,44px) 42px; scrollbar-gutter:stable; }
-[data-event-predict-panel] :is(h1,h2,h3,p,dl,dd) { margin:0; }
-[data-event-predict-panel] h1 { font-size:22px; font-weight:700; letter-spacing:.035em; }
-[data-event-predict-panel] h2 { font-size:17px; line-height:1.5; }
+[data-event-predict-panel] .ep-page { width:100%; max-width:1060px; min-width:0; min-height:0; flex:1; margin:auto; overflow-y:auto; overflow-x:hidden; padding:22px clamp(14px,3.6%,40px) 42px; scrollbar-gutter:stable; }
+[data-event-predict-panel] :is(h1,h2,h3,h4,p,dl,dd) { margin:0; }
+[data-event-predict-panel] h1 { font-size:21px; font-weight:700; letter-spacing:.03em; }
+[data-event-predict-panel] h2 { font-size:17px; line-height:1.45; }
 [data-event-predict-panel] h3 { font-size:14px; }
 [data-event-predict-panel] .ep-mono, [data-event-predict-panel] time { font-family:var(--ep-mono); }
 [data-event-predict-panel] .ep-positive { color:var(--ep-green); }
 [data-event-predict-panel] .ep-negative { color:var(--ep-red); }
+[data-event-predict-panel] .ep-tone-red { color:var(--ep-red); }
+[data-event-predict-panel] .ep-tone-green { color:var(--ep-green); }
+[data-event-predict-panel] .ep-tone-neutral { color:var(--ep-subtle); }
 [data-event-predict-panel] :is(.ep-tip,.ep-empty,.ep-history-meta,.ep-quiet-text) { color:var(--ep-muted); font-size:13px; }
 [data-event-predict-panel] :is(button,textarea) { font:inherit; color:inherit; }
 [data-event-predict-panel] button {
-  min-height:36px; padding:5px 12px; border:1px solid var(--ep-line); border-radius:4px;
-  background:transparent; color:var(--ep-subtle); cursor:pointer;
+  min-height:34px; padding:5px 11px; border:1px solid var(--ep-line); border-radius:4px;
+  background:transparent; color:var(--ep-subtle); cursor:pointer; max-width:100%;
 }
 [data-event-predict-panel] button:not(:disabled):hover { border-color:var(--ep-muted); color:var(--ep-text); background:var(--ep-inset); }
 [data-event-predict-panel] button:disabled { opacity:.5; cursor:default; }
-[data-event-predict-panel] :is(button,textarea,summary):focus-visible { outline:2px solid var(--ep-accent); outline-offset:3px; }
+[data-event-predict-panel] :is(button,textarea,summary):focus-visible { outline:2px solid var(--ep-accent); outline-offset:2px; }
 [data-event-predict-panel] button.ep-primary { background:var(--ep-accent); border-color:var(--ep-accent); color:#fff; font-weight:700; }
-[data-event-predict-panel] button.ep-primary:not(:disabled):hover { color:#fff; background:#772234; }
+[data-event-predict-panel] button.ep-primary:not(:disabled):hover { color:#fff; background:#163b4b; }
 [data-event-predict-panel] textarea {
-  display:block; width:100%; min-height:112px; padding:14px 16px; resize:vertical; line-height:1.75;
+  display:block; width:100%; min-height:112px; padding:12px 14px; resize:vertical; line-height:1.7;
   background:var(--ep-inset); border:1px solid var(--ep-line); border-radius:5px;
 }
 [data-event-predict-panel] textarea::placeholder { color:var(--ep-muted); }
-[data-event-predict-panel] :is(.ep-mast,.ep-input-head,.ep-result-head) { display:flex; justify-content:space-between; gap:12px; align-items:center; }
-[data-event-predict-panel] .ep-mast { border-bottom:2px solid var(--ep-ink); padding-bottom:12px; margin-bottom:20px; }
-[data-event-predict-panel] .ep-brand { display:flex; align-items:center; gap:10px; }
+[data-event-predict-panel] :is(.ep-mast,.ep-input-head,.ep-result-head) { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 12px; align-items:center; min-width:0; }
+[data-event-predict-panel] .ep-mast { border-bottom:2px solid var(--ep-ink); padding-bottom:12px; margin-bottom:18px; }
+[data-event-predict-panel] .ep-brand { display:flex; align-items:center; gap:9px; min-width:0; }
 [data-event-predict-panel] .ep-brand svg { color:var(--ep-accent); flex:none; }
-[data-event-predict-panel] .ep-mast > button { background:var(--ep-surface); }
-[data-event-predict-panel] .ep-input { background:var(--ep-surface); border:1px solid var(--ep-line); border-top:3px solid var(--ep-ink); border-radius:2px; padding:clamp(16px,3.4%,32px); }
-[data-event-predict-panel] .ep-input-head { margin-bottom:12px; }
-[data-event-predict-panel] .ep-input-head label { font:700 26px/1.4 var(--ep-serif); }
-[data-event-predict-panel] .ep-input-error { margin:8px 0; color:#822637; }
-[data-event-predict-panel] :is(.ep-examples,.ep-run-row,.ep-actions) { display:flex; flex-wrap:wrap; gap:7px; align-items:center; }
+[data-event-predict-panel] .ep-mast-controls { display:flex; flex-wrap:wrap; gap:6px; align-items:center; min-width:0; }
+[data-event-predict-panel] .ep-setting-btn { font-size:12px; min-height:30px; padding:3px 9px; background:var(--ep-surface); }
+[data-event-predict-panel] .ep-setting-btn[aria-checked="true"],
+[data-event-predict-panel] .ep-setting-btn[aria-pressed="true"] { border-color:var(--ep-accent); color:var(--ep-accent); font-weight:600; background:#edf4f7; }
+[data-event-predict-panel] .ep-input { background:var(--ep-surface); border:1px solid var(--ep-line); border-top:3px solid var(--ep-ink); border-radius:2px; padding:clamp(14px,3.2%,28px); min-width:0; }
+[data-event-predict-panel] .ep-input-head { margin-bottom:10px; }
+[data-event-predict-panel] .ep-input-head label { font:700 24px/1.35 var(--ep-serif); }
+[data-event-predict-panel] .ep-input-meta { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; }
+[data-event-predict-panel] .ep-input-error { margin:8px 0; color:var(--ep-red); }
+[data-event-predict-panel] :is(.ep-examples,.ep-run-row,.ep-actions) { display:flex; flex-wrap:wrap; gap:7px; align-items:center; min-width:0; }
 [data-event-predict-panel] .ep-examples { margin-top:10px; }
 [data-event-predict-panel] .ep-example { font-size:12px; min-height:30px; padding:3px 8px; }
-[data-event-predict-panel] .ep-run-row { margin-top:18px; padding-top:14px; border-top:1px solid var(--ep-line); gap:10px; }
-[data-event-predict-panel] .ep-status { margin-top:12px; border-inline-start:2px solid var(--ep-muted); padding-inline-start:10px; color:var(--ep-subtle); }
-[data-event-predict-panel] .ep-status[data-phase="error"] { border-color:var(--ep-red); }
+[data-event-predict-panel] .ep-run-row { margin-top:16px; padding-top:12px; border-top:1px solid var(--ep-line); gap:8px; }
+[data-event-predict-panel] .ep-status { margin-top:12px; border-inline-start:3px solid var(--ep-muted); padding-inline-start:10px; color:var(--ep-subtle); }
+[data-event-predict-panel] .ep-status[data-phase="error"] { border-color:var(--ep-amber-border); }
+[data-event-predict-panel] .ep-status[data-phase="confirming"] { border-color:var(--ep-amber-border); color:var(--ep-amber-ink); font-weight:600; }
 [data-event-predict-panel] .ep-status[data-phase="success"] { border-color:var(--ep-green); }
+
+/* Amber warning badges & Evidence Status Banner (F0.2 & F0.5) */
+[data-event-predict-panel] .ep-amber-badge {
+  display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:700;
+  color:var(--ep-amber-ink); background:var(--ep-amber-bg); border:1px solid var(--ep-amber-border);
+  border-radius:4px; padding:1px 7px; line-height:1.45;
+}
+[data-event-predict-panel] .ep-evidence-tier-badge {
+  display:inline-flex; align-items:center; font-size:12px; font-weight:600;
+  color:#1f4f63; background:#edf4f7; border:1px solid #9dc0cf; border-radius:4px; padding:1px 7px; line-height:1.45;
+}
+[data-event-predict-panel] .ep-evidence-banner {
+  margin:14px 0 8px; padding:12px 14px; border:1.5px solid var(--ep-amber-border);
+  border-inline-start:5px solid var(--ep-amber-border); border-radius:6px;
+  background:var(--ep-amber-bg); color:var(--ep-amber-ink); display:grid; gap:5px; min-width:0;
+}
+[data-event-predict-panel] .ep-evidence-banner-head { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+[data-event-predict-panel] .ep-evidence-banner-pill {
+  font-size:11px; font-weight:700; letter-spacing:.04em; padding:2px 7px; border-radius:3px;
+  background:var(--ep-amber-pill); color:#713f12; border:1px solid #eab308;
+}
+[data-event-predict-panel] .ep-evidence-banner-title { font-size:16px; font-weight:800; color:#78350f; }
+[data-event-predict-panel] .ep-summary .ep-evidence-banner-desc,
+[data-event-predict-panel] .ep-evidence-banner-desc { margin:0; font-size:13.5px; color:#78350f; line-height:1.55; }
+
+/* Stage 1 Intent Confirmation Card (F0.1) */
+[data-event-predict-panel] .ep-confirm-card {
+  margin-top:12px; padding:14px 16px; border:1.5px solid var(--ep-amber-border);
+  border-top:4px solid var(--ep-amber-border); border-radius:6px; background:#fffdf7;
+  display:grid; gap:12px; min-width:0;
+}
+[data-event-predict-panel] .ep-confirm-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:8px; }
+[data-event-predict-panel] .ep-confirm-title { font:700 17px/1.35 var(--ep-serif); color:var(--ep-ink); }
+[data-event-predict-panel] .ep-confirm-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:8px 12px;
+  padding:10px 12px; background:var(--ep-surface); border:1px solid var(--ep-line); border-radius:5px; min-width:0;
+}
+[data-event-predict-panel] .ep-confirm-grid > div { min-width:0; }
+[data-event-predict-panel] .ep-confirm-grid dt { font-size:12px; color:var(--ep-muted); }
+[data-event-predict-panel] .ep-confirm-grid dd { font-size:13.5px; font-weight:600; color:var(--ep-ink); margin-top:2px; }
+[data-event-predict-panel] .ep-confirm-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+
+/* Summary & First-Screen Layout (F0.3) */
 [data-event-predict-panel] .ep-result-head { margin:14px 0 10px; }
-[data-event-predict-panel] .ep-result { display:grid; grid-template-columns:minmax(0,1fr); gap:18px; }
+[data-event-predict-panel] .ep-result { display:grid; grid-template-columns:minmax(0,1fr); gap:18px; min-width:0; }
 [data-event-predict-panel] .ep-edit-input > summary { cursor:pointer; color:var(--ep-subtle); }
 [data-event-predict-panel] .ep-edit-input[open] > summary { margin-bottom:8px; }
-[data-event-predict-panel] .ep-summary { min-width:0; padding:0 clamp(15px,3.3%,32px) 16px; border:1px solid var(--ep-line); border-top:3px solid var(--ep-ink); border-radius:2px; background:var(--ep-surface); }
-[data-event-predict-panel] .ep-summary-event { font:700 38px/1.18 var(--ep-serif); letter-spacing:-.025em; }
-[data-event-predict-panel] .ep-summary p { margin-top:8px; white-space:pre-line; color:var(--ep-subtle); }
-[data-event-predict-panel] .ep-summary-meta { display:grid; grid-template-columns:repeat(auto-fit,minmax(95px,1fr)); gap:8px 0; margin:0 0 16px; padding:12px 0; border-block:1px solid var(--ep-line); }
-[data-event-predict-panel] .ep-summary-meta > div { padding-inline:12px; border-inline-start:1px solid var(--ep-line); }
-[data-event-predict-panel] .ep-summary-meta > div:first-child { padding-inline-start:0; border-inline-start:0; }
-[data-event-predict-panel] .ep-summary-meta dt { color:var(--ep-muted); font-size:12px; }
-[data-event-predict-panel] .ep-summary-meta dd { font-size:16px; font-weight:650; }
-[data-event-predict-panel] .ep-priority { margin:0; }
-[data-event-predict-panel] [data-priority] { background:#f6f0ed; border-top:1px solid #d1b6b1; padding:14px 18px 7px; margin-bottom:8px; }
-[data-event-predict-panel] [data-priority] > h3 { color:var(--ep-accent); letter-spacing:.055em; }
-[data-event-predict-panel] .ep-verdict { display:grid; gap:5px; padding:18px 0; }
+[data-event-predict-panel] .ep-summary { min-width:0; padding:4px clamp(13px,3%,28px) 16px; border:1px solid var(--ep-line); border-top:3px solid var(--ep-ink); border-radius:2px; background:var(--ep-surface); }
+[data-event-predict-panel] .ep-verdict { display:grid; gap:6px; padding:14px 0 8px; min-width:0; }
+[data-event-predict-panel] .ep-summary-event { font:700 clamp(21px,3vw,29px)/1.3 var(--ep-serif); letter-spacing:-.015em; color:var(--ep-ink); }
+[data-event-predict-panel] .ep-summary p { margin-top:6px; white-space:pre-line; color:var(--ep-subtle); }
 [data-event-predict-panel] .ep-summary .ep-verdict-boundary { margin:0; color:var(--ep-muted); font-size:14px; }
-[data-event-predict-panel] .ep-section-label { color:var(--ep-muted); font-size:13px; font-weight:650; }
-[data-event-predict-panel] .ep-source-event { border-bottom:1px solid var(--ep-line); }
-[data-event-predict-panel] .ep-source-event > summary { display:flex; gap:9px; align-items:center; padding:10px 0; min-height:44px; cursor:pointer; color:var(--ep-subtle); font-size:14px; }
+[data-event-predict-panel] .ep-section-label { color:var(--ep-muted); font-size:12.5px; font-weight:650; }
+
+/* Four Metrics Grid */
+[data-event-predict-panel] .ep-four-metrics {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px 10px;
+  margin:4px 0 12px; padding:10px 12px; background:var(--ep-inset);
+  border:1px solid var(--ep-line); border-radius:5px; min-width:0;
+}
+[data-event-predict-panel] .ep-four-metrics > div { min-width:0; padding-inline-start:10px; border-inline-start:1px solid var(--ep-line); }
+[data-event-predict-panel] .ep-four-metrics > div:first-child { padding-inline-start:0; border-inline-start:0; }
+[data-event-predict-panel] .ep-four-metrics dt { color:var(--ep-muted); font-size:12px; }
+[data-event-predict-panel] .ep-four-metrics dd { font-size:14.5px; font-weight:700; color:var(--ep-ink); margin-top:2px; }
+
+/* Macro Regime Card (C5) */
+[data-event-predict-panel] .ep-macro-card {
+  margin:10px 0 12px; padding:11px 13px; border:1px solid #a9c0cb;
+  border-inline-start:4px solid #1f4f63; border-radius:5px; background:#f6fafc; display:grid; gap:8px; min-width:0;
+}
+[data-event-predict-panel] .ep-macro-card.ep-macro-stale { border-inline-start-color:var(--ep-amber-border); }
+[data-event-predict-panel] .ep-macro-card.ep-macro-empty { border-inline-start-color:var(--ep-line); background:var(--ep-inset); }
+[data-event-predict-panel] .ep-macro-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px 10px; }
+[data-event-predict-panel] .ep-macro-title-group { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; }
+[data-event-predict-panel] .ep-macro-shock { margin:0; font-size:13px; color:var(--ep-ink); }
+[data-event-predict-panel] .ep-macro-scores {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(92px,1fr)); gap:6px;
+  padding:8px 10px; background:var(--ep-surface); border:1px solid var(--ep-line); border-radius:4px;
+}
+[data-event-predict-panel] .ep-macro-score-cell { min-width:0; }
+[data-event-predict-panel] .ep-macro-score-cell dt { font-size:11.5px; color:var(--ep-muted); }
+[data-event-predict-panel] .ep-macro-score-cell dd { font-size:15px; font-weight:700; color:var(--ep-ink); }
+[data-event-predict-panel] .ep-macro-details > summary { cursor:pointer; font-size:12.5px; font-weight:600; color:var(--ep-accent); padding:2px 0; }
+[data-event-predict-panel] .ep-macro-detail-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; margin-top:8px; }
+[data-event-predict-panel] .ep-macro-group { padding:8px 10px; background:var(--ep-surface); border:1px solid var(--ep-line); border-radius:4px; min-width:0; }
+[data-event-predict-panel] .ep-macro-group h4 { font-size:12.5px; color:var(--ep-ink); margin-bottom:4px; }
+[data-event-predict-panel] .ep-macro-group ul { margin:0; padding-inline-start:16px; font-size:12.5px; color:var(--ep-subtle); display:grid; gap:3px; }
+[data-event-predict-panel] .ep-macro-source { margin-top:6px; }
+
+/* Company Tags (F0.4 & F0.5) */
+[data-event-predict-panel] .ep-tag-wrap,
+[data-event-predict-panel] .ep-summary-pill-wrap { display:flex; flex-wrap:wrap; gap:6px; min-width:0; }
+[data-event-predict-panel] .ep-company-tag {
+  display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px 5px;
+  min-height:30px; padding:3px 9px; border-radius:5px; font-size:12.5px; line-height:1.4;
+  border:1px solid var(--ep-line); background:var(--ep-surface); max-width:100%;
+}
+[data-event-predict-panel] .ep-company-tag.ep-tone-red { color:#9f1d24; background:#fdf2f2; border-color:#e6adad; }
+[data-event-predict-panel] .ep-company-tag.ep-tone-red:is(button):hover { background:#fae3e3; border-color:var(--ep-red); }
+[data-event-predict-panel] .ep-company-tag.ep-tone-green { color:#145a3e; background:#eef9f3; border-color:#9ed3b5; }
+[data-event-predict-panel] .ep-company-tag.ep-tone-green:is(button):hover { background:#def3e7; border-color:var(--ep-green); }
+[data-event-predict-panel] .ep-company-tag.ep-company-tag-scenario { border-style:dashed; opacity:.92; }
+[data-event-predict-panel] .ep-tag-arrow { font-weight:800; }
+[data-event-predict-panel] .ep-tag-name { font-weight:700; }
+[data-event-predict-panel] .ep-tag-strength {
+  font-size:11px; font-weight:700; padding:0 5px; border-radius:3px;
+  background:rgba(24,36,44,.08); color:currentColor;
+}
+[data-event-predict-panel] .ep-tag-evidence {
+  font-size:11px; padding:0 5px; border-radius:3px;
+  background:rgba(255,255,255,.78); border:1px solid rgba(24,36,44,.16); color:var(--ep-ink);
+}
+[data-event-predict-panel] .ep-tag-evidence[data-evidence-grade="缺证"] { color:var(--ep-amber-ink); background:var(--ep-amber-bg); border-color:var(--ep-amber-border); }
+[data-event-predict-panel] .ep-tag-regime { font-size:11px; font-family:var(--ep-mono); padding:0 4px; border-radius:3px; background:rgba(31,79,99,.1); color:#1f4f63; }
+[data-event-predict-panel] .ep-tag-crowded { font-size:11px; font-weight:700; padding:0 4px; border-radius:3px; background:var(--ep-amber-bg); color:var(--ep-amber-ink); border:1px solid var(--ep-amber-border); }
+
+/* Formal Rankings vs Scenario Section (A & F0.3) */
+[data-event-predict-panel] .ep-formal-rankings {
+  margin:10px 0; padding:10px 12px; border:1px solid var(--ep-line);
+  border-inline-start:4px solid var(--ep-ink); border-radius:5px; background:var(--ep-surface); display:grid; gap:8px; min-width:0;
+}
+[data-event-predict-panel] .ep-summary-companies-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 10px; font-size:13px; color:var(--ep-ink); }
+[data-event-predict-panel] .ep-scenario-section {
+  margin:10px 0; padding:10px 12px; border:1px dashed var(--ep-line);
+  border-radius:5px; background:#f5f7f8; display:grid; gap:7px; min-width:0;
+}
+[data-event-predict-panel] .ep-scenario-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:4px 8px; }
+[data-event-predict-panel] .ep-scenario-title { font-size:13px; font-weight:650; color:var(--ep-subtle); }
+[data-event-predict-panel] .ep-scenario-details > summary { cursor:pointer; font-size:12.5px; color:var(--ep-muted); padding:2px 0; }
+[data-event-predict-panel] .ep-scenario-list { list-style:none; margin:6px 0 0; padding:0; display:grid; gap:6px; }
+[data-event-predict-panel] .ep-scenario-item { padding:8px 10px; background:var(--ep-surface); border:1px dashed var(--ep-line); border-radius:4px; min-width:0; }
+[data-event-predict-panel] .ep-scenario-item-head { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:4px; }
+
+/* Priority Verification in Amber (F0.5) */
+[data-event-predict-panel] .ep-priority { margin:0; }
+[data-event-predict-panel] [data-priority] {
+  background:var(--ep-amber-bg); border:1px solid #f2c97d; border-inline-start:4px solid var(--ep-amber-border);
+  border-radius:5px; padding:12px 14px 8px; margin:10px 0; min-width:0;
+}
+[data-event-predict-panel] [data-priority] > h3 { color:var(--ep-amber-ink); letter-spacing:.04em; }
+[data-event-predict-panel] .ep-priority .ep-verification-question { margin-top:4px; color:var(--ep-text); font:650 18px/1.5 var(--ep-serif); }
+[data-event-predict-panel] .ep-verification-fields > div { display:grid; grid-template-columns:9em minmax(0,1fr); gap:2px 8px; margin-top:6px; }
+[data-event-predict-panel] .ep-verification-fields dt { color:var(--ep-muted); font-size:13px; }
+[data-event-predict-panel] .ep-verification-fields dd { white-space:pre-line; }
+
+[data-event-predict-panel] .ep-source-event { border-top:1px solid var(--ep-line); border-bottom:1px solid var(--ep-line); margin-top:10px; }
+[data-event-predict-panel] .ep-source-event > summary { display:flex; gap:9px; align-items:center; padding:9px 0; min-height:40px; cursor:pointer; color:var(--ep-subtle); font-size:14px; min-width:0; }
 [data-event-predict-panel] .ep-source-event > summary::before { content:"›"; font:700 19px/1 var(--ep-mono); }
 [data-event-predict-panel] .ep-source-event[open] > summary::before { transform:rotate(90deg); }
 [data-event-predict-panel] .ep-source-event > summary > span:first-child { white-space:nowrap; font-weight:650; }
-[data-event-predict-panel] .ep-source-event .ep-event-snippet { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--ep-muted); }
+[data-event-predict-panel] .ep-source-event .ep-event-snippet { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--ep-muted); min-width:0; }
 [data-event-predict-panel] .ep-source-event[open] .ep-event-snippet { display:none; }
 [data-event-predict-panel] .ep-source-event > p { margin:0 0 12px; }
-[data-event-predict-panel] :is(.ep-overall,[data-logic-review]) { border-bottom:1px solid var(--ep-line); }
-[data-event-predict-panel] :is(.ep-overall,[data-logic-review],.ep-verification-detail) > summary { padding:10px 0; cursor:pointer; color:var(--ep-subtle); font-weight:600; }
-[data-event-predict-panel] :is(.ep-overall,[data-logic-review],.ep-verification-detail)[open] { padding-bottom:12px; }
+[data-event-predict-panel] [data-logic-review] { border-bottom:1px solid var(--ep-line); }
+[data-event-predict-panel] :is(.ep-overall,[data-logic-review],.ep-verification-detail) > summary { padding:6px 0; cursor:pointer; color:var(--ep-subtle); font-weight:600; }
+[data-event-predict-panel] :is(.ep-overall,[data-logic-review],.ep-verification-detail)[open] { padding-bottom:10px; }
 [data-event-predict-panel] [data-logic-review] > p, [data-event-predict-panel] .ep-overall > p { max-width:78ch; }
-[data-event-predict-panel] .ep-summary > button { margin-top:14px; }
+[data-event-predict-panel] details.ep-overall { border:0; }
+[data-event-predict-panel] .ep-overall > summary { display:inline-block; padding:2px 0; }
+[data-event-predict-panel] .ep-overall > summary::-webkit-details-marker { display:none; }
+[data-event-predict-panel] .ep-model-label { display:block; margin-bottom:2px; }
+[data-event-predict-panel] .ep-overview-toggle { display:inline-block; color:var(--ep-accent); font-size:13.5px; }
+[data-event-predict-panel] .ep-overview-toggle::before { content:"›"; display:inline-block; margin-inline-end:5px; }
+[data-event-predict-panel] .ep-overall[open] .ep-overview-toggle::before { transform:rotate(90deg); }
+[data-event-predict-panel] .ep-pricing-note { margin-top:8px; }
+
 [data-event-predict-panel] a { color:#26576c; text-decoration:underline; text-underline-offset:.16em; }
-[data-event-predict-panel] .ep-event-evidence { margin:14px 0; padding:12px 14px; border:1px solid var(--ep-line); background:var(--ep-surface); overflow-wrap:anywhere; }
+[data-event-predict-panel] .ep-event-evidence { margin:12px 0; padding:12px 14px; border:1px solid var(--ep-line); background:var(--ep-surface); overflow-wrap:anywhere; }
 [data-event-predict-panel] .ep-research-compact { margin:10px 0; padding:8px 12px; border-radius:5px; background:var(--ep-inset); }
 [data-event-predict-panel] .ep-research-compact[data-public-research=read] { border-inline-start:3px solid var(--ep-green); background:#f2f8f5; }
 [data-event-predict-panel] .ep-research-compact > summary { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 10px; font-size:13px; color:var(--ep-subtle); cursor:pointer; }
@@ -4534,7 +6105,7 @@ const PANEL_CSS = `
 [data-event-predict-panel] .ep-event-evidence h3 { font:650 17px/1.5 var(--ep-serif); }
 [data-event-predict-panel] .ep-search-state, [data-event-predict-panel] .ep-fact-state { color:var(--ep-subtle); font-size:13px; }
 [data-event-predict-panel] [data-fact-status=supported] { color:var(--ep-green); }
-[data-event-predict-panel] [data-fact-status=disputed] { color:var(--ep-red); }
+[data-event-predict-panel] [data-fact-status=disputed] { color:var(--ep-amber-ink); }
 [data-event-predict-panel] .ep-event-evidence ol { list-style:none; padding:0; margin:6px 0; }
 [data-event-predict-panel] .ep-event-evidence li { border-top:1px solid var(--ep-line); padding:7px 0; }
 [data-event-predict-panel] .ep-event-evidence p { white-space:pre-line; margin:3px 0; }
@@ -4551,22 +6122,65 @@ const PANEL_CSS = `
 [data-event-predict-panel] .ep-governance-ticker { margin-inline-start:8px; font-family:var(--ep-mono); }
 [data-event-predict-panel] .ep-governance summary { cursor:pointer; color:var(--ep-subtle); font-size:14px; padding:4px 0; }
 [data-event-predict-panel] .ep-governance blockquote { margin:4px 0; color:var(--ep-subtle); }
+
 [data-event-predict-panel] .ep-lens-mode { font-size:12px; color:var(--ep-subtle); background:var(--ep-inset); border:1px solid var(--ep-line); padding:1px 5px; border-radius:3px; }
-[data-event-predict-panel] .ep-lens-mode[data-mode=insufficient] { color:#704313; background:#f7f0df; border-color:#c5ad83; }
-[data-event-predict-panel] .ep-priority .ep-verification-question { margin-top:4px; color:var(--ep-text); font:650 20px/1.55 var(--ep-serif); }
-[data-event-predict-panel] .ep-verification-fields > div { display:grid; grid-template-columns:9em minmax(0,1fr); gap:2px 8px; margin-top:6px; }
-[data-event-predict-panel] .ep-verification-fields dt { color:var(--ep-muted); font-size:13px; }
-[data-event-predict-panel] .ep-verification-fields dd { white-space:pre-line; }
-[data-event-predict-panel] .ep-perspective { margin-top:6px; border-bottom:1px solid var(--ep-line); }
-[data-event-predict-panel] .ep-perspective summary { padding:9px 2px; cursor:pointer; font-weight:650; }
-[data-event-predict-panel] .ep-perspective summary > span { margin-inline-end:10px; }
-[data-event-predict-panel] .ep-perspective-body { padding:0 8px 12px 1.25em; color:var(--ep-subtle); white-space:pre-line; }
-[data-event-predict-panel] :is(.ep-perspective-body,.ep-note-block) ul { padding-inline-start:20px; margin:6px 0 0; }
-[data-event-predict-panel] .ep-badge { display:inline-block; color:#822637; border:1px solid #c1939a; border-radius:3px; padding:1px 6px; font-size:12px; }
-[data-event-predict-panel] .ep-table-block { overflow-x:auto; }
+[data-event-predict-panel] .ep-lens-mode[data-mode=insufficient] { color:var(--ep-amber-ink); background:var(--ep-amber-bg); border-color:var(--ep-amber-border); }
+[data-event-predict-panel] .ep-lens-mode.ep-tone-red { color:var(--ep-red); background:#fdf2f2; border-color:#e6adad; }
+[data-event-predict-panel] .ep-lens-mode.ep-tone-green { color:var(--ep-green); background:#eef9f3; border-color:#9ed3b5; }
+[data-event-predict-panel] .ep-badge { display:inline-block; color:var(--ep-amber-ink); background:var(--ep-amber-bg); border:1px solid var(--ep-amber-border); border-radius:3px; padding:1px 6px; font-size:12px; }
+
+/* Company × Perspective Matrix (F0.7) */
+[data-event-predict-panel] .ep-companies { min-width:0; display:grid; gap:10px; border-top:2px solid var(--ep-ink); padding:15px 0 4px; }
+[data-event-predict-panel] .ep-companies-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:8px 12px; min-width:0; }
+[data-event-predict-panel] .ep-view-switcher { display:inline-flex; flex-wrap:wrap; gap:4px; }
+[data-event-predict-panel] .ep-view-switcher button { min-height:30px; padding:3px 10px; font-size:12.5px; background:var(--ep-surface); }
+[data-event-predict-panel] .ep-view-switcher button[data-active="true"] { background:var(--ep-accent); border-color:var(--ep-accent); color:#fff; font-weight:600; }
+[data-event-predict-panel] .ep-company-matrix { display:grid; gap:8px; min-width:0; }
+[data-event-predict-panel] .ep-company-matrix[hidden],
+[data-event-predict-panel] .ep-stock-synthesis[hidden] { display:none !important; }
+[data-event-predict-panel] .ep-matrix-scroll { width:100%; max-width:100%; min-width:0; overflow-x:auto; border:1px solid var(--ep-line); border-radius:5px; background:var(--ep-surface); }
+[data-event-predict-panel] .ep-matrix-table { width:100%; min-width:620px; border-collapse:collapse; margin:0; }
+[data-event-predict-panel] .ep-matrix-table :is(th,td) { padding:7px 6px; border-bottom:1px solid var(--ep-line); border-inline-end:1px solid #dde3e5; text-align:center; vertical-align:middle; }
+[data-event-predict-panel] .ep-matrix-table :is(th,td):last-child { border-inline-end:0; text-align:center; white-space:normal; }
+[data-event-predict-panel] .ep-matrix-table thead th { background:#f3f6f7; color:var(--ep-ink); font-size:12px; font-weight:650; }
+[data-event-predict-panel] .ep-matrix-company-col,
+[data-event-predict-panel] .ep-matrix-company-cell { text-align:start !important; min-width:128px; background:var(--ep-surface); }
+[data-event-predict-panel] .ep-matrix-company-head { display:flex; flex-direction:column; gap:1px; }
+[data-event-predict-panel] .ep-matrix-row-divergent > th,
+[data-event-predict-panel] .ep-matrix-row-divergent > td { background:#fffbeb; }
+[data-event-predict-panel] .ep-divergence-badge { margin-top:4px; font-size:11px; }
+[data-event-predict-panel] .ep-matrix-cell-empty { color:var(--ep-muted); font-size:12px; }
+[data-event-predict-panel] .ep-matrix-cell-btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:3px;
+  min-height:28px; min-width:52px; padding:2px 6px; border-radius:4px; font-size:12px; font-weight:700;
+  border:1px solid var(--ep-line); background:var(--ep-surface);
+}
+[data-event-predict-panel] .ep-matrix-cell-btn.ep-tone-red { color:var(--ep-red); background:#fdf2f2; border-color:#e6adad; }
+[data-event-predict-panel] .ep-matrix-cell-btn.ep-tone-green { color:var(--ep-green); background:#eef9f3; border-color:#9ed3b5; }
+[data-event-predict-panel] .ep-matrix-cell-btn.ep-tone-neutral { color:var(--ep-subtle); background:var(--ep-inset); }
+[data-event-predict-panel] .ep-matrix-cell-btn.ep-matrix-cell-open { outline:2px solid var(--ep-accent); }
+[data-event-predict-panel] .ep-matrix-detail-drawer {
+  width:100%; min-width:0; padding:10px 12px; border:1px solid var(--ep-line);
+  border-inline-start:3px solid var(--ep-accent); border-radius:5px; background:#f7fafb;
+}
+[data-event-predict-panel] .ep-matrix-detail-drawer[hidden] { display:none !important; }
+[data-event-predict-panel] .ep-matrix-detail-box { display:grid; gap:5px; font-size:13px; color:var(--ep-ink); min-width:0; }
+[data-event-predict-panel] .ep-matrix-detail-head { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; }
+[data-event-predict-panel] .ep-matrix-citations { margin:4px 0 0; padding-inline-start:18px; display:grid; gap:3px; font-size:12.5px; }
+
+/* Company Tables & Earnings Bridge (C5 & D) */
+[data-event-predict-panel] .ep-table-block { overflow-x:auto; min-width:0; }
 [data-event-predict-panel] .ep-company-group { margin:10px 0 14px; }
 [data-event-predict-panel] .ep-company-group > h3 { color:var(--ep-subtle); }
-[data-event-predict-panel] .ep-rating { border-top:1px solid var(--ep-line); }
+[data-event-predict-panel] .ep-table-block table { width:100%; min-width:600px; border-collapse:collapse; margin-top:6px; }
+[data-event-predict-panel] .ep-table-block :is(th,td) { padding:8px; border-bottom:1px solid var(--ep-line); text-align:start; vertical-align:top; }
+[data-event-predict-panel] .ep-table-block th { color:var(--ep-muted); font-size:12px; background:var(--ep-surface); }
+[data-event-predict-panel] .ep-table-block :is(td,th):last-child { text-align:end; white-space:nowrap; }
+[data-event-predict-panel] .ep-row-regime-badges { display:flex; flex-wrap:wrap; gap:4px; margin-top:5px; align-items:center; }
+[data-event-predict-panel] .ep-earnings-bridge { margin-top:6px; padding:6px 8px; border-radius:4px; background:#eef5f8; border:1px solid #b6ceda; font-size:12.5px; }
+[data-event-predict-panel] .ep-earnings-bridge-incomplete { background:var(--ep-inset); border-color:var(--ep-line); }
+
+[data-event-predict-panel] .ep-rating { border-top:1px solid var(--ep-line); margin-top:8px; }
 [data-event-predict-panel] .ep-rating > summary { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:9px 0; cursor:pointer; }
 [data-event-predict-panel] .ep-rating > summary::-webkit-details-marker { display:none; }
 [data-event-predict-panel] .ep-rating-grade { font-weight:700; color:var(--ep-ink); background:var(--ep-inset); border:1px solid var(--ep-line); padding:0 7px; border-radius:3px; }
@@ -4577,40 +6191,45 @@ const PANEL_CSS = `
 [data-event-predict-panel] .ep-rating-sources a { display:inline-block; margin-top:4px; }
 [data-event-predict-panel] .ep-rating-sources q { color:var(--ep-subtle); }
 [data-event-predict-panel] .ep-rating > p { margin:0 0 10px; max-width:78ch; }
-[data-event-predict-panel] .ep-companies { min-width:0; display:grid; gap:12px; }
 [data-event-predict-panel] .ep-evidence > summary { cursor:pointer; color:var(--ep-subtle); }
 [data-event-predict-panel] .ep-evidence ul { margin:4px 0; padding-inline-start:1.2em; }
 [data-event-predict-panel] .ep-evidence a { color:var(--ep-text); text-decoration:underline; }
 [data-event-predict-panel] .ep-more-companies > summary { cursor:pointer; color:var(--ep-subtle); padding:8px 0; }
-[data-event-predict-panel] table { width:100%; min-width:600px; border-collapse:collapse; margin-top:6px; }
-[data-event-predict-panel] :is(th,td) { padding:8px; border-bottom:1px solid var(--ep-line); text-align:start; vertical-align:top; }
-[data-event-predict-panel] th { color:var(--ep-muted); font-size:12px; background:var(--ep-surface); }
-[data-event-predict-panel] :is(td,th):last-child { text-align:end; white-space:nowrap; }
-[data-event-predict-panel] .ep-note-block { padding:12px 14px; border-inline-start:2px solid var(--ep-line); background:var(--ep-surface); }
+[data-event-predict-panel] .ep-note-block { padding:12px 14px; border-inline-start:2px solid var(--ep-line); background:var(--ep-surface); min-width:0; }
 [data-event-predict-panel] .ep-note-block li + li { margin-top:4px; }
-[data-event-predict-panel] .ep-history { margin-top:24px; border-top:2px solid var(--ep-ink); padding-top:14px; }
-[data-event-predict-panel] .ep-history-item { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; padding:12px 0; border-bottom:1px solid var(--ep-line); }
+
+/* History List & Tier Badges (F0.9) */
+[data-event-predict-panel] .ep-history { margin-top:24px; border-top:2px solid var(--ep-ink); padding-top:14px; min-width:0; }
+[data-event-predict-panel] .ep-history-item { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; padding:12px 0; border-bottom:1px solid var(--ep-line); min-width:0; }
 [data-event-predict-panel] .ep-history-item > div:first-child { flex:1 1 220px; min-width:0; }
+[data-event-predict-panel] .ep-history-event-row { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; }
 [data-event-predict-panel] .ep-history-event { font-weight:600; }
-[data-event-predict-panel] .ep-history-meta { font-variant-numeric:tabular-nums; margin-top:2px; }
+[data-event-predict-panel] .ep-history-meta { font-variant-numeric:tabular-nums; margin-top:3px; }
 [data-event-predict-panel] .ep-feedback { position:sticky; bottom:0; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:10px 12px; margin-top:12px; background:var(--ep-surface); border:1px solid var(--ep-line); border-radius:5px; }
-[data-event-predict-panel] .ep-verdict { padding-bottom:8px; }
-[data-event-predict-panel] details.ep-overall { border:0; }
-[data-event-predict-panel] .ep-overall > summary { display:block; padding:0 0 12px; }
-[data-event-predict-panel] .ep-overall > summary::-webkit-details-marker { display:none; }
-[data-event-predict-panel] .ep-model-label { display:block; margin-bottom:3px; }
-[data-event-predict-panel] .ep-overview-snippet { display:-webkit-box; overflow:hidden; -webkit-line-clamp:3; -webkit-box-orient:vertical; max-width:79ch; font-weight:400; color:var(--ep-subtle); }
-[data-event-predict-panel] .ep-overall[open] .ep-overview-snippet { display:none; }
-[data-event-predict-panel] .ep-overview-toggle { display:inline-block; margin-top:4px; color:var(--ep-accent); font-size:14px; }
-[data-event-predict-panel] .ep-overview-toggle::before { content:"›"; display:inline-block; margin-inline-end:6px; }
-[data-event-predict-panel] .ep-overall[open] .ep-overview-toggle::before { transform:rotate(90deg); }
-[data-event-predict-panel] .ep-section-heading { font:700 24px/1.45 var(--ep-serif); margin-bottom:4px; }
-[data-event-predict-panel] .ep-perspectives, [data-event-predict-panel] .ep-companies { border-top:2px solid var(--ep-ink); padding:15px 0 4px; }
-[data-event-predict-panel] .ep-companies { gap:6px; }
-[data-event-predict-panel] .ep-perspective-body { padding:4px 0 16px; white-space:normal; }
+
+/* Unresolved Degraded View (F0.8) */
+[data-event-predict-panel] .ep-unresolved-degraded {
+  margin:14px 0 18px; padding:14px 16px; border:1.5px solid var(--ep-amber-border);
+  border-radius:6px; background:var(--ep-surface); display:grid; gap:12px; min-width:0;
+}
+[data-event-predict-panel] .ep-supplemental-materials {
+  padding:12px 14px; background:var(--ep-amber-bg); border:1px solid #f2c97d; border-radius:5px; display:grid; gap:8px;
+}
+[data-event-predict-panel] .ep-supplemental-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; }
+[data-event-predict-panel] .ep-supplemental-materials ul { margin:0; padding-inline-start:20px; display:grid; gap:4px; font-size:13.5px; color:var(--ep-ink); }
+[data-event-predict-panel] .ep-degraded-perspectives { display:grid; gap:8px; }
+
+/* Perspectives & Cards */
+[data-event-predict-panel] .ep-section-heading { font:700 23px/1.4 var(--ep-serif); margin-bottom:4px; }
+[data-event-predict-panel] .ep-perspectives { border-top:2px solid var(--ep-ink); padding:15px 0 4px; min-width:0; }
+[data-event-predict-panel] .ep-perspective { border:1px solid var(--ep-line); border-inline-start:4px solid var(--ep-line); border-radius:5px; background:var(--ep-surface); margin-top:8px; padding:0; min-width:0; }
+[data-event-predict-panel] .ep-perspective > summary { padding:10px 12px; cursor:pointer; font-weight:650; }
+[data-event-predict-panel] .ep-perspective summary > span { margin-inline-end:10px; }
+[data-event-predict-panel] .ep-perspective[open] { background:var(--ep-surface); padding:0 14px; }
+[data-event-predict-panel] .ep-perspective[open] > summary { border-bottom:1px solid var(--ep-line); margin-bottom:10px; padding-inline:0; }
+[data-event-predict-panel] .ep-perspective-body { padding:4px 0 16px; color:var(--ep-subtle); white-space:normal; min-width:0; }
 [data-event-predict-panel] .ep-perspective-body p { white-space:pre-line; }
-[data-event-predict-panel] .ep-perspective[open] { background:var(--ep-surface); border-top:1px solid var(--ep-line); padding:0 14px; }
-[data-event-predict-panel] .ep-perspective[open] > summary { border-bottom:1px solid var(--ep-line); }
+[data-event-predict-panel] :is(.ep-perspective-body,.ep-note-block) ul { padding-inline-start:20px; margin:6px 0 0; }
 [data-event-predict-panel] .ep-lens-narrative { padding:10px 0; max-width:74ch; }
 [data-event-predict-panel] .ep-perspective > summary .ep-critique-preview { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; margin:3px 0 0 15px; color:var(--ep-subtle); font-weight:400; line-height:1.5; }
 [data-event-predict-panel] .ep-perspective[open] > summary .ep-critique-preview { display:none; }
@@ -4635,9 +6254,7 @@ const PANEL_CSS = `
 [data-event-predict-panel] .ep-impact-period { min-width:0; padding:9px 11px; border-block-start:1px solid var(--ep-line); background:var(--ep-surface); }
 [data-event-predict-panel] .ep-impact-head { display:flex; gap:5px 10px; flex-wrap:wrap; align-items:baseline; color:var(--ep-ink); }
 [data-event-predict-panel] .ep-impact-head h4 { margin:0; font-size:14px; }
-[data-event-predict-panel] .ep-impact-direction { color:var(--ep-subtle); }
-[data-event-predict-panel] [data-impact-direction=bull] .ep-impact-direction { color:var(--ep-green); }
-[data-event-predict-panel] [data-impact-direction=bear] .ep-impact-direction { color:var(--ep-red); }
+[data-event-predict-panel] .ep-impact-direction { font-weight:650; }
 [data-event-predict-panel] .ep-impact-confidence { font-size:13px; color:var(--ep-subtle); white-space:nowrap; }
 [data-event-predict-panel] .ep-impact-confidence strong { color:var(--ep-ink); font-size:15px; }
 [data-event-predict-panel] .ep-impact-sources > summary { font-size:13px; color:var(--ep-accent); padding:4px 0; }
@@ -4649,26 +6266,24 @@ const PANEL_CSS = `
 [data-event-predict-panel] .ep-steps { margin:8px 0 12px; padding:8px 12px; background:var(--ep-inset); border-inline-start:2px solid var(--ep-line); }
 [data-event-predict-panel] .ep-steps h4 { margin:0 0 4px; color:var(--ep-ink); font-size:14px; }
 [data-event-predict-panel] .ep-steps ol { margin:4px 0 2px; padding-inline-start:22px; }
-[data-event-predict-panel] .ep-stock-synthesis { display:grid; gap:10px; margin:8px 0 14px; }
+
+/* Card View (Company Synthesis) */
+[data-event-predict-panel] .ep-stock-synthesis { display:grid; gap:10px; margin:8px 0 14px; min-width:0; }
 [data-event-predict-panel] .ep-synthesis-header { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:8px 12px; }
 [data-event-predict-panel] .ep-synthesis-toolbar { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
 [data-event-predict-panel] .ep-synthesis-toolbar button { min-height:28px; padding:2px 9px; font-size:12px; border-radius:4px; background:var(--ep-surface); }
 [data-event-predict-panel] .ep-synthesis-toolbar button[data-active=true] { background:#1f4f63; border-color:#1f4f63; color:#fff; font-weight:600; }
-[data-event-predict-panel] .ep-synthesis-toolbar button.ep-filter-bull { color:#b91c1c; border-color:#e5b4b4; background:#fdf3f3; }
-[data-event-predict-panel] .ep-synthesis-toolbar button.ep-filter-bull[data-active=true] { background:#c2272d; border-color:#c2272d; color:#fff; }
-[data-event-predict-panel] .ep-synthesis-toolbar button.ep-filter-bear { color:#1d5fa7; border-color:#b6d0eb; background:#f2f7fc; }
-[data-event-predict-panel] .ep-synthesis-toolbar button.ep-filter-bear[data-active=true] { background:#1d5fa7; border-color:#1d5fa7; color:#fff; }
 [data-event-predict-panel] .ep-synthesis-title { font:700 16px/1.4 var(--ep-serif); color:var(--ep-ink); }
-[data-event-predict-panel] .ep-stock-list { display:grid; gap:10px; }
+[data-event-predict-panel] .ep-stock-list { display:grid; gap:10px; min-width:0; }
 [data-event-predict-panel] .ep-stock-card { background:var(--ep-surface); border:1px solid var(--ep-line); border-top:3px solid var(--ep-ink); border-radius:5px; padding:10px 14px; min-width:0; }
-[data-event-predict-panel] .ep-stock-card[data-stock-dir=bull] { border-top-color:#c2272d; border-inline-start:3px solid #c2272d; background:#fffafa; }
-[data-event-predict-panel] .ep-stock-card[data-stock-dir=bear] { border-top-color:#1d5fa7; border-inline-start:3px solid #1d5fa7; background:#f9fbfe; }
+[data-event-predict-panel] .ep-stock-card.ep-tone-red { border-top-color:var(--ep-red); border-inline-start:3px solid var(--ep-red); background:#fffafa; }
+[data-event-predict-panel] .ep-stock-card.ep-tone-green { border-top-color:var(--ep-green); border-inline-start:3px solid var(--ep-green); background:#f6fcf8; }
 [data-event-predict-panel] .ep-stock-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px 12px; cursor:pointer; list-style:none; }
 [data-event-predict-panel] .ep-stock-head::-webkit-details-marker { display:none; }
 [data-event-predict-panel] .ep-stock-card[open] > .ep-stock-head { padding-bottom:8px; border-bottom:1px solid var(--ep-line); margin-bottom:8px; }
-[data-event-predict-panel] .ep-stock-dir-badge { font-size:12px; font-weight:700; padding:1px 7px; border-radius:3px; border:1px solid transparent; font-family:var(--ep-mono); }
-[data-event-predict-panel] .ep-dir-bull { color:#b91c1c; background:#fce8e8; border-color:#ebaaaa; }
-[data-event-predict-panel] .ep-dir-bear { color:#1d5fa7; background:#e8f1fc; border-color:#adcbf0; }
+[data-event-predict-panel] .ep-stock-dir-badge { font-size:12px; font-weight:700; padding:1px 7px; border-radius:3px; border:1px solid var(--ep-line); font-family:var(--ep-mono); }
+[data-event-predict-panel] .ep-stock-dir-badge.ep-tone-red { color:var(--ep-red); background:#fdf2f2; border-color:#e6adad; }
+[data-event-predict-panel] .ep-stock-dir-badge.ep-tone-green { color:var(--ep-green); background:#eef9f3; border-color:#9ed3b5; }
 [data-event-predict-panel] .ep-dir-mixed { color:var(--ep-subtle); background:var(--ep-inset); border-color:var(--ep-line); }
 [data-event-predict-panel] .ep-stock-identity { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px; min-width:0; }
 [data-event-predict-panel] .ep-stock-badges { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; }
@@ -4682,6 +6297,7 @@ const PANEL_CSS = `
 [data-event-predict-panel] .ep-stock-lens-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:4px 10px; margin-bottom:4px; }
 [data-event-predict-panel] .ep-stock-lens-head button { padding:2px 0; color:var(--ep-accent); border:0; background:transparent; text-decoration:underline; text-underline-offset:.18em; font-size:13px; min-height:auto; }
 [data-event-predict-panel] .ep-stock-lens p { margin:4px 0 0; overflow-wrap:anywhere; }
+
 [data-event-predict-panel] .ep-report-nav { display:flex; flex-wrap:wrap; column-gap:14px; align-items:center; margin-top:8px; }
 [data-event-predict-panel] .ep-report-nav button { background:transparent; border:0; padding-inline:0; color:var(--ep-accent); font-weight:600; }
 [data-event-predict-panel] .ep-report-nav button:hover { text-decoration:underline; text-underline-offset:.2em; }
@@ -4692,9 +6308,11 @@ const PANEL_CSS = `
 [data-event-predict-panel] .ep-calc-value { color:var(--ep-ink); font:700 23px/1.25 var(--ep-serif); }
 [data-event-predict-panel] .ep-given-calculation p { margin:4px 0; color:var(--ep-subtle); font-size:14px; }
 [data-event-predict-panel] .ep-given-calculation summary { color:#285061; padding:4px 0; font-weight:600; cursor:pointer; }
-[data-event-predict-panel] .ep-agent-board { margin-top:10px; padding:10px 12px; border:1px solid var(--ep-line); background:var(--ep-surface); border-radius:6px; }
+
+/* Running Agent Board */
+[data-event-predict-panel] .ep-agent-board { margin-top:10px; padding:10px 12px; border:1px solid var(--ep-line); background:var(--ep-surface); border-radius:6px; min-width:0; }
 [data-event-predict-panel] .ep-agent-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 12px; margin-bottom:8px; }
-[data-event-predict-panel] .ep-agent-grid { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(132px,1fr)); gap:6px; }
+[data-event-predict-panel] .ep-agent-grid { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:6px; }
 [data-event-predict-panel] .ep-agent-card { padding:6px 8px; border:1px solid var(--ep-line); background:var(--ep-inset); border-radius:4px; display:flex; flex-direction:column; gap:2px; min-width:0; }
 [data-event-predict-panel] .ep-agent-name { font-size:13px; font-weight:600; color:var(--ep-ink); }
 [data-event-predict-panel] .ep-agent-state { font-size:12px; color:var(--ep-muted); }
@@ -4702,8 +6320,8 @@ const PANEL_CSS = `
 [data-event-predict-panel] .ep-agent-card[data-status=running] .ep-agent-state, [data-event-predict-panel] .ep-agent-card[data-status=polishing] .ep-agent-state, [data-event-predict-panel] .ep-agent-card[data-status=retrying] .ep-agent-state, [data-event-predict-panel] .ep-agent-card[data-status=review] .ep-agent-state { color:#1f4f63; font-weight:600; }
 [data-event-predict-panel] .ep-agent-card[data-status=done] { border-color:#93b6a4; background:#edf5f0; }
 [data-event-predict-panel] .ep-agent-card[data-status=done] .ep-agent-state { color:var(--ep-green); font-weight:600; }
-[data-event-predict-panel] .ep-agent-card[data-status=error] { border-color:#cfa1a8; background:#f8eff1; }
-[data-event-predict-panel] .ep-agent-card[data-status=error] .ep-agent-state { color:var(--ep-red); font-weight:600; }
+[data-event-predict-panel] .ep-agent-card[data-status=error] { border-color:var(--ep-amber-border); background:var(--ep-amber-bg); }
+[data-event-predict-panel] .ep-agent-card[data-status=error] .ep-agent-state { color:var(--ep-amber-ink); font-weight:600; }
 [data-event-predict-panel] .ep-stage-steps { list-style:none; margin:0 0 8px; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
 [data-event-predict-panel] .ep-stage-steps li { font-size:12px; padding:3px 8px; border-radius:4px; border:1px solid var(--ep-line); background:var(--ep-inset); color:var(--ep-muted); }
 [data-event-predict-panel] .ep-stage-steps li[data-step-state=active] { border-color:#8aa4b0; background:#edf3f5; color:#1f4f63; font-weight:600; }
@@ -4717,6 +6335,7 @@ const PANEL_CSS = `
 [data-event-predict-panel] .ep-takeaway-tag { font-size:11px; color:var(--ep-subtle); background:var(--ep-surface); border:1px solid var(--ep-line); border-radius:3px; padding:0 5px; }
 [data-event-predict-panel] .ep-takeaway-text { margin:3px 0 0; font-size:13px; color:var(--ep-subtle); line-height:1.5; }
 [data-event-predict-panel] .ep-takeaway-stocks { margin:3px 0 0; font-size:12px; color:#1f4f63; font-weight:600; }
+
 [data-event-predict-panel] .ep-perspectives-head { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; }
 [data-event-predict-panel] .ep-pipeline-badge { font-size:12px; color:#1f4f63; background:#edf3f5; border:1px solid #a9c0cb; padding:1px 7px; border-radius:3px; font-weight:600; }
 [data-event-predict-panel] .ep-user-thesis { margin:8px 0; padding:8px 12px; background:#edf3f5; border-inline-start:3px solid #1f4f63; border-radius:0 4px 4px 0; font-size:13px; color:var(--ep-ink); }
@@ -4724,7 +6343,7 @@ const PANEL_CSS = `
 [data-event-predict-panel] .ep-premise-audit h3 { margin:0 0 4px; color:var(--ep-ink); font-size:15px; }
 [data-event-predict-panel] .ep-audit-list { display:grid; gap:8px; margin-top:8px; }
 [data-event-predict-panel] .ep-audit-item { padding:9px 11px; border:1px solid var(--ep-line); background:var(--ep-inset); border-radius:4px; border-inline-start:3px solid #8aa4b0; }
-[data-event-predict-panel] .ep-audit-item[data-audit-verdict=corrected] { border-inline-start-color:var(--ep-red); background:#fbf4f5; }
+[data-event-predict-panel] .ep-audit-item[data-audit-verdict=corrected] { border-inline-start-color:var(--ep-amber-border); background:var(--ep-amber-bg); }
 [data-event-predict-panel] .ep-audit-item[data-audit-verdict=adopted] { border-inline-start-color:var(--ep-green); background:#f2f8f4; }
 [data-event-predict-panel] .ep-audit-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; margin-bottom:4px; }
 [data-event-predict-panel] .ep-audit-badge { font-size:12px; font-weight:600; padding:1px 6px; border-radius:3px; border:1px solid var(--ep-line); background:var(--ep-surface); color:var(--ep-ink); }
@@ -4735,7 +6354,7 @@ const PANEL_CSS = `
 [data-event-predict-panel] .ep-stock-thesis p { margin:3px 0 0; }
 [data-event-predict-panel] .ep-premise-override { margin:12px 0 4px; padding:10px 12px; border:1px dashed #8aa4b0; background:#f7fafb; border-radius:6px; display:grid; gap:8px; }
 [data-event-predict-panel] .ep-premise-override-head { display:grid; gap:2px; font-size:13px; color:var(--ep-ink); }
-[data-event-predict-panel] .ep-premise-input { width:100%; min-height:66px; padding:8px 10px; border:1px solid var(--ep-line); border-radius:4px; font:inherit; font-size:13px; resize:vertical; background:var(--ep-surface); color:var(--ep-ink); box-sizing:border-box; }
+[data-event-predict-panel] .ep-premise-input { width:100%; min-height:66px; padding:8px 10px; border:1px solid var(--ep-line); border-radius:4px; font:inherit; font-size:13px; resize:vertical; background:var(--ep-surface); color:var(--ep-ink); }
 [data-event-predict-panel] .ep-premise-actions { display:flex; justify-content:flex-end; }
 [data-event-predict-panel] .ep-narrative-structured { display:grid; gap:8px; margin-bottom:10px; }
 [data-event-predict-panel] .ep-narrative-block { padding:9px 12px; border:1px solid var(--ep-line); border-inline-start:3px solid #2b6178; background:var(--ep-inset); border-radius:0 5px 5px 0; }
@@ -4747,30 +6366,22 @@ const PANEL_CSS = `
 [data-event-predict-panel] .ep-clause-list { margin:4px 0 0; padding-inline-start:18px; display:grid; gap:4px; line-height:1.55; }
 [data-event-predict-panel] .ep-branch { padding:8px 10px; border-radius:4px; border:1px solid var(--ep-line); background:var(--ep-inset); }
 [data-event-predict-panel] .ep-branch-yes { border-inline-start:3px solid var(--ep-green); background:#f4f9f6; }
-[data-event-predict-panel] .ep-branch-no { border-inline-start:3px solid var(--ep-red); background:#fbf5f6; }
+[data-event-predict-panel] .ep-branch-no { border-inline-start:3px solid var(--ep-amber-border); background:var(--ep-amber-bg); }
 [data-event-predict-panel] .ep-reasoning-drawer { margin-top:10px; border-top:1px dashed var(--ep-line); padding-top:6px; }
 [data-event-predict-panel] .ep-reasoning-drawer > summary { font-size:12.5px; color:var(--ep-muted); cursor:pointer; padding:4px 0; font-weight:600; }
-[data-event-predict-panel] .ep-live-card { margin:14px 0 18px; padding:14px 16px; border:1px solid #93b6a4; border-top:3px solid #1f4f63; border-radius:6px; background:var(--ep-surface); display:grid; gap:10px; box-shadow:0 1px 4px rgba(15,35,45,.06); }
+
+/* Live Home Card */
+[data-event-predict-panel] .ep-live-card { margin:14px 0 18px; padding:14px 16px; border:1px solid #93b6a4; border-top:3px solid #1f4f63; border-radius:6px; background:var(--ep-surface); display:grid; gap:10px; box-shadow:0 1px 4px rgba(15,35,45,.06); min-width:0; }
 [data-event-predict-panel] .ep-card-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 10px; }
 [data-event-predict-panel] .ep-card-badges { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
 [data-event-predict-panel] .ep-card-status { font-size:12px; font-weight:700; color:var(--ep-green); background:#edf5f0; border:1px solid #93b6a4; border-radius:3px; padding:1px 7px; }
 [data-event-predict-panel] .ep-tag { font-size:12px; color:var(--ep-subtle); background:var(--ep-inset); border:1px solid var(--ep-line); border-radius:3px; padding:1px 6px; }
-[data-event-predict-panel] .ep-card-event { margin:0; font:700 16px/1.45 var(--ep-serif); color:var(--ep-ink); }
+[data-event-predict-panel] .ep-card-event { margin:0; font:700 17px/1.45 var(--ep-serif); color:var(--ep-ink); }
 [data-event-predict-panel] .ep-card-summary { margin:0; font-size:13.5px; line-height:1.6; color:var(--ep-subtle); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
 [data-event-predict-panel] .ep-card-signals { display:flex; flex-wrap:wrap; gap:6px; }
-[data-event-predict-panel] .ep-signal-pill { font-size:12px; font-weight:600; padding:2px 8px; border-radius:3px; border:1px solid var(--ep-line); }
-[data-event-predict-panel] .ep-signal-bull { color:#b91c1c; background:#fce8e8; border-color:#ebaaaa; }
-[data-event-predict-panel] .ep-signal-bear { color:#1d5fa7; background:#e8f1fc; border-color:#adcbf0; }
-[data-event-predict-panel] .ep-summary-companies { margin:10px 0 12px; padding:10px 12px; border:1px solid var(--ep-line); border-radius:5px; background:var(--ep-inset); display:grid; gap:8px; }
-[data-event-predict-panel] .ep-summary-companies-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 10px; font-size:13px; color:var(--ep-ink); }
-[data-event-predict-panel] .ep-summary-pill-wrap { display:flex; flex-wrap:wrap; gap:6px; }
-[data-event-predict-panel] .ep-stock-pill { display:inline-flex; align-items:center; gap:5px; min-height:28px; padding:3px 9px; border-radius:4px; font-size:12.5px; cursor:pointer; }
-[data-event-predict-panel] .ep-stock-pill-bull { color:#b91c1c; background:#fdf1f1; border:1px solid #e7b3b3; }
-[data-event-predict-panel] .ep-stock-pill-bull:hover { background:#fae1e1; border-color:#c2272d; }
-[data-event-predict-panel] .ep-stock-pill-bear { color:#1d5fa7; background:#eff6fd; border:1px solid #b4d1f0; }
-[data-event-predict-panel] .ep-stock-pill-bear:hover { background:#deecfb; border-color:#1d5fa7; }
-[data-event-predict-panel] .ep-pill-score { font-weight:700; }
-[data-event-predict-panel] .ep-perspective-nav { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:8px 10px; margin:8px 0 10px; background:rgba(253,253,251,.95); backdrop-filter:blur(4px); border:1px solid var(--ep-line); border-radius:6px; box-shadow:0 1px 4px rgba(24,36,44,.06); }
+[data-event-predict-panel] .ep-card-actions { display:flex; flex-wrap:wrap; gap:8px; padding-top:4px; align-items:center; }
+
+[data-event-predict-panel] .ep-perspective-nav { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:8px 10px; margin:8px 0 10px; background:rgba(253,253,251,.95); backdrop-filter:blur(4px); border:1px solid var(--ep-line); border-radius:6px; box-shadow:0 1px 4px rgba(24,36,44,.06); min-width:0; }
 [data-event-predict-panel] .ep-perspective-tab { display:inline-flex; align-items:center; gap:6px; min-height:30px; padding:3px 10px; font-size:12.5px; font-weight:600; background:var(--ep-surface); border:1px solid var(--ep-line); border-radius:4px; }
 [data-event-predict-panel] .ep-perspective-tab[data-active=true] { background:#1f4f63; border-color:#1f4f63; color:#fff; }
 [data-event-predict-panel] .ep-lens-dot { width:8px; height:8px; border-radius:50%; background:var(--ep-muted); flex:none; }
@@ -4779,11 +6390,8 @@ const PANEL_CSS = `
 [data-event-predict-panel] [data-perspective-tab=history] .ep-lens-dot { background:#8c5a18; }
 [data-event-predict-panel] [data-perspective-tab=conspiracy] .ep-lens-dot { background:#693d80; }
 [data-event-predict-panel] [data-perspective-tab=adversarial] .ep-lens-dot { background:#942d3d; }
-[data-event-predict-panel] .ep-nav-controls { margin-inline-start:auto; display:flex; gap:6px; }
+[data-event-predict-panel] .ep-nav-controls { margin-inline-start:auto; display:flex; flex-wrap:wrap; gap:6px; }
 [data-event-predict-panel] .ep-nav-controls button { min-height:28px; padding:2px 8px; font-size:12px; color:var(--ep-muted); }
-[data-event-predict-panel] .ep-perspective { border:1px solid var(--ep-line); border-inline-start:4px solid var(--ep-line); border-radius:5px; background:var(--ep-surface); margin-top:8px; padding:0; }
-[data-event-predict-panel] .ep-perspective > summary { padding:10px 12px; }
-[data-event-predict-panel] .ep-perspective[open] > summary { border-bottom:1px solid var(--ep-line); margin-bottom:10px; }
 [data-event-predict-panel] .ep-perspective[data-perspective-id=politics] { border-inline-start-color:#2d5a88; }
 [data-event-predict-panel] .ep-perspective[data-perspective-id=politics] > summary { background:#f3f7fb; }
 [data-event-predict-panel] .ep-perspective[data-perspective-id=industry] { border-inline-start-color:#24604e; }
@@ -4794,36 +6402,41 @@ const PANEL_CSS = `
 [data-event-predict-panel] .ep-perspective[data-perspective-id=conspiracy] > summary { background:#f8f3fb; }
 [data-event-predict-panel] .ep-perspective[data-perspective-id=adversarial] { border-inline-start-color:#942d3d; }
 [data-event-predict-panel] .ep-perspective[data-perspective-id=adversarial] > summary { background:#fbf2f4; }
-[data-event-predict-panel] .ep-card-actions { display:flex; flex-wrap:wrap; gap:8px; padding-top:4px; align-items:center; }
+
+/* Responsive layout: 800px / 360px zero horizontal overflow */
 @container event-predict (max-width:760px) {
-  [data-event-predict-panel] table { display:block; min-width:0; }
-  [data-event-predict-panel] thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-  [data-event-predict-panel] tbody { display:grid; gap:8px; }
-  [data-event-predict-panel] tbody tr { display:grid; gap:4px 8px; grid-template-columns:minmax(0,1fr) auto auto; grid-template-areas:"name name score" "ticker market market" "mechanism mechanism mechanism" "watch watch watch" "proof proof proof"; border:1px solid var(--ep-line); border-radius:6px; padding:10px 12px; }
-  [data-event-predict-panel] td { border:0; padding:0; }
-  [data-event-predict-panel] .ep-name { grid-area:name; font-weight:650; }
-  [data-event-predict-panel] .ep-score { grid-area:score; }
-  [data-event-predict-panel] .ep-ticker { grid-area:ticker; }
-  [data-event-predict-panel] .ep-mechanism { grid-area:mechanism; }
-  [data-event-predict-panel] .ep-watch { grid-area:watch; }
-  [data-event-predict-panel] .ep-proof { grid-area:proof; }
-  [data-event-predict-panel] td[data-label]::before { content:attr(data-label); color:var(--ep-muted); margin-inline-end:8px; font-size:12px; }
+  [data-event-predict-panel] .ep-four-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  [data-event-predict-panel] .ep-four-metrics > div:nth-child(2n+1) { padding-inline-start:0; border-inline-start:0; }
+  [data-event-predict-panel] .ep-table-block table { display:block; min-width:0; }
+  [data-event-predict-panel] .ep-table-block thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  [data-event-predict-panel] .ep-table-block tbody { display:grid; gap:8px; }
+  [data-event-predict-panel] .ep-table-block tbody tr { display:grid; gap:4px 8px; grid-template-columns:minmax(0,1fr) auto auto; grid-template-areas:"name name score" "ticker market market" "mechanism mechanism mechanism" "watch watch watch" "proof proof proof"; border:1px solid var(--ep-line); border-radius:6px; padding:10px 12px; }
+  [data-event-predict-panel] .ep-table-block td { border:0; padding:0; }
+  [data-event-predict-panel] .ep-table-block .ep-name { grid-area:name; font-weight:650; }
+  [data-event-predict-panel] .ep-table-block .ep-score { grid-area:score; }
+  [data-event-predict-panel] .ep-table-block .ep-ticker { grid-area:ticker; }
+  [data-event-predict-panel] .ep-table-block .ep-mechanism { grid-area:mechanism; }
+  [data-event-predict-panel] .ep-table-block .ep-watch { grid-area:watch; }
+  [data-event-predict-panel] .ep-table-block .ep-proof { grid-area:proof; }
+  [data-event-predict-panel] .ep-table-block td[data-label]::before { content:attr(data-label); color:var(--ep-muted); margin-inline-end:8px; font-size:12px; }
 }
 @container event-predict (max-width:480px) {
-  [data-event-predict-panel] .ep-input textarea { min-height:155px; }
-  [data-event-predict-panel] .ep-page { padding:12px 12px 30px; scrollbar-gutter:auto; }
-  [data-event-predict-panel] .ep-mast { margin-bottom:14px; }
-  [data-event-predict-panel] :is(button,summary,.ep-example) { min-height:44px; }
-  [data-event-predict-panel] .ep-summary-event { font-size:30px; }
-  [data-event-predict-panel] .ep-summary-meta { grid-template-columns:repeat(auto-fit,minmax(85px,1fr)); }
-  [data-event-predict-panel] .ep-verdict { padding:14px 0; }
-  [data-event-predict-panel] [data-priority] { padding:12px 12px 4px; }
-  [data-event-predict-panel] .ep-priority .ep-verification-question { font-size:18px; }
-  [data-event-predict-panel] .ep-input-head label { font-size:24px; }
-  [data-event-predict-panel] .ep-example { padding:4px 8px; }
-  [data-event-predict-panel] .ep-perspective summary { line-height:2; }
-  [data-event-predict-panel] .ep-input { padding:12px; }
+  [data-event-predict-panel] .ep-page { padding:10px 10px 28px; scrollbar-gutter:auto; }
+  [data-event-predict-panel] .ep-mast { margin-bottom:12px; }
+  [data-event-predict-panel] h1 { font-size:18px; }
+  [data-event-predict-panel] .ep-input { padding:11px; }
+  [data-event-predict-panel] .ep-input textarea { min-height:140px; }
+  [data-event-predict-panel] .ep-input-head label { font-size:21px; }
+  [data-event-predict-panel] :is(button,summary,.ep-example) { min-height:38px; }
+  [data-event-predict-panel] .ep-summary { padding:4px 11px 14px; }
+  [data-event-predict-panel] .ep-summary-event { font-size:20px; }
+  [data-event-predict-panel] .ep-macro-scores { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  [data-event-predict-panel] .ep-macro-detail-grid { grid-template-columns:minmax(0,1fr); }
+  [data-event-predict-panel] .ep-confirm-grid { grid-template-columns:minmax(0,1fr); }
+  [data-event-predict-panel] [data-priority] { padding:10px 11px 6px; }
+  [data-event-predict-panel] .ep-priority .ep-verification-question { font-size:16px; }
   [data-event-predict-panel] .ep-verification-fields > div { grid-template-columns:minmax(0,1fr); }
+  [data-event-predict-panel] .ep-nav-controls { margin-inline-start:0; }
 }
 `
 
@@ -4831,16 +6444,46 @@ return { PANEL_CSS };
 })();
 
 /* src/client/panel/index.js */
-const clientModule20 = (() => {
-const { HISTORY_STORAGE_KEY, PANEL_TITLE } = clientModule9;
+const clientModule22 = (() => {
+const { HISTORY_STORAGE_KEY, PANEL_TITLE, PERSPECTIVE_TITLES, evaluateEvidenceBanner } = clientModule11;
 const { researchCutoff } = clientModule0;
 const { requiresDeepDeduction } = clientModule6;
-const { createBrowserHistoryStore } = clientModule16;
-const { createResultView, givenCalculation } = clientModule18;
-const { PANEL_CSS } = clientModule19;
-const { createIndustryMap, INDUSTRY_MAP_CSS } = clientModule17;
-const { createPublicResearchView } = clientModule11;
-const { createGovernanceDisclosures } = clientModule12;
+const { reasoningModes, readPerspectiveReasoning } = clientModule9;
+const { createBrowserHistoryStore } = clientModule18;
+const { inferHistoryTier, isUnresolvedResult } = clientModule17;
+const { createResultView, extractHeadlineSentence, givenCalculation, renderCompanyTag, renderScenarioSection } = clientModule20;
+const { PANEL_CSS } = clientModule21;
+const { createIndustryMap, INDUSTRY_MAP_CSS } = clientModule19;
+const { createPublicResearchView } = clientModule13;
+const { createGovernanceDisclosures } = clientModule14;
+
+const SETTINGS_STORAGE_KEY = 'event-predict.settings.v1'
+
+function readPanelSettings(storage = globalThis.localStorage) {
+  const defaults = { skipConfirmation: false, colorScheme: 'red-up' }
+  try {
+    const raw = storage?.getItem?.(SETTINGS_STORAGE_KEY)
+    if (!raw) return defaults
+    const parsed = JSON.parse(raw)
+    return {
+      skipConfirmation: parsed?.skipConfirmation === true,
+      colorScheme: parsed?.colorScheme === 'green-up' ? 'green-up' : 'red-up',
+    }
+  } catch {
+    return defaults
+  }
+}
+
+function writePanelSettings(settings, storage = globalThis.localStorage) {
+  const normalized = {
+    skipConfirmation: settings?.skipConfirmation === true,
+    colorScheme: settings?.colorScheme === 'green-up' ? 'green-up' : 'red-up',
+  }
+  try {
+    storage?.setItem?.(SETTINGS_STORAGE_KEY, JSON.stringify(normalized))
+  } catch { /* Local preference persistence is best-effort. */ }
+  return normalized
+}
 
 const EXAMPLES = [
   { id: 'bis-cloud', label: 'BIS云算力新规', text: '2026年11月，美国商务部（BIS）发布《应对先进半导体远程访问》临时最终规则，管控向海外数据中心出口AI算力芯片及向中国主体提供远程GPU云算力租用，并将部分东南亚与南美国家纳入转运许可范围，给予90天过渡期。请评估未来三个月对AI算力、半导体及国产昇腾产业链的影响。' },
@@ -4856,12 +6499,13 @@ const phaseLabels = {
   opening: '正在连接预测会话…',
   sending: '正在提交事件…',
   queued: '已排队，等待执行…',
+  confirming: '阶段 1 扫描已完成，请确认题意后开始五视角推演。',
   running: '正在生成预测结果…',
   success: '预测已完成。',
   error: '预测失败，请重试。',
   canceled: '已取消等待。已提交的任务可能仍在运行。',
 }
-const busyPhases = new Set(['creating', 'opening', 'sending', 'queued', 'running'])
+const busyPhases = new Set(['creating', 'opening', 'sending', 'queued', 'confirming', 'running'])
 
 function prepareDraft(draft) {
   const text = draft.trim()
@@ -4908,6 +6552,7 @@ function createPanel(React, createStore = createBrowserHistoryStore) {
     const [draft, setDraft] = React.useState('')
     const [premiseDraft, setPremiseDraft] = React.useState('')
     const [liveDetailOpen, setLiveDetailOpen] = React.useState(false)
+    const [settings, setSettings] = React.useState(() => readPanelSettings())
     const autoSavedKey = React.useRef('')
     const [snapshot, setSnapshot] = React.useState(() => session?.getSnapshot() || {})
     const [tip, setTip] = React.useState('')
@@ -4915,6 +6560,20 @@ function createPanel(React, createStore = createBrowserHistoryStore) {
     const copyArea = React.useRef(null)
     const copyGeneration = React.useRef(0)
     const detailHeading = React.useRef(null)
+
+    const { skipConfirmation, colorScheme } = settings
+
+    function updateSettings(patch) {
+      setSettings(prev => writePanelSettings({ ...prev, ...patch }))
+    }
+
+    function toggleSkipConfirmation() {
+      updateSettings({ skipConfirmation: !skipConfirmation })
+    }
+
+    function toggleColorScheme() {
+      updateSettings({ colorScheme: colorScheme === 'green-up' ? 'red-up' : 'green-up' })
+    }
 
     React.useEffect(() => {
       const refresh = () => setSnapshot(session?.getSnapshot() || {})
@@ -4979,6 +6638,7 @@ function createPanel(React, createStore = createBrowserHistoryStore) {
 
     const phase = snapshot.phase || 'idle'
     const busy = busyPhases.has(phase)
+    const confirming = phase === 'confirming' && Boolean(snapshot.scanConfirmation)
     const available = Boolean(session?.send) && snapshot.available !== false
     const submission = prepareDraft(draft)
     const canSubmit = available && !busy && !!draft.trim() && !submission.error
@@ -4992,7 +6652,10 @@ function createPanel(React, createStore = createBrowserHistoryStore) {
     ))
     const cardMode = isCardModeResult(result)
     const liveResultReqId = snapshot.result?.requestId ?? snapshot.result?.request_id ?? ''
-    const resultAutoKey = snapshot.result && isCardModeResult(snapshot.result)
+    const liveHasFormalRankings = Boolean(snapshot.result &&
+      ((snapshot.result.bullish?.length || 0) + (snapshot.result.bearish?.length || 0) > 0) &&
+      !isUnresolvedResult(snapshot.result))
+    const resultAutoKey = snapshot.result && isCardModeResult(snapshot.result) && liveHasFormalRankings
       ? (liveResultReqId || snapshot.result.event || '') + '|' + (snapshot.result.reportedAt || '')
       : ''
     const liveAlreadySaved = Boolean(snapshot.result && history.items.some(item => {
@@ -5003,8 +6666,9 @@ function createPanel(React, createStore = createBrowserHistoryStore) {
     const inCardHome = Boolean(cardMode && !selected && !liveDetailOpen)
     const viewingDetailPage = Boolean(selected || (cardMode && liveDetailOpen && result))
 
+    // F0.9: 只有正式榜单非空时才自动存入历史；空正式榜单（情景结果）仅在用户手动点击存入历史时保存。
     React.useEffect(() => {
-      if (busy || phase !== 'success' || selected || !resultAutoKey) return
+      if (busy || phase !== 'success' || selected || !resultAutoKey || !liveHasFormalRankings) return
       if (autoSavedKey.current === resultAutoKey || liveAlreadySaved) {
         autoSavedKey.current = resultAutoKey
         return
@@ -5016,13 +6680,15 @@ function createPanel(React, createStore = createBrowserHistoryStore) {
         '预测完成，已自动存入预测记录；点击卡片可看完整研报，也可直接输入下一条事件。',
         '预测完成，但自动保存本地记录未成功：'
       )
-    }, [busy, phase, selected, resultAutoKey, liveAlreadySaved, history.loading])
+    }, [busy, phase, selected, resultAutoKey, liveHasFormalRankings, liveAlreadySaved, history.loading])
+
     const unresolved = snapshot.errorKind === 'EP_REVIEW_UNRESOLVED'
+    const degraded = unresolved ? snapshot.degradedResult : null
     const sameSubmittedEvent = submission.text === snapshot.event
     const showSubmittedResearch = !selected && !result && (busy || (unresolved && (!draft.trim() || sameSubmittedEvent)))
     const draftCalculation = !busy && !selected && !showSubmittedResearch && !submission.error && submission.text && submission.text !== result?.event
       ? givenCalculation(React, submission.text, { draft: true, onCopy: copy }) : null
-    const progress = (phase === 'running' || phase === 'queued') && snapshot.progress
+    const progress = (phase === 'running' || phase === 'queued' || phase === 'confirming') && snapshot.progress
     const status = phase === 'idle' ? null : h('p', {
       key: 'status', role: 'status', className: 'ep-status', 'data-phase': phase,
     }, [
@@ -5033,16 +6699,84 @@ function createPanel(React, createStore = createBrowserHistoryStore) {
           : '深度分析可能需要数分钟，面板会等待结果。')
         : null,
     ])
+
+    // F0.1: 阶段 1 扫描完成后暂停，展示「题意确认」卡
+    const confirmationCard = confirming ? (() => {
+      const sc = snapshot.scanConfirmation
+      const chainText = sc.industries?.length
+        ? sc.industries.map(item => item.name || item.id).join('、')
+        : '未命中本地产业链（将按通用事件核验）'
+      const nodeList = Array.isArray(sc.nodeNames) ? sc.nodeNames : []
+      const nodeText = nodeList.length
+        ? nodeList.slice(0, 10).join('、') + (nodeList.length > 10 ? ' 等 ' + nodeList.length + ' 个环节' : '')
+        : '—'
+      const horizonText = (sc.horizonDays || 90) + ' 天' + (sc.horizonExplicit ? '（原文指定）' : '（默认窗口）')
+      const cutoffText = sc.researchCutoff ? sc.researchCutoff : '未指定（按最新快照）'
+      const hypoText = sc.isHypothetical ? '是（假设情景推演）' : '否（现实事件核验）'
+      const candText = (sc.candidateCount ?? 0) + ' 家展示候选' + (sc.companyCount ? '（全链覆盖 ' + sc.companyCount + ' 个证券代码）' : '')
+      const missingText = sc.missing?.length ? sc.missing.join('；') : '无'
+      const regimeText = sc.macroRegime
+        ? sc.macroRegime.snapshotId + '（截至 ' + sc.macroRegime.asOf + (sc.macroRegime.stale ? '，stale' : '') + '）'
+        : '无可用快照'
+
+      return h('section', {
+        key: 'scan-confirmation',
+        className: 'ep-confirm-card',
+        'data-scan-confirmation': '',
+        'aria-label': '题意确认',
+      }, [
+        h('div', { key: 'head', className: 'ep-confirm-head' }, [
+          h('div', { key: 'title-wrap' }, [
+            h('h3', { key: 'title', className: 'ep-confirm-title' }, '题意确认'),
+            h('p', { key: 'sub', className: 'ep-quiet-text' }, '请核对阶段 1 扫描识别的研究范围；确认后启动五视角并行推演。'),
+          ]),
+          sc.isHypothetical
+            ? h('span', { key: 'hypo', className: 'ep-amber-badge' }, '假设情景')
+            : null,
+        ]),
+        h('dl', { key: 'fields', className: 'ep-confirm-grid' }, [
+          h('div', { key: 'chains' }, h('dt', null, '识别的产业链'), h('dd', null, chainText)),
+          h('div', { key: 'nodes' }, h('dt', null, '涉及环节'), h('dd', null, nodeText)),
+          h('div', { key: 'horizon' }, h('dt', null, '研究窗口天数'), h('dd', { className: 'ep-mono' }, horizonText)),
+          h('div', { key: 'cutoff' }, h('dt', null, '资料截至日'), h('dd', { className: 'ep-mono' }, cutoffText)),
+          h('div', { key: 'hypo-flag' }, h('dt', null, '是否假设题'), h('dd', null, hypoText)),
+          h('div', { key: 'candidates' }, h('dt', null, '候选公司数'), h('dd', null, candText)),
+          h('div', { key: 'macro' }, h('dt', null, '宏观水位快照'), h('dd', null, regimeText)),
+          h('div', { key: 'missing' }, h('dt', null, '未命中关键词 / 缺口'), h('dd', null, missingText)),
+        ]),
+        h('div', { key: 'actions', className: 'ep-confirm-actions' }, [
+          button('confirm-scan', '确认并开始推演', () => session?.confirmScan?.(), {
+            className: 'ep-primary',
+          }),
+          button('edit-original-event', '修改原文', () => {
+            const previousText = snapshot.event || draft
+            session?.returnToEdit?.()
+            if (previousText) setDraft(previousText)
+            setTimeout(() => globalThis.document?.getElementById?.('event-predict-input')?.focus?.(), 0)
+          }),
+          h('button', {
+            key: 'skip-switch',
+            type: 'button',
+            role: 'switch',
+            'data-action': 'confirm-card-skip-toggle',
+            'aria-checked': skipConfirmation ? 'true' : 'false',
+            'aria-label': '以后跳过题意确认直接开始推演',
+            onClick: toggleSkipConfirmation,
+          }, skipConfirmation ? '跳过确认：已开启' : '跳过确认：已关闭'),
+        ]),
+      ])
+    })() : null
+
     const agentBoard = busy && snapshot.multiAgent ? (() => {
       const ma = snapshot.multiAgent
       const order = ['scan', 'industry', 'politics', 'history', 'conspiracy', 'adversarial', 'synthesizer']
       const perspectives = ['industry', 'politics', 'history', 'conspiracy', 'adversarial']
       const doneCount = perspectives.filter(id => ma.agents?.[id]?.status === 'done').length
-      const inStep1 = ma.stage === 'scan'
+      const inStep1 = ma.stage === 'scan' || ma.stage === 'confirming'
       const inStep2 = ma.stage === 'perspectives' || ma.stage === 'adversarial'
       const inStep3 = ma.stage === 'synthesis' || ma.stage === 'review'
       const stepState = index => {
-        if (index === 1) return inStep1 ? 'active' : 'done'
+        if (index === 1) return ma.stage === 'scan' ? 'active' : 'done'
         if (index === 2) return inStep1 ? 'pending' : inStep2 ? 'active' : 'done'
         return inStep3 ? (ma.agents?.synthesizer?.status === 'done' ? 'done' : 'active') : 'pending'
       }
@@ -5057,11 +6791,11 @@ function createPanel(React, createStore = createBrowserHistoryStore) {
           if (item.id === 'synthesizer') return '正汇总结算最终结论…'
         }
         return ({
-          queued: item.id === 'synthesizer' ? '等五路完成后汇总' : '排队准备中',
+          queued: item.id === 'synthesizer' ? '等五路完成后汇总' : (ma.stage === 'confirming' ? '等待确认题意' : '排队准备中'),
           blocked: '等产业链与政策出来后反驳',
           polishing: '正补充细节并核对依据…',
           retrying: '自动重连推演中…',
-          review: '正做最后逻辑与事实核对…',
+          review: '正在复核上榜公司…',
           done: '已完成 ✓',
           error: '未能完成',
         })[item.status] || item.status
@@ -5078,7 +6812,7 @@ function createPanel(React, createStore = createBrowserHistoryStore) {
         h('ol', { key: 'steps', className: 'ep-stage-steps', 'aria-label': '总体三步进展' }, [
           h('li', { key: 's1', 'data-step-state': stepState(1) }, stepState(1) === 'done' ? '✓ 1. 新闻与公司已锁定' : '1. 查新闻与产业链'),
           h('li', { key: 's2', 'data-step-state': stepState(2) }, stepState(2) === 'done' ? '✓ 2. 五路分析已集齐 (5/5)' : '2. 五路独立研判与挑刺 (' + doneCount + '/5)'),
-          h('li', { key: 's3', 'data-step-state': stepState(3) }, ma.stage === 'review' ? '3. 最后复核把关中' : '3. 汇总定榜出报告'),
+          h('li', { key: 's3', 'data-step-state': stepState(3) }, ma.stage === 'review' ? '3. 正在复核上榜公司' : '3. 汇总定榜出报告'),
         ]),
         h('ul', { key: 'grid', className: 'ep-agent-grid' }, order.map(id => {
           const item = ma.agents?.[id]
@@ -5128,13 +6862,19 @@ function createPanel(React, createStore = createBrowserHistoryStore) {
       setSelection(id ? history.items.find(item => item.id === id) ?? null : null)
     }
 
+    function buildSendOptions(extra = {}) {
+      const options = { verifyPublic: true, multiAgent: true, ...extra }
+      if (skipConfirmation) options.skipConfirmation = true
+      return options
+    }
+
     async function run() {
       if (!canSubmit) return
       showRecord(null)
       setLiveDetailOpen(false)
       setPremiseDraft('')
       try {
-        const accepted = await session.send(submission.text, { verifyPublic: true, multiAgent: true })
+        const accepted = await session.send(submission.text, buildSendOptions())
         if (!accepted && session.getSnapshot().phase === 'idle') setTip('提交失败，请重试。')
       } catch {
         setTip('提交失败，请重试。')
@@ -5149,7 +6889,7 @@ function createPanel(React, createStore = createBrowserHistoryStore) {
       showRecord(null)
       setLiveDetailOpen(false)
       try {
-        const accepted = await session.send(targetEvent, { verifyPublic: true, multiAgent: true, userThesis: cleanThesis })
+        const accepted = await session.send(targetEvent, buildSendOptions({ userThesis: cleanThesis }))
         if (!accepted && session.getSnapshot().phase === 'idle') setTip('提交失败，请重试。')
       } catch {
         setTip('提交失败，请重试。')
@@ -5196,6 +6936,10 @@ function createPanel(React, createStore = createBrowserHistoryStore) {
     }
 
     function saveHistory() {
+      if (!result || isUnresolvedResult(result)) {
+        setTip('未通过终稿复核的结果不能存入历史。')
+        return Promise.resolve(false)
+      }
       return handleWrite(store => store.add({ fullResult: result }), '已存入历史。', '这次结果未能存入本地历史。')
     }
 
@@ -5221,12 +6965,25 @@ function createPanel(React, createStore = createBrowserHistoryStore) {
     const input = h('section', { className: 'ep-input', 'aria-label': '事件输入' }, [
       h('div', { key: 'label', className: 'ep-input-head' }, [
         h('label', { key: 'label', htmlFor: 'event-predict-input' }, '事件原文'),
-        h('span', { key: 'limit', id: 'event-predict-limit', className: 'ep-tip ep-mono' }, submission.text.length + ' / 4000'),
+        h('div', { key: 'meta', className: 'ep-input-meta' }, [
+          h('span', { key: 'shortcut', className: 'ep-tip' }, '⌘/Ctrl + Enter 提交'),
+          h('span', { key: 'limit', id: 'event-predict-limit', className: 'ep-tip ep-mono' }, submission.text.length + ' / 4000'),
+        ]),
       ]),
       h('textarea', {
-        key: 'input', id: 'event-predict-input', 'aria-describedby': 'event-predict-limit',
-        value: draft, maxLength: 4000, placeholder: '描述发生了什么，以及涉及的时间、地区或行业。',
+        key: 'input',
+        id: 'event-predict-input',
+        'aria-describedby': 'event-predict-limit',
+        value: draft,
+        maxLength: 4000,
+        placeholder: '描述发生了什么，以及涉及的时间、地区或行业。按 Cmd/Ctrl + Enter 可直接提交。',
         onChange: e => editDraft(e.target.value),
+        onKeyDown: e => {
+          if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && canSubmit) {
+            e.preventDefault()
+            void run()
+          }
+        },
       }),
       h('div', { key: 'examples', className: 'ep-examples' }, [
         h('span', { key: 'label', className: 'ep-tip' }, '示例'),
@@ -5246,6 +7003,7 @@ function createPanel(React, createStore = createBrowserHistoryStore) {
         available ? null : h('span', { key: 'availability', className: 'ep-tip' }, '会话服务不可用。'),
       ]),
       status,
+      confirmationCard,
       agentBoard,
     ])
 
@@ -5258,73 +7016,188 @@ function createPanel(React, createStore = createBrowserHistoryStore) {
       !visibleHistory.length && !history.error
         ? h('p', { key: 'empty', className: 'ep-empty' }, history.loading ? '正在读取本机历史…' : (inCardHome ? '暂无更多历史记录。' : '暂无历史记录。'))
         : null,
-      ...visibleHistory.map(item => h('article', { key: item.id, className: 'ep-history-item', 'data-history-id': item.id }, [
-        h('div', { key: 'main' }, [
-          h('div', { key: 'event', className: 'ep-history-event' }, item.event || '—'),
-          h('div', { key: 'info', className: 'ep-history-meta' }, [
-            Number.isFinite(Date.parse(item.createdAt))
-              ? h('time', { key: 'date', dateTime: item.createdAt }, '保存于 ' + new Date(item.createdAt).toLocaleString('zh-CN')) : '—',
-            ' · 正向 ' + (item.bullishCount ?? '—') + ' / 负向 ' + (item.bearishCount ?? '—'),
+      ...visibleHistory.map(item => {
+        const tier = item.tier || inferHistoryTier(item.fullResult, item)
+        return h('article', { key: item.id, className: 'ep-history-item', 'data-history-id': item.id, 'data-record-tier': tier }, [
+          h('div', { key: 'main' }, [
+            h('div', { key: 'event-row', className: 'ep-history-event-row' }, [
+              h('span', {
+                key: 'tier',
+                className: tier === 'scenario' ? 'ep-amber-badge ep-history-tier' : 'ep-evidence-tier-badge ep-history-tier',
+                'data-history-tier': tier,
+              }, tier === 'scenario' ? '情景推演 · scenario' : '证据定榜 · evidence'),
+              h('span', { key: 'event', className: 'ep-history-event' }, item.event || '—'),
+            ]),
+            h('div', { key: 'info', className: 'ep-history-meta' }, [
+              Number.isFinite(Date.parse(item.createdAt))
+                ? h('time', { key: 'date', dateTime: item.createdAt }, '保存于 ' + new Date(item.createdAt).toLocaleString('zh-CN')) : '—',
+              ' · 正向 ' + (item.bullishCount ?? '—') + ' / 负向 ' + (item.bearishCount ?? '—'),
+            ]),
+            item.fullResult?.researchCutoff ? h('div', { key: 'historical', className: 'ep-tip' },
+              '截至日筛选 · ', h('time', { dateTime: item.fullResult.researchCutoff }, item.fullResult.researchCutoff)) : null,
+            item.topBull || item.topBear ? h('div', { key: 'leaders', className: 'ep-tip' },
+              '按情景影响分 · 正向首位 ' + (item.topBull || '—') + ' · 负向首位 ' + (item.topBear || '—')) : null,
           ]),
-          item.fullResult?.researchCutoff ? h('div', { key: 'historical', className: 'ep-tip' },
-            '历史回看 · ', h('time', { dateTime: item.fullResult.researchCutoff }, item.fullResult.researchCutoff)) : null,
-          item.topBull || item.topBear ? h('div', { key: 'leaders', className: 'ep-tip' },
-            '按情景影响分 · 正向首位 ' + (item.topBull || '—') + ' · 负向首位 ' + (item.topBear || '—')) : null,
-        ]),
-        h('div', { key: 'actions', className: 'ep-actions' }, [
-          button('open-history', '查看详情', () => showRecord(item.id)),
-          button('copy-history', '复制', () => copy(item.fullResult ?? item)),
-          button('delete-history', '删除', () => removeHistory(item), { disabled: saving }),
-        ]),
-      ])),
+          h('div', { key: 'actions', className: 'ep-actions' }, [
+            button('open-history', '查看详情', () => showRecord(item.id)),
+            button('copy-history', '复制', () => copy(item.fullResult ?? item)),
+            button('delete-history', '删除', () => removeHistory(item), { disabled: saving }),
+          ]),
+        ])
+      }),
     ])
 
     const liveResultCard = inCardHome && result ? (() => {
       const confMap = { high: '把握高', medium: '把握中', low: '参考级' }
       const bulls = (result.bullish || []).slice(0, 3)
       const bears = (result.bearish || []).slice(0, 2)
+      const scenarios = !bulls.length && !bears.length && Array.isArray(result.scenarioCandidates)
+        ? result.scenarioCandidates.slice(0, 4)
+        : []
+      const liveBanner = evaluateEvidenceBanner(result)
+      const headline = extractHeadlineSentence(result.summary?.overall, 40)
       return h('section', { key: 'live-card', className: 'ep-live-card', 'data-live-result-card': '', 'aria-label': '最新事件预测卡片' }, [
         h('div', { key: 'head', className: 'ep-card-head' }, [
           h('div', { key: 'badges', className: 'ep-card-badges' }, [
             h('span', { key: 'done', className: 'ep-card-status' }, '最新预测结果'),
+            liveBanner.triggered
+              ? h('span', { key: 'hypothesis', className: 'ep-amber-badge ep-card-hypothesis-badge', 'data-card-evidence-banner': 'hypothesis' }, '假设情景推演')
+              : null,
             h('span', { key: 'mode', className: 'ep-pipeline-badge' }, '4+1 深度研判'),
             result.summary?.horizonDays ? h('span', { key: 'win', className: 'ep-tag' }, result.summary.horizonDays + ' 天') : null,
             result.summary?.confidence ? h('span', { key: 'conf', className: 'ep-tag' }, confMap[result.summary.confidence] || result.summary.confidence) : null,
           ]),
           liveAlreadySaved
             ? h('span', { key: 'saved', className: 'ep-tip' }, '已存入历史 ✓')
-            : h('span', { key: 'save-hint', className: 'ep-tip' }, saving ? '正在保存…' : '可点击存入历史'),
+            : h('span', { key: 'save-hint', className: 'ep-tip' },
+                saving ? '正在保存…' : (liveHasFormalRankings ? '可点击存入历史' : '正式榜为空，未自动入库（可手动存入）')),
         ]),
-        h('h2', { key: 'event', className: 'ep-card-event' }, result.event || '—'),
+        h('h2', { key: 'event', className: 'ep-card-event' }, headline || result.event || '—'),
         result.summary?.overall ? h('p', { key: 'summary', className: 'ep-card-summary' }, result.summary.overall) : null,
-        bulls.length || bears.length ? h('div', { key: 'signals', className: 'ep-card-signals' }, [
-          ...bulls.map(row => h('span', { key: 'b-' + row.ticker, className: 'ep-signal-pill ep-signal-bull' },
-            '▲ 利好 · ', row.name || row.ticker, ' (+', row.score, ')')),
-          ...bears.map(row => h('span', { key: 'r-' + row.ticker, className: 'ep-signal-pill ep-signal-bear' },
-            '▼ 利空 · ', row.name || row.ticker, ' (', row.score, ')')),
+        bulls.length || bears.length || scenarios.length ? h('div', { key: 'signals', className: 'ep-card-signals' }, [
+          ...bulls.map(row => renderCompanyTag(h, row, {
+            key: 'b-' + row.ticker,
+            isScenario: false,
+            perspectives: result.perspectives || [],
+            colorScheme,
+          })),
+          ...bears.map(row => renderCompanyTag(h, row, {
+            key: 'r-' + row.ticker,
+            isScenario: false,
+            perspectives: result.perspectives || [],
+            colorScheme,
+          })),
+          ...scenarios.map(row => renderCompanyTag(h, row, {
+            key: 's-' + row.ticker,
+            isScenario: true,
+            perspectives: result.perspectives || [],
+            colorScheme,
+          })),
         ]) : null,
         h('div', { key: 'actions', className: 'ep-card-actions' }, [
           button('open-live-detail', '查看完整研报 →', () => setLiveDetailOpen(true), { className: 'ep-primary' }),
           button('copy-result', '复制研报', () => copy(result)),
-          liveAlreadySaved ? null : button('save-history', '存入历史', saveHistory, { disabled: saving }),
+          liveAlreadySaved || isUnresolvedResult(result) ? null : button('save-history', '存入历史', saveHistory, { disabled: saving }),
           button('prepare-next', '收起此卡，准备下一条', clear, { disabled: busy }),
         ]),
       ])
     })() : null
 
-    return h('div', { 'data-event-predict-panel': '' }, [
+    // F0.8: 正式榜单复核未通过时降级展示（保留已完成视角与情景区，列可补充材料，提供带回输入框按钮，禁存历史）
+    const unresolvedDegradedView = !selected && !result && degraded ? (() => {
+      const problems = Array.isArray(degraded.unresolvedProblems) && degraded.unresolvedProblems.length
+        ? degraded.unresolvedProblems
+        : [degraded.unresolvedReason].filter(Boolean)
+      const gaps = Array.isArray(degraded.dataGaps) ? degraded.dataGaps : []
+      const materials = [...new Set([...problems, ...gaps])].filter(Boolean)
+      const bringBack = () => {
+        const baseEvent = degraded.event || snapshot.event || draft
+        const hintLine = problems.length ? '\n【待补充材料提示】' + problems.join('；') : ''
+        session?.reset?.()
+        setDraft((baseEvent + hintLine).slice(0, 4000))
+        setTimeout(() => globalThis.document?.getElementById?.('event-predict-input')?.focus?.(), 0)
+      }
+      return h('section', {
+        key: 'unresolved-degraded',
+        className: 'ep-unresolved-degraded',
+        'data-unresolved-degraded': '',
+        'aria-label': '未通过终稿复核的降级展示',
+      }, [
+        h('div', { key: 'banner', className: 'ep-evidence-banner', 'data-degraded-status': 'unresolved' }, [
+          h('div', { key: 'head', className: 'ep-evidence-banner-head' }, [
+            h('span', { key: 'pill', className: 'ep-evidence-banner-pill' }, '复核状态'),
+            h('strong', { key: 'title', className: 'ep-evidence-banner-title' }, '未通过终稿复核'),
+          ]),
+          h('p', { key: 'desc', className: 'ep-evidence-banner-desc' },
+            '正式榜单中的公司级敞口或恢复期推论未能通过终稿复核。以下保留已完成的视角分析与情景推演初稿供参考；本结果不能存入历史。'),
+        ]),
+        h('section', { key: 'materials', className: 'ep-supplemental-materials', 'data-supplemental-materials': '' }, [
+          h('div', { key: 'head', className: 'ep-supplemental-head' }, [
+            h('h3', { key: 'title' }, '可补充的材料'),
+            button('bring-back-to-input', '带回输入框', bringBack, { className: 'ep-primary' }),
+          ]),
+          materials.length
+            ? h('ul', { key: 'list' }, materials.map((item, idx) => h('li', { key: idx }, item)))
+            : h('p', { key: 'empty', className: 'ep-quiet-text' }, '请补充具体公司敞口披露或缩窄事件范围后重试。'),
+        ]),
+        renderScenarioSection(h, degraded.scenarioCandidates ?? [], {
+          perspectives: degraded.perspectives || [],
+          colorScheme,
+        }),
+        Array.isArray(degraded.perspectives) && degraded.perspectives.length
+          ? h('section', { key: 'lenses', className: 'ep-degraded-perspectives', 'aria-label': '已完成的独立视角' }, [
+              h('h3', { key: 'title' }, '已完成的视角推演（', degraded.perspectives.length, ' 路）'),
+              ...degraded.perspectives.map(lens => {
+                const arg = readPerspectiveReasoning(lens?.reasoning)
+                return h('details', { key: lens.id, className: 'ep-perspective', 'data-perspective-id': lens.id, open: true }, [
+                  h('summary', { key: 'sum' }, [
+                    h('span', { key: 't' }, lens.title || PERSPECTIVE_TITLES[lens.id]),
+                    arg ? h('span', { key: 'm', className: 'ep-lens-mode', 'data-mode': arg.supportMode }, reasoningModes[arg.supportMode]) : null,
+                  ]),
+                  h('div', { key: 'body', className: 'ep-perspective-body' }, [
+                    h('p', { key: 'nar', className: 'ep-lens-narrative' }, lens.narrative || '—'),
+                  ]),
+                ])
+              }),
+            ])
+          : null,
+      ])
+    })() : null
+
+    return h('div', { 'data-event-predict-panel': '', 'data-color-scheme': colorScheme }, [
       h('style', { key: 'styles' }, PANEL_CSS + INDUSTRY_MAP_CSS),
       h('div', { key: 'page', className: 'ep-page' }, [
         h('header', { key: 'header', className: 'ep-mast' }, [
           h('div', { key: 'brand', className: 'ep-brand' }, h(PanelIcon, { size: 32, active: true }), h('h1', null, PANEL_TITLE)),
-          selected
-            ? button('back-live', '← 返回首页', () => showRecord(null))
-            : liveDetailOpen && result
-              ? button('close-live-detail', '← 返回首页（继续预测下一条）', () => setLiveDetailOpen(false))
-              : null,
+          h('div', { key: 'mast-controls', className: 'ep-mast-controls' }, [
+            h('button', {
+              key: 'color-toggle',
+              type: 'button',
+              className: 'ep-setting-btn',
+              'data-action': 'toggle-color-scheme',
+              'aria-pressed': colorScheme === 'green-up' ? 'true' : 'false',
+              'aria-label': '切换涨跌配色方案（当前：' + (colorScheme === 'green-up' ? '绿涨红跌' : '红涨绿跌') + '）',
+              onClick: toggleColorScheme,
+            }, colorScheme === 'green-up' ? '绿涨红跌' : '红涨绿跌'),
+            h('button', {
+              key: 'skip-confirm-toggle',
+              type: 'button',
+              role: 'switch',
+              className: 'ep-setting-btn',
+              'data-action': 'toggle-skip-confirmation',
+              'aria-checked': skipConfirmation ? 'true' : 'false',
+              'aria-label': '跳过题意确认开关',
+              onClick: toggleSkipConfirmation,
+            }, skipConfirmation ? '跳过确认：开' : '跳过确认：关'),
+            selected
+              ? button('back-live', '← 返回首页', () => showRecord(null))
+              : liveDetailOpen && result
+                ? button('close-live-detail', '← 返回首页（继续预测下一条）', () => setLiveDetailOpen(false))
+                : null,
+          ]),
         ]),
         viewingDetailPage
-          ? busy && h('div', { key: 'ongoing', className: 'ep-actions', 'aria-label': '当前预测进度' }, status, cancelButton, agentBoard)
+          ? busy && h('div', { key: 'ongoing', className: 'ep-actions', 'aria-label': '当前预测进度' }, status, cancelButton, confirmationCard, agentBoard)
           : result && !busy && !inCardHome
             ? h('details', { key: 'edit-input', className: 'ep-edit-input' }, h('summary', null, '修改事件或重新推演'), input)
             : h('div', { key: 'input' }, input),
@@ -5335,19 +7208,25 @@ function createPanel(React, createStore = createBrowserHistoryStore) {
           ? h(GovernanceDisclosures, { key: 'disclosures-' + snapshot.requestId, rows: snapshot.governanceDisclosures, event: snapshot.event, cutoff: snapshot.researchCutoff }) : null,
         showSubmittedResearch && snapshot.industryMap
           ? h(IndustryMap, { key: snapshot.requestId, graph: snapshot.industryMap }) : null,
+        unresolvedDegradedView,
         liveResultCard,
         !inCardHome && (selected || result) ? h('section', {
           key: selected ? selected.id : 'live', 'aria-label': selected ? '历史详情' : '本次预测结果',
         }, [
           h('div', { key: 'head', className: 'ep-result-head' }, [
             h('h2', { key: 'title', ref: detailHeading, tabIndex: -1 }, selected ? '历史详情' : '本次预测结果'),
-            selected || liveAlreadySaved ? null : button('save-history', '手动存入历史', saveHistory, { disabled: saving }),
+            selected || liveAlreadySaved || isUnresolvedResult(result) ? null : button('save-history', '手动存入历史', saveHistory, { disabled: saving }),
           ]),
           removedElsewhere ? h('p', { key: 'removed', role: 'status', className: 'ep-tip' }, '这份历史已在其他窗口移除。可查看原报告并复制尚未保存的文字。') : null,
           result ? h(ResultView, {
-            key: 'result', result, onCopy: copy,
-            premiseDraft, onPremiseDraftChange: setPremiseDraft,
-            onContinueWithThesis: available ? continueWithThesis : undefined, busy,
+            key: 'result',
+            result,
+            colorScheme,
+            onCopy: copy,
+            premiseDraft,
+            onPremiseDraftChange: setPremiseDraft,
+            onContinueWithThesis: available ? continueWithThesis : undefined,
+            busy,
           })
             : h('div', { key: 'summary-only', className: 'ep-summary' }, [
               h('h3', { key: 'event' }, selected.event || '—'),
@@ -5371,18 +7250,19 @@ function createPanel(React, createStore = createBrowserHistoryStore) {
   return { PanelIcon, EventPredictPanel }
 }
 
-return { EXAMPLES, createPanel };
+return { SETTINGS_STORAGE_KEY, readPanelSettings, writePanelSettings, EXAMPLES, createPanel };
 })();
 
 /* src/shared/multi-agent.js */
-const clientModule21 = (() => {
-// 多智能体（1+4+1+1 靶向红蓝对抗 · ep-r4 深度因果推演）共享契约：工具名、视角结构校验、受控并发参数与各 Agent Prompt 生成器。
-const { PERSPECTIVE_IDS, PERSPECTIVE_TITLES, RESULT_TOOL, SCAN_TOOL, isStr } = clientModule9;
+const clientModule23 = (() => {
+// 多智能体（1+4+1+1 靶向红蓝对抗 · ep-r4 因果推演）共享契约：工具名、视角结构校验、受控并发参数与各 Agent Prompt 生成器。
+const { PERSPECTIVE_IDS, PERSPECTIVE_TITLES, RESULT_TOOL, SCAN_TOOL, isStr } = clientModule11;
 const { researchCutoff } = clientModule0;
 const { explicitResearchHorizonDays } = clientModule1;
 const { requiresDeepDeduction } = clientModule6;
-const { critiqueRoles, readPerspectiveCritique, requiresPerspectiveCritique, singlePerspectiveCritiqueProblems } = clientModule8;
-const { readPerspectiveCompanyImpacts, readPerspectiveReasoning, requiresImpactHorizons, requiresPerspectiveCompanyImpacts, requiresPerspectiveReasoning, singlePerspectiveReasoningProblems } = clientModule7;
+const { formatMacroRegimeDigest } = clientModule8;
+const { critiqueRoles, readPerspectiveCritique, requiresPerspectiveCritique, singlePerspectiveCritiqueProblems } = clientModule10;
+const { readPerspectiveCompanyImpacts, readPerspectiveReasoning, requiresImpactHorizons, requiresPerspectiveCompanyImpacts, requiresPerspectiveReasoning, singlePerspectiveReasoningProblems } = clientModule9;
 
 const PERSPECTIVE_TOOL = 'event_predict_perspective'
 const PERSPECTIVE_META_KIND = 'event-predict/perspective@1'
@@ -5392,29 +7272,29 @@ const MULTI_AGENT_LAUNCH_ORDER = ['industry', 'politics', 'history', 'conspiracy
 
 const AGENT_ROLE_CHARTERS = {
   politics: {
-    roleTitle: '政治与地缘博弈首席分析师',
-    mission: critiqueRoles.politics + ' 禁止只复述新闻！必须给出鲜明的底层博弈判断：判断高管背景/政策执行尺度/监管倾向上究竟利好海外协同还是倒逼长期自主可控，明确指出哪条路线将失去政策红利、哪条国产主线将拿到刚性订单替代机会。',
-    companyFocus: '挑出 2–4 家最直接受政策许可、合规门槛或国产化强补贴驱动的代表公司，拆解其短期（1–90天）和中长期（91–365天）订单与估值影响。',
+    roleTitle: '政治与监管博弈分析师',
+    mission: critiqueRoles.politics + ' 避免只复述新闻，需交代底层决策与执行机制：区分政策草案、过渡窗口与正式生效条款，说明合规成本、豁免条件及后续升级与缓和两条分支路径。',
+    companyFocus: '从扫描覆盖标的中选择受政策许可、合规门槛或采购规则影响的代表公司，拆解短期（1–90天）和中长期（91–365天）订单与股价/估值影响机制；若缺乏公司级依据则如实保留待定或留空。',
   },
   industry: {
-    roleTitle: '产业链深度顺推与定价权挖掘专家',
-    mission: critiqueRoles.industry + ' 严禁停留在“某行业受益”的大词！必须严格按四层因果链条顺推：第1层【事件定调与两条路分化】指出最易被替代而持续失血的环节 vs 崛起的主线替代链（如国产算力/昇腾链或紧缺上游）；第2层【沿着受益链条再往下挖一层】筛出产业链里「可替代性极低 + 利润率高 + 定价权强可控」的卡脖子核心节点；第3层【淘汰与错杀】指出最容易被低成本替代的受损节点；第4层【业绩与股价空间测算】结合营收弹性与估值中枢迁移估算盈利与股价影响区间！',
-    companyFocus: '重装从扫描覆盖的产业链标的中挑出 **4–8 家**代表公司（既要包含高壁垒、强定价权的龙头赢家，也要点出易被替代的受损输家），在 `companyImpacts` 中按短期与中长期写透：`1）卡位稀缺性与定价权；2）营收与毛利弹性；3）假设前提下的潜在盈利增厚与估值/股价空间变化区间（例如 +20%~+40% 或 -15%~-30%）`。',
+    roleTitle: '产业链传导与定价权分析师',
+    mission: critiqueRoles.industry + ' 避免停留在笼统的行业泛称，按四层因果链条顺推：第1层【事件定调与路径分化】区分受损环节与潜在受益环节；第2层【瓶颈与壁垒识别】找出链条内可替代性低、认证周期长、议价能力强的节点；第3层【替代与挤压】指出易被替代或成本承压的节点；第4层【经营传导与核验】说明量价、成本与履约确认的传导条件。',
+    companyFocus: '从扫描覆盖的产业链标的中选出代表公司（涵盖不同上下游位置），在 `companyImpacts` 中按短期与中长期说明：`1）环节壁垒与定价权；2）量价与毛利传导前提；3）关键观察指标与推翻条件`。不编造任何未经计算的百分比或股价涨跌数字。',
   },
   history: {
-    roleTitle: '历史周期与估值演变分析师',
-    mission: critiqueRoles.history + ' 不仅对比事件本身，更要复盘历史上同类技术封锁、巨头人事转向或供应链危机发生后，主替代链与被替代链在 1–90 天脉冲期与 91–365 天业绩兑现期的盈利增速与估值（PE/PB）切换节奏，并交代本次在产能与国产成熟度上的关键差异（`reasoning.difference`）。',
-    companyFocus: '挑选 2–4 家在历史周期中有可比参照的代表公司，写出短中长期估值与基本面分化节奏。',
+    roleTitle: '历史周期与样本对比分析师',
+    mission: critiqueRoles.history + ' 对比历史上可核查的同类技术管制、人事变动或供应链冲击，梳理短期脉冲期（1–90天）与中长期兑现期（91–365天）的基本面和股价/估值分化节奏，并在 `reasoning.difference` 说明本次在产能、库存或制度上的结构差异；若无可比先例可选 `insufficient`。',
+    companyFocus: '选择在历史周期中有可比参照的代表公司，说明短中长期基本面分化条件与样本边界。',
   },
   conspiracy: {
     roleTitle: '非主流预期差与二阶博弈分析师',
-    mission: critiqueRoles.conspiracy + ' 深挖市场表面叙事下容易被忽视的二阶真相（例如巨头示好下的暗度陈仓、渠道提前锁单导致的业绩幻觉、高壁垒零部件实际把上游/下游利润全部吃干抹净等），找出能带来巨大预期差的线索。',
-    companyFocus: '固定 `confidence:"low"`、`affectedTickers:[]`、`mechanisms:[]`、`companyImpacts:[]`，并在 `lowConfidenceHypotheses` 提交 1–3 条尖锐可检验的二阶博弈假说。',
+    mission: critiqueRoles.conspiracy + ' 梳理市场主流叙事容易忽略的二阶机制（如渠道提前备货带来的跨期确认错觉、统计口径差异或上下游议价挤压），提出可公开检验的替代解释。',
+    companyFocus: '固定 `confidence:"low"`、`affectedTickers:[]`、`mechanisms:[]`、`companyImpacts:[]`，并在 `lowConfidenceHypotheses` 提交 1–3 条可检验的非主流假说（若无异常线索可传空数组）。',
   },
   adversarial: {
-    roleTitle: '红蓝对抗首席检察官（审错与逆向反推）',
-    mission: critiqueRoles.adversarial + ' 你已经读到【产业链】和【政治】两位专家刚输出的判断与选股。你不能和稀泥！先审讯他们的前提：指出他们哪一步推导站不住脚、高估或低估了谁的替代壁垒/议价权；然后假设反方情景成立，重新往下推导一套相反或修正版的产业链赢家/输家与股价弹性空间！',
-    companyFocus: '直面产业与政治挑选的 2–5 只热门标的，拆解如果主流前提算错（或替代链发生拥堵/降价竞争），哪家利润会被压缩、哪只冷门环节反而掌握了真正卡脖子定价权。',
+    roleTitle: '红蓝对抗反方证伪分析师',
+    mission: critiqueRoles.adversarial + ' 你已收到【产业链】和【政治】两位分析师提交的论点与公司判断。请在原题前提保持不变的条件下逐项核查其薄弱环节：指出哪一步传导缺乏证据、高估了替代壁垒或忽略了对冲缓冲，并给出反方情景下的修正判断。',
+    companyFocus: '聚焦产业与政治视角提到的代表标的，说明若主流前提受阻（如整线配套受限、客户延后验收或降价竞争），哪些环节利润会受挤压，哪些观察指标可以验证反方判断。',
   },
 }
 
@@ -5535,12 +7415,12 @@ function buildScanStagePrompt(event, requestId, userThesis = '') {
   const live = /^ep-r[34]-web-/u.test(requestId)
   return [
     '【多智能体工作流 · 阶段 1/3：统一扫描与证据冻结】',
-    '你当前只负责获取并冻结本次研究使用的客观证据快照，不要展开观点推演，也绝对不要调用 ' + RESULT_TOOL + ' 或 ' + PERSPECTIVE_TOOL + '。',
-    '请立即调用一次 ' + SCAN_TOOL + '({event: 原题, request_id: "' + requestId + '"' +
+    '你当前只负责获取并冻结本次研究使用的客观证据快照，不在此阶段展开观点推演，也不调用 ' + RESULT_TOOL + ' 或 ' + PERSPECTIVE_TOOL + '。',
+    '请调用一次 ' + SCAN_TOOL + '({event: 原题, request_id: "' + requestId + '"' +
       (live ? ', public_query: "公开主体、动作与时期的简短关键词（纯假设填空字符串）"' : '') + ', scan_only: true})。',
-    live ? '公开检索词务必简短且不含私有资料或网址（若用户附加了关键前提也可纳入实体词帮助定位）。' : '本轮仅使用本地材料。',
+    live ? '公开检索词需简短且不含私有资料或网址（若用户附加了研究前提，也可纳入公开实体词辅助检索）。' : '本轮仅使用本地材料。',
     ...(userThesis ? ['用户附加推演背景参考：' + userThesis] : []),
-    '取得扫描回执后立刻停止，仅回复一句“扫描完成”等待后续五位独立视角分析师开展推演。',
+    '取得扫描回执后立即结束本轮，回复“扫描完成”，等待确认后进入五视角独立推演。',
     JSON.stringify({ event }),
   ].join('\n')
 }
@@ -5569,58 +7449,68 @@ function buildAdversarialRedTeamInput(industrySubmission, politicsSubmission) {
   return lines.join('\n')
 }
 
-function buildPerspectiveWorkerPrompt({ event, requestId, perspectiveId, scanDigest, redTeamTargets, userThesis = '' }) {
+function buildPerspectiveWorkerPrompt({
+  event,
+  requestId,
+  perspectiveId,
+  scanDigest,
+  macroRegime = undefined,
+  industries = [],
+  redTeamTargets,
+  userThesis = '',
+}) {
   const charter = AGENT_ROLE_CHARTERS[perspectiveId]
   const cutoff = researchCutoff(event)
   const title = PERSPECTIVE_TITLES[perspectiveId]
-  const deepMode = requiresDeepDeduction(requestId)
+  const regimeBlock = macroRegime !== undefined && !(typeof scanDigest === 'string' && scanDigest.includes('【冻结宏观流动性水位'))
+    ? formatMacroRegimeDigest(macroRegime, industries)
+    : ''
   return [
-    '【多智能体工作流 · 阶段 2/3：独立视角深度顺推】',
-    '你担任【' + charter.roleTitle + '】，本次只负责从 `' + perspectiveId + '`（' + title + '）这单一视角进行深入、尖锐、有血有肉的独立演绎，与其他分析师互不干扰。',
-    '你的使命：' + charter.mission,
-    '个股与房价/估值空间推演要求：' + charter.companyFocus,
-    ...(deepMode ? [
-      '🔥 **深度推演硬标准（严禁写官话、禁止动辄“证据不足/方向待定”）**：',
-      '- 必须顺着事件逻辑**连推三到四步**，讲清：谁最易被替代并长期承压、哪条链会崛起、再往下一层找链条内**可替代性低 + 利润率高 + 定价权强可控**的稀缺标的，并结合收入与PE弹性估算**未来可能盈利与股价变动区间（基于情景假设）**！',
-      '- 允许基于扎实产业链因果推演给出鲜明判断（`supportMode:"conditional"`、`confidence:"medium"` 或 `"high"`，公司 `confidenceIndex` 可在 `45..69` 充分体现条件确定性；仅无实质逻辑才填低分）。',
-    ] : []),
+    '【多智能体工作流 · 阶段 2/3：独立视角因果推演】',
+    '你担任【' + charter.roleTitle + '】，本次负责从 `' + perspectiveId + '`（' + title + '）单一视角开展独立、有依据的分析，与其他分析师互不干扰。',
+    '视角职责：' + charter.mission,
+    '个股与股价/估值传导分析要求：' + charter.companyFocus,
+    '证据与置信度原则：',
+    '- 有本轮扫描原文与URL直接佐证时使用 `supportMode:"documented"`；依赖题设或行业传导假设时使用 `supportMode:"conditional"` 并写明成立前提；材料不足以支持判断时如实选用 `supportMode:"insufficient"` 并说明缺口。',
+    '- 不编造任何未见披露的数据、百分比涨跌幅或目标股价。',
     ...(userThesis ? [
       '',
-      '⚖️ **【用户指定推演前提 / 纠偏指令（务必正面检验并顺推到底）】**：',
+      '【用户指定推演前提 / 纠偏分支】：',
       userThesis,
-      '要求：1）在本视角分析中先审视该判断（若有逻辑漏洞或需修正之处可直截了当指出并纠偏）；2）**必须重点围绕并顺着该判断往下推演整个产业链未来演化、可替代性低且定价权高的受益/受损公司，以及未来可能的盈利与股价空间区间！**',
+      '要求：1）先在本视角内核查该前提的成立条件与风险边界；2）若前提具备讨论基础，围绕该前提分析产业链传导、环节定价权与相关公司的经营影响。',
     ] : []),
-    '⚠️ 工具边界：严禁调用 ' + SCAN_TOOL + ' 或 ' + RESULT_TOOL + '！下方已附本次冻结的唯一权威扫描材料，请直接消化后调用一次 `' + PERSPECTIVE_TOOL + '` 提交你的单一视角结论；若校验返回修改意见，按提示改好重交，收到 `ok:true` 后结束。',
-    cutoff ? '⚠️ 历史回看截至日为 ' + cutoff + '：严禁使用晚于该日的资料或事后股价/事实；无截至日内公司实证时优先使用 conditional 推演公司与行业机理。' : '',
-    '提交 JSON 结构（严格按字段名与枚举，不要自创 direction 写法）：',
+    ...(regimeBlock ? ['', regimeBlock] : []),
+    '工具边界：请勿调用 ' + SCAN_TOOL + ' 或 ' + RESULT_TOOL + '。下方已附本次冻结的扫描材料，请直接调用 `' + PERSPECTIVE_TOOL + '` 提交单一视角结论；若校验返回修改意见，按提示修正后重交，收到 `ok:true` 后结束。',
+    cutoff ? '历史回看截至日为 ' + cutoff + '：请勿使用晚于该日的资料或事后事实；缺乏截至日内公司实证时可使用 conditional 说明传导条件。' : '',
+    '提交 JSON 结构（按字段名与枚举填写）：',
     '`' + PERSPECTIVE_TOOL + '({ perspective: { request_id: "' + requestId + '", event: 原题, id: "' + perspectiveId + '", title: "' + title + '", narrative, confidence, mechanisms, reasoning, critique, ' +
       (perspectiveId === 'conspiracy'
         ? 'companyImpacts: []'
-        : 'companyImpacts: [{ ticker: "扫描内代码", shortTerm: { direction: "bull"|"bear"|"undetermined", why: "...", watch: "...", confidenceIndex: 55, confidenceBasis: "...", citations: [] }, longTerm: { direction: "bull"|"bear"|"undetermined", why: "...", watch: "...", confidenceIndex: 60, confidenceBasis: "...", citations: [] } }]') +
+        : 'companyImpacts: [{ ticker: "扫描内代码", shortTerm: { direction: "bull"|"bear"|"undetermined", why: "短期传导逻辑与前提", watch: "可核验指标", confidenceIndex: "<1..100整数，方向待定填null>", confidenceBasis: "证据强弱与调级条件", citations: [] }, longTerm: { direction: "bull"|"bear"|"undetermined", why: "中长期传导逻辑与前提", watch: "可核验指标", confidenceIndex: "<1..100整数，方向待定填null>", confidenceBasis: "证据强弱与调级条件", citations: [] } }]') +
       ' }' +
       (perspectiveId === 'conspiracy' ? ', lowConfidenceHypotheses: [{assumption, why, watch, note:"未证实，不进入公司排序"}]' : '') +
-      ', highlights: { headline: "15–45字一句话核心观点（直接给结论，不要带【】或‘一、底层判断’等前缀）", keyClaims: [...], falsifiers: [...], openQuestions: [...] } })`',
-    '排版与文风硬要求（极简大白话 + 专业投研深度，坚决反对啰嗦车轱辘话）：',
-    '- **短句人话铁律**：每句话控制在 25 字内、一句只说一件事！严禁分号连串堆叠、严禁嵌套括号解释、严禁干甩生僻英文缩写（遇到 PE/毛利率/卡位词直接说“估值倍数从几倍降到几倍”“受全行业涨价带动而非本次事件”）。',
-    '- **严禁各字段车轱辘重复**！严格按分工精炼填写（宁缺毋滥，不要凑字数写小作文）：',
-    '  1）`narrative`（总共 **220–420 字**，必须分行分四小节）：\n  【核心判断】1–2 句大白话直接定调（到底影响在哪、市场常见误判是什么）。\n  【因果传导】`第1步：……`、`第2步：……`、`第3步：……`，每步 1 句 <= 30 字，直说订单和利润流向。\n  【定价权落点】谁最难被替代、利润最厚，谁容易掉单压价。\n  【何时看错】1 句普通人看得懂的反转观察信号。',
+      ', highlights: { headline: "15–45字一句话核心观点（直接写结论，不加前缀括号）", keyClaims: [...], falsifiers: [...], openQuestions: [...] } })`',
+    '行文与结构要求（短句、白话、不堆缩写，保持专业清晰）：',
+    '- 语言简洁直白：每句话尽量简短，一句只讲一件事，少用嵌套长句与生僻英文缩写，避免空话与重复。',
+    '- 字段分工：',
+    '  1）`narrative`（建议 220–420 字，分四小节）：\n  【核心判断】1–2 句白话概括主要结论与常见误区。\n  【因果传导】`第1步：……`、`第2步：……`、`第3步：……`，逐步交代供需、订单与成本流向。\n  【定价权落点】说明哪个环节壁垒高、替代难，哪个环节面临竞争或挤压。\n  【何时看错】1 句可观察的反转信号。',
     perspectiveId === 'conspiracy'
-      ? '  2）`conspiracy` 固定 `confidence:"low"`, `mechanisms:[]`, `companyImpacts:[]`，在 `lowConfidenceHypotheses` 提交 1–3 条尖锐可验的预期差假说（每项一句话讲透）。'
-      : '  2）`mechanisms`：只列 **3–4 条超短要点（每条 15–35 字）**，不重复整段话；`affectedTickers` 留空由系统自动同步。',
-    '  3）`reasoning`（**极简提要！`basis` / `mechanism` / `countercase` / `difference` 每项仅写 1–2 句白话、35–90 字**）：别写长篇大论，一语道破核心前提、主传导链、历史/样本关键差异与反例底线即可。用 `conditional` 时直接省略 `sourceRef` 和 `quote`（别传 null/空串）；`history` 非 `insufficient` 时必须填 `difference`。',
-    '  4）`critique`：`question` 一句话（<= 35 字）点出正反焦点；`ifConfirmed` 与 `ifRefuted` **各写 1–2 条超短可验条件（每条 20–40 字，多条用分号 `；` 隔开）**，`quote` 逐字摘自原题或所读材料。',
+      ? '  2）`conspiracy` 固定 `confidence:"low"`, `mechanisms:[]`, `companyImpacts:[]`，在 `lowConfidenceHypotheses` 提交可检验的二阶假说。'
+      : '  2）`mechanisms`：列出 3–4 条简明传导要点；`affectedTickers` 留空由系统自动同步。',
+    '  3）`reasoning`：`basis` / `mechanism` / `countercase` / `difference` 各用 1–2 句白话说清核心依据、传导链、样本差异与反例边界。`conditional` 或 `insufficient` 模式下省略 `sourceRef` 和 `quote`；`history` 非 `insufficient` 时须填 `difference`。',
+    '  4）`critique`：`question` 用一句话点出正反分歧焦点；`ifConfirmed` 与 `ifRefuted` 各写 1–2 条可观察的验证或推翻条件（多条用分号 `；` 分隔），`quote` 逐字摘自原题或已读材料。',
     perspectiveId === 'conspiracy'
-      ? '  5）`companyImpacts` 固定填 `[]`，`companyGap` 一句话说明不进榜单边界。'
-      : '  5）`companyImpacts`（必须严格按上文格式填写，只选扫描/全链覆盖代码！）：每只股 `direction` 严格写 `"bull"`/`"bear"`/`"undetermined"`，短/中长期 `why` 各控制在 **70–130 字**，固定三短句：`1）壁垒与定价权：…；2）业绩影响：…；3）股价空间：…`。无外部网址时 `citations:[]`、`confidenceIndex` 填 `45..69` 整数。',
+      ? '  5）`companyImpacts` 固定填 `[]`，`companyGap` 说明不进入公司排序的边界。'
+      : '  5）`companyImpacts`：只选扫描覆盖范围内的代码，`direction` 填 `"bull"`/`"bear"`/`"undetermined"`；短/中长期 `why` 聚焦：`1）壁垒与敞口；2）量价与成本传导条件；3）宏观水位逆风下的成立条件或观察风险`。`confidenceIndex` 依据材料强弱如实评定（有本轮实证引文可给中高区间，纯条件推导给低区间，方向待定填 `null`）。',
     '',
     '【事件原文】',
     JSON.stringify({ event }),
     '',
-    '【统一冻结的权威扫描证据（含产业链边、公司披露片段、先例、S#/G# 原文与全链扩展标的）】',
+    '【统一冻结的扫描证据（含宏观水位快照、产业链边、公司披露片段、先例、S#/G# 原文与扩展覆盖标的）】',
     scanDigest || '（无额外扫描文本）',
     ...(redTeamTargets ? [
       '',
-      '【红蓝对抗靶向攻击目标（来自已独立完成的产业链视角与政治视角，请逐项审查并指出其可能出错的前提、反驳推理与反向公司股价区间）】',
+      '【红蓝对抗靶向攻击目标（来自已完成的产业链视角与政治视角，请逐项核查其前提漏洞、反驳路径与替代情景）】',
       redTeamTargets,
     ] : []),
   ].filter(line => line !== '').join('\n')
@@ -5649,19 +7539,33 @@ function formatSpecialistDigest(id, p, h, lowConfidenceHypotheses) {
   return lines.join('\n')
 }
 
-function buildSynthesisStagePrompt({ event, requestId, perspectivesById, lowConfidenceHypotheses = [], highlightsById = {}, userThesis = '', retryHint = '', reviewTicket = null }) {
+function buildSynthesisStagePrompt({
+  event,
+  requestId,
+  perspectivesById = {},
+  lowConfidenceHypotheses = [],
+  highlightsById = {},
+  macroRegime = undefined,
+  industries = [],
+  userThesis = '',
+  retryHint = '',
+  reviewTicket = null,
+}) {
   const cutoff = researchCutoff(event)
   const horizon = explicitResearchHorizonDays(event)
-  const deepMode = requiresDeepDeduction(requestId)
   const specialistPayloads = PERSPECTIVE_IDS.map(id =>
     formatSpecialistDigest(id, perspectivesById[id], highlightsById[id], id === 'conspiracy' ? lowConfidenceHypotheses : [])
   ).join('\n\n')
+  const regimeSummary = formatMacroRegimeDigest(macroRegime ?? null, industries)
 
-  if (!deepMode && reviewTicket) {
+  if (reviewTicket) {
     return [
-      '【多智能体工作流 · 阶段 3 续接：提交最终复核】',
-      '草稿已获批并签发复核票据 `reviewTicket="' + reviewTicket + '"`，上次尝试未能完成收口：' + retryHint,
-      '请直接调用 `' + RESULT_TOOL + '` 提交复核回答：',
+      '【多智能体工作流 · 阶段 3 续接：提交上榜公司复核】',
+      '草稿已收到并签发复核票据 `reviewTicket="' + reviewTicket + '"`。' + (retryHint ? '上次尝试反馈：' + retryHint : '请针对正式榜单上榜公司完成敞口与逻辑复核。'),
+      '复核要求：',
+      '- 每家正式榜单（bullish / bearish）公司须在 `logicReview.companyExposures`（单家也可用 `exposureQuote` / `exposureAnchor`）提供题设明确敞口原句，或题设与本轮已核披露（scope=exposure）共有的具体地区/产品/客户锚点。',
+      '- 若某家公司缺乏直接敞口依据，可通过 `logicReview.changes` 将其从 `bullish`/`bearish` 移入 `scenarioCandidates`（若移出后正式榜单均为空，则 `netDirection` 填 `"undetermined"`）。',
+      '请调用 `' + RESULT_TOOL + '` 提交复核对象：',
       JSON.stringify({
         result: {
           request_id: requestId,
@@ -5669,47 +7573,54 @@ function buildSynthesisStagePrompt({ event, requestId, perspectivesById, lowConf
           logicReview: {
             ticket: reviewTicket,
             netDirection: 'undetermined | conditional | supported 选其一',
-            upside: '上行驱动与前提',
-            downside: '下行阻力与对冲',
-            netTest: '用哪项可核经营量与基准对照检验净方向',
-            recoveryBasis: 'unknown（无披露恢复时长源文时固定填 unknown）',
-            recoveryTest: '拟于何时核查何种公开数据以评估恢复节奏',
+            upside: '上行驱动与成立前提',
+            downside: '下行阻力与对冲路径',
+            netTest: '用哪项可核经营量与基准/未受影响对照检验净方向',
+            recoveryBasis: 'unknown（无披露恢复时长原文时填 unknown）',
+            recoveryTest: '拟于何时核查何种公开数据评估恢复进度',
             carryover: '区分窗口当期脉冲与累计净结果',
             samePremiseFalsifier: '在原题前提不变时足以推翻主判断的观测事实',
+            companyExposures: [
+              {
+                ticker: '<上榜证券代码>',
+                exposureQuote: '<题设中肯定该公司具体敞口的逐字原句，或改填 exposureAnchor>',
+              },
+            ],
           },
         },
       }),
-      '收到 `ok:true` 后立即结束！',
+      '收到 `ok:true` 后结束本轮。',
     ].join('\n')
   }
 
   return [
-    '【多智能体工作流 · 阶段 3/3：首席策略官审查纠偏、深度顺推与单次定榜】',
-    '本会话已在上一步完成 `' + SCAN_TOOL + '`（无需重复扫描！直接依据上文的公开报道 S#/G#/覆盖公司全集 与下方 5 位独立专家的结论进行终局裁决）。',
+    '【多智能体工作流 · 阶段 3/3：首席策略官前提审查、榜单分级与结构化合成】',
+    '本会话已在阶段 1 完成 `' + SCAN_TOOL + '`（无需重复扫描，请直接依据本会话冻结的扫描材料、宏观水位快照及下方 5 位分析师的结论进行综合裁决）。',
     ...(userThesis ? [
       '',
-      '⚖️ **【用户指定的纠偏/前提判断（最高优先级审视与顺推）】**：',
+      '【用户指定的前提/纠偏分支（需在 premiseAudit 中正面评价）】：',
       userThesis,
-      '你必须在 `premiseAudit` 中新增一项 `target:"user"` 来评价这一判断（哪里成立、哪里有风险边界），并确保整份总结论与 `bullish`/`bearish` 充分顺着这个核心判断向产业链深层推演与计算情景股价空间！',
+      '请在 `premiseAudit` 中增加 `target:"user"` 条目，说明该前提成立的条件与风险边界，并在报告结论与候选分级中体现对应推演。',
     ] : []),
     '',
-    '🎯 **首席策略官两大核心任务（绝不当传话筒、绝不和稀泥；行文坚持「白话 + 专业」）**：',
-    '- **文风铁律（白话同时专业）**：推演骨架必须有买方投研深度（说清可替代性、毛利定价权、订单交付传导与估值弹性），但语言务必用流畅干净的大白话和短句分段讲透“为什么、传到哪、怎么算”，少堆生僻英文缩写和学术腔。',
-    '1. **【判断真伪、错了就纠偏、对了就顺推到底】（`premiseAudit`）**：',
-    '   逐一审查 5 位专家输出的核心前提与判断：',
-    '   - 哪位专家判断 **逻辑太浅或明显不对**（比如误判宏观博弈方向、停在行业泛泛而谈没筛选可替代性与定价权、或反方挑刺脱离产业现实）→ **必须在 `premiseAudit` 中将 `verdict` 设为 `"corrected"`，直截了当指出错误原因并纠偏，然后用纠偏后的正确逻辑继续往下推导产业链与个股；如对某个视角判断改写了方向，请在 `perspectives` 里仅提交需重写的那个视角的完整新对象，未需重写的视角直接不填，宿主会自动保留！**',
-    '   - 哪位专家判断 **深刻准确** → `verdict` 设为 `"adopted"`（或 `"partially_adopted"`），**沿它的正确前提一竿子推深三层**：先说谁易被替代并下跌，再说哪条替代链（如昇腾链等自主主线）崛起，再筛选链内「可替代性低 + 利润率定价强可控」的核心龙头与卡位标的！',
-    '2. **【挖出真刀真枪的 `bullish` / `bearish` 标的 + 测算情景股价影响区间】**：',
-    deepMode
-      ? '   - **严禁 `bullish` / `bearish` 留空偷懒！** 必须在 `bullish` 给出 **3–5 家最受益公司**（重点挖出链条中可替代性低、议价权强、毛利弹性大的赢家）、在 `bearish` 给出 **1–3 家最易被替代/受损公司**！你可以从全链扩展标的中直接下钻挖掘 Stage 2 未提到的关键瓶颈股，并在 `perspectives` 标注其所属维度（如 `["industry"]`，**切勿包含 `conspiracy`**）！'
-      : '   - 根据已核敞口或情景规则确定公司排序；',
-    '   - 每只上榜公司写全且保持凝练（每个字段 **60–140 字**，总 JSON 精简防截断）：`ticker, name, market, direction("bull"|"bear"), score(正分1..100/负分-100..-1), confidence("high"|"medium"|"low"), mechanism, moat, priceRange, watch, perspectives`！',
-    '⚠️ **工具传参防出错铁律（务必严格遵守）**：',
-    '   - 直接把 `{ "result": { ... } }` 作为工具参数对象传入 `event_predict_result`：**顶层只能有唯一的 `result` 对象键**！绝不要再用 `{ "arguments": "..." }` 字符串二次包装，也绝不要把 `premiseAudit`/`bullish` 写到 `result` 外面！',
-    '   - 宿主已冻结阶段 2 的 5 份视角，无需重抄：未改写视角请**直接省略 `perspectives` 字段**，只需输出改动的那 1 份（或完全省略 `perspectives`）即可！',
-    ...(retryHint ? ['', '⚠️ 上一次提交草稿失败原因（请逐项修正后重交）：' + retryHint, ''] : []),
+    regimeSummary,
     '',
-    '请直接调用 `' + RESULT_TOOL + '` 提交' + (deepMode ? '最终裁决报告（一步到位，收到 `ok:true` 即完成）：' : '完整草稿：'),
+    '首席策略官核心职责（保持短句、白话、不堆缩写，表达中性专业）：',
+    '1. 前提审查（`premiseAudit`）：',
+    '   逐一审查各视角核心前提：',
+    '   - 若某视角推理缺环或与证据矛盾，将 `verdict` 设为 `"corrected"`，指出原因并给出修正后的传导方向；如需改写某个视角，可在 `perspectives` 中仅提交该视角的完整新对象，未改动的视角直接省略，宿主会自动合并冻结稿。',
+    '   - 若某视角前提扎实，将 `verdict` 设为 `"adopted"` 或 `"partially_adopted"`，补充上下游壁垒、可替代性与验证指标。',
+    '2. 正式榜单与情景推演区分级（允许空榜，空榜本身就是有效结论）：',
+    '   - **正式榜单（`bullish` / `bearish`）**：仅限本轮 24 个展示候选内、且具备对应敞口依据或合规条件观察基础的证券。中/高置信必须附本轮可定位的公司敞口披露（`evidence` 中 `scope:"exposure"`）；若仅为条件推论须标 `confidence:"low"` 并写清 `dataGaps` 与 `falsifiers`。没有符合护栏要求的标的时，`bullish` 和 `bearish` 直接填 `[]`。',
+    '   - **情景推演区（`scenarioCandidates`）**：证据不足但产业链逻辑清晰的标的，以及来自全链扩展覆盖（不在本轮 24 个展示候选内）的标的，一律放入 `scenarioCandidates`（不含 `score`）。',
+    '   - **宏观逆风约束**：若某标的所在链条被水位规则判为逆风（`headwind`）或流动性压制（`liquidity_suppressed`），必须在 `regimeNote` 与 `mechanism` 中解释为何逆风下个体逻辑仍然成立，或者将该标的降入 `scenarioCandidates`。',
+    '   - **禁止直接编造最终数字**：不要填写股价涨跌幅预测；所有顺逆风（`regimeAlignment`）、估值扩张上限（`multipleCap`）、拥挤提示（`crowdedBeforeEvent`）、盈利桥区间（`deltaRevenuePct` / `deltaGrossProfitPct`）与结构化影响分均由宿主代码计算。模型只需填写 `impactTier`（`"strong"` | `"medium"` | `"weak"`）、`shockType`（`"S"` | `"P"` | `"L"`）、`regimeNote` 以及有出处的 `earningsBridge` 结构化假设。',
+    '工具调用格式说明：',
+    '   - 调用 `' + RESULT_TOOL + '` 时顶层仅传唯一的 `{ "result": { ... } }` 对象，勿在顶层平铺其他字段。',
+    '   - 未改写的视角请省略 `perspectives` 字段，由宿主自动保留阶段 2 已冻结的 5 份视角。',
+    ...(retryHint ? ['', '上一次提交草稿失败原因（请逐项修正后重交）：' + retryHint, ''] : []),
+    '',
+    '请调用 `' + RESULT_TOOL + '` 提交报告草稿（若正式榜单非空，宿主返回 `stage="review"` 与 `reviewTicket` 后请继续完成上榜公司复核；若两个正式榜单均为空，通过校验后直接完成）：',
     '```json',
     JSON.stringify({
       result: {
@@ -5717,98 +7628,106 @@ function buildSynthesisStagePrompt({ event, requestId, perspectivesById, lowConf
         event,
         ...(userThesis ? { userThesis } : {}),
         summary: {
-          overall: '多级因果总论：核心前提 → 被替代链/崛起链分叉 → 低可替代性+强定价权关键环节 → 核心赢家/输家与情景估值弹性（80..800字）',
+          overall: '一句话核心结论在前，随后简述传导路径、关键前提与宏观水位约束（建议 80..600 字）',
           horizonDays: horizon ?? 90,
-          confidence: 'medium',
-          confidenceRationale: '写明核心依据、关键前提及推翻信号（40..300字）',
+          confidence: 'low',
+          confidenceRationale: '写明现有证据支持到哪一步、关键缺口及调级条件（40..300 字）',
         },
         premiseAudit: [
           ...(userThesis ? [{
             target: 'user',
-            verdict: 'adopted',
-            agentClaim: '用户判断前提摘要',
-            ruling: '评价是否成立与边界',
-            continuation: '顺推选股与产业链方向',
+            verdict: 'adopted | corrected | partially_adopted',
+            agentClaim: '用户前提摘要',
+            ruling: '成立条件与边界评价',
+            continuation: '对应产业链与标的分级结论',
           }] : []),
           {
             target: 'politics',
             verdict: 'adopted | corrected | partially_adopted',
-            agentClaim: '专家核心判断',
-            ruling: '直评对错或纠偏依据',
-            continuation: '采信/纠偏后的顺推结论',
+            agentClaim: '政治视角核心前提',
+            ruling: '证据核查与修正依据',
+            continuation: '修正或采信后的传导结论',
           },
           {
             target: 'industry',
             verdict: 'adopted | corrected | partially_adopted',
-            agentClaim: '产业专家核心判断',
-            ruling: '是否挖透可替代性与定价权？补充/纠正点',
-            continuation: '下钻高壁垒与定价权标的结论',
+            agentClaim: '产业链视角核心前提',
+            ruling: '壁垒、替代性与定价权审查',
+            continuation: '上下游标的分级结论',
           },
           {
             target: 'adversarial',
             verdict: 'adopted | corrected | partially_adopted',
-            agentClaim: '反方最强质疑',
-            ruling: '哪条反例成立、哪条过于极端',
-            continuation: '风险校准后的多空边界与定价区间',
+            agentClaim: '反方视角主要质疑',
+            ruling: '反例成立条件与边界',
+            continuation: '风险校准后的核验重点',
           },
         ],
         bullish: [{
-          ticker: '严格匹配扫描或全链列表代码',
-          name: '公司全称',
-          market: 'A',
+          ticker: '<仅限本轮24个展示候选代码；无符合护栏标的时传空数组 []>',
+          name: '<与扫描完全一致的公司名称>',
+          market: 'CN',
           direction: 'bull',
-          score: 82,
-          confidence: 'medium',
-          mechanism: '因果传导与量价利润增厚（60..140字）',
-          moat: '低可替代性、认证/工艺壁垒与强定价权依据（60..140字）',
-          priceRange: '情景测算：营收/利润弹性与未来3-12月潜在估值/股价空间如+20%~+35%（60..140字）',
-          watch: '核心可核验订单/毛利指标',
+          impactTier: 'strong | medium | weak（宿主据此与证据等级自动计算影响分）',
+          score: '<占位说明：可省略，由宿主按结构化输入计算相对影响分>',
+          confidence: 'low | medium | high（中高置信须附 scope=exposure 可定位披露）',
+          mechanism: '具体传导机制与成立条件（60..140字）',
+          moat: '替代难度、认证壁垒或议价能力依据（可选，60..140字）',
+          shockType: 'S | P | L（供给基本面 / 风格偏好 / 总流动性）',
+          regimeNote: '结合当前宏观流动性水位的一句解释（逆风下须解释为何仍成立）',
+          earningsBridge: {
+            exposureShare: { value: '<0..1 受影响业务收入占比数值或区间>', citation: '<必须附具体披露出处，缺出处将标记为 incomplete>' },
+            volumeChangePct: { value: '<销量变动百分比数值或区间>', citation: '<题设或披露依据>' },
+            priceChangePct: { value: '<价格变动百分比数值或区间>', citation: '<题设或披露依据>' },
+            passThrough: { value: '<0..1 价格传导系数数值或区间>', citation: '<合同或行业传导依据>' },
+            segmentMargin: { value: '<可选：0..1 分部毛利率>', citation: '<可选：财报分部出处>' },
+          },
+          watch: '可公开核验的订单、产量或毛利指标',
           perspectives: ['industry'],
         }],
-        bearish: [{
-          ticker: '易被替代或承压的扫描/全链列表代码',
-          name: '公司全称',
-          market: 'A',
-          direction: 'bear',
-          score: -72,
-          confidence: 'medium',
-          mechanism: '替代流失或利润率挤压机理（60..140字）',
-          moat: '壁垒低/可替代性强/议价弱依据（60..140字）',
-          priceRange: '情景测算：盈利下修与未来3-12月潜在下行压力如-15%~-25%（60..140字）',
-          watch: '份额/毛利率下行信号',
+        bearish: [],
+        scenarioCandidates: [{
+          ticker: '<证据不足的展示候选，或全链扩展覆盖代码；不含 score>',
+          name: '<与扫描或全链列表一致的公司名称>',
+          market: 'CN',
+          direction: 'bull | bear',
+          mechanism: '情景传导逻辑与尚缺的公司级证据（60..140字）',
+          shockType: 'S | P | L',
+          regimeNote: '宏观水位顺逆风下的一句情景说明',
+          watch: '转入正式跟踪前需核实的披露指标',
           perspectives: ['industry'],
         }],
         lowConfidence: lowConfidenceHypotheses,
         factChecks: [{
-          claim: '客观事实或条件主张',
+          claim: '客观事实或题设假设陈述',
           status: 'reported | hypothetical | unverified | supported | disputed',
-          citations: [{ sourceId: 'S1', quote: '逐字短引' }],
+          citations: [{ sourceId: 'S1', quote: '逐字原文短引（hypothetical 时传 []）' }],
         }],
         verificationPlan: {
-          question: '最关键的待核问题',
-          source: '拟查机构/公告/数据口径',
-          timing: '核查时点/触发条件',
-          overturn: '足以推翻主判断并改仓的观测事实',
+          question: '最能改变主判断的首要待核问题',
+          source: '拟查发布机构、公告或统计口径',
+          timing: '核查时点或触发条件',
+          overturn: '原题前提不变时足以推翻主判断的观测事实',
         },
-        falsifiers: ['关键证伪观测条目（1..6条）'],
-        openQuestions: ['尚待跟踪核实的细节'],
-        dataGaps: ['当前公开材料尚未披露的范围'],
-        disclaimers: ['情景与估值区间推演基于特定前提，仅供参考，不构成投资建议。'],
+        falsifiers: ['关键证伪观测条件（1..6条）'],
+        openQuestions: ['尚待核实的经营细节'],
+        dataGaps: ['本次材料未提供的关键数据范围'],
+        disclaimers: ['本报告基于特定前提与公开材料推演，仅供参考，不构成投资建议。'],
       },
     }, null, 2),
     '```',
     '',
-    '关键校验边界：',
-    '1. `bullish` 按 `score` 降序（均 > 0），`bearish` 按 `score` 升序（均 < 0），同一代码勿重复上榜；`perspectives` 可引 `industry`/`politics`/`history`/`adversarial`（禁引 `conspiracy`）。',
-    '2. **所填 `ticker`、`name`、`market` 须严格匹配扫描及全链覆盖列表给出的公司信息（不要自创未展示代码）**！',
-    '3. `summary.horizonDays` 为 **`' + (horizon ?? '90') + '`**（整数）；`factChecks` 若有 `S#`/`G#` 报道原文请据实引用；若未查到外部新闻，仅保留 1–2 条 `status:"hypothetical", citations:[]` 的简洁大白话假设前提（例如“假设……，若未落地则……”），**严禁写入 `"检索状态为 partial"`、`已读取原文 0 篇`、路透社索引等系统内部术语**！',
-    deepMode ? '4. 单次定稿：`ok:true` 即完成收工！' : '4. 收到 `stage="review"` 与 `reviewTicket` 后按问题提交 `logicReview`，直至 `ok:true`。',
-    cutoff ? '5. 历史回看截至日：' + cutoff + '，严禁使用晚于该日的资料。' : '',
+    '校验边界提示：',
+    '1. `bullish` 与 `bearish` 仅允许使用本轮展示候选，同一代码不在正式榜单与 `scenarioCandidates` 之间重复出现；`perspectives` 不引用 `conspiracy`。',
+    '2. 所填 `ticker`、`name`、`market` 须与扫描回执或全链列表一致。',
+    '3. `summary.horizonDays` 填 `' + (horizon ?? '90') + '`（整数）；`factChecks` 若未查到外部新闻，仅写 `status:"hypothetical", citations:[]` 的简洁白话前提，不写入系统内部检索状态术语。',
+    '4. 若正式榜单非空，收到 `stage="review"` 与 `reviewTicket` 后继续提交 `logicReview`，直至 `ok:true`。',
+    cutoff ? '5. 历史回看截至日：' + cutoff + '，不使用晚于该日的资料。' : '',
     '',
-    '【原始事件原文（请原样保留在 result.event）】',
+    '【原始事件原文（原样保留在 result.event）】',
     JSON.stringify({ event }),
     '',
-    '【五位独立专家核心研判纪要（阶段 2 已冻结，未改写视角请勿重抄 perspectives）】',
+    '【五位独立分析师研判纪要（阶段 2 已冻结，未改写视角请省略 perspectives）】',
     specialistPayloads,
   ].filter(Boolean).join('\n')
 }
@@ -5817,19 +7736,27 @@ return { PERSPECTIVE_TOOL, PERSPECTIVE_META_KIND, MULTI_AGENT_PIPELINE_MODE, MUL
 })();
 
 /* src/client/panel/meta.js */
-const clientModule22 = (() => {
-const { RESULT_META_KIND, readPremiseAudit, readVerificationPlan, validateResult } = clientModule9;
-
-const { readIndustryMap } = clientModule10;
-const { readPublicResearch, readFactChecks, publicRequestMode } = clientModule11;
-const { readGovernanceDisclosures } = clientModule12;
-const { readPerspectiveCompanyImpacts, readPerspectiveReasoning } = clientModule7;
-const { readPerspectiveCritique } = clientModule8;
-const { readLogicReview, requiresLogicReview } = clientModule6;
+const clientModule24 = (() => {
+const { RESULT_META_KIND, readPremiseAudit, readVerificationPlan, validateResult } = clientModule11;
+const { readEarningsBridge } = clientModule7;
+const { readMacroRegime } = clientModule8;
+const { readIndustryMap } = clientModule12;
+const { readPublicResearch, readFactChecks, publicRequestMode } = clientModule13;
+const { readGovernanceDisclosures } = clientModule14;
+const { readPerspectiveCompanyImpacts, readPerspectiveReasoning } = clientModule9;
+const { readPerspectiveCritique } = clientModule10;
+const { readLogicReview, requiresDeepDeduction, requiresLogicReview } = clientModule6;
 
 const resultCompanyFields = [
   'ticker', 'name', 'market', 'industry', 'segment', 'direction', 'score',
-  'mechanism', 'moat', 'priceRange', 'watch', 'perspectives', 'needsVerify', 'verifyReason', 'confidence',
+  'mechanism', 'moat', 'priceRange', 'impactTier', 'watch', 'perspectives', 'needsVerify', 'verifyReason', 'confidence',
+  'shockType', 'regimeNote', 'regimeAlignment', 'regimeReason', 'multipleCap', 'crowdedBeforeEvent',
+]
+
+const scenarioCompanyFields = [
+  'ticker', 'name', 'market', 'industry', 'segment', 'direction',
+  'mechanism', 'watch', 'perspectives',
+  'shockType', 'regimeNote', 'regimeAlignment', 'regimeReason', 'multipleCap', 'crowdedBeforeEvent',
 ]
 
 function copyResultFields(source, fields) {
@@ -5843,8 +7770,16 @@ function copyResultFields(source, fields) {
 
 function copyCompany(row) {
   const company = copyResultFields(row, resultCompanyFields)
+  if (row.earningsBridge !== undefined) {
+    const bridge = readEarningsBridge(row.earningsBridge)
+    if (bridge) company.earningsBridge = bridge
+  }
   if (row.evidence) company.evidence = row.evidence.map(item => copyResultFields(item, ['source', 'date', 'detail', 'scope', 'url', 'locator']))
   return company
+}
+
+function copyScenarioCompany(row) {
+  return copyResultFields(row, scenarioCompanyFields)
 }
 
 function readResultMeta(meta, requestId) {
@@ -5868,6 +7803,9 @@ function readResultMeta(meta, requestId) {
     textLists.push(row.perspectives, row.evidence)
     if (row.needsVerify && !row.verifyReason) return null
   }
+  for (const row of meta.scenarioCandidates ?? []) {
+    textLists.push(row.perspectives)
+  }
   // Array.every/some in the shared validator skip holes; a receipt must contain actual values.
   if (textLists.some(list => list !== undefined && (!Array.isArray(list) || list.includes(undefined)))) return null
 
@@ -5879,12 +7817,16 @@ function readResultMeta(meta, requestId) {
   const verificationPlan = readVerificationPlan(meta.verificationPlan)
   const premiseAudit = readPremiseAudit(meta.premiseAudit)
   const userThesis = typeof meta.userThesis === 'string' && meta.userThesis.trim() ? meta.userThesis.trim() : ''
-  const logicReview = requiresLogicReview(id) && meta.reasoningProtocol === 'ep-r3' ? readLogicReview(meta.logicReview) : null
+  const logicReview = ((requiresLogicReview(id) && meta.reasoningProtocol === 'ep-r3') ||
+    (requiresDeepDeduction(id) && meta.reasoningProtocol === 'ep-r4')) && meta.logicReview
+    ? readLogicReview(meta.logicReview) : null
+  const macroRegime = meta.macroRegime === null ? null : readMacroRegime(meta.macroRegime)
   return {
     kind: RESULT_META_KIND,
     requestId: id,
     ...(publicResearch && factChecks ? { publicResearch, factChecks } : {}),
     ...(industryMap ? { industryMap } : {}),
+    ...(meta.macroRegime !== undefined ? { macroRegime } : {}),
     ...(governanceDisclosures.length ? { governanceDisclosures } : {}),
     event: meta.event,
     ...(userThesis ? { userThesis } : {}),
@@ -5900,6 +7842,7 @@ function readResultMeta(meta, requestId) {
     }),
     bullish: meta.bullish.map(copyCompany),
     bearish: meta.bearish.map(copyCompany),
+    ...(Array.isArray(meta.scenarioCandidates) ? { scenarioCandidates: meta.scenarioCandidates.map(copyScenarioCompany) } : {}),
     lowConfidence: meta.lowConfidence.map(item => copyResultFields(item, ['assumption', 'why', 'watch', 'note'])),
     falsifiers: [...meta.falsifiers],
     openQuestions: [...meta.openQuestions],
@@ -5914,7 +7857,7 @@ return { readResultMeta };
 })();
 
 /* src/shared/result-arguments.js */
-const clientModule23 = (() => {
+const clientModule25 = (() => {
 const { readLogicReview, requiresLogicReview } = clientModule6;
 
 const maxChars = 768 * 1024
@@ -6088,18 +8031,20 @@ return { unpackResultArguments };
 })();
 
 /* src/client/panel/multi-agent.js */
-const clientModule24 = (() => {
+const clientModule26 = (() => {
 // 多智能体（1+4+1+1 靶向红蓝对抗）前端编排器：
-// 1) 阶段1：主会话执行一次统一扫描与证据冻结（scan_only:true）；
+// 1) 阶段1：主会话执行一次统一扫描与证据冻结（scan_only:true），默认暂停展示「题意确认」卡；
 // 2) 阶段2：最多 3 并发队列执行 4 个独立视角（industry、politics、history、conspiracy）；
 //    当 industry 与 politics 双双落定后，解锁反方 Agent（adversarial）进行红蓝靶向证伪；
-// 3) 阶段3：回到已冻结扫描的主会话，综合 5 份独立视角报告开展交叉裁决与两阶段复核定稿。
-const { PERSPECTIVE_IDS, PERSPECTIVE_TITLES, RESULT_TOOL, SCAN_TOOL } = clientModule9;
+// 3) 阶段3：回到已冻结扫描的主会话，综合 5 份独立视角报告开展交叉裁决；若正式榜单非空则进入上榜公司复核定稿。
+const { PERSPECTIVE_IDS, PERSPECTIVE_TITLES, RESULT_TOOL, SCAN_TOOL } = clientModule11;
+const { explicitResearchHorizonDays } = clientModule1;
 const { requiresDeepDeduction, requiresLogicReview } = clientModule6;
-const { MULTI_AGENT_LAUNCH_ORDER, MULTI_AGENT_MAX_CONCURRENCY, MULTI_AGENT_PIPELINE_MODE, PERSPECTIVE_TOOL, buildAdversarialRedTeamInput, buildPerspectiveWorkerPrompt, buildScanStagePrompt, buildSynthesisStagePrompt, readPerspectiveReceiptMeta } = clientModule21;
-const { readGovernanceDisclosures } = clientModule12;
-const { readIndustryMap } = clientModule10;
-const { readPublicResearch } = clientModule11;
+const { readMacroRegime } = clientModule8;
+const { MULTI_AGENT_LAUNCH_ORDER, MULTI_AGENT_MAX_CONCURRENCY, MULTI_AGENT_PIPELINE_MODE, PERSPECTIVE_TOOL, buildAdversarialRedTeamInput, buildPerspectiveWorkerPrompt, buildScanStagePrompt, buildSynthesisStagePrompt, readPerspectiveReceiptMeta } = clientModule23;
+const { readGovernanceDisclosures } = clientModule14;
+const { readIndustryMap } = clientModule12;
+const { readPublicResearch } = clientModule13;
 
 const STAGE_DEPS = {
   industry: [],
@@ -6137,6 +8082,29 @@ const DIR_LABELS = {
   undetermined: '待定',
 }
 
+function formatBoardCompanyLabel(ticker, companyNames) {
+  const raw = typeof ticker === 'string' ? ticker.trim() : ''
+  if (!raw) return ''
+  const upper = raw.toUpperCase()
+  const code = raw.replace(/\.(?:SH|SZ|BJ|HK|TW|KS)$/iu, '')
+  const name = companyNames instanceof Map
+    ? companyNames.get(upper)
+    : (companyNames && typeof companyNames === 'object' ? companyNames[upper] : '')
+  const cleanName = typeof name === 'string' ? name.trim() : ''
+  return cleanName && cleanName.toUpperCase() !== code.toUpperCase() ? cleanName + ' ' + code : code
+}
+
+function isHypotheticalScenario(eventText, publicResearch) {
+  if (typeof eventText === 'string' &&
+      /假设|假定|假如|如果|倘若|纯情景|(?:^|[\s，。：；])若|\b(?:suppose|hypothetical|assuming|what if)\b/iu.test(eventText)) {
+    return true
+  }
+  if (publicResearch && (!Array.isArray(publicResearch.documents) || publicResearch.documents.length === 0)) {
+    return true
+  }
+  return false
+}
+
 function clipText(value, max = 58) {
   if (typeof value !== 'string') return ''
   const normalized = value.trim().replace(/\s+/gu, ' ')
@@ -6164,7 +8132,7 @@ function formatOneSentenceTakeaway(raw) {
   return clipText(sentence, 58)
 }
 
-function summarizePerspectiveTakeaway(receipt, id) {
+function summarizePerspectiveTakeaway(receipt, id, companyNames) {
   const p = receipt?.perspective
   if (!p) return {}
   const headline = receipt.highlights?.headline
@@ -6179,7 +8147,7 @@ function summarizePerspectiveTakeaway(receipt, id) {
     const span = shortDir && longDir
       ? (shortDir === longDir ? '短长期均' + shortDir : '短' + shortDir + '/长' + longDir)
       : (shortDir || longDir || '待定')
-    return row.ticker + '（' + span + '）'
+    return formatBoardCompanyLabel(row.ticker, companyNames) + '（' + span + '）'
   })
   return {
     summary,
@@ -6232,18 +8200,41 @@ function cloneMultiAgent(state) {
   }
 }
 
+function buildCompanyNameMap(meta, industryMap) {
+  const map = new Map()
+  if (meta?.companyNames && typeof meta.companyNames === 'object') {
+    for (const [ticker, name] of Object.entries(meta.companyNames)) {
+      if (typeof ticker === 'string' && typeof name === 'string' && name.trim()) {
+        map.set(ticker.toUpperCase(), name.trim())
+      }
+    }
+  }
+  for (const chain of industryMap?.industries ?? []) {
+    for (const node of chain.nodes ?? []) {
+      for (const company of node.companies ?? []) {
+        if (typeof company?.ticker === 'string' && typeof company?.name === 'string' && company.name.trim()) {
+          map.set(company.ticker.toUpperCase(), company.name.trim())
+        }
+      }
+    }
+  }
+  return map
+}
+
 async function runMultiAgentPrediction({
   text,
   cutoff,
   requestId,
   boundRequest,
   userThesis = '',
+  skipConfirmation = false,
   maxConcurrency = MULTI_AGENT_MAX_CONCURRENCY,
   signal,
   createAndRetainTurn,
   scanProgress,
   toolReason,
   finalizeResultReceipt,
+  onAwaitConfirmation,
   onAccept,
   onUpdate,
   onRenew,
@@ -6252,7 +8243,9 @@ async function runMultiAgentPrediction({
 }) {
   const thesis = typeof userThesis === 'string' ? userThesis.trim().slice(0, 1200) : ''
   const isDeep = requiresDeepDeduction(requestId)
-  const needsReview = !isDeep && requiresLogicReview(requestId)
+  const needsReview = requiresLogicReview(requestId)
+  const supportsReview = isDeep || needsReview
+  const expectedProtocol = isDeep ? 'ep-r4' : 'ep-r3'
   const limit = Math.max(1, Math.min(5, Number.isSafeInteger(maxConcurrency) ? maxConcurrency : MULTI_AGENT_MAX_CONCURRENCY))
   const ma = initialSnapshotState(limit, thesis)
   const coordinatorSessionId = 'session-event-predict-' + requestId
@@ -6277,6 +8270,8 @@ async function runMultiAgentPrediction({
             ? '第 1 步（共 3 步）：正在检索最新公开新闻，并查找受影响的产业链与上市公司…'
             : '第 1 步（共 3 步）：正在梳理事件涉及的产业链与重点上市公司…'
         }
+      } else if (ma.stage === 'confirming') {
+        progress = '阶段 1 扫描已完成，请确认题意后开始五视角推演。'
       } else if (ma.stage === 'perspectives' || ma.stage === 'adversarial') {
         if (polishingNames.length) {
           progress = '第 2 步（共 3 步）：「' + polishingNames[0] + '」正在细化论证细节与核对依据（已完成 ' + completed + '/5 位专家，其余专家同步推进中）…'
@@ -6289,16 +8284,16 @@ async function runMultiAgentPrediction({
         }
       } else if (ma.stage === 'synthesis') {
         progress = ma.agents.synthesizer.status === 'polishing'
-          ? '第 3 步（共 3 步）：正在校准核心前提纠偏、定价权下钻与区间测算细节…'
+          ? '第 3 步（共 3 步）：正在校准核心前提审查、候选分级与结构化假设细节…'
           : isDeep
-            ? '第 3 步（共 3 步）：5 位独立专家已全部交卷！总策略师正审核核心前提、下钻高壁垒高毛利标的并测算股价空间…'
-            : '第 3 步（共 3 步）：5 位独立专家已全部交卷！正在综合正反观点与计算公司影响，即将生成完整研报…'
+            ? '第 3 步（共 3 步）：5 位独立分析师已全部交卷，总策略师正在审查前提与整理榜单分级…'
+            : '第 3 步（共 3 步）：5 位独立分析师已全部交卷，正在综合正反观点生成研报…'
       } else if (ma.stage === 'review') {
-        progress = '最后把关：研报初稿已出，正做最后一轮事实核对与逻辑校验，马上就好…'
+        progress = isDeep ? '草稿已收到，正在复核上榜公司。' : '草稿已收到，正在复核核心推论。'
       }
     }
     onUpdate({
-      phase: extra.phase ?? 'running',
+      phase: extra.phase ?? (ma.stage === 'confirming' ? 'confirming' : 'running'),
       reviewing: ma.stage === 'review',
       progress,
       multiAgent: cloneMultiAgent(ma),
@@ -6366,6 +8361,30 @@ async function runMultiAgentPrediction({
       }
       const industryMap = readIndustryMap(meta.industryMap, { requestId, event: text, researchCutoff: cutoff })
       const governanceDisclosures = readGovernanceDisclosures(meta.governanceDisclosures, text, meta.researchCutoff, !!boundRequest)
+      const macroRegime = meta.macroRegime === null ? null : readMacroRegime(meta.macroRegime)
+      const companyNames = buildCompanyNameMap(meta, industryMap)
+      const industries = Array.isArray(meta.industries) && meta.industries.length
+        ? meta.industries
+        : (industryMap?.industries?.map(c => ({ id: c.id, name: c.name, matchType: c.matchType ?? 'direct', matchedKeywords: c.matchedKeywords ?? [] })) ?? [])
+      const nodeNames = Array.isArray(meta.nodeNames) && meta.nodeNames.length
+        ? meta.nodeNames
+        : (industryMap?.industries?.flatMap(c => (c.nodes ?? []).map(n => n.name)).filter(Boolean) ?? [])
+      const missing = Array.isArray(meta.missing) ? meta.missing : (industryMap?.missing ?? [])
+      const explicitHorizon = explicitResearchHorizonDays(text)
+      const scanConfirmation = {
+        requestId,
+        event: text,
+        industries,
+        nodeNames,
+        horizonDays: explicitHorizon ?? 90,
+        horizonExplicit: explicitHorizon !== null,
+        researchCutoff: cutoff ?? null,
+        isHypothetical: isHypotheticalScenario(text, publicResearch),
+        candidateCount: Number.isSafeInteger(meta.candidateCount) ? meta.candidateCount : (industryMap?.totals?.candidates ?? 0),
+        companyCount: Number.isSafeInteger(meta.companyCount) ? meta.companyCount : (meta.totals?.companies ?? 0),
+        missing,
+        macroRegime,
+      }
       const contentText = Array.isArray(content) ? content.find(part => part?.type === 'text' && typeof part.text === 'string')?.text : ''
       const scanDigest = (contentText && contentText.trim()) || (typeof meta.scanBrief === 'string' ? meta.scanBrief.trim() : '') || summary
       return {
@@ -6374,6 +8393,10 @@ async function runMultiAgentPrediction({
           verifiedMap: industryMap,
           scannedDisclosures: governanceDisclosures,
           scannedResearch: publicResearch,
+          macroRegime,
+          industries,
+          companyNames,
+          scanConfirmation,
           scanDigest,
           scanTurn: callInfo?.turn ?? null,
         },
@@ -6389,13 +8412,24 @@ async function runMultiAgentPrediction({
   ma.agents.scan.status = 'done'
   const docCount = scanState.scannedResearch?.documents?.length ?? 0
   ma.agents.scan.summary = scanState.scanSummary + (docCount > 0 ? ' 已核对 ' + docCount + ' 篇公开报道。' : '')
-  ma.stage = 'perspectives'
   onUpdate({
     industryMap: scanState.verifiedMap,
     governanceDisclosures: scanState.scannedDisclosures,
     publicResearch: scanState.scannedResearch,
+    macroRegime: scanState.macroRegime,
+    scanConfirmation: scanState.scanConfirmation,
   })
-  publish()
+
+  // Optional pause for Intent Confirmation Card before launching Stage 2
+  if (!skipConfirmation && typeof onAwaitConfirmation === 'function') {
+    ma.stage = 'confirming'
+    publish({ phase: 'confirming', patch: { awaitingConfirmation: true, scanConfirmation: scanState.scanConfirmation } })
+    await onAwaitConfirmation(scanState.scanConfirmation)
+    if (signal.aborted) return
+  }
+
+  ma.stage = 'perspectives'
+  publish({ phase: 'running', patch: { awaitingConfirmation: false } })
 
   // Stage 1 + 2: 4+1 Targeted Red-Blue Adversarial Execution with Bounded Queue (<= limit)
   const workerController = new AbortController()
@@ -6411,6 +8445,8 @@ async function runMultiAgentPrediction({
       requestId,
       perspectiveId,
       scanDigest: scanState.scanDigest,
+      macroRegime: scanState.macroRegime,
+      industries: scanState.industries,
       redTeamTargets,
       userThesis: thesis,
     })
@@ -6502,7 +8538,7 @@ async function runMultiAgentPrediction({
               const receipt = await runWorkerAttempt(perspectiveId, attempt, redTeamTargets)
               resultsById.set(perspectiveId, receipt)
               status.set(perspectiveId, 'done')
-              Object.assign(ma.agents[perspectiveId], { status: 'done' }, summarizePerspectiveTakeaway(receipt, perspectiveId))
+              Object.assign(ma.agents[perspectiveId], { status: 'done' }, summarizePerspectiveTakeaway(receipt, perspectiveId, scanState.companyNames))
               finalError = null
               break
             } catch (err) {
@@ -6559,11 +8595,13 @@ async function runMultiAgentPrediction({
   let reviewTicket = null
   let lastStage3IgnoreTurn = scanState.scanTurn
   let finalReport = null
-  for (let synthAttempt = 1; synthAttempt <= 2; synthAttempt++) {
+  let pendingDegradedResult = null
+
+  for (let synthAttempt = 1; synthAttempt <= 3; synthAttempt++) {
     if (signal.aborted) return
     if (synthAttempt > 1) {
       ma.stage = reviewTicket ? 'review' : 'synthesis'
-      ma.agents.synthesizer.status = 'retrying'
+      ma.agents.synthesizer.status = reviewTicket ? 'review' : 'retrying'
       publish()
     }
     try {
@@ -6577,6 +8615,8 @@ async function runMultiAgentPrediction({
           perspectivesById,
           lowConfidenceHypotheses,
           highlightsById,
+          macroRegime: scanState.macroRegime,
+          industries: scanState.industries,
           userThesis: thesis,
           retryHint: synthAttempt > 1 ? latestContext.lastFailure : '',
           reviewTicket,
@@ -6605,9 +8645,7 @@ async function runMultiAgentPrediction({
             publish()
           } else {
             publish({
-              progress: isDeep
-                ? '第 3 步（共 3 步）：总策略师已完成前提裁决、产业链下钻与股价测算，正在生成终版研报…'
-                : '第 3 步（共 3 步）：主裁决已拟好综合研报初稿，正在启动最后核对…',
+              progress: '第 3 步（共 3 步）：主裁决已拟好综合研报初稿，正在校验榜单与证据护栏…',
             })
           }
         },
@@ -6621,11 +8659,33 @@ async function runMultiAgentPrediction({
             publish()
             return null
           }
-          if (needsReview && meta?.kind === 'event-predict/unresolved@1') {
+          if (supportsReview && meta?.kind === 'event-predict/unresolved@1') {
             const valid = reviewTicket && callInfo.reviewAtStart === reviewTicket &&
-              meta.reviewTicket === reviewTicket && meta.reasoningProtocol === 'ep-r3' && meta.stage === 'unresolved' &&
+              meta.reviewTicket === reviewTicket && meta.reasoningProtocol === expectedProtocol && meta.stage === 'unresolved' &&
               (meta.requestId ?? meta.request_id) === requestId &&
               (meta.request_id === undefined || meta.request_id === requestId) && (meta.researchCutoff ?? null) === cutoff
+            if (valid) {
+              const reasonText = typeof meta.reason === 'string' ? meta.reason.trim().replaceAll('summary.confidenceRationale', '经营评级理由') : ''
+              pendingDegradedResult = {
+                degraded: true,
+                unsaveable: true,
+                requestId,
+                event: text,
+                researchCutoff: cutoff ?? null,
+                perspectives: PERSPECTIVE_IDS.map(id => perspectivesById[id]).filter(Boolean),
+                scenarioCandidates: Array.isArray(meta.degraded?.scenarioCandidates) ? meta.degraded.scenarioCandidates : [],
+                lowConfidence: lowConfidenceHypotheses.length ? lowConfidenceHypotheses : (meta.degraded?.lowConfidence ?? []),
+                dataGaps: Array.isArray(meta.degraded?.dataGaps) ? meta.degraded.dataGaps : [],
+                macroRegime: scanState.macroRegime ?? readMacroRegime(meta.degraded?.macroRegime) ?? null,
+                industryMap: scanState.verifiedMap ?? null,
+                publicResearch: scanState.scannedResearch ?? null,
+                governanceDisclosures: scanState.scannedDisclosures ?? [],
+                unresolvedReason: reasonText,
+                unresolvedProblems: Array.isArray(meta.unresolvedProblems) && meta.unresolvedProblems.length
+                  ? meta.unresolvedProblems.map(s => String(s).replaceAll('summary.confidenceRationale', '经营评级理由'))
+                  : [reasonText].filter(Boolean),
+              }
+            }
             return {
               errorCode: valid && typeof meta.reason === 'string' && meta.reason.trim() ? 'EP_REVIEW_UNRESOLVED' : 'EP_OUTPUT',
               errorMessage: valid && typeof meta.reason === 'string' && meta.reason.trim()
@@ -6634,11 +8694,11 @@ async function runMultiAgentPrediction({
               fatalNoRetry: true,
             }
           }
-          if (needsReview && meta?.kind === 'event-predict/review@1') {
+          if (supportsReview && meta?.kind === 'event-predict/review@1') {
             const ticket = meta.reviewTicket
             const matched = (meta.requestId ?? meta.request_id) === requestId &&
               (meta.requestId === undefined || meta.requestId === requestId) && (meta.request_id === undefined || meta.request_id === requestId)
-            if (!matched || meta.reasoningProtocol !== 'ep-r3' || meta.stage !== 'review' ||
+            if (!matched || meta.reasoningProtocol !== expectedProtocol || meta.stage !== 'review' ||
                 typeof ticket !== 'string' || !ticket.trim() || ticket.length > 96) {
               return { errorCode: 'EP_OUTPUT', errorMessage: '草稿复核回执未对应本次请求，未展示草稿。' }
             }
@@ -6647,6 +8707,7 @@ async function runMultiAgentPrediction({
             }
             reviewTicket = ticket
             latestContext.lastFailure = ''
+            latestContext.stageLabel = '阶段3 复核上榜公司'
             ma.stage = 'review'
             ma.agents.synthesizer.status = 'review'
             publish()
@@ -6665,6 +8726,7 @@ async function runMultiAgentPrediction({
             reviewAtStart: callInfo.reviewAtStart,
             scannedResearch: scanState.scannedResearch,
             scannedDisclosures: scanState.scannedDisclosures,
+            scannedMacroRegime: scanState.macroRegime,
             verifiedMap: scanState.verifiedMap,
           })
           if (outcome.errorCode) return outcome
@@ -6673,13 +8735,14 @@ async function runMultiAgentPrediction({
         getCallMeta: () => ({ reviewAtStart: reviewTicket }),
         onTurnEndBeforeDone: (reason) => ({
           errorCode: 'EP_TOOL',
-          errorMessage: (reviewTicket ? '研报初稿已完成，但最后核对环节未能收口。' : '主裁决未能提交完整研报。') +
+          errorMessage: (reviewTicket ? '研报初稿已完成，但最后复核环节未能收口。' : '主裁决未能提交完整研报。') +
             humanizeTurnError(latestContext.lastFailure || reason || ''),
         }),
       })
       break
     } catch (err) {
-      if (synthAttempt >= 2 || err?.fatalNoRetry || err?.aborted || err?.errorCode === 'EP_SESSION' || err?.errorCode === 'EP_CUTOFF') {
+      if (pendingDegradedResult && err) err.degradedResult = pendingDegradedResult
+      if (synthAttempt >= 3 || err?.fatalNoRetry || err?.aborted || err?.errorCode === 'EP_SESSION' || err?.errorCode === 'EP_CUTOFF') {
         throw err
       }
     }
@@ -6692,6 +8755,8 @@ async function runMultiAgentPrediction({
     progress: '',
     error: null,
     errorKind: null,
+    degradedResult: null,
+    awaitingConfirmation: false,
     multiAgent: cloneMultiAgent(ma),
     result: {
       ...finalReport,
@@ -6703,23 +8768,24 @@ async function runMultiAgentPrediction({
   })
 }
 
-return { runMultiAgentPrediction };
+return { formatBoardCompanyLabel, isHypotheticalScenario, runMultiAgentPrediction };
 })();
 
 /* src/client/panel/session-controller.js */
-const clientModule25 = (() => {
-const { buildPredictionPrompt, researchHorizonProblem, RESULT_TOOL, SCAN_TOOL, SCAN_META_KIND, validateSubmission } = clientModule9;
-const { readIndustryMap } = clientModule10;
+const clientModule27 = (() => {
+const { buildPredictionPrompt, researchHorizonProblem, RESULT_TOOL, SCAN_TOOL, SCAN_META_KIND, validateSubmission } = clientModule11;
+const { readIndustryMap } = clientModule12;
 const { researchCutoff } = clientModule0;
-const { perspectiveReasoningProblems, readPerspectiveCompanyImpacts, requiresImpactHorizons, requiresPerspectiveCompanyImpacts, requiresPerspectiveReasoning } = clientModule7;
-const { requiresPerspectiveCritique } = clientModule8;
+const { perspectiveReasoningProblems, readPerspectiveCompanyImpacts, requiresImpactHorizons, requiresPerspectiveCompanyImpacts, requiresPerspectiveReasoning } = clientModule9;
+const { requiresPerspectiveCritique } = clientModule10;
 const { DEEP_REQUEST_PREFIX, LOGIC_REQUEST_PREFIX, logicReviewProblems, requiresDeepDeduction, requiresLogicReview } = clientModule6;
-const { MULTI_AGENT_MAX_CONCURRENCY } = clientModule21;
-const { publicRequestMode, readPublicResearch } = clientModule11;
-const { readResultMeta } = clientModule22;
-const { readGovernanceDisclosures } = clientModule12;
-const { unpackResultArguments } = clientModule23;
-const { runMultiAgentPrediction } = clientModule24;
+const { readMacroRegime } = clientModule8;
+const { MULTI_AGENT_MAX_CONCURRENCY } = clientModule23;
+const { publicRequestMode, readPublicResearch } = clientModule13;
+const { readResultMeta } = clientModule24;
+const { readGovernanceDisclosures } = clientModule14;
+const { unpackResultArguments } = clientModule25;
+const { runMultiAgentPrediction } = clientModule26;
 
 function scanProgress(meta, requestId) {
   if (meta?.kind !== SCAN_META_KIND || (meta.request_id ?? meta.requestId) !== requestId ||
@@ -6750,6 +8816,7 @@ function validateFinalResultMeta({
   reviewAtStart,
   scannedResearch,
   scannedDisclosures,
+  scannedMacroRegime,
   verifiedMap,
 }) {
   const needsReview = requiresLogicReview(requestId)
@@ -6781,6 +8848,9 @@ function validateFinalResultMeta({
     if (meta.industryMap === undefined) result.industryMap = verifiedMap
     else if (JSON.stringify(result.industryMap) !== JSON.stringify(verifiedMap)) delete result.industryMap
   }
+  if (result && scannedMacroRegime !== undefined && result.macroRegime === undefined) {
+    result.macroRegime = scannedMacroRegime
+  }
   // Anchor new reports to the matching durable receipt, even when it is replayed later.
   if (result && Number.isSafeInteger(receiptTime) && receiptTime > 0) {
     const instant = new Date(receiptTime)
@@ -6805,12 +8875,18 @@ function validateFinalResultMeta({
     return { errorCode: 'EP_OUTPUT', errorMessage: '本次报告的五视角论证未通过校验。' + reasoningIssues.join('。') }
   }
   if (isDeep) {
+    const hasFormalRankings = (result.bullish?.length || 0) + (result.bearish?.length || 0) > 0
+    if ((hasFormalRankings || reviewTicket) &&
+        (!reviewTicket || reviewAtStart !== reviewTicket || meta.reviewTicket !== reviewTicket)) {
+      return { errorCode: 'EP_OUTPUT', errorMessage: '正式榜单非空时须先完成上榜公司复核票据签收。若刚更新插件，请完整退出并重新打开应用后重试。' }
+    }
+    const problems = (hasFormalRankings || reviewTicket) ? logicReviewProblems(result) : []
     const check = validateSubmission({ ...result, request_id: requestId })
     if (!verifiedScan || scanPending || (meta.researchCutoff ?? null) !== cutoff) {
       return { errorCode: cutoff ? 'EP_CUTOFF' : 'EP_OUTPUT', errorMessage: '最终报告未对应本次扫描及资料截至日。' }
     }
-    if (!check.ok) {
-      return { errorCode: 'EP_OUTPUT', errorMessage: '深度推演报告未通过校验。' + check.errors.join('。') }
+    if (problems.length || !check.ok) {
+      return { errorCode: 'EP_OUTPUT', errorMessage: '深度推演报告未通过校验。' + [...new Set([...problems, ...check.errors])].join('。') }
     }
   } else if (needsReview) {
     const problems = logicReviewProblems(result)
@@ -6845,7 +8921,7 @@ function createPredictionSession(sessions, {
   const list = sessions?.list
   const available = typeof sessions?.create === 'function' && typeof sessions.retain === 'function' &&
     typeof list?.getSnapshot === 'function' && typeof list.subscribe === 'function'
-  const blank = { available, sessionId: '', phase: 'idle', progress: '', reviewing: false, multiAgent: null, error: null, errorKind: null, requestId: '', event: '', result: null, industryMap: null, researchCutoff: null, publicResearch: null, governanceDisclosures: [] }
+  const blank = { available, sessionId: '', phase: 'idle', progress: '', reviewing: false, awaitingConfirmation: false, scanConfirmation: null, degradedResult: null, macroRegime: null, multiAgent: null, error: null, errorKind: null, requestId: '', event: '', result: null, industryMap: null, researchCutoff: null, publicResearch: null, governanceDisclosures: [] }
   const listeners = new Set()
   let state = { ...blank }
   let active = null
@@ -7139,13 +9215,13 @@ function createPredictionSession(sessions, {
     })
   }
 
-  function send(event, { verifyPublic, multiAgent, userThesis } = {}) {
+  function send(event, { verifyPublic, multiAgent, userThesis, skipConfirmation = false } = {}) {
     const text = typeof event === 'string' ? event.trim() : ''
     const thesis = typeof userThesis === 'string' ? userThesis.trim().slice(0, 1200) : ''
     if (disposed || active || !text || text.length > 4000) return Promise.resolve(false)
     let cutoff
     try { cutoff = researchCutoff(text) } catch (error) {
-      update({ phase: 'error', errorKind: 'EP_INPUT', error: error.message, multiAgent: null, event: text, result: null, industryMap: null, publicResearch: null, governanceDisclosures: [] })
+      update({ phase: 'error', errorKind: 'EP_INPUT', error: error.message, multiAgent: null, awaitingConfirmation: false, scanConfirmation: null, degradedResult: null, event: text, result: null, industryMap: null, publicResearch: null, governanceDisclosures: [] })
       return Promise.resolve(false)
     }
 
@@ -7168,6 +9244,7 @@ function createPredictionSession(sessions, {
       const owned = new AbortController()
       const receipt = Promise.withResolvers()
       let timer, done = false, accepted = false
+      let confirmWaiter = null
       let timeoutDetail = { lastFailure: '', stageLabel: '阶段1 统一扫描', reviewTicket: null }
       const coordinatorId = 'session-event-predict-' + requestId
       dedicated = { id: coordinatorId, boundRequestId: boundRequest, pendingEvent: text, pendingMode: mode, listed: false, confirmed: true, creation: null, submittedEvent: text }
@@ -7175,9 +9252,10 @@ function createPredictionSession(sessions, {
       function renew(detail) {
         if (done) return
         if (detail) timeoutDetail = { ...timeoutDetail, ...detail }
+        if (confirmWaiter) return
         if (timer !== undefined) clearTimer(timer)
         timer = setTimer(() => {
-          if (done) return
+          if (done || confirmWaiter) return
           fail('EP_TIMEOUT', '等待多智能体研判进展超时（' + timeoutDetail.stageLabel + '）。' +
             (timeoutDetail.lastFailure || (timeoutDetail.reviewTicket ? '已收到草稿，尚未收到复核后的最终报告。' : '')))
         }, timeoutMs)
@@ -7187,20 +9265,31 @@ function createPredictionSession(sessions, {
         if (done) return
         done = true
         if (timer !== undefined) clearTimer(timer)
+        confirmWaiter = null
         owned.abort()
         active = null
         dedicated = null
         receipt.resolve(accepted)
-        update({ ...patch, reviewing: false })
+        update({ ...patch, reviewing: false, awaitingConfirmation: false })
       }
-      const fail = (code, message) => finish({ phase: 'error', errorKind: code, error: String(message).slice(0, 512), result: null })
+      const fail = (code, message, extra = {}) => finish({ phase: 'error', errorKind: code, error: String(message).slice(0, 512), result: null, degradedResult: extra.degradedResult ?? null })
       active = {
-        cancel: () => finish({ phase: 'canceled', errorKind: 'EP_CANCEL', error: '已停止等待本次预测。', result: null }),
-        removed: () => finish({ phase: 'error', errorKind: 'EP_SESSION', error: '执行会话已移除。', sessionId: '', result: null }),
+        cancel: () => finish({ phase: 'canceled', errorKind: 'EP_CANCEL', error: '已停止等待本次预测。', result: null, degradedResult: null }),
+        returnToEdit: () => finish({ phase: 'idle', errorKind: null, error: null, progress: '', multiAgent: null, scanConfirmation: null, result: null, degradedResult: null }),
+        confirmScan: () => {
+          if (!confirmWaiter || done) return false
+          const resolveConfirm = confirmWaiter
+          confirmWaiter = null
+          renew({ stageLabel: '阶段2 独立视角推演' })
+          resolveConfirm()
+          return true
+        },
+        removed: () => finish({ phase: 'error', errorKind: 'EP_SESSION', error: '执行会话已移除。', sessionId: '', result: null, degradedResult: null }),
       }
 
       update({
-        phase: 'creating', sessionId: coordinatorId, progress: '', reviewing: false, multiAgent: null,
+        phase: 'creating', sessionId: coordinatorId, progress: '', reviewing: false, awaitingConfirmation: false,
+        scanConfirmation: null, degradedResult: null, macroRegime: null, multiAgent: null,
         error: null, errorKind: null, result: null, industryMap: null, publicResearch: null,
         governanceDisclosures: [], researchCutoff: cutoff, requestId, event: text,
       })
@@ -7212,12 +9301,31 @@ function createPredictionSession(sessions, {
         requestId,
         boundRequest,
         userThesis: thesis,
+        skipConfirmation: Boolean(skipConfirmation),
         maxConcurrency: multiAgentConcurrency,
         signal: owned.signal,
         createAndRetainTurn: runManagedTurn,
         scanProgress,
         toolReason,
         finalizeResultReceipt: { unpack: unpackResultArguments, validate: validateFinalResultMeta },
+        onAwaitConfirmation() {
+          if (timer !== undefined) clearTimer(timer)
+          return new Promise((resolve, reject) => {
+            if (done || owned.signal.aborted) {
+              const err = new Error('已取消执行。')
+              err.aborted = true
+              reject(err)
+              return
+            }
+            confirmWaiter = resolve
+            owned.signal.addEventListener('abort', () => {
+              confirmWaiter = null
+              const err = new Error('已取消执行。')
+              err.aborted = true
+              reject(err)
+            }, { once: true })
+          })
+        },
         onAccept() {
           if (done || accepted) return
           accepted = true
@@ -7231,7 +9339,9 @@ function createPredictionSession(sessions, {
       }).catch(err => {
         if (done) return
         if (err?.aborted) return
-        fail(err?.errorCode || 'EP_TOOL', err?.errorMessage || err?.message || '多智能体研判执行失败。')
+        fail(err?.errorCode || 'EP_TOOL', err?.errorMessage || err?.message || '多智能体研判执行失败。', {
+          degradedResult: err?.degradedResult ?? null,
+        })
       })
 
       return receipt.promise
@@ -7243,11 +9353,14 @@ function createPredictionSession(sessions, {
     let done = false, accepted = false, cursor = 0, idleGeneration = 0
     let currentTurn = null, ownedTurn = null, scanSummary = '', lastFailure = '', liveSeq = -Infinity
     let verifiedMap = null
-    let scannedDisclosures = [], scannedResearch = null
+    let scannedDisclosures = [], scannedResearch = null, scannedMacroRegime = undefined
     let verifiedScan = false
     const needsReview = requiresLogicReview(requestId)
+    const isDeep = requiresDeepDeduction(requestId)
+    const supportsReview = needsReview || isDeep
+    const expectedProtocol = isDeep ? 'ep-r4' : 'ep-r3'
     let reviewTicket = null
-    const reviewProgress = '草稿已收到，正在复核核心推论。'
+    const reviewProgress = isDeep ? '草稿已收到，正在复核上榜公司。' : '草稿已收到，正在复核核心推论。'
     const roots = new Map()
     const calls = new Map()
 
@@ -7289,7 +9402,7 @@ function createPredictionSession(sessions, {
       receipt.resolve(accepted)
       update({ ...patch, reviewing: false })
     }
-    const fail = (code, message) => finish({ phase: 'error', errorKind: code, error: String(message).slice(0, 512), result: null })
+    const fail = (code, message, extra = {}) => finish({ phase: 'error', errorKind: code, error: String(message).slice(0, 512), result: null, degradedResult: extra.degradedResult ?? null })
     active = {
       cancel: () => finish({ phase: 'canceled', errorKind: 'EP_CANCEL', error: '已停止等待本次预测。', result: null }),
       removed: () => finish({ phase: 'error', errorKind: 'EP_SESSION', error: '执行会话已移除。', sessionId: '', result: null }),
@@ -7309,7 +9422,7 @@ function createPredictionSession(sessions, {
         return
       }
       if (request?.request_id !== requestId || (name === SCAN_TOOL && (typeof request.event !== 'string' || request.event.trim() !== text))) return
-      if (needsReview && name === RESULT_TOOL && (typeof request.event !== 'string' || request.event.trim() !== text)) return
+      if (supportsReview && name === RESULT_TOOL && (typeof request.event !== 'string' || request.event.trim() !== text)) return
       calls.set(id, { name, parent, root, reviewAtStart: reviewTicket })
       ownedTurn ??= turn ?? currentTurn
       accept()
@@ -7333,7 +9446,7 @@ function createPredictionSession(sessions, {
           fail('EP_CUTOFF', '扫描未确认本次资料截至日 ' + cutoff + '，已停止展示本次分析。后台可能仍在运行。若刚更新插件，请等任务结束后完整退出并重新打开应用，再提交原事件。')
           return
         }
-        if (needsReview && !cutoff && meta?.researchCutoff != null) {
+        if (supportsReview && !cutoff && meta?.researchCutoff != null) {
           fail('EP_OUTPUT', '扫描回执的资料日期与本次普通研究不一致。')
           return
         }
@@ -7346,28 +9459,49 @@ function createPredictionSession(sessions, {
           verifiedScan = true
           verifiedMap = readIndustryMap(meta.industryMap, { requestId, event: text, researchCutoff: cutoff })
           scannedDisclosures = readGovernanceDisclosures(meta.governanceDisclosures, text, meta.researchCutoff, !!boundRequest)
-          update({ industryMap: verifiedMap, governanceDisclosures: scannedDisclosures, publicResearch: scannedResearch })
+          scannedMacroRegime = meta.macroRegime !== undefined ? (meta.macroRegime === null ? null : readMacroRegime(meta.macroRegime)) : undefined
+          update({ industryMap: verifiedMap, governanceDisclosures: scannedDisclosures, publicResearch: scannedResearch, ...(scannedMacroRegime !== undefined ? { macroRegime: scannedMacroRegime } : {}) })
           scanSummary = summary
           progress('正在分析影响。')
         }
         return
       }
       const scanPending = [...calls.values()].some(pending => pending.name === SCAN_TOOL)
-      if (needsReview && meta?.kind === 'event-predict/unresolved@1') {
+      if (supportsReview && meta?.kind === 'event-predict/unresolved@1') {
         const valid = verifiedScan && !scanPending && reviewTicket && call.reviewAtStart === reviewTicket &&
-          meta.reviewTicket === reviewTicket && meta.reasoningProtocol === 'ep-r3' && meta.stage === 'unresolved' &&
+          meta.reviewTicket === reviewTicket && meta.reasoningProtocol === expectedProtocol && meta.stage === 'unresolved' &&
           (meta.requestId ?? meta.request_id) === requestId &&
           (meta.request_id === undefined || meta.request_id === requestId) && (meta.researchCutoff ?? null) === cutoff
         if (valid && typeof meta.reason === 'string' && meta.reason.trim()) {
-          fail('EP_REVIEW_UNRESOLVED', '本轮复核结束，仍有推论没有通过。' + meta.reason.trim().replaceAll('summary.confidenceRationale', '经营评级理由'))
+          const reasonText = meta.reason.trim().replaceAll('summary.confidenceRationale', '经营评级理由')
+          const degradedResult = meta.degraded ? {
+            degraded: true,
+            unsaveable: true,
+            requestId,
+            event: text,
+            researchCutoff: cutoff ?? null,
+            perspectives: Array.isArray(meta.degraded.perspectives) ? meta.degraded.perspectives : [],
+            scenarioCandidates: Array.isArray(meta.degraded.scenarioCandidates) ? meta.degraded.scenarioCandidates : [],
+            lowConfidence: Array.isArray(meta.degraded.lowConfidence) ? meta.degraded.lowConfidence : [],
+            dataGaps: Array.isArray(meta.degraded.dataGaps) ? meta.degraded.dataGaps : [],
+            macroRegime: scannedMacroRegime ?? readMacroRegime(meta.degraded.macroRegime) ?? null,
+            industryMap: verifiedMap,
+            publicResearch: scannedResearch,
+            governanceDisclosures: scannedDisclosures,
+            unresolvedReason: reasonText,
+            unresolvedProblems: Array.isArray(meta.unresolvedProblems) && meta.unresolvedProblems.length
+              ? meta.unresolvedProblems.map(s => String(s).replaceAll('summary.confidenceRationale', '经营评级理由'))
+              : [reasonText],
+          } : null
+          fail('EP_REVIEW_UNRESOLVED', '本轮复核结束，仍有推论没有通过。' + reasonText, { degradedResult })
         } else fail('EP_OUTPUT', '未收到与本次草稿及资料日期一致的复核结果。')
         return
       }
-      if (needsReview && meta?.kind === 'event-predict/review@1') {
+      if (supportsReview && meta?.kind === 'event-predict/review@1') {
         const ticket = meta.reviewTicket
         const matched = (meta.requestId ?? meta.request_id) === requestId &&
           (meta.requestId === undefined || meta.requestId === requestId) && (meta.request_id === undefined || meta.request_id === requestId)
-        if (!matched || meta.reasoningProtocol !== 'ep-r3' || meta.stage !== 'review' ||
+        if (!matched || meta.reasoningProtocol !== expectedProtocol || meta.stage !== 'review' ||
             typeof ticket !== 'string' || !ticket.trim() || ticket.length > 96) {
           fail('EP_OUTPUT', '草稿复核回执未对应本次请求，未展示草稿。')
         } else if (!verifiedScan || scanPending || (meta.researchCutoff ?? null) !== cutoff) {
@@ -7392,6 +9526,7 @@ function createPredictionSession(sessions, {
         reviewAtStart: call.reviewAtStart,
         scannedResearch,
         scannedDisclosures,
+        scannedMacroRegime,
         verifiedMap,
       })
       if (outcome.errorCode) {
@@ -7399,10 +9534,10 @@ function createPredictionSession(sessions, {
         return
       }
       const result = outcome.result
-      if (needsReview) {
+      if (supportsReview) {
         finish({
-          phase: 'success', progress: '', error: null, errorKind: null,
-          result: { ...result, reasoningProtocol: 'ep-r3', ...(cutoff ? { researchCutoff: cutoff } : {}) },
+          phase: 'success', progress: '', error: null, errorKind: null, degradedResult: null,
+          result: { ...result, reasoningProtocol: expectedProtocol, ...(cutoff ? { researchCutoff: cutoff } : {}) },
         })
       } else if (cutoff) {
         finish({ phase: 'success', error: null, errorKind: null, result: { ...result, researchCutoff: cutoff } })
@@ -7471,7 +9606,7 @@ function createPredictionSession(sessions, {
     async function submit() {
       try {
         renew()
-        update({ phase: 'creating', progress: '', reviewing: false, multiAgent: null, error: null, errorKind: null, result: null, industryMap: null, publicResearch: null, governanceDisclosures: [], researchCutoff: cutoff, requestId, event: text })
+        update({ phase: 'creating', progress: '', reviewing: false, awaitingConfirmation: false, scanConfirmation: null, degradedResult: null, macroRegime: null, multiAgent: null, error: null, errorKind: null, result: null, industryMap: null, publicResearch: null, governanceDisclosures: [], researchCutoff: cutoff, requestId, event: text })
         if (done) return
         const sessionId = await ensureSession(boundRequest, text, mode)
         if (done) return
@@ -7540,6 +9675,14 @@ function createPredictionSession(sessions, {
 
   return {
     send,
+    confirmScan() {
+      return Boolean(active?.confirmScan?.())
+    },
+    returnToEdit() {
+      if (!active?.returnToEdit) return false
+      active.returnToEdit()
+      return true
+    },
     cancel() {
       if (!active) return false
       active.cancel()
@@ -7571,9 +9714,9 @@ return { createPredictionSession };
 
 /* src/client/index.js */
 (() => {
-const { PLUGIN_NAME, PANEL_ID, PANEL_KEY, PANEL_TITLE } = clientModule9;
-const { createPanel } = clientModule20;
-const { createPredictionSession } = clientModule25;
+const { PLUGIN_NAME, PANEL_ID, PANEL_KEY, PANEL_TITLE } = clientModule11;
+const { createPanel } = clientModule22;
+const { createPredictionSession } = clientModule27;
 
 window.__ModuleLoader__.load({
   id: PLUGIN_NAME,

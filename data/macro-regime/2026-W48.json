@@ -1,0 +1,549 @@
+{
+  "snapshotId": "2026-W48",
+  "asOf": "2026-11-27",
+  "source": "《跨资产水桶流动性周报》2026-W48",
+  "scores": {
+    "waterSourceScore": {
+      "value": -0.1,
+      "unit": "score",
+      "pct5y": null,
+      "observedAt": "2026-11-27",
+      "provenance": "real",
+      "source": "《跨资产水桶流动性周报》2026-W48"
+    },
+    "collateralStressScore": {
+      "value": -6.5,
+      "unit": "score",
+      "pct5y": null,
+      "observedAt": "2026-11-27",
+      "provenance": "real",
+      "source": "《跨资产水桶流动性周报》2026-W48"
+    },
+    "riskAppetiteScore": {
+      "value": -7.4,
+      "unit": "score",
+      "pct5y": null,
+      "observedAt": "2026-11-27",
+      "provenance": "real",
+      "source": "《跨资产水桶流动性周报》2026-W48"
+    },
+    "compositeLiquidityScore": {
+      "value": -5.5,
+      "unit": "score",
+      "pct5y": null,
+      "observedAt": "2026-11-27",
+      "provenance": "real",
+      "source": "《跨资产水桶流动性周报》2026-W48"
+    },
+    "cnyLiquidityScore": {
+      "value": 4.9,
+      "unit": "score",
+      "pct5y": null,
+      "observedAt": "2026-11-27",
+      "provenance": "real",
+      "source": "《跨资产水桶流动性周报》2026-W48"
+    }
+  },
+  "usd": {
+    "netLiquidity": {
+      "value": 5.808,
+      "unit": "万亿美元",
+      "pct5y": 16,
+      "observedAt": "2026-11-27",
+      "provenance": "real",
+      "source": "《跨资产水桶流动性周报》2026-W48",
+      "change4w": {
+        "value": 170,
+        "unit": "亿美元",
+        "pct5y": null,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      }
+    },
+    "tga": {
+      "value": 965.6,
+      "unit": "十亿美元",
+      "pct5y": 97,
+      "observedAt": "2026-11-27",
+      "provenance": "real",
+      "source": "《跨资产水桶流动性周报》2026-W48"
+    },
+    "rrp": {
+      "value": 0.3,
+      "unit": "十亿美元",
+      "pct5y": 4,
+      "observedAt": "2026-11-27",
+      "provenance": "real",
+      "source": "《跨资产水桶流动性周报》2026-W48"
+    },
+    "sofrMinusIorb": {
+      "value": 8,
+      "unit": "bp",
+      "pct5y": 98,
+      "observedAt": "2026-11-27",
+      "provenance": "real",
+      "source": "《跨资产水桶流动性周报》2026-W48"
+    },
+    "vix": {
+      "value": 23.81,
+      "unit": "pt",
+      "pct5y": 82,
+      "observedAt": "2026-11-27",
+      "provenance": "real",
+      "source": "《跨资产水桶流动性周报》2026-W48"
+    },
+    "dxy": {
+      "value": 104.01,
+      "unit": "pt",
+      "pct5y": 66,
+      "observedAt": "2026-11-27",
+      "provenance": "real",
+      "source": "《跨资产水桶流动性周报》2026-W48"
+    },
+    "ust10y": {
+      "value": 4.94,
+      "unit": "%",
+      "pct5y": 96,
+      "observedAt": "2026-11-27",
+      "provenance": "real",
+      "source": "《跨资产水桶流动性周报》2026-W48"
+    },
+    "ust2y": {
+      "value": 4.69,
+      "unit": "%",
+      "pct5y": 82,
+      "observedAt": "2026-11-27",
+      "provenance": "real",
+      "source": "《跨资产水桶流动性周报》2026-W48"
+    },
+    "spread10y2y": {
+      "value": 25,
+      "unit": "bp",
+      "pct5y": 55,
+      "observedAt": "2026-11-27",
+      "provenance": "real",
+      "source": "《跨资产水桶流动性周报》2026-W48"
+    }
+  },
+  "cny": {
+    "dr007": {
+      "value": 1.38,
+      "unit": "%",
+      "pct5y": 7,
+      "observedAt": "2026-11-27",
+      "provenance": "real",
+      "source": "《跨资产水桶流动性周报》2026-W48"
+    },
+    "ncdAaa3m": {
+      "value": 1.41,
+      "unit": "%",
+      "pct5y": 7,
+      "observedAt": "2026-11-27",
+      "provenance": "real",
+      "source": "《跨资产水桶流动性周报》2026-W48"
+    },
+    "usdcnyMid": {
+      "value": 6.7075,
+      "unit": "CNY/USD",
+      "pct5y": null,
+      "observedAt": "2026-11-27",
+      "provenance": "real",
+      "source": "《跨资产水桶流动性周报》2026-W48"
+    },
+    "usdcnh": {
+      "value": 6.6551,
+      "unit": "CNH/USD",
+      "pct5y": null,
+      "observedAt": "2026-11-27",
+      "provenance": "real",
+      "source": "《跨资产水桶流动性周报》2026-W48"
+    }
+  },
+  "shock": {
+    "dominantShock": {
+      "value": "liquidity_tightening+risk_off_rotation",
+      "label": "水源收紧 + 避险轮动",
+      "unit": "regime",
+      "pct5y": null,
+      "observedAt": "2026-11-27",
+      "provenance": "real",
+      "source": "《跨资产水桶流动性周报》2026-W48"
+    },
+    "riskMinusHavenSpread4w": {
+      "value": -15.38,
+      "unit": "%",
+      "pct5y": 97,
+      "pct5yNote": "绝对值位于 5 年 97 分位",
+      "observedAt": "2026-11-27",
+      "provenance": "real",
+      "source": "《跨资产水桶流动性周报》2026-W48"
+    }
+  },
+  "swSectors": {
+    "电子": {
+      "return1w": {
+        "value": 9.97,
+        "unit": "%",
+        "pct5y": 81,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      },
+      "return4w": {
+        "value": 5.15,
+        "unit": "%",
+        "pct5y": 81,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      }
+    },
+    "通信": {
+      "return1w": {
+        "value": 17.52,
+        "unit": "%",
+        "pct5y": 79,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      },
+      "return4w": {
+        "value": 0.04,
+        "unit": "%",
+        "pct5y": 79,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      }
+    },
+    "计算机": {
+      "return1w": {
+        "value": 7.27,
+        "unit": "%",
+        "pct5y": 20,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      },
+      "return4w": {
+        "value": 2.41,
+        "unit": "%",
+        "pct5y": 20,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      }
+    },
+    "食品饮料": {
+      "return1w": {
+        "value": -0.46,
+        "unit": "%",
+        "pct5y": 10,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      },
+      "return4w": {
+        "value": 2.9,
+        "unit": "%",
+        "pct5y": 10,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      }
+    },
+    "电力设备": {
+      "return1w": {
+        "value": 1.95,
+        "unit": "%",
+        "pct5y": 17,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      },
+      "return4w": {
+        "value": -3.4,
+        "unit": "%",
+        "pct5y": 17,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      }
+    },
+    "银行": {
+      "return1w": {
+        "value": -1.39,
+        "unit": "%",
+        "pct5y": 98,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      },
+      "return4w": {
+        "value": 2.16,
+        "unit": "%",
+        "pct5y": 98,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      }
+    },
+    "非银金融": {
+      "return1w": {
+        "value": 1.29,
+        "unit": "%",
+        "pct5y": 50,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      },
+      "return4w": {
+        "value": 3.91,
+        "unit": "%",
+        "pct5y": 50,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      }
+    }
+  },
+  "indices": {
+    "沪深300": {
+      "return1w": {
+        "value": 2.74,
+        "unit": "%",
+        "pct5y": 55,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      },
+      "return4w": {
+        "value": 1.95,
+        "unit": "%",
+        "pct5y": 55,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      }
+    },
+    "恒生科技": {
+      "return1w": {
+        "value": 3.61,
+        "unit": "%",
+        "pct5y": 14,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      },
+      "return4w": {
+        "value": -3.12,
+        "unit": "%",
+        "pct5y": 14,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      }
+    }
+  },
+  "northboundWeights": {
+    "AI与硬科技": {
+      "q2_2026": {
+        "value": 33.72,
+        "unit": "%",
+        "pct5y": null,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      },
+      "q3_2026": {
+        "value": 26.16,
+        "unit": "%",
+        "pct5y": null,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      }
+    },
+    "核心消费": {
+      "q2_2026": {
+        "value": 6.56,
+        "unit": "%",
+        "pct5y": null,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      },
+      "q3_2026": {
+        "value": 8.53,
+        "unit": "%",
+        "pct5y": null,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      }
+    },
+    "新能源与先进制造": {
+      "q2_2026": {
+        "value": 18.63,
+        "unit": "%",
+        "pct5y": null,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      },
+      "q3_2026": {
+        "value": 14.84,
+        "unit": "%",
+        "pct5y": null,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      }
+    },
+    "大金融": {
+      "q2_2026": {
+        "value": 7.84,
+        "unit": "%",
+        "pct5y": null,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      },
+      "q3_2026": {
+        "value": 12.63,
+        "unit": "%",
+        "pct5y": null,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      }
+    }
+  },
+  "commodities": {
+    "copper": {
+      "shfeWarrants": {
+        "value": 2044,
+        "unit": "吨",
+        "pct5y": null,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      },
+      "shfeWarrantsChange4w": {
+        "value": -81.4,
+        "unit": "%",
+        "pct5y": 1,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      },
+      "price": {
+        "value": 93660,
+        "unit": "元/吨",
+        "label": "沪铜",
+        "pct5y": null,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      },
+      "priceChange4w": {
+        "value": -13.3,
+        "unit": "%",
+        "pct5y": null,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      },
+      "supplyState": {
+        "value": "tight",
+        "verdict": "流动性冲击",
+        "unit": "state",
+        "pct5y": null,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      }
+    },
+    "crude": {
+      "usCommercialInventoryChange4w": {
+        "value": 2.02,
+        "unit": "%",
+        "pct5y": 81,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      },
+      "priceChange4w": {
+        "value": -23.5,
+        "unit": "%",
+        "label": "WTI 4周",
+        "pct5y": null,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      },
+      "supplyState": {
+        "value": "loose",
+        "unit": "state",
+        "pct5y": null,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      }
+    },
+    "gold": {
+      "gldHoldingsChange4w": {
+        "value": -1.32,
+        "unit": "%",
+        "pct5y": 29,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      },
+      "price": {
+        "value": null,
+        "unit": "USD/oz",
+        "pct5y": null,
+        "note": "本期无金价",
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      },
+      "supplyState": {
+        "value": "neutral",
+        "unit": "state",
+        "pct5y": null,
+        "observedAt": "2026-11-27",
+        "provenance": "real",
+        "source": "《跨资产水桶流动性周报》2026-W48"
+      }
+    }
+  },
+  "macroMapping": {
+    "美股科技": {
+      "value": "headwind",
+      "unit": "alignment",
+      "pct5y": null,
+      "observedAt": "2026-11-27",
+      "provenance": "real",
+      "source": "《跨资产水桶流动性周报》2026-W48"
+    },
+    "黄金": {
+      "value": "headwind",
+      "unit": "alignment",
+      "pct5y": null,
+      "observedAt": "2026-11-27",
+      "provenance": "real",
+      "source": "《跨资产水桶流动性周报》2026-W48"
+    },
+    "长端美债": {
+      "value": "neutral",
+      "unit": "alignment",
+      "pct5y": null,
+      "observedAt": "2026-11-27",
+      "provenance": "real",
+      "source": "《跨资产水桶流动性周报》2026-W48"
+    }
+  }
+}

@@ -1,15 +1,23 @@
 import { RESULT_META_KIND, readPremiseAudit, readVerificationPlan, validateResult } from '../../shared/contract.js'
-
+import { readEarningsBridge } from '../../shared/earnings-bridge.js'
+import { readMacroRegime } from '../../shared/regime-rules.js'
 import { readIndustryMap } from '../../shared/industry-map.js'
 import { readPublicResearch, readFactChecks, publicRequestMode } from './public-research.js'
 import { readGovernanceDisclosures } from './governance-disclosures.js'
 import { readPerspectiveCompanyImpacts, readPerspectiveReasoning } from '../../shared/perspective-reasoning.js'
 import { readPerspectiveCritique } from '../../shared/perspective-critique.js'
-import { readLogicReview, requiresLogicReview } from '../../shared/logic-review.js'
+import { readLogicReview, requiresDeepDeduction, requiresLogicReview } from '../../shared/logic-review.js'
 
 const resultCompanyFields = [
   'ticker', 'name', 'market', 'industry', 'segment', 'direction', 'score',
-  'mechanism', 'moat', 'priceRange', 'watch', 'perspectives', 'needsVerify', 'verifyReason', 'confidence',
+  'mechanism', 'moat', 'priceRange', 'impactTier', 'watch', 'perspectives', 'needsVerify', 'verifyReason', 'confidence',
+  'shockType', 'regimeNote', 'regimeAlignment', 'regimeReason', 'multipleCap', 'crowdedBeforeEvent',
+]
+
+const scenarioCompanyFields = [
+  'ticker', 'name', 'market', 'industry', 'segment', 'direction',
+  'mechanism', 'watch', 'perspectives',
+  'shockType', 'regimeNote', 'regimeAlignment', 'regimeReason', 'multipleCap', 'crowdedBeforeEvent',
 ]
 
 function copyResultFields(source, fields) {
@@ -23,8 +31,16 @@ function copyResultFields(source, fields) {
 
 function copyCompany(row) {
   const company = copyResultFields(row, resultCompanyFields)
+  if (row.earningsBridge !== undefined) {
+    const bridge = readEarningsBridge(row.earningsBridge)
+    if (bridge) company.earningsBridge = bridge
+  }
   if (row.evidence) company.evidence = row.evidence.map(item => copyResultFields(item, ['source', 'date', 'detail', 'scope', 'url', 'locator']))
   return company
+}
+
+function copyScenarioCompany(row) {
+  return copyResultFields(row, scenarioCompanyFields)
 }
 
 export function readResultMeta(meta, requestId) {
@@ -48,6 +64,9 @@ export function readResultMeta(meta, requestId) {
     textLists.push(row.perspectives, row.evidence)
     if (row.needsVerify && !row.verifyReason) return null
   }
+  for (const row of meta.scenarioCandidates ?? []) {
+    textLists.push(row.perspectives)
+  }
   // Array.every/some in the shared validator skip holes; a receipt must contain actual values.
   if (textLists.some(list => list !== undefined && (!Array.isArray(list) || list.includes(undefined)))) return null
 
@@ -59,12 +78,16 @@ export function readResultMeta(meta, requestId) {
   const verificationPlan = readVerificationPlan(meta.verificationPlan)
   const premiseAudit = readPremiseAudit(meta.premiseAudit)
   const userThesis = typeof meta.userThesis === 'string' && meta.userThesis.trim() ? meta.userThesis.trim() : ''
-  const logicReview = requiresLogicReview(id) && meta.reasoningProtocol === 'ep-r3' ? readLogicReview(meta.logicReview) : null
+  const logicReview = ((requiresLogicReview(id) && meta.reasoningProtocol === 'ep-r3') ||
+    (requiresDeepDeduction(id) && meta.reasoningProtocol === 'ep-r4')) && meta.logicReview
+    ? readLogicReview(meta.logicReview) : null
+  const macroRegime = meta.macroRegime === null ? null : readMacroRegime(meta.macroRegime)
   return {
     kind: RESULT_META_KIND,
     requestId: id,
     ...(publicResearch && factChecks ? { publicResearch, factChecks } : {}),
     ...(industryMap ? { industryMap } : {}),
+    ...(meta.macroRegime !== undefined ? { macroRegime } : {}),
     ...(governanceDisclosures.length ? { governanceDisclosures } : {}),
     event: meta.event,
     ...(userThesis ? { userThesis } : {}),
@@ -80,6 +103,7 @@ export function readResultMeta(meta, requestId) {
     }),
     bullish: meta.bullish.map(copyCompany),
     bearish: meta.bearish.map(copyCompany),
+    ...(Array.isArray(meta.scenarioCandidates) ? { scenarioCandidates: meta.scenarioCandidates.map(copyScenarioCompany) } : {}),
     lowConfidence: meta.lowConfidence.map(item => copyResultFields(item, ['assumption', 'why', 'watch', 'note'])),
     falsifiers: [...meta.falsifiers],
     openQuestions: [...meta.openQuestions],

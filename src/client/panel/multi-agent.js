@@ -1,10 +1,12 @@
 // 多智能体（1+4+1+1 靶向红蓝对抗）前端编排器：
-// 1) 阶段1：主会话执行一次统一扫描与证据冻结（scan_only:true）；
+// 1) 阶段1：主会话执行一次统一扫描与证据冻结（scan_only:true），默认暂停展示「题意确认」卡；
 // 2) 阶段2：最多 3 并发队列执行 4 个独立视角（industry、politics、history、conspiracy）；
 //    当 industry 与 politics 双双落定后，解锁反方 Agent（adversarial）进行红蓝靶向证伪；
-// 3) 阶段3：回到已冻结扫描的主会话，综合 5 份独立视角报告开展交叉裁决与两阶段复核定稿。
+// 3) 阶段3：回到已冻结扫描的主会话，综合 5 份独立视角报告开展交叉裁决；若正式榜单非空则进入上榜公司复核定稿。
 import { PERSPECTIVE_IDS, PERSPECTIVE_TITLES, RESULT_TOOL, SCAN_TOOL } from '../../shared/contract.js'
+import { explicitResearchHorizonDays } from '../../shared/horizon.js'
 import { requiresDeepDeduction, requiresLogicReview } from '../../shared/logic-review.js'
+import { readMacroRegime } from '../../shared/regime-rules.js'
 import {
   MULTI_AGENT_LAUNCH_ORDER,
   MULTI_AGENT_MAX_CONCURRENCY,
@@ -56,6 +58,29 @@ const DIR_LABELS = {
   undetermined: '待定',
 }
 
+export function formatBoardCompanyLabel(ticker, companyNames) {
+  const raw = typeof ticker === 'string' ? ticker.trim() : ''
+  if (!raw) return ''
+  const upper = raw.toUpperCase()
+  const code = raw.replace(/\.(?:SH|SZ|BJ|HK|TW|KS)$/iu, '')
+  const name = companyNames instanceof Map
+    ? companyNames.get(upper)
+    : (companyNames && typeof companyNames === 'object' ? companyNames[upper] : '')
+  const cleanName = typeof name === 'string' ? name.trim() : ''
+  return cleanName && cleanName.toUpperCase() !== code.toUpperCase() ? cleanName + ' ' + code : code
+}
+
+export function isHypotheticalScenario(eventText, publicResearch) {
+  if (typeof eventText === 'string' &&
+      /假设|假定|假如|如果|倘若|纯情景|(?:^|[\s，。：；])若|\b(?:suppose|hypothetical|assuming|what if)\b/iu.test(eventText)) {
+    return true
+  }
+  if (publicResearch && (!Array.isArray(publicResearch.documents) || publicResearch.documents.length === 0)) {
+    return true
+  }
+  return false
+}
+
 function clipText(value, max = 58) {
   if (typeof value !== 'string') return ''
   const normalized = value.trim().replace(/\s+/gu, ' ')
@@ -83,7 +108,7 @@ function formatOneSentenceTakeaway(raw) {
   return clipText(sentence, 58)
 }
 
-function summarizePerspectiveTakeaway(receipt, id) {
+function summarizePerspectiveTakeaway(receipt, id, companyNames) {
   const p = receipt?.perspective
   if (!p) return {}
   const headline = receipt.highlights?.headline
@@ -98,7 +123,7 @@ function summarizePerspectiveTakeaway(receipt, id) {
     const span = shortDir && longDir
       ? (shortDir === longDir ? '短长期均' + shortDir : '短' + shortDir + '/长' + longDir)
       : (shortDir || longDir || '待定')
-    return row.ticker + '（' + span + '）'
+    return formatBoardCompanyLabel(row.ticker, companyNames) + '（' + span + '）'
   })
   return {
     summary,
@@ -151,18 +176,41 @@ function cloneMultiAgent(state) {
   }
 }
 
+function buildCompanyNameMap(meta, industryMap) {
+  const map = new Map()
+  if (meta?.companyNames && typeof meta.companyNames === 'object') {
+    for (const [ticker, name] of Object.entries(meta.companyNames)) {
+      if (typeof ticker === 'string' && typeof name === 'string' && name.trim()) {
+        map.set(ticker.toUpperCase(), name.trim())
+      }
+    }
+  }
+  for (const chain of industryMap?.industries ?? []) {
+    for (const node of chain.nodes ?? []) {
+      for (const company of node.companies ?? []) {
+        if (typeof company?.ticker === 'string' && typeof company?.name === 'string' && company.name.trim()) {
+          map.set(company.ticker.toUpperCase(), company.name.trim())
+        }
+      }
+    }
+  }
+  return map
+}
+
 export async function runMultiAgentPrediction({
   text,
   cutoff,
   requestId,
   boundRequest,
   userThesis = '',
+  skipConfirmation = false,
   maxConcurrency = MULTI_AGENT_MAX_CONCURRENCY,
   signal,
   createAndRetainTurn,
   scanProgress,
   toolReason,
   finalizeResultReceipt,
+  onAwaitConfirmation,
   onAccept,
   onUpdate,
   onRenew,
@@ -171,7 +219,9 @@ export async function runMultiAgentPrediction({
 }) {
   const thesis = typeof userThesis === 'string' ? userThesis.trim().slice(0, 1200) : ''
   const isDeep = requiresDeepDeduction(requestId)
-  const needsReview = !isDeep && requiresLogicReview(requestId)
+  const needsReview = requiresLogicReview(requestId)
+  const supportsReview = isDeep || needsReview
+  const expectedProtocol = isDeep ? 'ep-r4' : 'ep-r3'
   const limit = Math.max(1, Math.min(5, Number.isSafeInteger(maxConcurrency) ? maxConcurrency : MULTI_AGENT_MAX_CONCURRENCY))
   const ma = initialSnapshotState(limit, thesis)
   const coordinatorSessionId = 'session-event-predict-' + requestId
@@ -196,6 +246,8 @@ export async function runMultiAgentPrediction({
             ? '第 1 步（共 3 步）：正在检索最新公开新闻，并查找受影响的产业链与上市公司…'
             : '第 1 步（共 3 步）：正在梳理事件涉及的产业链与重点上市公司…'
         }
+      } else if (ma.stage === 'confirming') {
+        progress = '阶段 1 扫描已完成，请确认题意后开始五视角推演。'
       } else if (ma.stage === 'perspectives' || ma.stage === 'adversarial') {
         if (polishingNames.length) {
           progress = '第 2 步（共 3 步）：「' + polishingNames[0] + '」正在细化论证细节与核对依据（已完成 ' + completed + '/5 位专家，其余专家同步推进中）…'
@@ -208,16 +260,16 @@ export async function runMultiAgentPrediction({
         }
       } else if (ma.stage === 'synthesis') {
         progress = ma.agents.synthesizer.status === 'polishing'
-          ? '第 3 步（共 3 步）：正在校准核心前提纠偏、定价权下钻与区间测算细节…'
+          ? '第 3 步（共 3 步）：正在校准核心前提审查、候选分级与结构化假设细节…'
           : isDeep
-            ? '第 3 步（共 3 步）：5 位独立专家已全部交卷！总策略师正审核核心前提、下钻高壁垒高毛利标的并测算股价空间…'
-            : '第 3 步（共 3 步）：5 位独立专家已全部交卷！正在综合正反观点与计算公司影响，即将生成完整研报…'
+            ? '第 3 步（共 3 步）：5 位独立分析师已全部交卷，总策略师正在审查前提与整理榜单分级…'
+            : '第 3 步（共 3 步）：5 位独立分析师已全部交卷，正在综合正反观点生成研报…'
       } else if (ma.stage === 'review') {
-        progress = '最后把关：研报初稿已出，正做最后一轮事实核对与逻辑校验，马上就好…'
+        progress = isDeep ? '草稿已收到，正在复核上榜公司。' : '草稿已收到，正在复核核心推论。'
       }
     }
     onUpdate({
-      phase: extra.phase ?? 'running',
+      phase: extra.phase ?? (ma.stage === 'confirming' ? 'confirming' : 'running'),
       reviewing: ma.stage === 'review',
       progress,
       multiAgent: cloneMultiAgent(ma),
@@ -285,6 +337,30 @@ export async function runMultiAgentPrediction({
       }
       const industryMap = readIndustryMap(meta.industryMap, { requestId, event: text, researchCutoff: cutoff })
       const governanceDisclosures = readGovernanceDisclosures(meta.governanceDisclosures, text, meta.researchCutoff, !!boundRequest)
+      const macroRegime = meta.macroRegime === null ? null : readMacroRegime(meta.macroRegime)
+      const companyNames = buildCompanyNameMap(meta, industryMap)
+      const industries = Array.isArray(meta.industries) && meta.industries.length
+        ? meta.industries
+        : (industryMap?.industries?.map(c => ({ id: c.id, name: c.name, matchType: c.matchType ?? 'direct', matchedKeywords: c.matchedKeywords ?? [] })) ?? [])
+      const nodeNames = Array.isArray(meta.nodeNames) && meta.nodeNames.length
+        ? meta.nodeNames
+        : (industryMap?.industries?.flatMap(c => (c.nodes ?? []).map(n => n.name)).filter(Boolean) ?? [])
+      const missing = Array.isArray(meta.missing) ? meta.missing : (industryMap?.missing ?? [])
+      const explicitHorizon = explicitResearchHorizonDays(text)
+      const scanConfirmation = {
+        requestId,
+        event: text,
+        industries,
+        nodeNames,
+        horizonDays: explicitHorizon ?? 90,
+        horizonExplicit: explicitHorizon !== null,
+        researchCutoff: cutoff ?? null,
+        isHypothetical: isHypotheticalScenario(text, publicResearch),
+        candidateCount: Number.isSafeInteger(meta.candidateCount) ? meta.candidateCount : (industryMap?.totals?.candidates ?? 0),
+        companyCount: Number.isSafeInteger(meta.companyCount) ? meta.companyCount : (meta.totals?.companies ?? 0),
+        missing,
+        macroRegime,
+      }
       const contentText = Array.isArray(content) ? content.find(part => part?.type === 'text' && typeof part.text === 'string')?.text : ''
       const scanDigest = (contentText && contentText.trim()) || (typeof meta.scanBrief === 'string' ? meta.scanBrief.trim() : '') || summary
       return {
@@ -293,6 +369,10 @@ export async function runMultiAgentPrediction({
           verifiedMap: industryMap,
           scannedDisclosures: governanceDisclosures,
           scannedResearch: publicResearch,
+          macroRegime,
+          industries,
+          companyNames,
+          scanConfirmation,
           scanDigest,
           scanTurn: callInfo?.turn ?? null,
         },
@@ -308,13 +388,24 @@ export async function runMultiAgentPrediction({
   ma.agents.scan.status = 'done'
   const docCount = scanState.scannedResearch?.documents?.length ?? 0
   ma.agents.scan.summary = scanState.scanSummary + (docCount > 0 ? ' 已核对 ' + docCount + ' 篇公开报道。' : '')
-  ma.stage = 'perspectives'
   onUpdate({
     industryMap: scanState.verifiedMap,
     governanceDisclosures: scanState.scannedDisclosures,
     publicResearch: scanState.scannedResearch,
+    macroRegime: scanState.macroRegime,
+    scanConfirmation: scanState.scanConfirmation,
   })
-  publish()
+
+  // Optional pause for Intent Confirmation Card before launching Stage 2
+  if (!skipConfirmation && typeof onAwaitConfirmation === 'function') {
+    ma.stage = 'confirming'
+    publish({ phase: 'confirming', patch: { awaitingConfirmation: true, scanConfirmation: scanState.scanConfirmation } })
+    await onAwaitConfirmation(scanState.scanConfirmation)
+    if (signal.aborted) return
+  }
+
+  ma.stage = 'perspectives'
+  publish({ phase: 'running', patch: { awaitingConfirmation: false } })
 
   // Stage 1 + 2: 4+1 Targeted Red-Blue Adversarial Execution with Bounded Queue (<= limit)
   const workerController = new AbortController()
@@ -330,6 +421,8 @@ export async function runMultiAgentPrediction({
       requestId,
       perspectiveId,
       scanDigest: scanState.scanDigest,
+      macroRegime: scanState.macroRegime,
+      industries: scanState.industries,
       redTeamTargets,
       userThesis: thesis,
     })
@@ -421,7 +514,7 @@ export async function runMultiAgentPrediction({
               const receipt = await runWorkerAttempt(perspectiveId, attempt, redTeamTargets)
               resultsById.set(perspectiveId, receipt)
               status.set(perspectiveId, 'done')
-              Object.assign(ma.agents[perspectiveId], { status: 'done' }, summarizePerspectiveTakeaway(receipt, perspectiveId))
+              Object.assign(ma.agents[perspectiveId], { status: 'done' }, summarizePerspectiveTakeaway(receipt, perspectiveId, scanState.companyNames))
               finalError = null
               break
             } catch (err) {
@@ -478,11 +571,13 @@ export async function runMultiAgentPrediction({
   let reviewTicket = null
   let lastStage3IgnoreTurn = scanState.scanTurn
   let finalReport = null
-  for (let synthAttempt = 1; synthAttempt <= 2; synthAttempt++) {
+  let pendingDegradedResult = null
+
+  for (let synthAttempt = 1; synthAttempt <= 3; synthAttempt++) {
     if (signal.aborted) return
     if (synthAttempt > 1) {
       ma.stage = reviewTicket ? 'review' : 'synthesis'
-      ma.agents.synthesizer.status = 'retrying'
+      ma.agents.synthesizer.status = reviewTicket ? 'review' : 'retrying'
       publish()
     }
     try {
@@ -496,6 +591,8 @@ export async function runMultiAgentPrediction({
           perspectivesById,
           lowConfidenceHypotheses,
           highlightsById,
+          macroRegime: scanState.macroRegime,
+          industries: scanState.industries,
           userThesis: thesis,
           retryHint: synthAttempt > 1 ? latestContext.lastFailure : '',
           reviewTicket,
@@ -524,9 +621,7 @@ export async function runMultiAgentPrediction({
             publish()
           } else {
             publish({
-              progress: isDeep
-                ? '第 3 步（共 3 步）：总策略师已完成前提裁决、产业链下钻与股价测算，正在生成终版研报…'
-                : '第 3 步（共 3 步）：主裁决已拟好综合研报初稿，正在启动最后核对…',
+              progress: '第 3 步（共 3 步）：主裁决已拟好综合研报初稿，正在校验榜单与证据护栏…',
             })
           }
         },
@@ -540,11 +635,33 @@ export async function runMultiAgentPrediction({
             publish()
             return null
           }
-          if (needsReview && meta?.kind === 'event-predict/unresolved@1') {
+          if (supportsReview && meta?.kind === 'event-predict/unresolved@1') {
             const valid = reviewTicket && callInfo.reviewAtStart === reviewTicket &&
-              meta.reviewTicket === reviewTicket && meta.reasoningProtocol === 'ep-r3' && meta.stage === 'unresolved' &&
+              meta.reviewTicket === reviewTicket && meta.reasoningProtocol === expectedProtocol && meta.stage === 'unresolved' &&
               (meta.requestId ?? meta.request_id) === requestId &&
               (meta.request_id === undefined || meta.request_id === requestId) && (meta.researchCutoff ?? null) === cutoff
+            if (valid) {
+              const reasonText = typeof meta.reason === 'string' ? meta.reason.trim().replaceAll('summary.confidenceRationale', '经营评级理由') : ''
+              pendingDegradedResult = {
+                degraded: true,
+                unsaveable: true,
+                requestId,
+                event: text,
+                researchCutoff: cutoff ?? null,
+                perspectives: PERSPECTIVE_IDS.map(id => perspectivesById[id]).filter(Boolean),
+                scenarioCandidates: Array.isArray(meta.degraded?.scenarioCandidates) ? meta.degraded.scenarioCandidates : [],
+                lowConfidence: lowConfidenceHypotheses.length ? lowConfidenceHypotheses : (meta.degraded?.lowConfidence ?? []),
+                dataGaps: Array.isArray(meta.degraded?.dataGaps) ? meta.degraded.dataGaps : [],
+                macroRegime: scanState.macroRegime ?? readMacroRegime(meta.degraded?.macroRegime) ?? null,
+                industryMap: scanState.verifiedMap ?? null,
+                publicResearch: scanState.scannedResearch ?? null,
+                governanceDisclosures: scanState.scannedDisclosures ?? [],
+                unresolvedReason: reasonText,
+                unresolvedProblems: Array.isArray(meta.unresolvedProblems) && meta.unresolvedProblems.length
+                  ? meta.unresolvedProblems.map(s => String(s).replaceAll('summary.confidenceRationale', '经营评级理由'))
+                  : [reasonText].filter(Boolean),
+              }
+            }
             return {
               errorCode: valid && typeof meta.reason === 'string' && meta.reason.trim() ? 'EP_REVIEW_UNRESOLVED' : 'EP_OUTPUT',
               errorMessage: valid && typeof meta.reason === 'string' && meta.reason.trim()
@@ -553,11 +670,11 @@ export async function runMultiAgentPrediction({
               fatalNoRetry: true,
             }
           }
-          if (needsReview && meta?.kind === 'event-predict/review@1') {
+          if (supportsReview && meta?.kind === 'event-predict/review@1') {
             const ticket = meta.reviewTicket
             const matched = (meta.requestId ?? meta.request_id) === requestId &&
               (meta.requestId === undefined || meta.requestId === requestId) && (meta.request_id === undefined || meta.request_id === requestId)
-            if (!matched || meta.reasoningProtocol !== 'ep-r3' || meta.stage !== 'review' ||
+            if (!matched || meta.reasoningProtocol !== expectedProtocol || meta.stage !== 'review' ||
                 typeof ticket !== 'string' || !ticket.trim() || ticket.length > 96) {
               return { errorCode: 'EP_OUTPUT', errorMessage: '草稿复核回执未对应本次请求，未展示草稿。' }
             }
@@ -566,6 +683,7 @@ export async function runMultiAgentPrediction({
             }
             reviewTicket = ticket
             latestContext.lastFailure = ''
+            latestContext.stageLabel = '阶段3 复核上榜公司'
             ma.stage = 'review'
             ma.agents.synthesizer.status = 'review'
             publish()
@@ -584,6 +702,7 @@ export async function runMultiAgentPrediction({
             reviewAtStart: callInfo.reviewAtStart,
             scannedResearch: scanState.scannedResearch,
             scannedDisclosures: scanState.scannedDisclosures,
+            scannedMacroRegime: scanState.macroRegime,
             verifiedMap: scanState.verifiedMap,
           })
           if (outcome.errorCode) return outcome
@@ -592,13 +711,14 @@ export async function runMultiAgentPrediction({
         getCallMeta: () => ({ reviewAtStart: reviewTicket }),
         onTurnEndBeforeDone: (reason) => ({
           errorCode: 'EP_TOOL',
-          errorMessage: (reviewTicket ? '研报初稿已完成，但最后核对环节未能收口。' : '主裁决未能提交完整研报。') +
+          errorMessage: (reviewTicket ? '研报初稿已完成，但最后复核环节未能收口。' : '主裁决未能提交完整研报。') +
             humanizeTurnError(latestContext.lastFailure || reason || ''),
         }),
       })
       break
     } catch (err) {
-      if (synthAttempt >= 2 || err?.fatalNoRetry || err?.aborted || err?.errorCode === 'EP_SESSION' || err?.errorCode === 'EP_CUTOFF') {
+      if (pendingDegradedResult && err) err.degradedResult = pendingDegradedResult
+      if (synthAttempt >= 3 || err?.fatalNoRetry || err?.aborted || err?.errorCode === 'EP_SESSION' || err?.errorCode === 'EP_CUTOFF') {
         throw err
       }
     }
@@ -611,6 +731,8 @@ export async function runMultiAgentPrediction({
     progress: '',
     error: null,
     errorKind: null,
+    degradedResult: null,
+    awaitingConfirmation: false,
     multiAgent: cloneMultiAgent(ma),
     result: {
       ...finalReport,

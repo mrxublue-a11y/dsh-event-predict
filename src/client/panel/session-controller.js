@@ -4,6 +4,7 @@ import { researchCutoff } from '../../shared/cutoff.js'
 import { perspectiveReasoningProblems, readPerspectiveCompanyImpacts, requiresImpactHorizons, requiresPerspectiveCompanyImpacts, requiresPerspectiveReasoning } from '../../shared/perspective-reasoning.js'
 import { requiresPerspectiveCritique } from '../../shared/perspective-critique.js'
 import { DEEP_REQUEST_PREFIX, LOGIC_REQUEST_PREFIX, logicReviewProblems, requiresDeepDeduction, requiresLogicReview } from '../../shared/logic-review.js'
+import { readMacroRegime } from '../../shared/regime-rules.js'
 import { MULTI_AGENT_MAX_CONCURRENCY } from '../../shared/multi-agent.js'
 import { publicRequestMode, readPublicResearch } from './public-research.js'
 import { readResultMeta } from './meta.js'
@@ -40,6 +41,7 @@ function validateFinalResultMeta({
   reviewAtStart,
   scannedResearch,
   scannedDisclosures,
+  scannedMacroRegime,
   verifiedMap,
 }) {
   const needsReview = requiresLogicReview(requestId)
@@ -71,6 +73,9 @@ function validateFinalResultMeta({
     if (meta.industryMap === undefined) result.industryMap = verifiedMap
     else if (JSON.stringify(result.industryMap) !== JSON.stringify(verifiedMap)) delete result.industryMap
   }
+  if (result && scannedMacroRegime !== undefined && result.macroRegime === undefined) {
+    result.macroRegime = scannedMacroRegime
+  }
   // Anchor new reports to the matching durable receipt, even when it is replayed later.
   if (result && Number.isSafeInteger(receiptTime) && receiptTime > 0) {
     const instant = new Date(receiptTime)
@@ -95,12 +100,18 @@ function validateFinalResultMeta({
     return { errorCode: 'EP_OUTPUT', errorMessage: '本次报告的五视角论证未通过校验。' + reasoningIssues.join('。') }
   }
   if (isDeep) {
+    const hasFormalRankings = (result.bullish?.length || 0) + (result.bearish?.length || 0) > 0
+    if ((hasFormalRankings || reviewTicket) &&
+        (!reviewTicket || reviewAtStart !== reviewTicket || meta.reviewTicket !== reviewTicket)) {
+      return { errorCode: 'EP_OUTPUT', errorMessage: '正式榜单非空时须先完成上榜公司复核票据签收。若刚更新插件，请完整退出并重新打开应用后重试。' }
+    }
+    const problems = (hasFormalRankings || reviewTicket) ? logicReviewProblems(result) : []
     const check = validateSubmission({ ...result, request_id: requestId })
     if (!verifiedScan || scanPending || (meta.researchCutoff ?? null) !== cutoff) {
       return { errorCode: cutoff ? 'EP_CUTOFF' : 'EP_OUTPUT', errorMessage: '最终报告未对应本次扫描及资料截至日。' }
     }
-    if (!check.ok) {
-      return { errorCode: 'EP_OUTPUT', errorMessage: '深度推演报告未通过校验。' + check.errors.join('。') }
+    if (problems.length || !check.ok) {
+      return { errorCode: 'EP_OUTPUT', errorMessage: '深度推演报告未通过校验。' + [...new Set([...problems, ...check.errors])].join('。') }
     }
   } else if (needsReview) {
     const problems = logicReviewProblems(result)
@@ -135,7 +146,7 @@ export function createPredictionSession(sessions, {
   const list = sessions?.list
   const available = typeof sessions?.create === 'function' && typeof sessions.retain === 'function' &&
     typeof list?.getSnapshot === 'function' && typeof list.subscribe === 'function'
-  const blank = { available, sessionId: '', phase: 'idle', progress: '', reviewing: false, multiAgent: null, error: null, errorKind: null, requestId: '', event: '', result: null, industryMap: null, researchCutoff: null, publicResearch: null, governanceDisclosures: [] }
+  const blank = { available, sessionId: '', phase: 'idle', progress: '', reviewing: false, awaitingConfirmation: false, scanConfirmation: null, degradedResult: null, macroRegime: null, multiAgent: null, error: null, errorKind: null, requestId: '', event: '', result: null, industryMap: null, researchCutoff: null, publicResearch: null, governanceDisclosures: [] }
   const listeners = new Set()
   let state = { ...blank }
   let active = null
@@ -429,13 +440,13 @@ export function createPredictionSession(sessions, {
     })
   }
 
-  function send(event, { verifyPublic, multiAgent, userThesis } = {}) {
+  function send(event, { verifyPublic, multiAgent, userThesis, skipConfirmation = false } = {}) {
     const text = typeof event === 'string' ? event.trim() : ''
     const thesis = typeof userThesis === 'string' ? userThesis.trim().slice(0, 1200) : ''
     if (disposed || active || !text || text.length > 4000) return Promise.resolve(false)
     let cutoff
     try { cutoff = researchCutoff(text) } catch (error) {
-      update({ phase: 'error', errorKind: 'EP_INPUT', error: error.message, multiAgent: null, event: text, result: null, industryMap: null, publicResearch: null, governanceDisclosures: [] })
+      update({ phase: 'error', errorKind: 'EP_INPUT', error: error.message, multiAgent: null, awaitingConfirmation: false, scanConfirmation: null, degradedResult: null, event: text, result: null, industryMap: null, publicResearch: null, governanceDisclosures: [] })
       return Promise.resolve(false)
     }
 
@@ -458,6 +469,7 @@ export function createPredictionSession(sessions, {
       const owned = new AbortController()
       const receipt = Promise.withResolvers()
       let timer, done = false, accepted = false
+      let confirmWaiter = null
       let timeoutDetail = { lastFailure: '', stageLabel: '阶段1 统一扫描', reviewTicket: null }
       const coordinatorId = 'session-event-predict-' + requestId
       dedicated = { id: coordinatorId, boundRequestId: boundRequest, pendingEvent: text, pendingMode: mode, listed: false, confirmed: true, creation: null, submittedEvent: text }
@@ -465,9 +477,10 @@ export function createPredictionSession(sessions, {
       function renew(detail) {
         if (done) return
         if (detail) timeoutDetail = { ...timeoutDetail, ...detail }
+        if (confirmWaiter) return
         if (timer !== undefined) clearTimer(timer)
         timer = setTimer(() => {
-          if (done) return
+          if (done || confirmWaiter) return
           fail('EP_TIMEOUT', '等待多智能体研判进展超时（' + timeoutDetail.stageLabel + '）。' +
             (timeoutDetail.lastFailure || (timeoutDetail.reviewTicket ? '已收到草稿，尚未收到复核后的最终报告。' : '')))
         }, timeoutMs)
@@ -477,20 +490,31 @@ export function createPredictionSession(sessions, {
         if (done) return
         done = true
         if (timer !== undefined) clearTimer(timer)
+        confirmWaiter = null
         owned.abort()
         active = null
         dedicated = null
         receipt.resolve(accepted)
-        update({ ...patch, reviewing: false })
+        update({ ...patch, reviewing: false, awaitingConfirmation: false })
       }
-      const fail = (code, message) => finish({ phase: 'error', errorKind: code, error: String(message).slice(0, 512), result: null })
+      const fail = (code, message, extra = {}) => finish({ phase: 'error', errorKind: code, error: String(message).slice(0, 512), result: null, degradedResult: extra.degradedResult ?? null })
       active = {
-        cancel: () => finish({ phase: 'canceled', errorKind: 'EP_CANCEL', error: '已停止等待本次预测。', result: null }),
-        removed: () => finish({ phase: 'error', errorKind: 'EP_SESSION', error: '执行会话已移除。', sessionId: '', result: null }),
+        cancel: () => finish({ phase: 'canceled', errorKind: 'EP_CANCEL', error: '已停止等待本次预测。', result: null, degradedResult: null }),
+        returnToEdit: () => finish({ phase: 'idle', errorKind: null, error: null, progress: '', multiAgent: null, scanConfirmation: null, result: null, degradedResult: null }),
+        confirmScan: () => {
+          if (!confirmWaiter || done) return false
+          const resolveConfirm = confirmWaiter
+          confirmWaiter = null
+          renew({ stageLabel: '阶段2 独立视角推演' })
+          resolveConfirm()
+          return true
+        },
+        removed: () => finish({ phase: 'error', errorKind: 'EP_SESSION', error: '执行会话已移除。', sessionId: '', result: null, degradedResult: null }),
       }
 
       update({
-        phase: 'creating', sessionId: coordinatorId, progress: '', reviewing: false, multiAgent: null,
+        phase: 'creating', sessionId: coordinatorId, progress: '', reviewing: false, awaitingConfirmation: false,
+        scanConfirmation: null, degradedResult: null, macroRegime: null, multiAgent: null,
         error: null, errorKind: null, result: null, industryMap: null, publicResearch: null,
         governanceDisclosures: [], researchCutoff: cutoff, requestId, event: text,
       })
@@ -502,12 +526,31 @@ export function createPredictionSession(sessions, {
         requestId,
         boundRequest,
         userThesis: thesis,
+        skipConfirmation: Boolean(skipConfirmation),
         maxConcurrency: multiAgentConcurrency,
         signal: owned.signal,
         createAndRetainTurn: runManagedTurn,
         scanProgress,
         toolReason,
         finalizeResultReceipt: { unpack: unpackResultArguments, validate: validateFinalResultMeta },
+        onAwaitConfirmation() {
+          if (timer !== undefined) clearTimer(timer)
+          return new Promise((resolve, reject) => {
+            if (done || owned.signal.aborted) {
+              const err = new Error('已取消执行。')
+              err.aborted = true
+              reject(err)
+              return
+            }
+            confirmWaiter = resolve
+            owned.signal.addEventListener('abort', () => {
+              confirmWaiter = null
+              const err = new Error('已取消执行。')
+              err.aborted = true
+              reject(err)
+            }, { once: true })
+          })
+        },
         onAccept() {
           if (done || accepted) return
           accepted = true
@@ -521,7 +564,9 @@ export function createPredictionSession(sessions, {
       }).catch(err => {
         if (done) return
         if (err?.aborted) return
-        fail(err?.errorCode || 'EP_TOOL', err?.errorMessage || err?.message || '多智能体研判执行失败。')
+        fail(err?.errorCode || 'EP_TOOL', err?.errorMessage || err?.message || '多智能体研判执行失败。', {
+          degradedResult: err?.degradedResult ?? null,
+        })
       })
 
       return receipt.promise
@@ -533,11 +578,14 @@ export function createPredictionSession(sessions, {
     let done = false, accepted = false, cursor = 0, idleGeneration = 0
     let currentTurn = null, ownedTurn = null, scanSummary = '', lastFailure = '', liveSeq = -Infinity
     let verifiedMap = null
-    let scannedDisclosures = [], scannedResearch = null
+    let scannedDisclosures = [], scannedResearch = null, scannedMacroRegime = undefined
     let verifiedScan = false
     const needsReview = requiresLogicReview(requestId)
+    const isDeep = requiresDeepDeduction(requestId)
+    const supportsReview = needsReview || isDeep
+    const expectedProtocol = isDeep ? 'ep-r4' : 'ep-r3'
     let reviewTicket = null
-    const reviewProgress = '草稿已收到，正在复核核心推论。'
+    const reviewProgress = isDeep ? '草稿已收到，正在复核上榜公司。' : '草稿已收到，正在复核核心推论。'
     const roots = new Map()
     const calls = new Map()
 
@@ -579,7 +627,7 @@ export function createPredictionSession(sessions, {
       receipt.resolve(accepted)
       update({ ...patch, reviewing: false })
     }
-    const fail = (code, message) => finish({ phase: 'error', errorKind: code, error: String(message).slice(0, 512), result: null })
+    const fail = (code, message, extra = {}) => finish({ phase: 'error', errorKind: code, error: String(message).slice(0, 512), result: null, degradedResult: extra.degradedResult ?? null })
     active = {
       cancel: () => finish({ phase: 'canceled', errorKind: 'EP_CANCEL', error: '已停止等待本次预测。', result: null }),
       removed: () => finish({ phase: 'error', errorKind: 'EP_SESSION', error: '执行会话已移除。', sessionId: '', result: null }),
@@ -599,7 +647,7 @@ export function createPredictionSession(sessions, {
         return
       }
       if (request?.request_id !== requestId || (name === SCAN_TOOL && (typeof request.event !== 'string' || request.event.trim() !== text))) return
-      if (needsReview && name === RESULT_TOOL && (typeof request.event !== 'string' || request.event.trim() !== text)) return
+      if (supportsReview && name === RESULT_TOOL && (typeof request.event !== 'string' || request.event.trim() !== text)) return
       calls.set(id, { name, parent, root, reviewAtStart: reviewTicket })
       ownedTurn ??= turn ?? currentTurn
       accept()
@@ -623,7 +671,7 @@ export function createPredictionSession(sessions, {
           fail('EP_CUTOFF', '扫描未确认本次资料截至日 ' + cutoff + '，已停止展示本次分析。后台可能仍在运行。若刚更新插件，请等任务结束后完整退出并重新打开应用，再提交原事件。')
           return
         }
-        if (needsReview && !cutoff && meta?.researchCutoff != null) {
+        if (supportsReview && !cutoff && meta?.researchCutoff != null) {
           fail('EP_OUTPUT', '扫描回执的资料日期与本次普通研究不一致。')
           return
         }
@@ -636,28 +684,49 @@ export function createPredictionSession(sessions, {
           verifiedScan = true
           verifiedMap = readIndustryMap(meta.industryMap, { requestId, event: text, researchCutoff: cutoff })
           scannedDisclosures = readGovernanceDisclosures(meta.governanceDisclosures, text, meta.researchCutoff, !!boundRequest)
-          update({ industryMap: verifiedMap, governanceDisclosures: scannedDisclosures, publicResearch: scannedResearch })
+          scannedMacroRegime = meta.macroRegime !== undefined ? (meta.macroRegime === null ? null : readMacroRegime(meta.macroRegime)) : undefined
+          update({ industryMap: verifiedMap, governanceDisclosures: scannedDisclosures, publicResearch: scannedResearch, ...(scannedMacroRegime !== undefined ? { macroRegime: scannedMacroRegime } : {}) })
           scanSummary = summary
           progress('正在分析影响。')
         }
         return
       }
       const scanPending = [...calls.values()].some(pending => pending.name === SCAN_TOOL)
-      if (needsReview && meta?.kind === 'event-predict/unresolved@1') {
+      if (supportsReview && meta?.kind === 'event-predict/unresolved@1') {
         const valid = verifiedScan && !scanPending && reviewTicket && call.reviewAtStart === reviewTicket &&
-          meta.reviewTicket === reviewTicket && meta.reasoningProtocol === 'ep-r3' && meta.stage === 'unresolved' &&
+          meta.reviewTicket === reviewTicket && meta.reasoningProtocol === expectedProtocol && meta.stage === 'unresolved' &&
           (meta.requestId ?? meta.request_id) === requestId &&
           (meta.request_id === undefined || meta.request_id === requestId) && (meta.researchCutoff ?? null) === cutoff
         if (valid && typeof meta.reason === 'string' && meta.reason.trim()) {
-          fail('EP_REVIEW_UNRESOLVED', '本轮复核结束，仍有推论没有通过。' + meta.reason.trim().replaceAll('summary.confidenceRationale', '经营评级理由'))
+          const reasonText = meta.reason.trim().replaceAll('summary.confidenceRationale', '经营评级理由')
+          const degradedResult = meta.degraded ? {
+            degraded: true,
+            unsaveable: true,
+            requestId,
+            event: text,
+            researchCutoff: cutoff ?? null,
+            perspectives: Array.isArray(meta.degraded.perspectives) ? meta.degraded.perspectives : [],
+            scenarioCandidates: Array.isArray(meta.degraded.scenarioCandidates) ? meta.degraded.scenarioCandidates : [],
+            lowConfidence: Array.isArray(meta.degraded.lowConfidence) ? meta.degraded.lowConfidence : [],
+            dataGaps: Array.isArray(meta.degraded.dataGaps) ? meta.degraded.dataGaps : [],
+            macroRegime: scannedMacroRegime ?? readMacroRegime(meta.degraded.macroRegime) ?? null,
+            industryMap: verifiedMap,
+            publicResearch: scannedResearch,
+            governanceDisclosures: scannedDisclosures,
+            unresolvedReason: reasonText,
+            unresolvedProblems: Array.isArray(meta.unresolvedProblems) && meta.unresolvedProblems.length
+              ? meta.unresolvedProblems.map(s => String(s).replaceAll('summary.confidenceRationale', '经营评级理由'))
+              : [reasonText],
+          } : null
+          fail('EP_REVIEW_UNRESOLVED', '本轮复核结束，仍有推论没有通过。' + reasonText, { degradedResult })
         } else fail('EP_OUTPUT', '未收到与本次草稿及资料日期一致的复核结果。')
         return
       }
-      if (needsReview && meta?.kind === 'event-predict/review@1') {
+      if (supportsReview && meta?.kind === 'event-predict/review@1') {
         const ticket = meta.reviewTicket
         const matched = (meta.requestId ?? meta.request_id) === requestId &&
           (meta.requestId === undefined || meta.requestId === requestId) && (meta.request_id === undefined || meta.request_id === requestId)
-        if (!matched || meta.reasoningProtocol !== 'ep-r3' || meta.stage !== 'review' ||
+        if (!matched || meta.reasoningProtocol !== expectedProtocol || meta.stage !== 'review' ||
             typeof ticket !== 'string' || !ticket.trim() || ticket.length > 96) {
           fail('EP_OUTPUT', '草稿复核回执未对应本次请求，未展示草稿。')
         } else if (!verifiedScan || scanPending || (meta.researchCutoff ?? null) !== cutoff) {
@@ -682,6 +751,7 @@ export function createPredictionSession(sessions, {
         reviewAtStart: call.reviewAtStart,
         scannedResearch,
         scannedDisclosures,
+        scannedMacroRegime,
         verifiedMap,
       })
       if (outcome.errorCode) {
@@ -689,10 +759,10 @@ export function createPredictionSession(sessions, {
         return
       }
       const result = outcome.result
-      if (needsReview) {
+      if (supportsReview) {
         finish({
-          phase: 'success', progress: '', error: null, errorKind: null,
-          result: { ...result, reasoningProtocol: 'ep-r3', ...(cutoff ? { researchCutoff: cutoff } : {}) },
+          phase: 'success', progress: '', error: null, errorKind: null, degradedResult: null,
+          result: { ...result, reasoningProtocol: expectedProtocol, ...(cutoff ? { researchCutoff: cutoff } : {}) },
         })
       } else if (cutoff) {
         finish({ phase: 'success', error: null, errorKind: null, result: { ...result, researchCutoff: cutoff } })
@@ -761,7 +831,7 @@ export function createPredictionSession(sessions, {
     async function submit() {
       try {
         renew()
-        update({ phase: 'creating', progress: '', reviewing: false, multiAgent: null, error: null, errorKind: null, result: null, industryMap: null, publicResearch: null, governanceDisclosures: [], researchCutoff: cutoff, requestId, event: text })
+        update({ phase: 'creating', progress: '', reviewing: false, awaitingConfirmation: false, scanConfirmation: null, degradedResult: null, macroRegime: null, multiAgent: null, error: null, errorKind: null, result: null, industryMap: null, publicResearch: null, governanceDisclosures: [], researchCutoff: cutoff, requestId, event: text })
         if (done) return
         const sessionId = await ensureSession(boundRequest, text, mode)
         if (done) return
@@ -830,6 +900,14 @@ export function createPredictionSession(sessions, {
 
   return {
     send,
+    confirmScan() {
+      return Boolean(active?.confirmScan?.())
+    },
+    returnToEdit() {
+      if (!active?.returnToEdit) return false
+      active.returnToEdit()
+      return true
+    },
     cancel() {
       if (!active) return false
       active.cancel()

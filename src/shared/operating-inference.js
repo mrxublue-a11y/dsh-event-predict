@@ -438,8 +438,13 @@ function namedComparator(sentence, proofs) {
   return null
 }
 
-export function operatingInferenceProblems(report, precedents = []) {
-  const sections = [
+export function operatingInferenceProblems(report, precedents = [], { rankedOnly = false } = {}) {
+  const sections = rankedOnly ? [
+    ['净效应对照', report.logicReview?.netTest], ['累计损益', report.logicReview?.carryover], ['同前提反证', report.logicReview?.samePremiseFalsifier],
+    ['恢复核验', report.logicReview?.recoveryTest], ['另行情景', report.logicReview?.changedPremise],
+    ...[...(report.bullish || []), ...(report.bearish || [])].flatMap(row => [row.mechanism, row.watch, row.verifyReason].map(value => [row.ticker || '公司行', value])),
+    ['有利条件', report.logicReview?.upside], ['不利条件', report.logicReview?.downside],
+  ] : [
     ['摘要', report.summary?.overall], ['置信依据', report.summary?.confidenceRationale],
     ...['question', 'overturn'].map(key => ['核验卡', report.verificationPlan?.[key]]),
     ['净效应对照', report.logicReview?.netTest], ['累计损益', report.logicReview?.carryover], ['同前提反证', report.logicReview?.samePremiseFalsifier],
@@ -546,7 +551,7 @@ export function operatingInferenceProblems(report, precedents = []) {
       }
     }
   }
-  const history = report.perspectives?.find(p => p.id === 'history')
+  const history = rankedOnly ? null : report.perspectives?.find(p => p.id === 'history')
   if (history?.reasoning?.supportMode === 'conditional') {
     const text = [history.narrative, history.reasoning.basis, history.reasoning.mechanism].join('。')
     const examples = text.match(/(?:19|20)\d{2}年[^，；。]{0,12}(?:暴雨|洪灾|洪涝|管制|禁令|制裁|疫情|停产|封锁|危机)/gu) || []

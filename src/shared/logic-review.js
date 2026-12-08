@@ -250,8 +250,12 @@ function isTestableZero(sentence, context, role) {
     !/(?:规则未(?:出|落地)|期限已到|政策不生效|正式生效|仅凭|所以必然)/u.test(sentence)
 }
 
-function temporalProblems(result, review) {
-  const sections = [
+function temporalProblems(result, review, { rankedOnly = false } = {}) {
+  const sections = rankedOnly ? [
+    ...coreFields.map(key => ['logicReview.' + key, review[key]]),
+    ...(result.bullish || []).map(row => [row.ticker, row.mechanism]),
+    ...(result.bearish || []).map(row => [row.ticker, row.mechanism]),
+  ] : [
     ['summary.overall', result.summary?.overall], ['summary.confidenceRationale', result.summary?.confidenceRationale],
     ...coreFields.map(key => ['logicReview.' + key, review[key]]),
     ['verificationPlan.overturn', result.verificationPlan?.overturn], ['verificationPlan.timing', result.verificationPlan?.timing],
@@ -259,16 +263,18 @@ function temporalProblems(result, review) {
     ...(result.falsifiers || []).map((value, i) => ['falsifiers[' + i + ']', value]),
   ]
   const lensContext = new Map()
-  for (const p of result.perspectives || []) {
-    if (p.reasoning?.supportMode === 'conditional') lensContext.set(p.id, [p.narrative,p.reasoning.basis,p.reasoning.mechanism,p.reasoning.countercase,...(p.mechanisms || [])].join('。'))
-    sections.push([p.id + '.narrative', p.narrative])
-    if (p.critique) for (const field of ['question','ifConfirmed','ifRefuted']) sections.push([p.id + '.critique.' + field, p.critique[field]])
-    for (const key of ['basis', 'mechanism', 'countercase', 'difference']) sections.push([p.id + '.reasoning.' + key, p.reasoning?.[key]])
-    for (const mechanism of p.mechanisms || []) sections.push([p.id + '.mechanisms', mechanism])
-    for (const company of p.companyImpacts ?? []) for (const [field,value] of companyImpactPassages(company)) {
-      sections.push([p.id + '.companyImpacts.' + company.ticker + '.' + field, value])
+  if (!rankedOnly) {
+    for (const p of result.perspectives || []) {
+      if (p.reasoning?.supportMode === 'conditional') lensContext.set(p.id, [p.narrative,p.reasoning.basis,p.reasoning.mechanism,p.reasoning.countercase,...(p.mechanisms || [])].join('。'))
+      sections.push([p.id + '.narrative', p.narrative])
+      if (p.critique) for (const field of ['question','ifConfirmed','ifRefuted']) sections.push([p.id + '.critique.' + field, p.critique[field]])
+      for (const key of ['basis', 'mechanism', 'countercase', 'difference']) sections.push([p.id + '.reasoning.' + key, p.reasoning?.[key]])
+      for (const mechanism of p.mechanisms || []) sections.push([p.id + '.mechanisms', mechanism])
+      for (const company of p.companyImpacts ?? []) for (const [field,value] of companyImpactPassages(company)) {
+        sections.push([p.id + '.companyImpacts.' + company.ticker + '.' + field, value])
+      }
+      if (p.companyGap) sections.push([p.id + '.companyGap', p.companyGap])
     }
-    if (p.companyGap) sections.push([p.id + '.companyGap', p.companyGap])
   }
   const processSources = supportedProcessTimes(result)
   const eventWindows = statements(result.event).flatMap(milestoneWindows).filter(window => window.conditional && !window.definite)
@@ -378,7 +384,12 @@ function docExposure(row, review, event) {
 }
 
 export function logicReviewProblems(result, precedents = []) {
-  if (!requiresLogicReview(result?.request_id ?? result?.requestId)) return []
+  const reqId = result?.request_id ?? result?.requestId
+  const isR3 = requiresLogicReview(reqId)
+  const isDeep = requiresDeepDeduction(reqId)
+  if (!isR3 && !isDeep) return []
+  const ranks = [...(result.bullish || []), ...(result.bearish || [])]
+  if (isDeep && !ranks.length && result.logicReview === undefined) return []
   const review = readLogicReview(result.logicReview)
   if (!review && result.logicReview && typeof result.logicReview === 'object') {
     const missing = ['netDirection', 'recoveryBasis', ...coreFields].filter(key => result.logicReview[key] == null || result.logicReview[key] === '')
@@ -391,7 +402,6 @@ export function logicReviewProblems(result, precedents = []) {
   }
   if (!review) return ['logicReview 需完整写明 netDirection、双向路径、净效应对照、恢复口径和观察方法、累计损益、同前提反证；有来源的恢复估计还需原文网址、时长短引及可比条件。']
   const issues = []
-  const ranks = [...(result.bullish || []), ...(result.bearish || [])]
   if (review.netDirection === 'undetermined' && ranks.length) issues.push('公司地域、产品或客户敞口等关键条件未确定时，两边公司榜须为空；可在视角或核验卡具名研究，勿填净影响分')
   if (review.netDirection !== 'undetermined' && !ranks.length) issues.push('没有能作净方向判断的公司行，请填写 netDirection=undetermined；行业层面的双向传导可继续保留')
   if (!comparison.test(review.netTest) || !measured.test(review.netTest)) issues.push('netTest 须说明把公司实际经营量与哪个基准、原计划或未受影响对象比较，以区分共同变化')
@@ -410,7 +420,10 @@ export function logicReviewProblems(result, precedents = []) {
   const policyOrMarket = /(?:行业|全国|市场|区域|猪|金|铜|油|煤|商品)(?:均?价|价格).{0,12}(?:上涨|上行|走高|上升|下跌)|(?:价格|猪价).{0,10}(?:上涨|上行|走高|推升)|(?:推升|推高)(?:行业)?(?:均价|价格|猪价)|(?:外国|海外|进口|竞争[对手方]*).{0,12}(?:受限|限制|禁运)|(?:限制|禁止).{0,14}(?:外国|进口|竞争对手|本国.{0,6}出口|设备对外出口)/u
   const netAssertion = /净(?:影响|利[润]?|收益|效应).{0,14}(?:转正|转负|改善|上升|反转)|(?:改为|转为|构成|必然|变成|带来)[^，,；。]{0,30}(?:利好|偏多|正面)|(?:方向|结论).{0,8}反转/u
   const companyBridge = /(?:自身|本公司|公司|实际|已签|已实现|已确认|其|中标|验收).{0,14}(?:毛利|净利|损失|销量|销售量|成本|单位费用|验收|回款|交付|客户验证|替代能力)|(?:死亡损失|出栏损失|成交价|实现售价|单位成本|可用产能|客户认证|已验收|已实现利润|替代型号)/u
-  const assertions = [result.summary?.overall, result.verificationPlan?.overturn, review.upside, review.downside, ...(result.falsifiers || []),
+  const assertions = isDeep ? [
+    review.upside, review.downside,
+    ...(result.bullish || []).map(row => row.mechanism), ...(result.bearish || []).map(row => row.mechanism),
+  ] : [result.summary?.overall, result.verificationPlan?.overturn, review.upside, review.downside, ...(result.falsifiers || []),
     ...(result.perspectives || []).flatMap(p => [p.narrative, p.reasoning?.mechanism, ...(p.mechanisms || []),
       ...(p.companyImpacts || []).flatMap(row => companyImpactPassages(row).filter(([field]) => field.endsWith('why')).map(([,value]) => value))]),
     ...(result.bullish || []).map(row => row.mechanism), ...(result.bearish || []).map(row => row.mechanism)]
@@ -459,13 +472,14 @@ export function logicReviewProblems(result, precedents = []) {
       if (!matched) issues.push('总量平稳不能确认内部或省内渠道已吸收受阻订单。请用同批次原定去向和实际签收、入库记录核验，缺少匹配时只记录尚未辨认出净变化。')
     }
   }
-  issues.push(...temporalProblems(result, review))
-  issues.push(...operatingInferenceProblems(result, precedents))
+  issues.push(...temporalProblems(result, review, { rankedOnly: isDeep }))
+  issues.push(...operatingInferenceProblems(result, precedents, { rankedOnly: isDeep }))
   return [...new Set(issues)]
 }
 
 export function logicReviewSourceProblems(result, candidates) {
-  if (!requiresLogicReview(result?.request_id ?? result?.requestId)) return []
+  const reqId = result?.request_id ?? result?.requestId
+  if (!requiresLogicReview(reqId) && !requiresDeepDeduction(reqId)) return []
   const review = readLogicReview(result.logicReview)
   if (!review || review.recoveryBasis !== 'sourced') return []
   const quote = comparableText(review.recoveryQuote)

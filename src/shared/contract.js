@@ -3,6 +3,8 @@
 import { researchCutoff } from './cutoff.js'
 import { explicitResearchHorizonDays } from './horizon.js'
 import { logicReviewProblems, requiresDeepDeduction, requiresLogicReview } from './logic-review.js'
+import { computeEarningsBridge, readEarningsBridge } from './earnings-bridge.js'
+import { REGIME_ALIGNMENT_LABELS } from './regime-rules.js'
 import { perspectiveReasoningProblems, readPerspectiveCompanyImpacts, requiresPerspectiveCompanyImpacts, requiresImpactHorizons } from './perspective-reasoning.js'
 import { critiqueRoles, perspectiveCritiqueProblems, readPerspectiveCritique, requiresPerspectiveCritique } from './perspective-critique.js'
 
@@ -123,6 +125,14 @@ const uniqueArr = (check, max = 20) => v => {
   return true
 }
 
+const isRegimeFields = v =>
+  (v.shockType === undefined || oneOf('S', 'P', 'L')(v.shockType)) &&
+  (v.regimeNote === undefined || isStr(v.regimeNote, 1, 300)) &&
+  (v.regimeAlignment === undefined || oneOf(...Object.keys(REGIME_ALIGNMENT_LABELS))(v.regimeAlignment)) &&
+  (v.regimeReason === undefined || isStr(v.regimeReason, 1, 300)) &&
+  (v.multipleCap === undefined || v.multipleCap === null || oneOf(0, 'p60', 'p80')(v.multipleCap)) &&
+  (v.crowdedBeforeEvent === undefined || v.crowdedBeforeEvent === null || isBool(v.crowdedBeforeEvent))
+
 export function isImpact(v) {
   return !!v && typeof v === 'object' && !Array.isArray(v) &&
     ticker(v.ticker) && name(v.name) &&
@@ -137,9 +147,89 @@ export function isImpact(v) {
     (v.watch === undefined || isStr(v.watch, 1, 240)) &&
     (v.moat === undefined || isStr(v.moat, 1, 400)) &&
     (v.priceRange === undefined || isStr(v.priceRange, 1, 400)) &&
+    (v.impactTier === undefined || oneOf('strong', 'medium', 'weak')(v.impactTier)) &&
+    (v.earningsBridge === undefined || readEarningsBridge(v.earningsBridge) !== null) &&
+    isRegimeFields(v) &&
     (v.perspectives === undefined || uniqueArr(oneOf(...PERSPECTIVE_IDS), 5)(v.perspectives)) &&
     (v.needsVerify === undefined || isBool(v.needsVerify)) &&
     (v.verifyReason === undefined || isStr(v.verifyReason, 1, 120))
+}
+
+export function isScenarioCandidate(v) {
+  return !!v && typeof v === 'object' && !Array.isArray(v) &&
+    v.score === undefined &&
+    ticker(v.ticker) && name(v.name) &&
+    (v.market === undefined || oneOf(...MARKETS)(v.market)) &&
+    (v.industry === undefined || isStr(v.industry, 1, 64)) &&
+    (v.segment === undefined || isStr(v.segment, 1, 96)) &&
+    oneOf('bull', 'bear')(v.direction) &&
+    meaningfulText(v.mechanism, 800) &&
+    (v.watch === undefined || isStr(v.watch, 1, 240)) &&
+    isRegimeFields(v) &&
+    (v.perspectives === undefined || uniqueArr(oneOf(...PERSPECTIVE_IDS), 5)(v.perspectives))
+}
+
+export function companyStrengthTier(score, { isScenario = false } = {}) {
+  if (isScenario || !Number.isFinite(score)) return null
+  const abs = Math.abs(score)
+  if (abs >= STRONG_IMPACT_SCORE) return '强'
+  if (abs >= 40) return '中'
+  return '弱'
+}
+
+export function companyEvidenceGrade(row, perspectives = []) {
+  if (!row || typeof row !== 'object') return '缺证'
+  if (row.evidence?.some(item => item.scope === 'exposure' && evidenceReference(item).locatable)) {
+    return '已披露'
+  }
+  if (row.needsVerify) return '缺证'
+  const hasBusinessEvidence = Array.isArray(row.evidence) && row.evidence.length > 0
+  const hasConditionalLens = Array.isArray(perspectives) && perspectives.some(p =>
+    p && p.id !== 'conspiracy' &&
+    (row.perspectives?.includes(p.id) || p.affectedTickers?.some(t => t.toUpperCase() === row.ticker?.toUpperCase())) &&
+    ['documented', 'conditional'].includes(p.reasoning?.supportMode))
+  if (hasBusinessEvidence || hasConditionalLens || (!row.needsVerify && Array.isArray(row.perspectives) && row.perspectives.length > 0 && !perspectives.length)) {
+    return '条件推断'
+  }
+  return '缺证'
+}
+
+export function companyTagDescriptor(row, { isScenario = false, perspectives = [] } = {}) {
+  const direction = row?.direction === 'bear' ? 'bear' : 'bull'
+  return {
+    direction,
+    arrow: direction === 'bull' ? '▲' : '▼',
+    name: row?.name || row?.ticker || '—',
+    ticker: row?.ticker || '',
+    strengthTier: companyStrengthTier(row?.score, { isScenario }),
+    evidenceBadge: isScenario && !row?.evidence?.length ? '条件推断' : companyEvidenceGrade(row, perspectives),
+    regimeAlignment: row?.regimeAlignment ?? null,
+    crowdedBeforeEvent: row?.crowdedBeforeEvent === true,
+  }
+}
+
+export function directionToneClass(direction, colorScheme = 'red-up') {
+  const greenUp = colorScheme === 'green-up'
+  if (direction === 'bull') return greenUp ? 'ep-tone-green' : 'ep-tone-red'
+  if (direction === 'bear') return greenUp ? 'ep-tone-red' : 'ep-tone-green'
+  return 'ep-tone-neutral'
+}
+
+export function evaluateEvidenceBanner(result) {
+  if (!result || typeof result !== 'object') return { triggered: false, reasons: [] }
+  const reasons = []
+  if (result.publicResearch && (!Array.isArray(result.publicResearch.documents) || result.publicResearch.documents.length === 0)) {
+    reasons.push('公开检索未读到外部报道原文')
+  }
+  const formalEmpty = !(result.bullish?.length > 0) && !(result.bearish?.length > 0)
+  if (formalEmpty && Array.isArray(result.scenarioCandidates) && result.scenarioCandidates.length > 0) {
+    reasons.push('正式榜单为空，当前仅含情景推演候选')
+  }
+  if (Array.isArray(result.perspectives) && result.perspectives.length > 0 &&
+      result.perspectives.every(p => (p?.reasoning?.supportMode ?? p?.supportMode) !== 'documented')) {
+    reasons.push('五个视角均无已披露（documented）直接证据支撑')
+  }
+  return { triggered: reasons.length > 0, reasons }
 }
 
 export function readPremiseAudit(values) {
@@ -218,6 +308,8 @@ export function validateResult(result) {
           errors.push(field + '.market 应为 CN/HK/US/TW/KR；新提交也接受 A股/港股/美股/台股/韩股')
         } else if (row?.evidence !== undefined && !arr(isEvidence, 6)(row.evidence)) {
           errors.push(field + '.evidence 最多6项，每项需 source、有效公开日期 YYYY-MM-DD 和 detail；scope 可用 business 或 exposure，url 为单个完整 HTTP(S) 地址，页码或章节另填 locator')
+        } else if (row?.earningsBridge !== undefined && readEarningsBridge(row.earningsBridge) === null) {
+          try { computeEarningsBridge(row.earningsBridge) } catch (err) { errors.push(field + '.earningsBridge 不合法：' + err.message) }
         } else {
           errors.push(field + ' 包含不合法公司条目，请核对证券信息、方向、分数、机制与可选字段')
         }
@@ -233,6 +325,30 @@ export function validateResult(result) {
   }
   checkList(result.bullish, 'bull', 'bullish')
   checkList(result.bearish, 'bear', 'bearish')
+  if (result.scenarioCandidates !== undefined) {
+    if (!Array.isArray(result.scenarioCandidates) || result.scenarioCandidates.length > 50) {
+      errors.push('scenarioCandidates 必须是数组且最多 50 条')
+    } else {
+      for (const [index, row] of result.scenarioCandidates.entries()) {
+        const field = 'scenarioCandidates[' + index + ']'
+        if (row?.score !== undefined) {
+          errors.push(field + ' 不得包含 score 分数（情景推演区不打分）')
+          continue
+        }
+        if (!isScenarioCandidate(row)) {
+          if (row?.market !== undefined && !MARKETS.includes(row.market)) {
+            errors.push(field + '.market 应为 CN/HK/US/TW/KR；新提交也接受 A股/港股/美股/台股/韩股')
+          } else {
+            errors.push(field + ' 格式不合法，需含 ticker、name、direction(bull|bear)、mechanism，且不含 score')
+          }
+          continue
+        }
+        if (row.perspectives?.includes('conspiracy')) {
+          errors.push(field + ' 不得引用阴谋论视角')
+        }
+      }
+    }
+  }
   if (!Array.isArray(result.lowConfidence) || result.lowConfidence.length > 10) errors.push('lowConfidence 不合法')
   else for (const item of result.lowConfidence) {
     if (!item || !isStr(item.assumption, 1, 600) || !isStr(item.why, 1, 500) || !isStr(item.watch, 1, 240) ||
@@ -278,8 +394,9 @@ function hasDirectionalSupport(row, result) {
 }
 
 function highSummarySupported(result, rows) {
-  if (requiresDeepDeduction(result.request_id)) return rows.length > 0
-  if (!requiresLogicReview(result.request_id)) return rows.length > 0 && rows.every(row => !isObservationImpact(row))
+  if (!requiresLogicReview(result.request_id) && !requiresDeepDeduction(result.request_id)) {
+    return rows.length > 0 && rows.every(row => !isObservationImpact(row))
+  }
   const supported = rows.filter(row => hasDirectionalSupport(row, result))
   if (!supported.length) return false
   if (supported.length === rows.length) return true
@@ -297,7 +414,12 @@ export function validateSubmission(input, precedents = []) {
   const normalizeRows = rows => Array.isArray(rows)
     ? rows.map(row => typeof row?.market === 'string' ? { ...row, market: canonicalMarket(row.market) } : row)
     : rows
-  const result = input && { ...input, bullish: normalizeRows(input.bullish), bearish: normalizeRows(input.bearish) }
+  const result = input && {
+    ...input,
+    bullish: normalizeRows(input.bullish),
+    bearish: normalizeRows(input.bearish),
+    ...(input.scenarioCandidates !== undefined ? { scenarioCandidates: normalizeRows(input.scenarioCandidates) } : {}),
+  }
   const check = validateResult(result)
   const horizonProblem = researchHorizonProblem(result?.event, result?.summary?.horizonDays)
   if (horizonProblem) return { ok: false, errors: [...check.errors, horizonProblem] }
@@ -305,7 +427,9 @@ export function validateSubmission(input, precedents = []) {
   let cutoff
   try { cutoff = researchCutoff(result.event) } catch (error) { return { ok: false, errors: [error.message] } }
   const errors = [...perspectiveReasoningProblems(result), ...perspectiveCritiqueProblems(result)]
-  if (requiresLogicReview(result.request_id) && result.logicReview !== undefined) errors.push(...logicReviewProblems(result, precedents))
+  if ((requiresLogicReview(result.request_id) || requiresDeepDeduction(result.request_id)) && result.logicReview !== undefined) {
+    errors.push(...logicReviewProblems(result, precedents))
+  }
   if (result.verificationPlan !== undefined && !readVerificationPlan(result.verificationPlan)) {
     errors.push('verificationPlan 应为单一对象，question（首要问题）、source（拟查来源）、timing（核查时点）、overturn（推翻条件）均需填写 1–300 字的可读文本')
   }
@@ -332,18 +456,25 @@ export function validateSubmission(input, precedents = []) {
       }
     }
     if (!meaningfulText(row.mechanism, 800)) errors.push(key + ' 缺少实际影响机制')
-    if (!deep && (row.confidence === 'high' || row.confidence === 'medium') && isObservationImpact(row)) {
-      errors.push(key + ' 公司敞口需有可定位的披露（scope=exposure，原文 URL 或具体文件名和页码/章节）；若只知道业务归类或出处不清，保留低置信或未评定的条件观察')
+    if ((row.confidence === 'high' || row.confidence === 'medium') && isObservationImpact(row)) {
+      errors.push(key + ' 公司敞口需有可定位的披露（scope=exposure，原文 URL 或具体文件名和页码/章节）；若只知道业务归类或出处不清，保留低置信或移入 scenarioCandidates 情景推演区')
     }
-    if (requiresLogicReview(result.request_id) && row.confidence === 'high' && !hasDirectionalSupport(row, result)) {
+    if ((requiresLogicReview(result.request_id) || deep) && row.confidence === 'high' && !hasDirectionalSupport(row, result)) {
       errors.push(key + ' 的高置信方向缺少同一公司、已实际引用且能支撑方向的材料视角。若所有材料视角都把这条推断评为低置信，请修正矛盾或补充依据，不靠分数或公告数量提高置信。')
     }
     if (row.confidence === 'high' || Math.abs(row.score) >= STRONG_IMPACT_SCORE) {
       if (!meaningfulText(row.watch, 240)) errors.push(key + ' 高置信或强影响需要给出应跟踪的具体指标')
-      if (!deep && isObservationImpact(row) && !(row.confidence === 'low' && hasGap && hasFalsifier)) {
-        errors.push(key + ' 若强影响仅为条件推论，保留原影响强度，明确低置信、缺失的敞口依据及失效条件；无法估计则移到待核验问题')
+      if (isObservationImpact(row) && !(row.confidence === 'low' && hasGap && hasFalsifier)) {
+        errors.push(key + ' 若强影响仅为条件推论，保留原影响强度，明确低置信、缺失的敞口依据及失效条件；无法估计则移入 scenarioCandidates 或待核验问题')
       }
     }
+  }
+  const scenarioSeen = new Set()
+  for (const row of result.scenarioCandidates || []) {
+    const key = row.ticker.toUpperCase()
+    if (seen.has(key)) errors.push(key + ' 已在正式榜单中，请勿在 scenarioCandidates 重复列出')
+    else if (scenarioSeen.has(key)) errors.push(key + ' 在 scenarioCandidates 中重复出现，请合并为一个净方向')
+    scenarioSeen.add(key)
   }
   if (result.summary.confidence === 'high') {
     const hasSupport = highSummarySupported(result, rows)
@@ -392,26 +523,37 @@ function omittedHighConfidenceTarget(result, companies, rows) {
   return null
 }
 
-export function validateCompanyUniverse(result, universeTickers) {
+export function validateCompanyUniverse(result, universeTickers, expandedTickers = universeTickers) {
   const rows = [...(result.bullish || []), ...(result.bearish || [])]
   const missing = []
   const omitted = omittedHighConfidenceTarget(result, universeTickers, rows)
   if (omitted) missing.push('总体高置信未覆盖原题明确要求判断的' + omitted + '；应保留该对象的未知并限定总体评级，不为通过校验补造公司方向')
   const cutoff = researchCutoff(result.event)
   const absent = cutoff ? ' 不在截至 ' + cutoff + ' 的合格公司候选中' : ' 不在本次扫描展示的公司候选中'
+  const absentExpanded = cutoff ? ' 不在截至 ' + cutoff + ' 的合格公司候选中' : ' 不在本次扫描覆盖的产业链公司范围内'
+  const lensPool = requiresDeepDeduction(result.request_id) ? expandedTickers : universeTickers
+  const lensAbsent = requiresDeepDeduction(result.request_id) ? absentExpanded : absent
   for (const p of result.perspectives || []) {
     for (const ticker of p.affectedTickers || []) {
-      if (!universeTickers.has(ticker.toUpperCase())) missing.push(p.title + ' 中的 ' + ticker + absent)
+      if (!lensPool.has(ticker.toUpperCase())) missing.push(p.title + ' 中的 ' + ticker + lensAbsent)
     }
   }
   for (const row of rows) {
     const key = row.ticker.toUpperCase()
-    if (!universeTickers.has(key)) missing.push(row.ticker + absent)
+    if (!universeTickers.has(key)) missing.push(row.ticker + absent + '（全链扩展公司请改放 scenarioCandidates）')
     if (row.needsVerify && !meaningfulText(row.verifyReason, 120)) missing.push(row.ticker + '(needsVerify 缺原因)')
     // Older callers may supply just a Set. The Host always supplies the snapshot company map.
     const canonical = universeTickers instanceof Map ? universeTickers.get(key) : null
     if (canonical && (row.name !== canonical.name || (row.market !== undefined && canonicalMarket(row.market) !== canonical.market))) {
       missing.push(row.ticker + ' 的名称或市场与快照不符，应为 ' + canonical.name + ' / ' + canonical.market)
+    }
+  }
+  for (const row of result.scenarioCandidates || []) {
+    const key = row.ticker.toUpperCase()
+    if (!expandedTickers.has(key)) missing.push('scenarioCandidates 中的 ' + row.ticker + absentExpanded)
+    const canonical = expandedTickers instanceof Map ? expandedTickers.get(key) : null
+    if (canonical && (row.name !== canonical.name || (row.market !== undefined && canonicalMarket(row.market) !== canonical.market))) {
+      missing.push('scenarioCandidates 中的 ' + row.ticker + ' 名称或市场与快照不符，应为 ' + canonical.name + ' / ' + canonical.market)
     }
   }
   return missing
@@ -422,13 +564,13 @@ function criticalPredictionPrompt(event, requestId) {
   const horizon = explicitResearchHorizonDays(event)
   const live = requestId.startsWith('ep-r3-web-')
   return [
-    '你为专业投研写一份有血有肉、可证伪的事件影响研究。用简体中文，先调用 ' + SCAN_TOOL + '({event:原题,request_id:"' + requestId + '"' +
+    '你为专业投研撰写一份逻辑严谨、可证伪的事件影响研究。用简体中文，先调用 ' + SCAN_TOOL + '({event:原题,request_id:"' + requestId + '"' +
       (live ? ',public_query:公开主体、动作、时期的简短关键词（纯情景填空字符串）' : '') + '})。' +
       (live ? '公开检索词省略私有资料与网址。' : '本轮仅用本地材料。') +
-      '认真消化扫描返回的产业链传导路径、环节归属标准、候选公司披露片段、可参考历史先例及公开报道/人事材料，只使用本轮回执与题设作答，不编造未见文件或股价预测。',
-    cutoff ? '这是按 ' + cutoff + ' 当时材料重建。不得使用晚于该日的资料或事后结果；若缺少截至日内披露，仍用 conditional 开展机理与公司传导推演（citations 留 []），不敷衍留空。' : '事件发生日期和公开日期分别理解。',
-    '一、五个视角要做出扎实、有穿透力、不可互换的演绎（禁止一句话敷衍或五次复述同一风险）：',
-    '每个视角 `narrative` 建议写 250–800 字，分段展开：先直说核心结论或打破哪条流行误判，再推演传导链、利益方博弈、关键张力与时滞节奏。只要该视角能开展机理或情景推演（包括行业/宏观推演），优先用 `conditional`（或引本轮扫描 URL+原句用 `documented`），不要动辄用 `insufficient` 跳过。',
+      '认真消化扫描返回的产业链传导路径、宏观流动性水位快照、环节归属标准、候选公司披露片段、可参考历史先例及公开报道/人事材料，只使用本轮回执与题设作答，不编造未见文件或股价预测。',
+    cutoff ? '这是按 ' + cutoff + ' 当时材料重建。不得使用晚于该日的资料或事后结果；若缺少截至日内披露，可用 conditional 开展机理与公司传导推演（citations 留 []）。' : '事件发生日期和公开日期分别理解。',
+    '一、五个视角需要做出具体、不可互换的演绎（避免单句带过或五次复述同一风险）：',
+    '每个视角 `narrative` 建议写 250–800 字，分段展开：先说明核心结论或常见误判，再推演传导链、利益方博弈、关键张力与时滞节奏。可依据实际材料选用 `documented`（引本轮扫描 URL+原句）、`conditional`（交代关键假设）或 `insufficient`（证据不足时如实说明缺口）。',
     '- politics（政治视角）' + critiqueRoles.politics + ' 拆解政策工具箱、决策权与执行尺度、豁免/游说窗口及反制升级与缓和两条路径。',
     '- industry（产业链视角）' + critiqueRoles.industry + ' 结合扫描的上下游拓扑链，拆解供需缺口、库存缓冲、替代弹性、议价权与毛利率在“上游→中游→下游”之间的再分配。',
     '- history（历史回顾视角）' + critiqueRoles.history + ' 若扫描匹配到历史先例，结合其原文 URL/机制与窗口表现复盘演变节奏；无直接先例时也可通过 conditional 拆解同类周期/冲击的经典传导阶段，并在 reasoning.difference 写清本次在产能、库存或制度上的结构差异。',
@@ -441,7 +583,7 @@ function criticalPredictionPrompt(event, requestId) {
     '`confidenceIndex` 为研究信心（1–100 整数，方向待定填 `null`），并写清 `confidenceBasis`（证据强在哪步、薄弱在哪步、何种事实会调级）：引用本轮扫描给该公司的披露 `url` 与连续 `locator`（放入 `citations:[{sourceRef,quote}]`，至多 3 条）并说明待核变量可评 `40–74`；仅作产业链条件推导且 `citations:[]` 时可评 `15–39`（不要随便留空或无引文给 40+）；有覆盖本期的经营实证披露可评 `75–100`。`watch` 写出具体的财务、订单、产能或价差核验指标。',
     '三、正式提交与防跳步边界：',
     '先提交完整草稿 ' + RESULT_TOOL + '({result:{request_id:"' + requestId + '",event,summary,perspectives,bullish,bearish,lowConfidence,falsifiers,openQuestions,dataGaps,disclaimers,verificationPlan,factChecks}})。`summary={overall,horizonDays:' + (horizon ?? '30–183的整数') + ',confidence:high/medium/low,confidenceRationale}`，三档置信度均须用 `confidenceRationale` 写明理由。`verificationPlan={question,source,timing,overturn}`。',
-    '`factChecks` 每项 `{claim,status,citations:[{sourceId,quote}]}`（supported/reported/disputed/unverified/hypothetical）。`bullish`/`bearish` 仅在题设或已核敞口原文（`scope:"exposure"`）明确连到具体公司时入榜；若题设未锁定具体公司敞口，两榜可留 `[]`（`netDirection:"undetermined"`），**但五视角中的 `companyImpacts` 仍须对 4–8 家候选公司给出详尽分析**。',
+    '`factChecks` 每项 `{claim,status,citations:[{sourceId,quote}]}`（supported/reported/disputed/unverified/hypothetical）。`bullish`/`bearish` 仅在题设或已核敞口原文（`scope:"exposure"`）或合规条件观察范围内且属于本轮展示候选时入榜；允许空榜，空榜本身就是有效结论。证据不足但逻辑清晰的标的，可放入 `scenarioCandidates`（不含 score）。正式榜单行可提供结构化的 `earningsBridge` 假设与出处，由宿主代码计算区间。',
     '拿到草稿 `reviewTicket` 后提交 `result={request_id,event,logicReview:{ticket,netDirection,upside,downside,netTest,recoveryBasis,recoveryTest,carryover,samePremiseFalsifier,changes?}}`。恢复时长无本轮明确原文时 `recoveryBasis` 填 `"unknown"`，正文写复核时点与检验数据而不猜测“预计几周消退/恢复”；描述订单或交付节奏时只写逻辑先后（如“需经客户验证、交付并验收后方确认收入”）或明示“若……”条件假设，避免把未经披露的经验时长写成“通常需要几个月”；不把单笔合同毛利外推为集团净利润上限，不把总量平稳直接等同于累计影响归零。拿到 `ok:true` 后再结束。',
     JSON.stringify({event}),
   ].join('\n')
@@ -504,7 +646,7 @@ export function buildPredictionPrompt(event, requestId) {
     '入榜的每行须在 perspectives 引用真正分析该代码的至少一个视角，该视角 affectedTickers 写本证券代码。缺证和非主流视角均不能支撑排序；仅有条件视角时只可作低置信或未评定的条件观察。中高公司方向须有覆盖本证券的 documented 视角及实际公司敞口，勿为了入榜编造证据；空榜允许。',
     ...(reviewed ? [
       '本次分两次调用结果工具。同一 request_id 和 event 提交完整草稿且暂不带 logicReview。收到 stage=review 后阅读实际复核问题与 reviewTicket；草稿不是最终报告。按问题重新审视原稿，必要时删除公司分数、缩回无依据的数字、改写摘要和核验卡。再调用结果工具，可交完整修订稿与 logicReview，或 {result:{request_id,event,logicReview:{ticket,...以下复核字段,changes:{summary:完整新摘要,bullish:完整新榜,bearish:完整新榜,verificationPlan:完整新卡,...}}}}。changes 只填确实改过的顶层字段。ticket 原样用回执中的 reviewTicket，不能自填。收到最终 ok:true 后结束。',
-      '首次草稿请展开有血有肉的五视角逻辑推演与代表性公司的短中长期传导，避免一句套话敷衍；同时保持条理清晰，若观察结果也可能由季节性、原有订单或其他同步变化造成，说明需要哪项更贴近受影响业务的对照。终稿优先沿用工具返回的参数外层，只补 logicReview 与确实改动的字段。',
+      '首次草稿请展开扎实具体的五视角逻辑推演与代表性公司的短中长期传导，避免套话；同时保持条理清晰，若观察结果也可能由季节性、原有订单或其他同步变化造成，说明需要哪项更贴近受影响业务的对照。终稿优先沿用工具返回的参数外层，只补 logicReview 与确实改动的字段。',
       '多家公司上榜时在 logicReview 填 companyExposures:[{ticker,exposureQuote 或 exposureAnchor}, ...]，每家只用自己的题设或披露，每个入榜代码一项。使用该表时省略全局 exposureQuote/exposureAnchor。单家公司可沿用全局字段。',
       '如果工具返回 stage=unresolved，本轮已结束，请将仍缺的依据告诉用户并停止调用。',
       '原事件名单、型号或地域敞口日后查清，是补全未知事实。只有实际状态改变才是 changedPremise，例如断运延长或新规生效。反证针对可观察的经营命题；“目前不清楚”是资料状态，应说明哪种新材料会提高可判断性。',

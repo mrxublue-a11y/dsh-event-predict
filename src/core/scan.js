@@ -3,6 +3,7 @@ import { researchCutoff } from '../shared/cutoff.js'
 import { SlError } from '../host/errors.js'
 import { createDataStore } from './repository.js'
 import { lookupGovernanceDisclosures } from './governance-disclosures.js'
+import { loadMacroRegime, macroRegimeGapMessage } from './macro-regime.js'
 import { candidateSource, eventSignals, matchPrecedents, selectCandidates } from './scan-evidence.js'
 import { exclusiveMarket, issuerListings, matchListedEntities } from './scan-entities.js'
 
@@ -186,12 +187,19 @@ export async function scanEvent(dataDir, event, captureCoverage) {
   else if (!companies.length && !cutoff) missing.push('命中的产业暂无公司覆盖')
   if (cutoff && !candidates.length) missing.push('截至 ' + cutoff + '，本地未找到符合事件及日期条件的公司证据。历史市场实际覆盖情况仍待核实。')
 
-  const governanceDisclosures = await lookupGovernanceDisclosures(store, event, cutoff)
+  const [governanceDisclosures, macroRegime] = await Promise.all([
+    lookupGovernanceDisclosures(store, event, cutoff),
+    loadMacroRegime(dataDir, { cutoff }),
+  ])
   if (governanceDisclosures?.length === 0) {
     missing.push('本地收录的公司治理公告中没有匹配该人物、职务与期间的记录。本次没有联网检索，仍需核对监管或公司公告。')
   }
+  if (!macroRegime) {
+    missing.push(macroRegimeGapMessage(cutoff))
+  }
   const result = {
     kind: SCAN_META_KIND, ...(cutoff ? { researchCutoff: cutoff } : {}), industries, nodes, companies, candidates,
+    macroRegime: macroRegime ?? null,
     ...(governanceDisclosures && { governanceDisclosures }),
     totals: { industries: industries.length, nodes: nodes.length, companies: companies.length },
     missing,
