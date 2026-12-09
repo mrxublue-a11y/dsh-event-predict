@@ -146,7 +146,7 @@ export function createPredictionSession(sessions, {
   const list = sessions?.list
   const available = typeof sessions?.create === 'function' && typeof sessions.retain === 'function' &&
     typeof list?.getSnapshot === 'function' && typeof list.subscribe === 'function'
-  const blank = { available, sessionId: '', phase: 'idle', progress: '', reviewing: false, awaitingConfirmation: false, scanConfirmation: null, degradedResult: null, macroRegime: null, multiAgent: null, error: null, errorKind: null, requestId: '', event: '', result: null, industryMap: null, researchCutoff: null, publicResearch: null, governanceDisclosures: [] }
+  const blank = { available, sessionId: '', phase: 'idle', progress: '', reviewing: false, awaitingConfirmation: false, scanConfirmation: null, degradedResult: null, synthesisResume: null, macroRegime: null, multiAgent: null, error: null, errorKind: null, requestId: '', event: '', result: null, industryMap: null, researchCutoff: null, publicResearch: null, governanceDisclosures: [] }
   const listeners = new Set()
   let state = { ...blank }
   let active = null
@@ -440,7 +440,7 @@ export function createPredictionSession(sessions, {
     })
   }
 
-  function send(event, { verifyPublic, multiAgent, userThesis, skipConfirmation = false } = {}) {
+  function send(event, { verifyPublic, multiAgent, userThesis, skipConfirmation = false, resume = null } = {}) {
     const text = typeof event === 'string' ? event.trim() : ''
     const thesis = typeof userThesis === 'string' ? userThesis.trim().slice(0, 1200) : ''
     if (disposed || active || !text || text.length > 4000) return Promise.resolve(false)
@@ -454,7 +454,8 @@ export function createPredictionSession(sessions, {
     const mode = typeof verifyPublic === 'boolean' ? (verifyPublic ? 'web' : 'local') : null
     const retryId = !dedicated?.confirmed && dedicated?.pendingEvent === text && dedicated.pendingMode === mode && !thesis && !multiAgent
       ? dedicated.boundRequestId : null
-    try { requestId = retryId || makeId(mode, multiAgent) } catch { /* Handled as an invalid request ID below. */ }
+    const resumeId = multiAgent && resume && resume.event === text && typeof resume.requestId === 'string' ? resume.requestId : null
+    try { requestId = resumeId || retryId || makeId(mode, multiAgent) } catch { /* Handled as an invalid request ID below. */ }
     if (typeof requestId !== 'string' || !/^[A-Za-z0-9_-]{1,96}$/.test(requestId)) {
       update({ phase: 'error', errorKind: 'EP_SESSION', error: '无法生成本次预测的请求标识。', multiAgent: null, requestId: '', event: text, result: null, industryMap: null, publicResearch: null, governanceDisclosures: [] })
       return Promise.resolve(false)
@@ -470,6 +471,7 @@ export function createPredictionSession(sessions, {
       const receipt = Promise.withResolvers()
       let timer, done = false, accepted = false
       let confirmWaiter = null
+      let stage3Snapshot = null
       let timeoutDetail = { lastFailure: '', stageLabel: '阶段1 统一扫描', reviewTicket: null }
       const coordinatorId = 'session-event-predict-' + requestId
       dedicated = { id: coordinatorId, boundRequestId: boundRequest, pendingEvent: text, pendingMode: mode, listed: false, confirmed: true, creation: null, submittedEvent: text }
@@ -497,7 +499,16 @@ export function createPredictionSession(sessions, {
         receipt.resolve(accepted)
         update({ ...patch, reviewing: false, awaitingConfirmation: false })
       }
-      const fail = (code, message, extra = {}) => finish({ phase: 'error', errorKind: code, error: String(message).slice(0, 512), result: null, degradedResult: extra.degradedResult ?? null })
+      const fail = (code, message, extra = {}) => {
+        // Once stage 2 is done, any later failure keeps the five lenses and a stage-3 resume point.
+        const partial = code !== 'EP_CANCEL' && stage3Snapshot ? stage3Snapshot() : null
+        const resumable = partial && !['EP_REVIEW_UNRESOLVED', 'EP_CUTOFF'].includes(code)
+        finish({
+          phase: 'error', errorKind: code, error: String(message).slice(0, 512), result: null,
+          degradedResult: extra.degradedResult ?? partial?.degraded ?? null,
+          synthesisResume: resumable ? partial.resume : null,
+        })
+      }
       active = {
         cancel: () => finish({ phase: 'canceled', errorKind: 'EP_CANCEL', error: '已停止等待本次预测。', result: null, degradedResult: null }),
         returnToEdit: () => finish({ phase: 'idle', errorKind: null, error: null, progress: '', multiAgent: null, scanConfirmation: null, result: null, degradedResult: null }),
@@ -514,7 +525,7 @@ export function createPredictionSession(sessions, {
 
       update({
         phase: 'creating', sessionId: coordinatorId, progress: '', reviewing: false, awaitingConfirmation: false,
-        scanConfirmation: null, degradedResult: null, macroRegime: null, multiAgent: null,
+        scanConfirmation: null, degradedResult: null, synthesisResume: null, macroRegime: null, multiAgent: null,
         error: null, errorKind: null, result: null, industryMap: null, publicResearch: null,
         governanceDisclosures: [], researchCutoff: cutoff, requestId, event: text,
       })
@@ -526,6 +537,7 @@ export function createPredictionSession(sessions, {
         requestId,
         boundRequest,
         userThesis: thesis,
+        resume,
         skipConfirmation: Boolean(skipConfirmation),
         maxConcurrency: multiAgentConcurrency,
         signal: owned.signal,
@@ -559,6 +571,7 @@ export function createPredictionSession(sessions, {
         },
         onUpdate(patch) { update(patch) },
         onRenew(detail) { renew(detail) },
+        onStage3Ready(snapshot) { stage3Snapshot = snapshot },
         finish,
         fail,
       }).catch(err => {
@@ -831,7 +844,7 @@ export function createPredictionSession(sessions, {
     async function submit() {
       try {
         renew()
-        update({ phase: 'creating', progress: '', reviewing: false, awaitingConfirmation: false, scanConfirmation: null, degradedResult: null, macroRegime: null, multiAgent: null, error: null, errorKind: null, result: null, industryMap: null, publicResearch: null, governanceDisclosures: [], researchCutoff: cutoff, requestId, event: text })
+        update({ phase: 'creating', progress: '', reviewing: false, awaitingConfirmation: false, scanConfirmation: null, degradedResult: null, synthesisResume: null, macroRegime: null, multiAgent: null, error: null, errorKind: null, result: null, industryMap: null, publicResearch: null, governanceDisclosures: [], researchCutoff: cutoff, requestId, event: text })
         if (done) return
         const sessionId = await ensureSession(boundRequest, text, mode)
         if (done) return
@@ -900,6 +913,16 @@ export function createPredictionSession(sessions, {
 
   return {
     send,
+    // Rerun stage 3 only, reusing the frozen scan and five lenses of the failed run.
+    rerunSynthesis() {
+      const resume = state.synthesisResume
+      if (disposed || active || !resume || state.phase !== 'error') return Promise.resolve(false)
+      if (now() > (resume.expiresAt ?? 0)) {
+        update({ synthesisResume: null, error: '中间结果已过期，无法只重跑主裁决，请重新开始预测。' })
+        return Promise.resolve(false)
+      }
+      return send(resume.event, { multiAgent: true, userThesis: resume.thesis, skipConfirmation: true, resume })
+    },
     confirmScan() {
       return Boolean(active?.confirmScan?.())
     },

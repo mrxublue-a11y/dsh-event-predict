@@ -254,6 +254,41 @@ export function readPremiseAudit(values) {
   return out
 }
 
+// Field-level diagnosis for a perspective object, so the model can self-correct.
+export function perspectiveFormatProblems(p) {
+  if (!p || typeof p !== 'object' || Array.isArray(p)) return ['不是对象']
+  const out = []
+  if (!PERSPECTIVE_IDS.includes(p.id)) out.push('id 须为 ' + PERSPECTIVE_IDS.join('/'))
+  if (!isStr(p.title, 1, 40)) out.push('title 缺失或超过 40 字')
+  if (!isStr(p.narrative, 1, 2000)) out.push(typeof p.narrative === 'string' ? 'narrative 实际 ' + p.narrative.length + ' 字，须 1..2000 字' : 'narrative 缺失')
+  if (!arr(v => isStr(v, 1, 600), 8)(p.mechanisms || [])) out.push('mechanisms 须为最多 8 条、每条 1..600 字的字符串数组')
+  if (!oneOf('high','medium','low')(p.confidence)) out.push('confidence 须为 high/medium/low')
+  if (p.affectedTickers !== undefined && !arr(ticker, 20)(p.affectedTickers)) out.push('affectedTickers 须为最多 20 个证券代码字符串')
+  return out
+}
+
+// Overlay a partial perspective revision onto the frozen/draft perspective.
+// Absent, null, empty or malformed fields keep the frozen value, so a revision
+// that only rewrites narrative/reasoning/critique no longer wipes
+// title/confidence/mechanisms and fails as “视角格式错误”.
+export function mergePerspectivePatch(base, patch) {
+  if (!base || typeof base !== 'object') return patch
+  if (!patch || typeof patch !== 'object' || Array.isArray(patch)) return base
+  const merged = { ...base }
+  for (const [key, value] of Object.entries(patch)) {
+    if (key === 'id' || key === 'title') continue
+    if (value === undefined || value === null || (typeof value === 'string' && !value.trim())) continue
+    merged[key] = value
+  }
+  merged.id = base.id
+  merged.title = PERSPECTIVE_TITLES[base.id] ?? base.title
+  if (!isStr(merged.narrative, 1, 2000)) merged.narrative = base.narrative
+  if (!arr(v => isStr(v, 1, 600), 8)(merged.mechanisms || [])) merged.mechanisms = base.mechanisms
+  if (!oneOf('high','medium','low')(merged.confidence)) merged.confidence = base.confidence
+  if (merged.affectedTickers !== undefined && !arr(ticker, 20)(merged.affectedTickers)) merged.affectedTickers = base.affectedTickers
+  return merged
+}
+
 export function validateResult(result) {
   if (!result || typeof result !== 'object' || Array.isArray(result)) return { ok: false, errors: ['结果必须是对象'] }
   const errors = []
@@ -281,7 +316,7 @@ export function validateResult(result) {
       if (!p || !PERSPECTIVE_IDS.includes(p.id) || !isStr(p.title, 1, 40) || !isStr(p.narrative, 1, 2000) ||
           !arr(v => isStr(v, 1, 600), 8)(p.mechanisms || []) || !oneOf('high','medium','low')(p.confidence) ||
           (p.affectedTickers !== undefined && !arr(ticker, 20)(p.affectedTickers))) {
-        errors.push('视角格式错误：' + p?.id)
+        errors.push('视角格式错误：' + p?.id + '（' + perspectiveFormatProblems(p).join('，') + '）')
         continue
       }
       const horizons = requiresImpactHorizons(result.request_id)

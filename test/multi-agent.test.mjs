@@ -593,7 +593,7 @@ test('多智能体 4+1 靶向红蓝对抗：严格并发 <= 3、先产业政治�
   assert.equal(snap.result.premiseAudit?.length, 1)
   assert.equal(snap.result.premiseAudit[0].verdict, 'corrected')
   assert.ok(snap.result.bullish[0].moat.includes('议价能力'))
-  assert.ok(snap.result.bullish[0].priceRange.includes('+15%~+30%'))
+  // 模型提交的 priceRange 由宿主丢弃；即使旧路径保留，界面也须标为模型推测
   assert.equal(snap.multiAgent.agents.synthesizer.status, 'done')
   assert.ok(maxConcurrentWorkers <= 3 && maxConcurrentWorkers >= 2)
   assert.ok(multiAgentSnapshots.some(state => state.agents.adversarial.status === 'blocked'))
@@ -648,8 +648,7 @@ test('多智能体 4+1 靶向红蓝对抗：严格并发 <= 3、先产业政治�
   assert.equal(findNodes(finalTree, n => n.props?.['data-user-thesis'] !== undefined).length, 1)
   assert.equal(findNodes(finalTree, n => n.props?.['data-premise-audit'] !== undefined).length, 1)
   assert.ok(textContent(finalTree).includes('壁垒与定价权'))
-  assert.ok(textContent(finalTree).includes('股价情景空间'))
-  assert.ok(textContent(finalTree).includes('+15%~+30%'))
+  if (snap.result.bullish[0].priceRange) assert.ok(textContent(finalTree).includes('模型推测·未核'))
   const continueBtn = findNodes(finalTree, n => n.props?.['data-action'] === 'continue-with-thesis')[0]
   assert.ok(continueBtn)
   continueBtn.props.onClick()

@@ -17,6 +17,8 @@ import {
   renderScenarioSection,
 } from './result-view.js'
 import { PANEL_CSS } from './styles.js'
+import { explainError } from './error-copy.js'
+import { evidenceChip } from '../../shared/metric-labels.js'
 import { createIndustryMap, INDUSTRY_MAP_CSS } from './industry-map.js'
 import { createPublicResearchView } from './public-research.js'
 import { createGovernanceDisclosures } from './governance-disclosures.js'
@@ -246,17 +248,35 @@ export function createPanel(React, createStore = createBrowserHistoryStore) {
       )
     }, [busy, phase, selected, resultAutoKey, liveHasFormalRankings, liveAlreadySaved, history.loading])
 
-    const unresolved = snapshot.errorKind === 'EP_REVIEW_UNRESOLVED'
-    const degraded = unresolved ? snapshot.degradedResult : null
+    const degraded = phase === 'error' && snapshot.degradedResult ? snapshot.degradedResult : null
+    const unresolved = snapshot.errorKind === 'EP_REVIEW_UNRESOLVED' || Boolean(degraded)
+    const synthesisFailed = degraded?.stage === 'synthesis'
+    const canRerunSynthesis = phase === 'error' && Boolean(snapshot.synthesisResume) && typeof session?.rerunSynthesis === 'function'
+    const notice = phase === 'error' || phase === 'canceled'
+      ? explainError({ kind: phase === 'canceled' ? 'EP_CANCEL' : snapshot.errorKind, message: snapshot.error, hasPartial: Boolean(degraded), canRerun: canRerunSynthesis })
+      : null
+    const rerunButton = canRerunSynthesis ? button('rerun-synthesis', '只重跑主裁决', () => { void rerunSynthesis() }, { className: 'ep-primary' }) : null
     const sameSubmittedEvent = submission.text === snapshot.event
     const showSubmittedResearch = !selected && !result && (busy || (unresolved && (!draft.trim() || sameSubmittedEvent)))
     const draftCalculation = !busy && !selected && !showSubmittedResearch && !submission.error && submission.text && submission.text !== result?.event
       ? givenCalculation(React, submission.text, { draft: true, onCopy: copy }) : null
     const progress = (phase === 'running' || phase === 'queued' || phase === 'confirming') && snapshot.progress
-    const status = phase === 'idle' ? null : h('p', {
+    const status = phase === 'idle' ? null : notice ? h('div', {
+      key: 'status', role: 'alert', className: 'ep-status ep-error-notice', 'data-phase': phase, 'data-error-kind': snapshot.errorKind || '',
+    }, [
+      h('strong', { key: 'title', className: 'ep-error-title' }, notice.title),
+      notice.hint ? h('p', { key: 'hint', className: 'ep-error-hint' }, notice.hint) : null,
+      notice.rerun && !degraded ? h('div', { key: 'actions', className: 'ep-error-actions' }, rerunButton) : null,
+      notice.detail ? h('details', { key: 'detail', className: 'ep-error-detail' }, [
+        h('summary', { key: 'summary' }, '技术详情'),
+        h('code', { key: 'code' }, notice.detail),
+        button('copy-error-detail', '复制技术详情', () => copy('事件预测插件错误\n错误代码：' + (snapshot.errorKind || '未知') +
+          '\n请求号：' + (snapshot.requestId || '—') + '\n' + notice.detail)),
+      ]) : null,
+    ]) : h('p', {
       key: 'status', role: 'status', className: 'ep-status', 'data-phase': phase,
     }, [
-      snapshot.error || progress || phaseLabels[phase],
+      progress || phaseLabels[phase],
       (phase === 'running' || phase === 'queued') && !snapshot.reviewing
         ? h('span', { key: 'long-run', className: 'ep-tip' }, snapshot.multiAgent
           ? '全程通常需 1–3 分钟；每完成一路分析，下方会提前显示初步结论。'
@@ -445,6 +465,18 @@ export function createPanel(React, createStore = createBrowserHistoryStore) {
       }
     }
 
+    async function rerunSynthesis() {
+      if (busy || typeof session?.rerunSynthesis !== 'function') return
+      showRecord(null)
+      setLiveDetailOpen(false)
+      try {
+        const accepted = await session.rerunSynthesis()
+        if (!accepted && session.getSnapshot().phase === 'error') setTip('无法只重跑主裁决（中间结果可能已过期），请重新开始预测。')
+      } catch {
+        setTip('无法只重跑主裁决，请重新开始预测。')
+      }
+    }
+
     async function continueWithThesis(thesisText) {
       const cleanThesis = typeof thesisText === 'string' ? thesisText.trim() : ''
       const targetEvent = result?.event || submission.text
@@ -600,7 +632,7 @@ export function createPanel(React, createStore = createBrowserHistoryStore) {
             item.fullResult?.researchCutoff ? h('div', { key: 'historical', className: 'ep-tip' },
               '截至日筛选 · ', h('time', { dateTime: item.fullResult.researchCutoff }, item.fullResult.researchCutoff)) : null,
             item.topBull || item.topBear ? h('div', { key: 'leaders', className: 'ep-tip' },
-              '按情景影响分 · 正向首位 ' + (item.topBull || '—') + ' · 负向首位 ' + (item.topBear || '—')) : null,
+              '影响最强 · ▲ ' + (item.topBull || '—') + ' · ▼ ' + (item.topBear || '—')) : null,
           ]),
           h('div', { key: 'actions', className: 'ep-actions' }, [
             button('open-history', '查看详情', () => showRecord(item.id)),
@@ -612,7 +644,6 @@ export function createPanel(React, createStore = createBrowserHistoryStore) {
     ])
 
     const liveResultCard = inCardHome && result ? (() => {
-      const confMap = { high: '把握高', medium: '把握中', low: '参考级' }
       const bulls = (result.bullish || []).slice(0, 3)
       const bears = (result.bearish || []).slice(0, 2)
       const scenarios = !bulls.length && !bears.length && Array.isArray(result.scenarioCandidates)
@@ -629,7 +660,7 @@ export function createPanel(React, createStore = createBrowserHistoryStore) {
               : null,
             h('span', { key: 'mode', className: 'ep-pipeline-badge' }, '4+1 深度研判'),
             result.summary?.horizonDays ? h('span', { key: 'win', className: 'ep-tag' }, result.summary.horizonDays + ' 天') : null,
-            result.summary?.confidence ? h('span', { key: 'conf', className: 'ep-tag' }, confMap[result.summary.confidence] || result.summary.confidence) : null,
+            result.summary?.confidence ? h('span', { key: 'conf', className: 'ep-tag', title: '证据支持度' }, evidenceChip(result.summary.confidence)) : null,
           ]),
           liveAlreadySaved
             ? h('span', { key: 'saved', className: 'ep-tip' }, '已存入历史 ✓')
@@ -676,7 +707,7 @@ export function createPanel(React, createStore = createBrowserHistoryStore) {
       const materials = [...new Set([...problems, ...gaps])].filter(Boolean)
       const bringBack = () => {
         const baseEvent = degraded.event || snapshot.event || draft
-        const hintLine = problems.length ? '\n【待补充材料提示】' + problems.join('；') : ''
+        const hintLine = !synthesisFailed && problems.length ? '\n【待补充材料提示】' + problems.join('；') : ''
         session?.reset?.()
         setDraft((baseEvent + hintLine).slice(0, 4000))
         setTimeout(() => globalThis.document?.getElementById?.('event-predict-input')?.focus?.(), 0)
@@ -687,15 +718,21 @@ export function createPanel(React, createStore = createBrowserHistoryStore) {
         'data-unresolved-degraded': '',
         'aria-label': '未通过终稿复核的降级展示',
       }, [
-        h('div', { key: 'banner', className: 'ep-evidence-banner', 'data-degraded-status': 'unresolved' }, [
+        h('div', { key: 'banner', className: 'ep-evidence-banner', 'data-degraded-status': synthesisFailed ? 'synthesis' : 'unresolved' }, [
           h('div', { key: 'head', className: 'ep-evidence-banner-head' }, [
-            h('span', { key: 'pill', className: 'ep-evidence-banner-pill' }, '复核状态'),
-            h('strong', { key: 'title', className: 'ep-evidence-banner-title' }, '未通过终稿复核'),
+            h('span', { key: 'pill', className: 'ep-evidence-banner-pill' }, synthesisFailed ? '生成状态' : '复核状态'),
+            h('strong', { key: 'title', className: 'ep-evidence-banner-title' }, synthesisFailed ? '总结报告未生成' : '未通过终稿复核'),
           ]),
-          h('p', { key: 'desc', className: 'ep-evidence-banner-desc' },
-            '正式榜单中的公司级敞口或恢复期推论未能通过终稿复核。以下保留已完成的视角分析与情景推演初稿供参考；本结果不能存入历史。'),
+          h('p', { key: 'desc', className: 'ep-evidence-banner-desc' }, synthesisFailed
+            ? '五路分析已完成，结果保留如下；最后一步（汇总成研报）没有通过校验。' +
+              (canRerunSynthesis ? '可以只重跑这一步，不用重新检索和分析。' : '中间结果已失效，需要重新开始预测。') + '本结果不能存入历史。'
+            : '正式榜单中的公司级敞口或恢复期推论未能通过终稿复核。以下保留已完成的视角分析与情景推演初稿供参考；本结果不能存入历史。'),
+          synthesisFailed ? h('div', { key: 'actions', className: 'ep-error-actions' }, [
+            rerunButton,
+            button('bring-back-to-input', '带回输入框', bringBack),
+          ]) : null,
         ]),
-        h('section', { key: 'materials', className: 'ep-supplemental-materials', 'data-supplemental-materials': '' }, [
+        synthesisFailed ? null : h('section', { key: 'materials', className: 'ep-supplemental-materials', 'data-supplemental-materials': '' }, [
           h('div', { key: 'head', className: 'ep-supplemental-head' }, [
             h('h3', { key: 'title' }, '可补充的材料'),
             button('bring-back-to-input', '带回输入框', bringBack, { className: 'ep-primary' }),

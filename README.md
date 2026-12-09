@@ -7,7 +7,7 @@
 **为 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 打造的事件冲击与产业链因果推演插件：先冻结事实底稿，再通过「4+1 靶向红蓝对抗」输出可溯源的投研研报。**
 
 [![简体中文](https://img.shields.io/badge/lang-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-843044.svg)](README.md) [![English](https://img.shields.io/badge/lang-English-34454f.svg)](README.en.md)
-[![version](https://img.shields.io/badge/version-0.6.0-24604e.svg)](package.json) [![dsh](https://img.shields.io/badge/DSH-%3E%3D0.2.0%20%3C0.3.0-23313b.svg)](package.json) [![license](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
+[![version](https://img.shields.io/badge/version-0.6.1-24604e.svg)](package.json) [![dsh](https://img.shields.io/badge/DSH-%3E%3D0.2.0%20%3C0.3.0-23313b.svg)](package.json) [![license](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
 
 </div>
 
@@ -37,6 +37,12 @@
   - 默认展示 **公司 × 视角短中长期矩阵**（同期限多空不一致自动高亮标注 **「视角分歧」**，点击单元格展开理由与引文，可一键切换卡片视图）；
   - 公司标签统一为 `▲/▼ + 公司名 + 强度档（强/中/弱）+ 证据等级（已披露/条件推断/缺证）+ 水位与拥挤图标`（数字分仅在详情表展示），支持本机 **红涨绿跌 / 绿涨红跌** 切换与 `Cmd/Ctrl + Enter` 快捷提交；
   - 复核未通过时降级保留已完成视角与情景区、列出「可补充的材料」并支持一键带回输入框（禁存历史）；历史记录区分 `tier: "evidence" | "scenario"`（仅正式榜单非空时自动入库）。
+- **失败可续跑、报错说人话（v0.6.1）**：
+  - 五路分析完成后，主裁决（总结报告）即使校验失败或超时，页面也会保留五个视角的完整内容，并提供 **「只重跑主裁决」**：复用本次扫描与五个视角，只重跑第 3 步（中间结果保留约 2 小时）；
+  - 报错先给白话说明和下一步建议，原始校验信息折叠在 **「技术详情」**，可一键复制（附错误代码与请求号）；
+  - 主裁决修订视角时按字段合并到阶段 2 冻结稿，修复 DeepSeek 等模型只交部分字段时出现的「视角格式错误：politics/industry/…」。
+- **股价推测护栏（v0.6.1）**：Prompt 不再要求股价/估值数字；模型提交的 `priceRange` 由宿主丢弃；正文中出现的「股价看高 X%」「估值修复至 N 倍」「目标价」等自动标注 **「模型推测·未核」**，理由中的具体经营数字未附引文时提示 **「数字未附出处」**。
+- **统一指标与配色（v0.6.1）**：全站只保留两个指标——**影响强度**（强/中/弱，明细表附 −100～+100 分，不是涨跌幅）与 **证据支持度**（高/中/低，分期限 0–100，不是概率）；红绿只表示涨跌方向，完成/已核实等状态改用深青色，五个视角识别色避开红绿。
 - **本地事务存档与事后复盘**：使用浏览器 `IndexedDB` + `BroadcastChannel` 多窗口同步保存最多 50 份研报（支持从早期 `localStorage` 自动迁移），内置 **经营事实复核** 账本与 **26 个归档窗口/手录市场表现核对**。
 
 ---

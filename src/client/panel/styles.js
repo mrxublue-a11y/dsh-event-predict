@@ -4,6 +4,8 @@ export const PANEL_CSS = `
   --ep-bg:#e9edef; --ep-surface:#fdfdfb; --ep-inset:#f0f3f3;
   --ep-text:#18242c; --ep-subtle:#34454f; --ep-muted:#52636e;
   --ep-line:#bbc5c8; --ep-red:#b4232c; --ep-green:#186a4b;
+  /* red/green mean price direction only; status uses --ep-ok, problems use amber */
+  --ep-ok:#2b6178; --ep-ok-bg:#eaf2f5; --ep-ok-border:#9fbccb;
   --ep-ink:#23313b; --ep-accent:#1f4f63;
   --ep-amber-bg:#fff8e6; --ep-amber-pill:#fde68a; --ep-amber-border:#d97706; --ep-amber-ink:#854d0e;
   --ep-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -54,7 +56,7 @@ export const PANEL_CSS = `
 [data-event-predict-panel] .ep-input-head { margin-bottom:10px; }
 [data-event-predict-panel] .ep-input-head label { font:700 24px/1.35 var(--ep-serif); }
 [data-event-predict-panel] .ep-input-meta { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; }
-[data-event-predict-panel] .ep-input-error { margin:8px 0; color:var(--ep-red); }
+[data-event-predict-panel] .ep-input-error { margin:8px 0; color:var(--ep-amber-ink); font-weight:600; }
 [data-event-predict-panel] :is(.ep-examples,.ep-run-row,.ep-actions) { display:flex; flex-wrap:wrap; gap:7px; align-items:center; min-width:0; }
 [data-event-predict-panel] .ep-examples { margin-top:10px; }
 [data-event-predict-panel] .ep-example { font-size:12px; min-height:30px; padding:3px 8px; }
@@ -62,7 +64,17 @@ export const PANEL_CSS = `
 [data-event-predict-panel] .ep-status { margin-top:12px; border-inline-start:3px solid var(--ep-muted); padding-inline-start:10px; color:var(--ep-subtle); }
 [data-event-predict-panel] .ep-status[data-phase="error"] { border-color:var(--ep-amber-border); }
 [data-event-predict-panel] .ep-status[data-phase="confirming"] { border-color:var(--ep-amber-border); color:var(--ep-amber-ink); font-weight:600; }
-[data-event-predict-panel] .ep-status[data-phase="success"] { border-color:var(--ep-green); }
+[data-event-predict-panel] .ep-status[data-phase="success"] { border-color:var(--ep-ok); }
+[data-event-predict-panel] .ep-error-notice { display:grid; gap:6px; color:inherit; }
+[data-event-predict-panel] .ep-metric-legend { margin-top:6px; font-size:12px; }
+[data-event-predict-panel] .ep-tag-strength { font-weight:600; }
+[data-event-predict-panel] .ep-error-title { font-size:14px; }
+[data-event-predict-panel] .ep-error-hint { margin:0; color:var(--ep-subtle); }
+[data-event-predict-panel] .ep-error-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+[data-event-predict-panel] .ep-error-detail summary { cursor:pointer; color:var(--ep-subtle); font-size:12px; }
+[data-event-predict-panel] .ep-error-detail code { display:block; margin:6px 0; padding:8px; white-space:pre-wrap; word-break:break-all; font-size:12px; background:var(--ep-inset); border-radius:4px; }
+[data-event-predict-panel] .ep-price-flag { background:transparent; color:inherit; text-decoration:underline dotted; text-decoration-color:var(--ep-amber-border); text-underline-offset:3px; }
+[data-event-predict-panel] .ep-price-flag-tag, [data-event-predict-panel] .ep-uncited-badge { margin-inline-start:3px; padding:0 4px; border:1px solid var(--ep-amber-border); border-radius:3px; color:var(--ep-amber-ink); font-size:10px; font-weight:600; white-space:nowrap; vertical-align:middle; }
 
 /* Amber warning badges & Evidence Status Banner (F0.2 & F0.5) */
 [data-event-predict-panel] .ep-amber-badge {
@@ -232,7 +244,7 @@ export const PANEL_CSS = `
 [data-event-predict-panel] a { color:#26576c; text-decoration:underline; text-underline-offset:.16em; }
 [data-event-predict-panel] .ep-event-evidence { margin:12px 0; padding:12px 14px; border:1px solid var(--ep-line); background:var(--ep-surface); overflow-wrap:anywhere; }
 [data-event-predict-panel] .ep-research-compact { margin:10px 0; padding:8px 12px; border-radius:5px; background:var(--ep-inset); }
-[data-event-predict-panel] .ep-research-compact[data-public-research=read] { border-inline-start:3px solid var(--ep-green); background:#f2f8f5; }
+[data-event-predict-panel] .ep-research-compact[data-public-research=read] { border-inline-start:3px solid var(--ep-ok); background:var(--ep-ok-bg); }
 [data-event-predict-panel] .ep-research-compact > summary { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 10px; font-size:13px; color:var(--ep-subtle); cursor:pointer; }
 [data-event-predict-panel] .ep-research-status-line { font-weight:600; color:var(--ep-ink); }
 [data-event-predict-panel] .ep-research-toggle { color:var(--ep-muted); font-size:12px; }
@@ -240,7 +252,7 @@ export const PANEL_CSS = `
 [data-event-predict-panel] .ep-event-evidence-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; }
 [data-event-predict-panel] .ep-event-evidence h3 { font:650 17px/1.5 var(--ep-serif); }
 [data-event-predict-panel] .ep-search-state, [data-event-predict-panel] .ep-fact-state { color:var(--ep-subtle); font-size:13px; }
-[data-event-predict-panel] [data-fact-status=supported] { color:var(--ep-green); }
+[data-event-predict-panel] [data-fact-status=supported] { color:var(--ep-ok); font-weight:600; }
 [data-event-predict-panel] [data-fact-status=disputed] { color:var(--ep-amber-ink); }
 [data-event-predict-panel] .ep-event-evidence ol { list-style:none; padding:0; margin:6px 0; }
 [data-event-predict-panel] .ep-event-evidence li { border-top:1px solid var(--ep-line); padding:7px 0; }
@@ -427,9 +439,9 @@ export const PANEL_CSS = `
 [data-event-predict-panel] .ep-stock-lenses { display:grid; gap:10px; }
 [data-event-predict-panel] .ep-stock-lens { padding:8px 10px; background:var(--ep-surface); border:1px solid var(--ep-line); border-inline-start:3px solid var(--ep-line); border-radius:0 4px 4px 0; min-width:0; }
 [data-event-predict-panel] .ep-stock-lens[data-lens-id=politics] { border-inline-start-color:#2d5a88; }
-[data-event-predict-panel] .ep-stock-lens[data-lens-id=industry] { border-inline-start-color:#24604e; }
+[data-event-predict-panel] .ep-stock-lens[data-lens-id=industry] { border-inline-start-color:#4b4f9c; }
 [data-event-predict-panel] .ep-stock-lens[data-lens-id=history] { border-inline-start-color:#8c5a18; }
-[data-event-predict-panel] .ep-stock-lens[data-lens-id=adversarial] { border-inline-start-color:#942d3d; }
+[data-event-predict-panel] .ep-stock-lens[data-lens-id=adversarial] { border-inline-start-color:#2f3a44; }
 [data-event-predict-panel] .ep-stock-lens-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:4px 10px; margin-bottom:4px; }
 [data-event-predict-panel] .ep-stock-lens-head button { padding:2px 0; color:var(--ep-accent); border:0; background:transparent; text-decoration:underline; text-underline-offset:.18em; font-size:13px; min-height:auto; }
 [data-event-predict-panel] .ep-stock-lens p { margin:4px 0 0; overflow-wrap:anywhere; }
@@ -454,14 +466,14 @@ export const PANEL_CSS = `
 [data-event-predict-panel] .ep-agent-state { font-size:12px; color:var(--ep-muted); }
 [data-event-predict-panel] .ep-agent-card[data-status=running], [data-event-predict-panel] .ep-agent-card[data-status=polishing], [data-event-predict-panel] .ep-agent-card[data-status=retrying], [data-event-predict-panel] .ep-agent-card[data-status=review] { border-color:#8aa4b0; background:#edf3f5; }
 [data-event-predict-panel] .ep-agent-card[data-status=running] .ep-agent-state, [data-event-predict-panel] .ep-agent-card[data-status=polishing] .ep-agent-state, [data-event-predict-panel] .ep-agent-card[data-status=retrying] .ep-agent-state, [data-event-predict-panel] .ep-agent-card[data-status=review] .ep-agent-state { color:#1f4f63; font-weight:600; }
-[data-event-predict-panel] .ep-agent-card[data-status=done] { border-color:#93b6a4; background:#edf5f0; }
-[data-event-predict-panel] .ep-agent-card[data-status=done] .ep-agent-state { color:var(--ep-green); font-weight:600; }
+[data-event-predict-panel] .ep-agent-card[data-status=done] { border-color:var(--ep-ok-border); background:var(--ep-ok-bg); }
+[data-event-predict-panel] .ep-agent-card[data-status=done] .ep-agent-state { color:var(--ep-ok); font-weight:600; }
 [data-event-predict-panel] .ep-agent-card[data-status=error] { border-color:var(--ep-amber-border); background:var(--ep-amber-bg); }
 [data-event-predict-panel] .ep-agent-card[data-status=error] .ep-agent-state { color:var(--ep-amber-ink); font-weight:600; }
 [data-event-predict-panel] .ep-stage-steps { list-style:none; margin:0 0 8px; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
 [data-event-predict-panel] .ep-stage-steps li { font-size:12px; padding:3px 8px; border-radius:4px; border:1px solid var(--ep-line); background:var(--ep-inset); color:var(--ep-muted); }
 [data-event-predict-panel] .ep-stage-steps li[data-step-state=active] { border-color:#8aa4b0; background:#edf3f5; color:#1f4f63; font-weight:600; }
-[data-event-predict-panel] .ep-stage-steps li[data-step-state=done] { border-color:#93b6a4; background:#edf5f0; color:var(--ep-green); font-weight:600; }
+[data-event-predict-panel] .ep-stage-steps li[data-step-state=done] { border-color:var(--ep-ok-border); background:var(--ep-ok-bg); color:var(--ep-ok); font-weight:600; }
 [data-event-predict-panel] .ep-live-takeaways { margin-top:10px; padding-top:10px; border-top:1px solid var(--ep-line); }
 [data-event-predict-panel] .ep-takeaways-heading { font-size:13px; color:var(--ep-ink); margin:0 0 6px; font-weight:650; }
 [data-event-predict-panel] .ep-takeaway-scan { font-size:13px; color:var(--ep-subtle); margin:0 0 6px; }
@@ -480,7 +492,7 @@ export const PANEL_CSS = `
 [data-event-predict-panel] .ep-audit-list { display:grid; gap:8px; margin-top:8px; }
 [data-event-predict-panel] .ep-audit-item { padding:9px 11px; border:1px solid var(--ep-line); background:var(--ep-inset); border-radius:4px; border-inline-start:3px solid #8aa4b0; }
 [data-event-predict-panel] .ep-audit-item[data-audit-verdict=corrected] { border-inline-start-color:var(--ep-amber-border); background:var(--ep-amber-bg); }
-[data-event-predict-panel] .ep-audit-item[data-audit-verdict=adopted] { border-inline-start-color:var(--ep-green); background:#f2f8f4; }
+[data-event-predict-panel] .ep-audit-item[data-audit-verdict=adopted] { border-inline-start-color:var(--ep-ok); background:var(--ep-ok-bg); }
 [data-event-predict-panel] .ep-audit-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; margin-bottom:4px; }
 [data-event-predict-panel] .ep-audit-badge { font-size:12px; font-weight:600; padding:1px 6px; border-radius:3px; border:1px solid var(--ep-line); background:var(--ep-surface); color:var(--ep-ink); }
 [data-event-predict-panel] .ep-audit-item p { margin:3px 0 0; font-size:13px; line-height:1.5; }
@@ -501,16 +513,16 @@ export const PANEL_CSS = `
 [data-event-predict-panel] .ep-impact-bullets { margin:4px 0 0; padding-inline-start:18px; display:grid; gap:3px; line-height:1.55; }
 [data-event-predict-panel] .ep-clause-list { margin:4px 0 0; padding-inline-start:18px; display:grid; gap:4px; line-height:1.55; }
 [data-event-predict-panel] .ep-branch { padding:8px 10px; border-radius:4px; border:1px solid var(--ep-line); background:var(--ep-inset); }
-[data-event-predict-panel] .ep-branch-yes { border-inline-start:3px solid var(--ep-green); background:#f4f9f6; }
+[data-event-predict-panel] .ep-branch-yes { border-inline-start:3px solid var(--ep-ok); background:var(--ep-ok-bg); }
 [data-event-predict-panel] .ep-branch-no { border-inline-start:3px solid var(--ep-amber-border); background:var(--ep-amber-bg); }
 [data-event-predict-panel] .ep-reasoning-drawer { margin-top:10px; border-top:1px dashed var(--ep-line); padding-top:6px; }
 [data-event-predict-panel] .ep-reasoning-drawer > summary { font-size:12.5px; color:var(--ep-muted); cursor:pointer; padding:4px 0; font-weight:600; }
 
 /* Live Home Card */
-[data-event-predict-panel] .ep-live-card { margin:14px 0 18px; padding:14px 16px; border:1px solid #93b6a4; border-top:3px solid #1f4f63; border-radius:6px; background:var(--ep-surface); display:grid; gap:10px; box-shadow:0 1px 4px rgba(15,35,45,.06); min-width:0; }
+[data-event-predict-panel] .ep-live-card { margin:14px 0 18px; padding:14px 16px; border:1px solid var(--ep-ok-border); border-top:3px solid #1f4f63; border-radius:6px; background:var(--ep-surface); display:grid; gap:10px; box-shadow:0 1px 4px rgba(15,35,45,.06); min-width:0; }
 [data-event-predict-panel] .ep-card-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 10px; }
 [data-event-predict-panel] .ep-card-badges { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
-[data-event-predict-panel] .ep-card-status { font-size:12px; font-weight:700; color:var(--ep-green); background:#edf5f0; border:1px solid #93b6a4; border-radius:3px; padding:1px 7px; }
+[data-event-predict-panel] .ep-card-status { font-size:12px; font-weight:700; color:var(--ep-ok); background:var(--ep-ok-bg); border:1px solid var(--ep-ok-border); border-radius:3px; padding:1px 7px; }
 [data-event-predict-panel] .ep-tag { font-size:12px; color:var(--ep-subtle); background:var(--ep-inset); border:1px solid var(--ep-line); border-radius:3px; padding:1px 6px; }
 [data-event-predict-panel] .ep-card-event { margin:0; font:700 17px/1.45 var(--ep-serif); color:var(--ep-ink); }
 [data-event-predict-panel] .ep-card-summary { margin:0; font-size:13.5px; line-height:1.6; color:var(--ep-subtle); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
@@ -522,22 +534,22 @@ export const PANEL_CSS = `
 [data-event-predict-panel] .ep-perspective-tab[data-active=true] { background:#1f4f63; border-color:#1f4f63; color:#fff; }
 [data-event-predict-panel] .ep-lens-dot { width:8px; height:8px; border-radius:50%; background:var(--ep-muted); flex:none; }
 [data-event-predict-panel] [data-perspective-tab=politics] .ep-lens-dot { background:#2d5a88; }
-[data-event-predict-panel] [data-perspective-tab=industry] .ep-lens-dot { background:#24604e; }
+[data-event-predict-panel] [data-perspective-tab=industry] .ep-lens-dot { background:#4b4f9c; }
 [data-event-predict-panel] [data-perspective-tab=history] .ep-lens-dot { background:#8c5a18; }
-[data-event-predict-panel] [data-perspective-tab=conspiracy] .ep-lens-dot { background:#693d80; }
-[data-event-predict-panel] [data-perspective-tab=adversarial] .ep-lens-dot { background:#942d3d; }
+[data-event-predict-panel] [data-perspective-tab=conspiracy] .ep-lens-dot { background:#7a7f87; }
+[data-event-predict-panel] [data-perspective-tab=adversarial] .ep-lens-dot { background:#2f3a44; }
 [data-event-predict-panel] .ep-nav-controls { margin-inline-start:auto; display:flex; flex-wrap:wrap; gap:6px; }
 [data-event-predict-panel] .ep-nav-controls button { min-height:28px; padding:2px 8px; font-size:12px; color:var(--ep-muted); }
 [data-event-predict-panel] .ep-perspective[data-perspective-id=politics] { border-inline-start-color:#2d5a88; }
 [data-event-predict-panel] .ep-perspective[data-perspective-id=politics] > summary { background:#f3f7fb; }
-[data-event-predict-panel] .ep-perspective[data-perspective-id=industry] { border-inline-start-color:#24604e; }
-[data-event-predict-panel] .ep-perspective[data-perspective-id=industry] > summary { background:#f2f8f5; }
+[data-event-predict-panel] .ep-perspective[data-perspective-id=industry] { border-inline-start-color:#4b4f9c; }
+[data-event-predict-panel] .ep-perspective[data-perspective-id=industry] > summary { background:#f4f4fb; }
 [data-event-predict-panel] .ep-perspective[data-perspective-id=history] { border-inline-start-color:#8c5a18; }
 [data-event-predict-panel] .ep-perspective[data-perspective-id=history] > summary { background:#fbf6ee; }
-[data-event-predict-panel] .ep-perspective[data-perspective-id=conspiracy] { border-inline-start-color:#693d80; }
-[data-event-predict-panel] .ep-perspective[data-perspective-id=conspiracy] > summary { background:#f8f3fb; }
-[data-event-predict-panel] .ep-perspective[data-perspective-id=adversarial] { border-inline-start-color:#942d3d; }
-[data-event-predict-panel] .ep-perspective[data-perspective-id=adversarial] > summary { background:#fbf2f4; }
+[data-event-predict-panel] .ep-perspective[data-perspective-id=conspiracy] { border-inline-start-color:#7a7f87; }
+[data-event-predict-panel] .ep-perspective[data-perspective-id=conspiracy] > summary { background:#f6f6f7; }
+[data-event-predict-panel] .ep-perspective[data-perspective-id=adversarial] { border-inline-start-color:#2f3a44; }
+[data-event-predict-panel] .ep-perspective[data-perspective-id=adversarial] > summary { background:#f2f3f5; }
 
 /* Responsive layout: 800px / 360px zero horizontal overflow */
 @container event-predict (max-width:760px) {

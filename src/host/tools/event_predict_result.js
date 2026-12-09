@@ -1,5 +1,5 @@
 import { defineTool } from '../dsl.js'
-import { RESULT_TOOL, PERSPECTIVE_IDS, PERSPECTIVE_TITLES, canonicalMarket, validateSubmission, validateCompanyUniverse } from '../../shared/contract.js'
+import { RESULT_TOOL, PERSPECTIVE_IDS, PERSPECTIVE_TITLES, canonicalMarket, validateSubmission, validateCompanyUniverse, mergePerspectivePatch } from '../../shared/contract.js'
 import { computeEarningsBridge, computeImpactScore } from '../../shared/earnings-bridge.js'
 import { CHAIN_STYLE_MAP, evaluateCompanyRegime } from '../../shared/regime-rules.js'
 import { perspectiveSourceProblems, prepareCompanyPeriods, requiresPerspectiveReasoning } from '../../shared/perspective-reasoning.js'
@@ -87,7 +87,7 @@ export const makeTool = (services, review = createReportReview()) => defineTool(
       : v.stage === 'review' ?
       '草稿已收，尚待复核。ok=false，stage=review，request_id=' + v.request_id + '，reviewTicket=' + v.reviewTicket + '\n' +
       v.questions.map(question => question.id + '：' + question.prompt).join('\n') +
-      '\n将下列原生对象中的 null 换成实际答案，直接用它作为工具参数。netDirection 选 undetermined/conditional/supported，recoveryBasis 选 unknown/sourced。只在确需改稿时增加 logicReview.changes。单个视角可按 id 给完整新值。以 ok=true 的最终回执为准。\n' +
+      '\n将下列原生对象中的 null 换成实际答案，直接用它作为工具参数。netDirection 选 undetermined/conditional/supported，recoveryBasis 选 unknown/sourced。只在确需改稿时增加 logicReview.changes。改视角时在 changes.perspectives 中按 id 只写要改的字段，未写字段（title/confidence/mechanisms 等）宿主沿用原稿。以 ok=true 的最终回执为准。\n' +
       JSON.stringify({ result: { request_id: v.request_id, event: args.result.event, logicReview: { ticket: v.reviewTicket,
         netDirection: null, upside: null, downside: null, netTest: null, recoveryBasis: null,
         recoveryTest: null, carryover: null, samePremiseFalsifier: null } } }) :
@@ -127,14 +127,18 @@ export const makeTool = (services, review = createReportReview()) => defineTool(
           ...(Array.isArray(submitted.perspectives) ? submitted.perspectives : []),
           ...(Array.isArray(submitted.perspectiveOverrides) ? submitted.perspectiveOverrides : []),
         ]
-        const omitOrEmpty = !Array.isArray(submitted.perspectives) || !submitted.perspectives.length
-        const overrides = new Map(
-          overrideSources
-            .filter(p => PERSPECTIVE_IDS.includes(p?.id) && p.narrative && p.critique && p.reasoning)
-            .map(p => [p.id, p])
-        )
-        if (omitOrEmpty || overrides.size < PERSPECTIVE_IDS.length || Array.isArray(submitted.perspectiveOverrides)) {
-          const mergedPerspectives = PERSPECTIVE_IDS.map(id => overrides.get(id) ?? frozenPerspectives.get(id).perspective)
+        // Every submitted lens is a patch over the frozen stage-2 lens (never a wholesale replacement).
+        const overrides = new Map()
+        for (const p of overrideSources) {
+          if (p && typeof p === 'object' && !Array.isArray(p) && PERSPECTIVE_IDS.includes(p.id)) {
+            overrides.set(p.id, { ...(overrides.get(p.id) ?? {}), ...p })
+          }
+        }
+        {
+          const mergedPerspectives = PERSPECTIVE_IDS.map(id => {
+            const frozen = frozenPerspectives.get(id).perspective
+            return overrides.has(id) ? mergePerspectivePatch(frozen, overrides.get(id)) : frozen
+          })
           const savedHypotheses = frozenPerspectives.get('conspiracy')?.lowConfidenceHypotheses
           const { perspectiveOverrides: _ignoredOverrides, ...rest } = result
           result = {
@@ -164,6 +168,14 @@ export const makeTool = (services, review = createReportReview()) => defineTool(
     function invalid(code, message, problems) {
       if (prepared) return terminal(review.reject(input, exec, code, message, problems))
       throw new SlError(code, message)
+    }
+    // The plugin never computes price outcomes, so a model-written priceRange is dropped
+    // instead of being shown as if it were part of the report.
+    for (const side of ['bullish', 'bearish', 'scenarioCandidates']) {
+      if (!Array.isArray(result[side])) continue
+      result = { ...result, [side]: result[side].map(row => row && typeof row === 'object' && !Array.isArray(row) && Object.hasOwn(row, 'priceRange')
+        ? Object.fromEntries(Object.entries(row).filter(([key]) => key !== 'priceRange'))
+        : row) }
     }
     // Deterministically evaluate earningsBridge and structured impactTier scores before validation.
     for (const side of ['bullish', 'bearish']) {
