@@ -2755,6 +2755,41 @@ function readPremiseAudit(values) {
   return out
 }
 
+// Field-level diagnosis for a perspective object, so the model can self-correct.
+function perspectiveFormatProblems(p) {
+  if (!p || typeof p !== 'object' || Array.isArray(p)) return ['不是对象']
+  const out = []
+  if (!PERSPECTIVE_IDS.includes(p.id)) out.push('id 须为 ' + PERSPECTIVE_IDS.join('/'))
+  if (!isStr(p.title, 1, 40)) out.push('title 缺失或超过 40 字')
+  if (!isStr(p.narrative, 1, 2000)) out.push(typeof p.narrative === 'string' ? 'narrative 实际 ' + p.narrative.length + ' 字，须 1..2000 字' : 'narrative 缺失')
+  if (!arr(v => isStr(v, 1, 600), 8)(p.mechanisms || [])) out.push('mechanisms 须为最多 8 条、每条 1..600 字的字符串数组')
+  if (!oneOf('high','medium','low')(p.confidence)) out.push('confidence 须为 high/medium/low')
+  if (p.affectedTickers !== undefined && !arr(ticker, 20)(p.affectedTickers)) out.push('affectedTickers 须为最多 20 个证券代码字符串')
+  return out
+}
+
+// Overlay a partial perspective revision onto the frozen/draft perspective.
+// Absent, null, empty or malformed fields keep the frozen value, so a revision
+// that only rewrites narrative/reasoning/critique no longer wipes
+// title/confidence/mechanisms and fails as “视角格式错误”.
+function mergePerspectivePatch(base, patch) {
+  if (!base || typeof base !== 'object') return patch
+  if (!patch || typeof patch !== 'object' || Array.isArray(patch)) return base
+  const merged = { ...base }
+  for (const [key, value] of Object.entries(patch)) {
+    if (key === 'id' || key === 'title') continue
+    if (value === undefined || value === null || (typeof value === 'string' && !value.trim())) continue
+    merged[key] = value
+  }
+  merged.id = base.id
+  merged.title = PERSPECTIVE_TITLES[base.id] ?? base.title
+  if (!isStr(merged.narrative, 1, 2000)) merged.narrative = base.narrative
+  if (!arr(v => isStr(v, 1, 600), 8)(merged.mechanisms || [])) merged.mechanisms = base.mechanisms
+  if (!oneOf('high','medium','low')(merged.confidence)) merged.confidence = base.confidence
+  if (merged.affectedTickers !== undefined && !arr(ticker, 20)(merged.affectedTickers)) merged.affectedTickers = base.affectedTickers
+  return merged
+}
+
 function validateResult(result) {
   if (!result || typeof result !== 'object' || Array.isArray(result)) return { ok: false, errors: ['结果必须是对象'] }
   const errors = []
@@ -2782,7 +2817,7 @@ function validateResult(result) {
       if (!p || !PERSPECTIVE_IDS.includes(p.id) || !isStr(p.title, 1, 40) || !isStr(p.narrative, 1, 2000) ||
           !arr(v => isStr(v, 1, 600), 8)(p.mechanisms || []) || !oneOf('high','medium','low')(p.confidence) ||
           (p.affectedTickers !== undefined && !arr(ticker, 20)(p.affectedTickers))) {
-        errors.push('视角格式错误：' + p?.id)
+        errors.push('视角格式错误：' + p?.id + '（' + perspectiveFormatProblems(p).join('，') + '）')
         continue
       }
       const horizons = requiresImpactHorizons(result.request_id)
@@ -3168,7 +3203,7 @@ function buildPredictionPrompt(event, requestId) {
   ].join('\n')
 }
 
-return { PLUGIN_NAME, PANEL_ID, PANEL_KEY, PANEL_TITLE, SCAN_TOOL, RESULT_TOOL, RESULT_META_KIND, SCAN_META_KIND, HISTORY_STORAGE_KEY, PERSPECTIVE_IDS, PERSPECTIVE_TITLES, MARKETS, canonicalMarket, STRONG_IMPACT_SCORE, isStr, isInt, isNum, isBool, readVerificationPlan, evidenceReference, isObservationImpact, isImpact, isScenarioCandidate, companyStrengthTier, companyEvidenceGrade, companyTagDescriptor, directionToneClass, evaluateEvidenceBanner, readPremiseAudit, validateResult, researchHorizonProblem, validateSubmission, validateCompanyUniverse, buildPredictionPrompt };
+return { PLUGIN_NAME, PANEL_ID, PANEL_KEY, PANEL_TITLE, SCAN_TOOL, RESULT_TOOL, RESULT_META_KIND, SCAN_META_KIND, HISTORY_STORAGE_KEY, PERSPECTIVE_IDS, PERSPECTIVE_TITLES, MARKETS, canonicalMarket, STRONG_IMPACT_SCORE, isStr, isInt, isNum, isBool, readVerificationPlan, evidenceReference, isObservationImpact, isImpact, isScenarioCandidate, companyStrengthTier, companyEvidenceGrade, companyTagDescriptor, directionToneClass, evaluateEvidenceBanner, readPremiseAudit, perspectiveFormatProblems, mergePerspectivePatch, validateResult, researchHorizonProblem, validateSubmission, validateCompanyUniverse, buildPredictionPrompt };
 })();
 
 /* src/shared/industry-map.js */
@@ -4191,8 +4226,91 @@ function createBrowserHistoryStore({ runtime = globalThis, databaseName = 'event
 return { createBrowserHistoryStore };
 })();
 
-/* src/client/panel/industry-map.js */
+/* src/shared/price-claims.js */
 const clientModule19 = (() => {
+// The plugin never computes stock-price outcomes. Model-written price or
+// valuation targets are detected here so the report can mark them as
+// unverified speculation instead of presenting them like analysis results.
+const PRICE_CLAIM_NOTE = '这是模型写的股价或估值推测，插件没有计算或核实，不能当作目标价。'
+
+const NUM = '[+\\-－−]?\\d+(?:\\.\\d+)?'
+const UNIT = '\\s*(?:%|％|倍|元|个百分点)'
+const RANGE = '(?:\\s*(?:[~～\\-－—–至到])\\s*' + NUM + '(?:' + UNIT + ')?)?'
+const GAP = '[^。；;，,！？!?\\n]'
+const PRICE_SUBJECT = '(?:股价|市值|目标价|上行空间|下行空间|上涨空间|下跌空间|估值弹性|超额收益|(?:[一二两三四五1-5]|半)年(?:内)?(?:的)?空间)'
+const VALUATION_SUBJECT = '(?:估值|市盈率|市净率|PE|PB|PS|EV\\/EBITDA)'
+const SOURCE =
+  PRICE_SUBJECT + GAP + '{0,14}?' + NUM + UNIT + RANGE + '|' +
+  VALUATION_SUBJECT + GAP + '{0,16}?\\d+(?:\\.\\d+)?\\s*倍' + GAP + '{0,8}?(?:修复至|升至|至|到|向|~|～|-|—)\\s*\\d+(?:\\.\\d+)?(?:\\s*(?:至|到|~|～|-|—)\\s*\\d+(?:\\.\\d+)?)?\\s*倍?'
+
+function findPriceClaims(text) {
+  if (typeof text !== 'string' || !text) return []
+  return [...text.matchAll(new RegExp(SOURCE, 'giu'))].map(m => ({ text: m[0], index: m.index }))
+}
+
+// Split text into plain and flagged segments, in order.
+function splitPriceClaims(text) {
+  if (typeof text !== 'string' || !text) return [{ text: text ?? '', flagged: false }]
+  const parts = []
+  let at = 0
+  for (const claim of findPriceClaims(text)) {
+    if (claim.index > at) parts.push({ text: text.slice(at, claim.index), flagged: false })
+    parts.push({ text: claim.text, flagged: true })
+    at = claim.index + claim.text.length
+  }
+  if (at < text.length) parts.push({ text: text.slice(at), flagged: false })
+  return parts.length ? parts : [{ text, flagged: false }]
+}
+
+const FIGURE = /\d+(?:\.\d+)?\s*(?:%|％|万吨|千吨|吨|亿美元|亿元|万元|亿|万台|万辆|GWh|GW|MW|TWh|倍|元\/吨|美元\/吨)/u
+
+// A concrete business figure (volume, revenue, share…) written in a reason.
+function hasConcreteFigure(text) {
+  return typeof text === 'string' && FIGURE.test(text)
+}
+
+return { PRICE_CLAIM_NOTE, findPriceClaims, splitPriceClaims, hasConcreteFigure };
+})();
+
+/* src/shared/metric-labels.js */
+const clientModule20 = (() => {
+// One vocabulary for the two numbers a reader needs:
+//   影响强度 — how hard the event hits a company's business (强/中/弱; the −100..+100
+//             score is only shown in the detail table). It is not a price move.
+//   证据支持度 — how well the material supports the call (高/中/低; 0–100 per horizon).
+//             It is not a probability or a hit rate.
+const IMPACT_NAME = '影响强度'
+const EVIDENCE_NAME = '证据支持度'
+const EVIDENCE_LEVELS = { high: '高', medium: '中', low: '低' }
+
+function evidenceLevel(confidence) {
+  return EVIDENCE_LEVELS[confidence] || '未评定'
+}
+
+// Short chip text, e.g. 证据高 / 证据未评定
+function evidenceChip(confidence) {
+  return '证据' + evidenceLevel(confidence)
+}
+
+// e.g. 证据支持度 62/100 / 证据支持度 待评定
+function evidenceIndexText(index, { withName = true } = {}) {
+  const value = Number.isFinite(index) ? index + '/100' : '待评定'
+  return withName ? EVIDENCE_NAME + ' ' + value : value
+}
+
+// e.g. 影响强 / 影响中 / 影响弱
+function impactChip(tier) {
+  return tier ? '影响' + tier : ''
+}
+
+const METRIC_LEGEND = '影响强度：事件对这家公司经营的冲击有多大（强/中/弱，明细表附 −100 至 +100 的分数），不是涨跌幅。' +
+  '证据支持度：现有材料能在多大程度上支撑这个判断（高/中/低，分期限给 0–100），不是概率或命中率。'
+
+return { IMPACT_NAME, EVIDENCE_NAME, EVIDENCE_LEVELS, evidenceLevel, evidenceChip, evidenceIndexText, impactChip, METRIC_LEGEND };
+})();
+
+/* src/client/panel/industry-map.js */
+const clientModule21 = (() => {
 const INDUSTRY_MAP_CSS = `
 [data-industry-map] { min-width:0; border-block:1px solid var(--ep-line); color:var(--ep-text); }
 [data-industry-map] summary { cursor:pointer; padding:5px 2px; overflow-wrap:anywhere; }
@@ -4415,8 +4533,8 @@ return { INDUSTRY_MAP_CSS, createIndustryMap };
 })();
 
 /* src/client/panel/result-view.js */
-const clientModule20 = (() => {
-const { PERSPECTIVE_IDS, PERSPECTIVE_TITLES, companyTagDescriptor, directionToneClass, evaluateEvidenceBanner, evidenceReference, isObservationImpact, readPremiseAudit, readVerificationPlan } = clientModule11;
+const clientModule22 = (() => {
+const { PERSPECTIVE_IDS, PERSPECTIVE_TITLES, companyStrengthTier, companyTagDescriptor, directionToneClass, evaluateEvidenceBanner, evidenceReference, isObservationImpact, readPremiseAudit, readVerificationPlan } = clientModule11;
 const { companyImpactLabels, reasoningModes, readPerspectiveCompanyImpacts, readPerspectiveReasoning } = clientModule9;
 const { impactPeriods } = clientModule4;
 const { readPerspectiveCritique } = clientModule10;
@@ -4424,7 +4542,9 @@ const { readLogicReview, requiresDeepDeduction, requiresLogicReview } = clientMo
 const { contractGrossProfit } = clientModule3;
 const { CHAIN_SW_SECTOR_MAP, REGIME_ALIGNMENT_LABELS, SHOCK_TYPE_LABELS, evaluateCompanyRegime, readMacroRegime, realMetric } = clientModule8;
 const { formatPctInterval, readEarningsBridge } = clientModule7;
-const { createIndustryMap } = clientModule19;
+const { PRICE_CLAIM_NOTE, hasConcreteFigure, splitPriceClaims } = clientModule19;
+const { EVIDENCE_NAME, IMPACT_NAME, METRIC_LEGEND, evidenceChip, evidenceIndexText, evidenceLevel, impactChip } = clientModule20;
+const { createIndustryMap } = clientModule21;
 const { createPublicResearchView } = clientModule13;
 const { createGovernanceDisclosures } = clientModule14;
 const { researchCutoff } = clientModule0;
@@ -4447,6 +4567,17 @@ const REGIME_ICONS = {
 const SCENARIO_SECTION_TITLE = '情景推演 · AI 初稿，未经证据复核，不进入榜单与命中统计'
 const unverifiedNote = '未证实，不进入公司排序'
 const dash = value => value == null || value === '' ? '—' : value
+
+// Mark model-written stock-price / valuation targets inline as unverified.
+function flagText(h, text) {
+  if (typeof text !== 'string') return text
+  const parts = splitPriceClaims(text)
+  if (!parts.some(part => part.flagged)) return text
+  return parts.map((part, i) => part.flagged
+    ? h('mark', { key: i, className: 'ep-price-flag', 'data-price-claim': '', title: PRICE_CLAIM_NOTE },
+      part.text, h('sup', { className: 'ep-price-flag-tag' }, '模型推测·未核'))
+    : part.text)
+}
 
 function fmtScore(score) {
   if (!Number.isFinite(score)) return '—'
@@ -4483,8 +4614,8 @@ function renderCompanyTag(h, row, {
   const labelParts = [
     desc.arrow,
     desc.name,
-    desc.strengthTier ? '强度' + desc.strengthTier : null,
-    desc.evidenceBadge,
+    desc.strengthTier ? impactChip(desc.strengthTier) : null,
+    desc.evidenceBadge ? '依据' + desc.evidenceBadge : null,
     regimeInfo ? '水位' + (REGIME_ALIGNMENT_LABELS[desc.regimeAlignment] || regimeInfo.short) : null,
     desc.crowdedBeforeEvent ? '事件前行业拥挤' : null,
   ].filter(Boolean)
@@ -4506,7 +4637,7 @@ function renderCompanyTag(h, row, {
     h('span', { className: 'ep-tag-arrow', 'aria-hidden': true }, desc.arrow),
     h('strong', { className: 'ep-tag-name' }, desc.name),
     desc.strengthTier
-      ? h('span', { className: 'ep-tag-strength', 'data-strength-tier': desc.strengthTier }, desc.strengthTier)
+      ? h('span', { className: 'ep-tag-strength', 'data-strength-tier': desc.strengthTier, title: IMPACT_NAME }, impactChip(desc.strengthTier))
       : null,
     h('span', { className: 'ep-tag-evidence', 'data-evidence-grade': desc.evidenceBadge }, desc.evidenceBadge),
     regimeInfo
@@ -4580,28 +4711,28 @@ function renderNarrativeContent(h, rawText) {
         items.length >= 2
           ? h('ul', { className: 'ep-narrative-steps' }, items.map((item, j) => {
               const split = /^((?:第[1-9一二三四五六七八]步[^：\n]{0,18}|[①②③④⑤⑥⑦]|[（(]?[1-6][）)])[：:、\s]*)(.+)$/su.exec(item)
-              return h('li', { key: j }, split ? [h('strong', { key: 'k' }, split[1].replace(/[：:\s]+$/u, '') + ' · '), split[2]] : item)
+              return h('li', { key: j }, split ? [h('strong', { key: 'k' }, split[1].replace(/[：:\s]+$/u, '') + ' · '), flagText(h, split[2])] : flagText(h, item))
             }))
-          : h('p', null, items[0] || sec.body))
+          : h('p', null, flagText(h, items[0] || sec.body)))
     }))
   }
   const paragraphs = text.split(/\n{1,}/u).map(s => s.trim()).filter(Boolean)
   if (paragraphs.length >= 2) {
-    return h('div', { className: 'ep-narrative-paragraphs' }, paragraphs.map((p, idx) => h('p', { key: idx, className: 'ep-lens-narrative' }, p)))
+    return h('div', { className: 'ep-narrative-paragraphs' }, paragraphs.map((p, idx) => h('p', { key: idx, className: 'ep-lens-narrative' }, flagText(h, p))))
   }
-  return h('p', { className: 'ep-lens-narrative' }, text)
+  return h('p', { className: 'ep-lens-narrative' }, flagText(h, text))
 }
 
 function renderImpactReason(h, why) {
   if (typeof why !== 'string' || !why.trim()) return dash(why)
   const parts = why.trim().split(/(?:^|[；;\s])(?=[1-4][）)]|[①②③④])/gu)
     .map(s => s.replace(/^[；;。\s]+/u, '').trim()).filter(Boolean)
-  if (parts.length < 2) return why
+  if (parts.length < 2) return flagText(h, why)
   return h('ul', { className: 'ep-impact-bullets' }, parts.map((item, i) => {
     const m = /^([1-4][）)]|[①②③④])\s*([^：:\n]{2,18}[：:])?(.+)$/su.exec(item)
     return h('li', { key: i }, m
-      ? [h('strong', { key: 'h' }, m[1] + (m[2] ? ' ' + m[2] : ' ')), m[3].trim()]
-      : item)
+      ? [h('strong', { key: 'h' }, m[1] + (m[2] ? ' ' + m[2] : ' ')), flagText(h, m[3].trim())]
+      : flagText(h, item))
   }))
 }
 
@@ -4822,7 +4953,7 @@ function renderScenarioSection(h, scenarioCandidates, { perspectives = [], color
                     renderCompanyTag(h, row, { isScenario: true, perspectives, colorScheme }),
                     h('span', { className: 'ep-mono ep-quiet-text' }, row.ticker, row.market ? ' · ' + row.market : ''),
                     row.shockType ? h('span', { className: 'ep-tag' }, SHOCK_TYPE_LABELS[row.shockType] || row.shockType) : null),
-                  h('p', null, h('strong', null, '推演机制 · '), dash(row.mechanism)),
+                  h('p', null, h('strong', null, '推演机制 · '), flagText(h, dash(row.mechanism))),
                   row.regimeNote ? h('p', { className: 'ep-quiet-text' }, h('strong', null, '宏观水位 · '), row.regimeNote) : null,
                   row.watch ? h('p', { className: 'ep-quiet-text' }, h('strong', null, '跟踪指标 · '), row.watch) : null)
               ))),
@@ -4900,7 +5031,7 @@ function createResultView(React) {
     const sideDir = key === 'bullish' ? 'bull' : 'bear'
     const scoreTone = directionToneClass(sideDir, colorScheme)
     const table = (companies, label) => h('table', { 'aria-label': label },
-      h('thead', null, h('tr', null, ['代码', '名称', '市场', '影响机制', '观察指标', '公司依据', '影响分'].map(labelText =>
+      h('thead', null, h('tr', null, ['代码', '名称', '市场', '影响机制', '观察指标', '公司依据', IMPACT_NAME].map(labelText =>
         h('th', { key: labelText, scope: 'col' }, labelText)
       ))),
       h('tbody', null, companies.map((row, index) =>
@@ -4909,19 +5040,21 @@ function createResultView(React) {
           h('td', { className: 'ep-name' }, dash(row.name),
             row.needsVerify ? h('p', { className: 'ep-quiet-text' }, '待核验 · ', dash(row.verifyReason)) : null),
           h('td', { className: 'ep-mono ep-market' }, dash(row.market)),
-          h('td', { className: 'ep-mechanism', 'data-label': '影响机制' }, dash(row.mechanism),
-            row.moat ? h('p', { className: 'ep-company-moat' }, h('strong', null, '壁垒与定价权 · '), row.moat) : null,
-            row.priceRange ? h('p', { className: 'ep-company-price' }, h('strong', null, '股价情景空间 · '), row.priceRange) : null,
+          h('td', { className: 'ep-mechanism', 'data-label': '影响机制' }, flagText(h, dash(row.mechanism)),
+            row.moat ? h('p', { className: 'ep-company-moat' }, h('strong', null, '壁垒与定价权 · '), flagText(h, row.moat)) : null,
+            row.priceRange ? h('p', { className: 'ep-company-price', 'data-legacy-price-range': '', title: PRICE_CLAIM_NOTE },
+              h('strong', null, '股价情景空间（旧版·模型推测·未核） · '), row.priceRange) : null,
             h('div', { className: 'ep-lens-links' }, perspectives.filter(p => p.id !== 'conspiracy' && row.perspectives?.includes(p.id) &&
               (deepMode || p.companyImpacts?.some(impact => impact.ticker === row.ticker.toUpperCase())))
               .map(p => jumpTo(p.title, '[data-perspective-id="' + p.id + '"]', true, p.id, row.ticker)))),
           h('td', { className: 'ep-watch', 'data-label': '观察指标', title: row.watch ? undefined : '尚缺观察指标' }, dash(row.watch)),
           h('td', { className: 'ep-proof', 'data-label': '公司依据' },
             companyEvidence(row),
-            h('p', { className: 'ep-quiet-text' }, '方向置信度 · ', confidenceLabels[row.confidence] || '未评定'),
+            h('p', { className: 'ep-quiet-text' }, EVIDENCE_NAME + ' · ', evidenceLevel(row.confidence)),
             ...renderRowRegimeAndBridge(row)
           ),
-          h('td', { className: 'ep-score ep-mono ' + scoreTone }, fmtScore(row.score))
+          h('td', { className: 'ep-score ' + scoreTone, 'data-label': IMPACT_NAME },
+            h('strong', null, companyStrengthTier(row.score) || '—'), ' ', h('span', { className: 'ep-mono ep-quiet-text' }, fmtScore(row.score)))
         )
       ))
     )
@@ -4958,10 +5091,13 @@ function createResultView(React) {
       h('div', { className: 'ep-impact-head' },
         h('h4', null, impactPeriods[period]),
         h('span', { className: 'ep-impact-direction ' + tone }, (directionSymbols[impact.direction] || '') + ' ' + horizonDirections[impact.direction]),
-        h('span', { className: 'ep-impact-confidence' }, '信心指数 ', h('strong', { className: 'ep-mono' },
-          impact.confidenceIndex === null || impact.confidenceIndex === undefined ? '待评定' : impact.confidenceIndex + '/100'))),
+        h('span', { className: 'ep-impact-confidence' }, EVIDENCE_NAME + ' ', h('strong', { className: 'ep-mono' },
+          evidenceIndexText(impact.confidenceIndex, { withName: false }))),
+        !impact.citations?.length && hasConcreteFigure(impact.why)
+          ? h('span', { className: 'ep-uncited-badge', 'data-uncited-figure': '', title: '理由里有具体数字，但这一期限没有附依据原文，请自行核对出处。' }, '数字未附出处')
+          : null),
       h('p', null, h('strong', null, '为什么 · '), renderImpactReason(h, impact.why)),
-      impact.confidenceBasis ? h('p', null, h('strong', null, '信心依据 · '), impact.confidenceBasis) : null,
+      impact.confidenceBasis ? h('p', null, h('strong', null, '支持度依据 · '), impact.confidenceBasis) : null,
       impact.watch ? h('p', null, h('strong', null, '怎么验证 · '), impact.watch) : null,
       impact.citations?.length ? h('details', { className: 'ep-impact-sources' },
         h('summary', null, '依据原文 · ', impact.citations.length),
@@ -5095,7 +5231,7 @@ function createResultView(React) {
           MATRIX_LENS_SHORT[lensId],
           periodShort[period],
           horizonDirections[cell.direction] || '方向待定',
-          Number.isFinite(cell.confidenceIndex) ? '信心指数 ' + cell.confidenceIndex : '信心指数待评定',
+          evidenceIndexText(cell.confidenceIndex),
         ].join(' ')
         return h('td', { key: cellKey, className: 'ep-matrix-cell' },
           h('button', {
@@ -5166,9 +5302,9 @@ function createResultView(React) {
               h('span', { className: 'ep-lens-mode ' + directionToneClass(cell.direction, colorScheme) },
                 (directionSymbols[cell.direction] || '') + ' ' + horizonDirections[cell.direction]),
               h('span', { className: 'ep-mono ep-quiet-text' },
-                '信心指数 ', Number.isFinite(cell.confidenceIndex) ? cell.confidenceIndex + '/100' : '待评定')),
+                evidenceIndexText(cell.confidenceIndex))),
             h('p', null, h('strong', null, '理由 · '), renderImpactReason(h, cell.why)),
-            cell.confidenceBasis ? h('p', null, h('strong', null, '信心依据 · '), cell.confidenceBasis) : null,
+            cell.confidenceBasis ? h('p', null, h('strong', null, '支持度依据 · '), cell.confidenceBasis) : null,
             cell.watch ? h('p', null, h('strong', null, '核验指标 · '), cell.watch) : null,
             cell.citations?.length ? h('ul', { className: 'ep-matrix-citations' },
               cell.citations.map((cite, idx) => h('li', { key: cite.sourceRef + '-' + idx },
@@ -5203,11 +5339,11 @@ function createResultView(React) {
                 h('div', { className: 'ep-stock-head' },
                   h('div', { className: 'ep-stock-identity' },
                     h('span', { className: 'ep-stock-dir-badge ' + tone },
-                      (row.direction === 'bear' ? '▼ 利空 ' : '▲ 利好 ') + fmtScore(row.score)),
+                      (row.direction === 'bear' ? '▼ 利空' : '▲ 利好') + (companyStrengthTier(row.score) ? ' · ' + impactChip(companyStrengthTier(row.score)) : '')),
                     h('strong', null, dash(row.name)),
                     h('span', { className: 'ep-mono ep-ticker' }, dash(row.ticker)))),
                 h('div', { className: 'ep-stock-body' },
-                  h('p', null, h('strong', null, '影响机制 · '), dash(row.mechanism)),
+                  h('p', null, h('strong', null, '影响机制 · '), flagText(h, dash(row.mechanism))),
                   row.watch ? h('p', { className: 'ep-quiet-text' }, h('strong', null, '观察指标 · '), row.watch) : null))
             }))
           : null)
@@ -5274,7 +5410,7 @@ function createResultView(React) {
             h('div', { className: 'ep-stock-identity' },
               rankedRow
                 ? h('span', { className: 'ep-stock-dir-badge ' + directionToneClass(rankedRow.direction, colorScheme) },
-                    (rankedRow.direction === 'bull' ? '▲ 利好 ' : '▼ 利空 ') + fmtScore(rankedRow.score))
+                    (rankedRow.direction === 'bull' ? '▲ 利好' : '▼ 利空') + (companyStrengthTier(rankedRow.score) ? ' · ' + impactChip(companyStrengthTier(rankedRow.score)) : ''))
                 : h('span', { className: 'ep-stock-dir-badge ' + dirTone },
                     stockDir === 'bull' ? '▲ 偏多' : stockDir === 'bear' ? '▼ 偏空' : '◆ 待定'),
               h('strong', null, info?.name || rankedRow?.name || ticker),
@@ -5288,8 +5424,9 @@ function createResultView(React) {
               h('span', { className: 'ep-quiet-text' }, entries.length, ' 个视角 · 点击展开/收起'))),
           h('div', { className: 'ep-stock-body' },
             rankedRow && (rankedRow.moat || rankedRow.priceRange) ? h('div', { className: 'ep-stock-thesis' },
-              rankedRow.moat ? h('p', { key: 'moat' }, h('strong', null, '壁垒与定价权 · '), rankedRow.moat) : null,
-              rankedRow.priceRange ? h('p', { key: 'price' }, h('strong', null, '股价情景空间 · '), rankedRow.priceRange) : null) : null,
+              rankedRow.moat ? h('p', { key: 'moat' }, h('strong', null, '壁垒与定价权 · '), flagText(h, rankedRow.moat)) : null,
+              rankedRow.priceRange ? h('p', { key: 'price', 'data-legacy-price-range': '', title: PRICE_CLAIM_NOTE },
+                h('strong', null, '股价情景空间（旧版·模型推测·未核） · '), rankedRow.priceRange) : null) : null,
             h('div', { className: 'ep-stock-lenses' }, entries.map(({ perspective, impact }) =>
               h('section', { key: perspective.id, className: 'ep-stock-lens', 'data-lens-id': perspective.id },
                 h('div', { className: 'ep-stock-lens-head' },
@@ -5329,7 +5466,7 @@ function createResultView(React) {
       h('summary', null,
         h('span', null, perspective?.title || PERSPECTIVE_TITLES[id]),
         argument ? h('span', { className: 'ep-lens-mode', 'data-mode': argument.supportMode }, reasoningModes[argument.supportMode]) : null,
-        h('span', { className: 'ep-quiet-text' }, '置信度', dash(confidenceLabels[perspective?.confidence])),
+        h('span', { className: 'ep-quiet-text' }, evidenceChip(perspective?.confidence)),
         speculative ? h('span', { className: 'ep-badge' }, unverifiedNote) : null,
         !speculative && perspective?.companyImpacts?.length ? h('span', { className: 'ep-quiet-text' }, '公司理由 · ', perspective.companyImpacts.length) : null,
         critique ? h('span', { className: 'ep-critique-preview' }, perspective.narrative?.replace(/^【[^】]{1,28}】\s*/u, '')) : null
@@ -5426,10 +5563,10 @@ function createResultView(React) {
           row.name + '《' + source.document + '》', source.page ? ' · 第 ' + source.page + ' 页' : ''),
         h('p', null, '定位片段　', h('q', null, source.locator)))
     }
-    const grade = confidenceLabels[summary.confidence] || '未评定'
+    const grade = evidenceLevel(summary.confidence)
     return h('details', { className: 'ep-rating', 'data-confidence-explanation': '' },
       h('summary', null,
-        h('strong', null, '经营判断置信度'),
+        h('strong', null, '整体' + EVIDENCE_NAME),
         h('span', { className: 'ep-rating-grade' }, grade),
         h('span', { className: 'ep-rating-toggle' }, '评级依据')),
       summary.confidenceRationale
@@ -5442,7 +5579,7 @@ function createResultView(React) {
         showSource(disclosures[0]),
         disclosures.length > 1 ? h('details', null, h('summary', null, '其余 ', disclosures.length - 1, ' 家公司披露'),
           disclosures.slice(1).map(showSource)) : null) : null,
-      h('p', { className: 'ep-quiet-text' }, '这个等级评估现有材料对经营判断的支持程度。高置信需要能定位到具体公司的披露、清楚的传导路径和可以推翻判断的条件。市场定价未评估，股价表现和预测命中率需另行验证。'))
+      h('p', { className: 'ep-quiet-text' }, '证据支持度评估现有材料对经营判断的支持程度，不是概率或命中率。“高”需要能定位到具体公司的披露、清楚的传导路径和可以推翻判断的条件。市场定价未评估，股价表现和预测命中率需另行验证。'))
   }
 
   function verificationCard(result) {
@@ -5684,14 +5821,15 @@ function createResultView(React) {
             h('summary', { 'aria-label': '阅读完整判断' },
               calculation ? h('span', { className: 'ep-section-label ep-model-label' }, '模型研究摘要') : null,
               h('span', { className: 'ep-overview-toggle' }, '阅读完整判断')),
-            h('p', null, dash(summary.overall)))),
+            h('p', null, flagText(h, dash(summary.overall))))),
 
         // F0.3 #3: 四格指标（净方向 / 窗口 / 置信度 / 水位顺逆风）
         h('dl', { key: 'four-metrics', className: 'ep-summary-meta ep-four-metrics', 'data-four-metrics': '' },
           h('div', { key: 'net' }, h('dt', null, '净方向'), h('dd', null, netDirText)),
           h('div', { key: 'win' }, h('dt', null, '窗口'), h('dd', { className: 'ep-mono' }, summary.horizonDays ? summary.horizonDays + ' 天' : '—')),
-          h('div', { key: 'conf' }, h('dt', null, '置信度'), h('dd', null, confidenceLabels[summary.confidence] || '—')),
+          h('div', { key: 'conf' }, h('dt', null, EVIDENCE_NAME), h('dd', null, evidenceLevel(summary.confidence))),
           h('div', { key: 'regime' }, h('dt', null, '水位顺逆风'), h('dd', null, regimeMetricText))),
+        h('p', { key: 'metric-legend', className: 'ep-quiet-text ep-metric-legend', 'data-metric-legend': '' }, METRIC_LEGEND),
 
         // F0.3 #4: 宏观水位卡
         renderMacroRegimeCard(h, result.macroRegime),
@@ -5768,9 +5906,9 @@ function createResultView(React) {
         h('p', { className: 'ep-quiet-text' }, result.pipelineMode === 'multi-agent-4+1'
           ? (deepMode
             ? '四位专家先沿多步因果独立推演、反方靶向挑刺，最后由总策略师审查核心前提并划分正式榜单与情景推演区。'
-            : '由五位独立视角 Agent 分别推演（产业与政治先定主论点，反方 Agent 靶向证伪，最后由主裁决官综合定榜），信心指数最高 100。')
+            : '由五位独立视角分别推演（产业与政治先定主论点，反方靶向证伪，最后由主裁决综合定榜）；每期判断附证据支持度（0–100）。')
           : firstCompanyLens
-            ? '信心指数衡量证据对该期限经营判断的支持程度，最高 100。'
+            ? '证据支持度（0–100）衡量材料对该期限经营判断的支持程度，不是概率。'
             : '五个视角来自同一次分析。多次引用同一份材料，只计一份依据。'),
         h('nav', { className: 'ep-perspective-nav', 'data-perspectives-nav': '', 'aria-label': '五视角快速切换导航' },
           PERSPECTIVE_IDS.map(id => h('button', {
@@ -5798,7 +5936,7 @@ function createResultView(React) {
         h('div', { className: 'ep-companies-head' },
           h('div', null,
             h('h2', { className: 'ep-section-heading' }, '公司影响'),
-            h('p', { className: 'ep-quiet-text' }, '影响分（−100 至 +100）由代码根据结构化强度与依据计算，仅在详情展示，不代表涨跌幅或概率。')),
+            h('p', { className: 'ep-quiet-text' }, METRIC_LEGEND)),
           hasMatrixData ? h('div', { className: 'ep-view-switcher', role: 'group', 'aria-label': '公司影响视图切换' },
             h('button', {
               type: 'button',
@@ -5861,13 +5999,15 @@ return { extractHeadlineSentence, renderCompanyTag, givenCalculation, renderMacr
 })();
 
 /* src/client/panel/styles.js */
-const clientModule21 = (() => {
+const clientModule23 = (() => {
 // Local tokens and selectors keep this sidebar independent of the surrounding app.
 const PANEL_CSS = `
 [data-event-predict-panel] {
   --ep-bg:#e9edef; --ep-surface:#fdfdfb; --ep-inset:#f0f3f3;
   --ep-text:#18242c; --ep-subtle:#34454f; --ep-muted:#52636e;
   --ep-line:#bbc5c8; --ep-red:#b4232c; --ep-green:#186a4b;
+  /* red/green mean price direction only; status uses --ep-ok, problems use amber */
+  --ep-ok:#2b6178; --ep-ok-bg:#eaf2f5; --ep-ok-border:#9fbccb;
   --ep-ink:#23313b; --ep-accent:#1f4f63;
   --ep-amber-bg:#fff8e6; --ep-amber-pill:#fde68a; --ep-amber-border:#d97706; --ep-amber-ink:#854d0e;
   --ep-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -5918,7 +6058,7 @@ const PANEL_CSS = `
 [data-event-predict-panel] .ep-input-head { margin-bottom:10px; }
 [data-event-predict-panel] .ep-input-head label { font:700 24px/1.35 var(--ep-serif); }
 [data-event-predict-panel] .ep-input-meta { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; }
-[data-event-predict-panel] .ep-input-error { margin:8px 0; color:var(--ep-red); }
+[data-event-predict-panel] .ep-input-error { margin:8px 0; color:var(--ep-amber-ink); font-weight:600; }
 [data-event-predict-panel] :is(.ep-examples,.ep-run-row,.ep-actions) { display:flex; flex-wrap:wrap; gap:7px; align-items:center; min-width:0; }
 [data-event-predict-panel] .ep-examples { margin-top:10px; }
 [data-event-predict-panel] .ep-example { font-size:12px; min-height:30px; padding:3px 8px; }
@@ -5926,7 +6066,17 @@ const PANEL_CSS = `
 [data-event-predict-panel] .ep-status { margin-top:12px; border-inline-start:3px solid var(--ep-muted); padding-inline-start:10px; color:var(--ep-subtle); }
 [data-event-predict-panel] .ep-status[data-phase="error"] { border-color:var(--ep-amber-border); }
 [data-event-predict-panel] .ep-status[data-phase="confirming"] { border-color:var(--ep-amber-border); color:var(--ep-amber-ink); font-weight:600; }
-[data-event-predict-panel] .ep-status[data-phase="success"] { border-color:var(--ep-green); }
+[data-event-predict-panel] .ep-status[data-phase="success"] { border-color:var(--ep-ok); }
+[data-event-predict-panel] .ep-error-notice { display:grid; gap:6px; color:inherit; }
+[data-event-predict-panel] .ep-metric-legend { margin-top:6px; font-size:12px; }
+[data-event-predict-panel] .ep-tag-strength { font-weight:600; }
+[data-event-predict-panel] .ep-error-title { font-size:14px; }
+[data-event-predict-panel] .ep-error-hint { margin:0; color:var(--ep-subtle); }
+[data-event-predict-panel] .ep-error-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+[data-event-predict-panel] .ep-error-detail summary { cursor:pointer; color:var(--ep-subtle); font-size:12px; }
+[data-event-predict-panel] .ep-error-detail code { display:block; margin:6px 0; padding:8px; white-space:pre-wrap; word-break:break-all; font-size:12px; background:var(--ep-inset); border-radius:4px; }
+[data-event-predict-panel] .ep-price-flag { background:transparent; color:inherit; text-decoration:underline dotted; text-decoration-color:var(--ep-amber-border); text-underline-offset:3px; }
+[data-event-predict-panel] .ep-price-flag-tag, [data-event-predict-panel] .ep-uncited-badge { margin-inline-start:3px; padding:0 4px; border:1px solid var(--ep-amber-border); border-radius:3px; color:var(--ep-amber-ink); font-size:10px; font-weight:600; white-space:nowrap; vertical-align:middle; }
 
 /* Amber warning badges & Evidence Status Banner (F0.2 & F0.5) */
 [data-event-predict-panel] .ep-amber-badge {
@@ -6096,7 +6246,7 @@ const PANEL_CSS = `
 [data-event-predict-panel] a { color:#26576c; text-decoration:underline; text-underline-offset:.16em; }
 [data-event-predict-panel] .ep-event-evidence { margin:12px 0; padding:12px 14px; border:1px solid var(--ep-line); background:var(--ep-surface); overflow-wrap:anywhere; }
 [data-event-predict-panel] .ep-research-compact { margin:10px 0; padding:8px 12px; border-radius:5px; background:var(--ep-inset); }
-[data-event-predict-panel] .ep-research-compact[data-public-research=read] { border-inline-start:3px solid var(--ep-green); background:#f2f8f5; }
+[data-event-predict-panel] .ep-research-compact[data-public-research=read] { border-inline-start:3px solid var(--ep-ok); background:var(--ep-ok-bg); }
 [data-event-predict-panel] .ep-research-compact > summary { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 10px; font-size:13px; color:var(--ep-subtle); cursor:pointer; }
 [data-event-predict-panel] .ep-research-status-line { font-weight:600; color:var(--ep-ink); }
 [data-event-predict-panel] .ep-research-toggle { color:var(--ep-muted); font-size:12px; }
@@ -6104,7 +6254,7 @@ const PANEL_CSS = `
 [data-event-predict-panel] .ep-event-evidence-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; }
 [data-event-predict-panel] .ep-event-evidence h3 { font:650 17px/1.5 var(--ep-serif); }
 [data-event-predict-panel] .ep-search-state, [data-event-predict-panel] .ep-fact-state { color:var(--ep-subtle); font-size:13px; }
-[data-event-predict-panel] [data-fact-status=supported] { color:var(--ep-green); }
+[data-event-predict-panel] [data-fact-status=supported] { color:var(--ep-ok); font-weight:600; }
 [data-event-predict-panel] [data-fact-status=disputed] { color:var(--ep-amber-ink); }
 [data-event-predict-panel] .ep-event-evidence ol { list-style:none; padding:0; margin:6px 0; }
 [data-event-predict-panel] .ep-event-evidence li { border-top:1px solid var(--ep-line); padding:7px 0; }
@@ -6291,9 +6441,9 @@ const PANEL_CSS = `
 [data-event-predict-panel] .ep-stock-lenses { display:grid; gap:10px; }
 [data-event-predict-panel] .ep-stock-lens { padding:8px 10px; background:var(--ep-surface); border:1px solid var(--ep-line); border-inline-start:3px solid var(--ep-line); border-radius:0 4px 4px 0; min-width:0; }
 [data-event-predict-panel] .ep-stock-lens[data-lens-id=politics] { border-inline-start-color:#2d5a88; }
-[data-event-predict-panel] .ep-stock-lens[data-lens-id=industry] { border-inline-start-color:#24604e; }
+[data-event-predict-panel] .ep-stock-lens[data-lens-id=industry] { border-inline-start-color:#4b4f9c; }
 [data-event-predict-panel] .ep-stock-lens[data-lens-id=history] { border-inline-start-color:#8c5a18; }
-[data-event-predict-panel] .ep-stock-lens[data-lens-id=adversarial] { border-inline-start-color:#942d3d; }
+[data-event-predict-panel] .ep-stock-lens[data-lens-id=adversarial] { border-inline-start-color:#2f3a44; }
 [data-event-predict-panel] .ep-stock-lens-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:4px 10px; margin-bottom:4px; }
 [data-event-predict-panel] .ep-stock-lens-head button { padding:2px 0; color:var(--ep-accent); border:0; background:transparent; text-decoration:underline; text-underline-offset:.18em; font-size:13px; min-height:auto; }
 [data-event-predict-panel] .ep-stock-lens p { margin:4px 0 0; overflow-wrap:anywhere; }
@@ -6318,14 +6468,14 @@ const PANEL_CSS = `
 [data-event-predict-panel] .ep-agent-state { font-size:12px; color:var(--ep-muted); }
 [data-event-predict-panel] .ep-agent-card[data-status=running], [data-event-predict-panel] .ep-agent-card[data-status=polishing], [data-event-predict-panel] .ep-agent-card[data-status=retrying], [data-event-predict-panel] .ep-agent-card[data-status=review] { border-color:#8aa4b0; background:#edf3f5; }
 [data-event-predict-panel] .ep-agent-card[data-status=running] .ep-agent-state, [data-event-predict-panel] .ep-agent-card[data-status=polishing] .ep-agent-state, [data-event-predict-panel] .ep-agent-card[data-status=retrying] .ep-agent-state, [data-event-predict-panel] .ep-agent-card[data-status=review] .ep-agent-state { color:#1f4f63; font-weight:600; }
-[data-event-predict-panel] .ep-agent-card[data-status=done] { border-color:#93b6a4; background:#edf5f0; }
-[data-event-predict-panel] .ep-agent-card[data-status=done] .ep-agent-state { color:var(--ep-green); font-weight:600; }
+[data-event-predict-panel] .ep-agent-card[data-status=done] { border-color:var(--ep-ok-border); background:var(--ep-ok-bg); }
+[data-event-predict-panel] .ep-agent-card[data-status=done] .ep-agent-state { color:var(--ep-ok); font-weight:600; }
 [data-event-predict-panel] .ep-agent-card[data-status=error] { border-color:var(--ep-amber-border); background:var(--ep-amber-bg); }
 [data-event-predict-panel] .ep-agent-card[data-status=error] .ep-agent-state { color:var(--ep-amber-ink); font-weight:600; }
 [data-event-predict-panel] .ep-stage-steps { list-style:none; margin:0 0 8px; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
 [data-event-predict-panel] .ep-stage-steps li { font-size:12px; padding:3px 8px; border-radius:4px; border:1px solid var(--ep-line); background:var(--ep-inset); color:var(--ep-muted); }
 [data-event-predict-panel] .ep-stage-steps li[data-step-state=active] { border-color:#8aa4b0; background:#edf3f5; color:#1f4f63; font-weight:600; }
-[data-event-predict-panel] .ep-stage-steps li[data-step-state=done] { border-color:#93b6a4; background:#edf5f0; color:var(--ep-green); font-weight:600; }
+[data-event-predict-panel] .ep-stage-steps li[data-step-state=done] { border-color:var(--ep-ok-border); background:var(--ep-ok-bg); color:var(--ep-ok); font-weight:600; }
 [data-event-predict-panel] .ep-live-takeaways { margin-top:10px; padding-top:10px; border-top:1px solid var(--ep-line); }
 [data-event-predict-panel] .ep-takeaways-heading { font-size:13px; color:var(--ep-ink); margin:0 0 6px; font-weight:650; }
 [data-event-predict-panel] .ep-takeaway-scan { font-size:13px; color:var(--ep-subtle); margin:0 0 6px; }
@@ -6344,7 +6494,7 @@ const PANEL_CSS = `
 [data-event-predict-panel] .ep-audit-list { display:grid; gap:8px; margin-top:8px; }
 [data-event-predict-panel] .ep-audit-item { padding:9px 11px; border:1px solid var(--ep-line); background:var(--ep-inset); border-radius:4px; border-inline-start:3px solid #8aa4b0; }
 [data-event-predict-panel] .ep-audit-item[data-audit-verdict=corrected] { border-inline-start-color:var(--ep-amber-border); background:var(--ep-amber-bg); }
-[data-event-predict-panel] .ep-audit-item[data-audit-verdict=adopted] { border-inline-start-color:var(--ep-green); background:#f2f8f4; }
+[data-event-predict-panel] .ep-audit-item[data-audit-verdict=adopted] { border-inline-start-color:var(--ep-ok); background:var(--ep-ok-bg); }
 [data-event-predict-panel] .ep-audit-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; margin-bottom:4px; }
 [data-event-predict-panel] .ep-audit-badge { font-size:12px; font-weight:600; padding:1px 6px; border-radius:3px; border:1px solid var(--ep-line); background:var(--ep-surface); color:var(--ep-ink); }
 [data-event-predict-panel] .ep-audit-item p { margin:3px 0 0; font-size:13px; line-height:1.5; }
@@ -6365,16 +6515,16 @@ const PANEL_CSS = `
 [data-event-predict-panel] .ep-impact-bullets { margin:4px 0 0; padding-inline-start:18px; display:grid; gap:3px; line-height:1.55; }
 [data-event-predict-panel] .ep-clause-list { margin:4px 0 0; padding-inline-start:18px; display:grid; gap:4px; line-height:1.55; }
 [data-event-predict-panel] .ep-branch { padding:8px 10px; border-radius:4px; border:1px solid var(--ep-line); background:var(--ep-inset); }
-[data-event-predict-panel] .ep-branch-yes { border-inline-start:3px solid var(--ep-green); background:#f4f9f6; }
+[data-event-predict-panel] .ep-branch-yes { border-inline-start:3px solid var(--ep-ok); background:var(--ep-ok-bg); }
 [data-event-predict-panel] .ep-branch-no { border-inline-start:3px solid var(--ep-amber-border); background:var(--ep-amber-bg); }
 [data-event-predict-panel] .ep-reasoning-drawer { margin-top:10px; border-top:1px dashed var(--ep-line); padding-top:6px; }
 [data-event-predict-panel] .ep-reasoning-drawer > summary { font-size:12.5px; color:var(--ep-muted); cursor:pointer; padding:4px 0; font-weight:600; }
 
 /* Live Home Card */
-[data-event-predict-panel] .ep-live-card { margin:14px 0 18px; padding:14px 16px; border:1px solid #93b6a4; border-top:3px solid #1f4f63; border-radius:6px; background:var(--ep-surface); display:grid; gap:10px; box-shadow:0 1px 4px rgba(15,35,45,.06); min-width:0; }
+[data-event-predict-panel] .ep-live-card { margin:14px 0 18px; padding:14px 16px; border:1px solid var(--ep-ok-border); border-top:3px solid #1f4f63; border-radius:6px; background:var(--ep-surface); display:grid; gap:10px; box-shadow:0 1px 4px rgba(15,35,45,.06); min-width:0; }
 [data-event-predict-panel] .ep-card-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 10px; }
 [data-event-predict-panel] .ep-card-badges { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
-[data-event-predict-panel] .ep-card-status { font-size:12px; font-weight:700; color:var(--ep-green); background:#edf5f0; border:1px solid #93b6a4; border-radius:3px; padding:1px 7px; }
+[data-event-predict-panel] .ep-card-status { font-size:12px; font-weight:700; color:var(--ep-ok); background:var(--ep-ok-bg); border:1px solid var(--ep-ok-border); border-radius:3px; padding:1px 7px; }
 [data-event-predict-panel] .ep-tag { font-size:12px; color:var(--ep-subtle); background:var(--ep-inset); border:1px solid var(--ep-line); border-radius:3px; padding:1px 6px; }
 [data-event-predict-panel] .ep-card-event { margin:0; font:700 17px/1.45 var(--ep-serif); color:var(--ep-ink); }
 [data-event-predict-panel] .ep-card-summary { margin:0; font-size:13.5px; line-height:1.6; color:var(--ep-subtle); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
@@ -6386,22 +6536,22 @@ const PANEL_CSS = `
 [data-event-predict-panel] .ep-perspective-tab[data-active=true] { background:#1f4f63; border-color:#1f4f63; color:#fff; }
 [data-event-predict-panel] .ep-lens-dot { width:8px; height:8px; border-radius:50%; background:var(--ep-muted); flex:none; }
 [data-event-predict-panel] [data-perspective-tab=politics] .ep-lens-dot { background:#2d5a88; }
-[data-event-predict-panel] [data-perspective-tab=industry] .ep-lens-dot { background:#24604e; }
+[data-event-predict-panel] [data-perspective-tab=industry] .ep-lens-dot { background:#4b4f9c; }
 [data-event-predict-panel] [data-perspective-tab=history] .ep-lens-dot { background:#8c5a18; }
-[data-event-predict-panel] [data-perspective-tab=conspiracy] .ep-lens-dot { background:#693d80; }
-[data-event-predict-panel] [data-perspective-tab=adversarial] .ep-lens-dot { background:#942d3d; }
+[data-event-predict-panel] [data-perspective-tab=conspiracy] .ep-lens-dot { background:#7a7f87; }
+[data-event-predict-panel] [data-perspective-tab=adversarial] .ep-lens-dot { background:#2f3a44; }
 [data-event-predict-panel] .ep-nav-controls { margin-inline-start:auto; display:flex; flex-wrap:wrap; gap:6px; }
 [data-event-predict-panel] .ep-nav-controls button { min-height:28px; padding:2px 8px; font-size:12px; color:var(--ep-muted); }
 [data-event-predict-panel] .ep-perspective[data-perspective-id=politics] { border-inline-start-color:#2d5a88; }
 [data-event-predict-panel] .ep-perspective[data-perspective-id=politics] > summary { background:#f3f7fb; }
-[data-event-predict-panel] .ep-perspective[data-perspective-id=industry] { border-inline-start-color:#24604e; }
-[data-event-predict-panel] .ep-perspective[data-perspective-id=industry] > summary { background:#f2f8f5; }
+[data-event-predict-panel] .ep-perspective[data-perspective-id=industry] { border-inline-start-color:#4b4f9c; }
+[data-event-predict-panel] .ep-perspective[data-perspective-id=industry] > summary { background:#f4f4fb; }
 [data-event-predict-panel] .ep-perspective[data-perspective-id=history] { border-inline-start-color:#8c5a18; }
 [data-event-predict-panel] .ep-perspective[data-perspective-id=history] > summary { background:#fbf6ee; }
-[data-event-predict-panel] .ep-perspective[data-perspective-id=conspiracy] { border-inline-start-color:#693d80; }
-[data-event-predict-panel] .ep-perspective[data-perspective-id=conspiracy] > summary { background:#f8f3fb; }
-[data-event-predict-panel] .ep-perspective[data-perspective-id=adversarial] { border-inline-start-color:#942d3d; }
-[data-event-predict-panel] .ep-perspective[data-perspective-id=adversarial] > summary { background:#fbf2f4; }
+[data-event-predict-panel] .ep-perspective[data-perspective-id=conspiracy] { border-inline-start-color:#7a7f87; }
+[data-event-predict-panel] .ep-perspective[data-perspective-id=conspiracy] > summary { background:#f6f6f7; }
+[data-event-predict-panel] .ep-perspective[data-perspective-id=adversarial] { border-inline-start-color:#2f3a44; }
+[data-event-predict-panel] .ep-perspective[data-perspective-id=adversarial] > summary { background:#f2f3f5; }
 
 /* Responsive layout: 800px / 360px zero horizontal overflow */
 @container event-predict (max-width:760px) {
@@ -6443,17 +6593,62 @@ const PANEL_CSS = `
 return { PANEL_CSS };
 })();
 
+/* src/client/panel/error-copy.js */
+const clientModule24 = (() => {
+// Plain-language copy for failed runs. The raw host/validator message is kept as
+// `detail` so the panel can fold it into 技术详情 and let the user copy it.
+const RESTART_HINT = '如果刚更新过插件，请从应用菜单完整退出 DeepSeek Harness，重新打开后再提交。'
+
+function pick(kind, raw, { hasPartial, canRerun }) {
+  const partial = hasPartial ? '已完成的分析保留在下方。' : ''
+  const next = canRerun ? '可以点「只重跑主裁决」，不必重新检索和分析。' : '可以直接重新开始预测。'
+  switch (kind) {
+    case 'EP_INPUT': return { title: raw || '输入内容有问题，请修改后再提交。', plainOnly: true }
+    case 'EP_CANCEL': return { title: '已取消等待。', hint: '后台已经开始的分析可能还会跑完，但结果不会显示在这里。', plainOnly: true }
+    case 'EP_TIMEOUT': return { title: '等待超时：模型长时间没有新进展。', hint: '可能是模型服务繁忙或输出太长。' + partial + next, rerun: true }
+    case 'EP_REVIEW_UNRESOLVED': return { title: '复核没有通过，所以没有发布正式报告。', hint: '有些推论缺少公司级依据。' + partial + '补充公司敞口材料或缩小事件范围后重新提交。' }
+    case 'EP_CUTOFF': return { title: '资料日期对不上：本次扫描没有确认你指定的资料截至日。', hint: RESTART_HINT }
+    case 'EP_SESSION':
+    case 'EP_SESSION_SEND': return { title: '连接不上研究会话。', hint: '请确认 DeepSeek Harness 已启用「事件预测」插件；必要时在插件管理里重新加载，或完整退出应用后重开。' }
+    case 'EP_UNIVERSE': return { title: '分析引用了本轮扫描范围之外的公司。', hint: partial + next, rerun: true }
+    default: break
+  }
+  if (/主裁决|研报|终稿|草稿|复核|第 3 步/u.test(raw)) {
+    return { title: '总结报告没有生成：汇总五路分析时没有通过格式校验。', hint: partial + next, rerun: true }
+  }
+  if (/第 1 步|检索|扫描/u.test(raw)) return { title: '资料检索没有完成。', hint: '请检查网络后重新开始预测。' }
+  if (/【[^】]{1,20}】未能/u.test(raw)) return { title: '有一路分析没有按要求完成。', hint: '可以直接重新开始预测；多次失败请复制技术详情反馈给开发者。' }
+  return { title: '这次分析没有完成。', hint: partial + '可以直接重试；多次失败请复制技术详情反馈给开发者。' }
+}
+
+function explainError({ kind, message, hasPartial = false, canRerun = false } = {}) {
+  const raw = typeof message === 'string' ? message.trim() : ''
+  const base = pick(kind, raw, { hasPartial, canRerun })
+  const restart = /完整退出|重新打开应用|刚更新插件/u.test(raw) && !String(base.hint || '').includes('完整退出') ? RESTART_HINT : ''
+  return {
+    title: base.title,
+    hint: [base.hint, restart].filter(Boolean).join(''),
+    detail: base.plainOnly ? '' : raw,
+    rerun: Boolean(base.rerun && canRerun),
+  }
+}
+
+return { explainError };
+})();
+
 /* src/client/panel/index.js */
-const clientModule22 = (() => {
+const clientModule25 = (() => {
 const { HISTORY_STORAGE_KEY, PANEL_TITLE, PERSPECTIVE_TITLES, evaluateEvidenceBanner } = clientModule11;
 const { researchCutoff } = clientModule0;
 const { requiresDeepDeduction } = clientModule6;
 const { reasoningModes, readPerspectiveReasoning } = clientModule9;
 const { createBrowserHistoryStore } = clientModule18;
 const { inferHistoryTier, isUnresolvedResult } = clientModule17;
-const { createResultView, extractHeadlineSentence, givenCalculation, renderCompanyTag, renderScenarioSection } = clientModule20;
-const { PANEL_CSS } = clientModule21;
-const { createIndustryMap, INDUSTRY_MAP_CSS } = clientModule19;
+const { createResultView, extractHeadlineSentence, givenCalculation, renderCompanyTag, renderScenarioSection } = clientModule22;
+const { PANEL_CSS } = clientModule23;
+const { explainError } = clientModule24;
+const { evidenceChip } = clientModule20;
+const { createIndustryMap, INDUSTRY_MAP_CSS } = clientModule21;
 const { createPublicResearchView } = clientModule13;
 const { createGovernanceDisclosures } = clientModule14;
 
@@ -6682,17 +6877,35 @@ function createPanel(React, createStore = createBrowserHistoryStore) {
       )
     }, [busy, phase, selected, resultAutoKey, liveHasFormalRankings, liveAlreadySaved, history.loading])
 
-    const unresolved = snapshot.errorKind === 'EP_REVIEW_UNRESOLVED'
-    const degraded = unresolved ? snapshot.degradedResult : null
+    const degraded = phase === 'error' && snapshot.degradedResult ? snapshot.degradedResult : null
+    const unresolved = snapshot.errorKind === 'EP_REVIEW_UNRESOLVED' || Boolean(degraded)
+    const synthesisFailed = degraded?.stage === 'synthesis'
+    const canRerunSynthesis = phase === 'error' && Boolean(snapshot.synthesisResume) && typeof session?.rerunSynthesis === 'function'
+    const notice = phase === 'error' || phase === 'canceled'
+      ? explainError({ kind: phase === 'canceled' ? 'EP_CANCEL' : snapshot.errorKind, message: snapshot.error, hasPartial: Boolean(degraded), canRerun: canRerunSynthesis })
+      : null
+    const rerunButton = canRerunSynthesis ? button('rerun-synthesis', '只重跑主裁决', () => { void rerunSynthesis() }, { className: 'ep-primary' }) : null
     const sameSubmittedEvent = submission.text === snapshot.event
     const showSubmittedResearch = !selected && !result && (busy || (unresolved && (!draft.trim() || sameSubmittedEvent)))
     const draftCalculation = !busy && !selected && !showSubmittedResearch && !submission.error && submission.text && submission.text !== result?.event
       ? givenCalculation(React, submission.text, { draft: true, onCopy: copy }) : null
     const progress = (phase === 'running' || phase === 'queued' || phase === 'confirming') && snapshot.progress
-    const status = phase === 'idle' ? null : h('p', {
+    const status = phase === 'idle' ? null : notice ? h('div', {
+      key: 'status', role: 'alert', className: 'ep-status ep-error-notice', 'data-phase': phase, 'data-error-kind': snapshot.errorKind || '',
+    }, [
+      h('strong', { key: 'title', className: 'ep-error-title' }, notice.title),
+      notice.hint ? h('p', { key: 'hint', className: 'ep-error-hint' }, notice.hint) : null,
+      notice.rerun && !degraded ? h('div', { key: 'actions', className: 'ep-error-actions' }, rerunButton) : null,
+      notice.detail ? h('details', { key: 'detail', className: 'ep-error-detail' }, [
+        h('summary', { key: 'summary' }, '技术详情'),
+        h('code', { key: 'code' }, notice.detail),
+        button('copy-error-detail', '复制技术详情', () => copy('事件预测插件错误\n错误代码：' + (snapshot.errorKind || '未知') +
+          '\n请求号：' + (snapshot.requestId || '—') + '\n' + notice.detail)),
+      ]) : null,
+    ]) : h('p', {
       key: 'status', role: 'status', className: 'ep-status', 'data-phase': phase,
     }, [
-      snapshot.error || progress || phaseLabels[phase],
+      progress || phaseLabels[phase],
       (phase === 'running' || phase === 'queued') && !snapshot.reviewing
         ? h('span', { key: 'long-run', className: 'ep-tip' }, snapshot.multiAgent
           ? '全程通常需 1–3 分钟；每完成一路分析，下方会提前显示初步结论。'
@@ -6881,6 +7094,18 @@ function createPanel(React, createStore = createBrowserHistoryStore) {
       }
     }
 
+    async function rerunSynthesis() {
+      if (busy || typeof session?.rerunSynthesis !== 'function') return
+      showRecord(null)
+      setLiveDetailOpen(false)
+      try {
+        const accepted = await session.rerunSynthesis()
+        if (!accepted && session.getSnapshot().phase === 'error') setTip('无法只重跑主裁决（中间结果可能已过期），请重新开始预测。')
+      } catch {
+        setTip('无法只重跑主裁决，请重新开始预测。')
+      }
+    }
+
     async function continueWithThesis(thesisText) {
       const cleanThesis = typeof thesisText === 'string' ? thesisText.trim() : ''
       const targetEvent = result?.event || submission.text
@@ -7036,7 +7261,7 @@ function createPanel(React, createStore = createBrowserHistoryStore) {
             item.fullResult?.researchCutoff ? h('div', { key: 'historical', className: 'ep-tip' },
               '截至日筛选 · ', h('time', { dateTime: item.fullResult.researchCutoff }, item.fullResult.researchCutoff)) : null,
             item.topBull || item.topBear ? h('div', { key: 'leaders', className: 'ep-tip' },
-              '按情景影响分 · 正向首位 ' + (item.topBull || '—') + ' · 负向首位 ' + (item.topBear || '—')) : null,
+              '影响最强 · ▲ ' + (item.topBull || '—') + ' · ▼ ' + (item.topBear || '—')) : null,
           ]),
           h('div', { key: 'actions', className: 'ep-actions' }, [
             button('open-history', '查看详情', () => showRecord(item.id)),
@@ -7048,7 +7273,6 @@ function createPanel(React, createStore = createBrowserHistoryStore) {
     ])
 
     const liveResultCard = inCardHome && result ? (() => {
-      const confMap = { high: '把握高', medium: '把握中', low: '参考级' }
       const bulls = (result.bullish || []).slice(0, 3)
       const bears = (result.bearish || []).slice(0, 2)
       const scenarios = !bulls.length && !bears.length && Array.isArray(result.scenarioCandidates)
@@ -7065,7 +7289,7 @@ function createPanel(React, createStore = createBrowserHistoryStore) {
               : null,
             h('span', { key: 'mode', className: 'ep-pipeline-badge' }, '4+1 深度研判'),
             result.summary?.horizonDays ? h('span', { key: 'win', className: 'ep-tag' }, result.summary.horizonDays + ' 天') : null,
-            result.summary?.confidence ? h('span', { key: 'conf', className: 'ep-tag' }, confMap[result.summary.confidence] || result.summary.confidence) : null,
+            result.summary?.confidence ? h('span', { key: 'conf', className: 'ep-tag', title: '证据支持度' }, evidenceChip(result.summary.confidence)) : null,
           ]),
           liveAlreadySaved
             ? h('span', { key: 'saved', className: 'ep-tip' }, '已存入历史 ✓')
@@ -7112,7 +7336,7 @@ function createPanel(React, createStore = createBrowserHistoryStore) {
       const materials = [...new Set([...problems, ...gaps])].filter(Boolean)
       const bringBack = () => {
         const baseEvent = degraded.event || snapshot.event || draft
-        const hintLine = problems.length ? '\n【待补充材料提示】' + problems.join('；') : ''
+        const hintLine = !synthesisFailed && problems.length ? '\n【待补充材料提示】' + problems.join('；') : ''
         session?.reset?.()
         setDraft((baseEvent + hintLine).slice(0, 4000))
         setTimeout(() => globalThis.document?.getElementById?.('event-predict-input')?.focus?.(), 0)
@@ -7123,15 +7347,21 @@ function createPanel(React, createStore = createBrowserHistoryStore) {
         'data-unresolved-degraded': '',
         'aria-label': '未通过终稿复核的降级展示',
       }, [
-        h('div', { key: 'banner', className: 'ep-evidence-banner', 'data-degraded-status': 'unresolved' }, [
+        h('div', { key: 'banner', className: 'ep-evidence-banner', 'data-degraded-status': synthesisFailed ? 'synthesis' : 'unresolved' }, [
           h('div', { key: 'head', className: 'ep-evidence-banner-head' }, [
-            h('span', { key: 'pill', className: 'ep-evidence-banner-pill' }, '复核状态'),
-            h('strong', { key: 'title', className: 'ep-evidence-banner-title' }, '未通过终稿复核'),
+            h('span', { key: 'pill', className: 'ep-evidence-banner-pill' }, synthesisFailed ? '生成状态' : '复核状态'),
+            h('strong', { key: 'title', className: 'ep-evidence-banner-title' }, synthesisFailed ? '总结报告未生成' : '未通过终稿复核'),
           ]),
-          h('p', { key: 'desc', className: 'ep-evidence-banner-desc' },
-            '正式榜单中的公司级敞口或恢复期推论未能通过终稿复核。以下保留已完成的视角分析与情景推演初稿供参考；本结果不能存入历史。'),
+          h('p', { key: 'desc', className: 'ep-evidence-banner-desc' }, synthesisFailed
+            ? '五路分析已完成，结果保留如下；最后一步（汇总成研报）没有通过校验。' +
+              (canRerunSynthesis ? '可以只重跑这一步，不用重新检索和分析。' : '中间结果已失效，需要重新开始预测。') + '本结果不能存入历史。'
+            : '正式榜单中的公司级敞口或恢复期推论未能通过终稿复核。以下保留已完成的视角分析与情景推演初稿供参考；本结果不能存入历史。'),
+          synthesisFailed ? h('div', { key: 'actions', className: 'ep-error-actions' }, [
+            rerunButton,
+            button('bring-back-to-input', '带回输入框', bringBack),
+          ]) : null,
         ]),
-        h('section', { key: 'materials', className: 'ep-supplemental-materials', 'data-supplemental-materials': '' }, [
+        synthesisFailed ? null : h('section', { key: 'materials', className: 'ep-supplemental-materials', 'data-supplemental-materials': '' }, [
           h('div', { key: 'head', className: 'ep-supplemental-head' }, [
             h('h3', { key: 'title' }, '可补充的材料'),
             button('bring-back-to-input', '带回输入框', bringBack, { className: 'ep-primary' }),
@@ -7254,7 +7484,7 @@ return { SETTINGS_STORAGE_KEY, readPanelSettings, writePanelSettings, EXAMPLES, 
 })();
 
 /* src/shared/multi-agent.js */
-const clientModule23 = (() => {
+const clientModule26 = (() => {
 // 多智能体（1+4+1+1 靶向红蓝对抗 · ep-r4 因果推演）共享契约：工具名、视角结构校验、受控并发参数与各 Agent Prompt 生成器。
 const { PERSPECTIVE_IDS, PERSPECTIVE_TITLES, RESULT_TOOL, SCAN_TOOL, isStr } = clientModule11;
 const { researchCutoff } = clientModule0;
@@ -7274,7 +7504,7 @@ const AGENT_ROLE_CHARTERS = {
   politics: {
     roleTitle: '政治与监管博弈分析师',
     mission: critiqueRoles.politics + ' 避免只复述新闻，需交代底层决策与执行机制：区分政策草案、过渡窗口与正式生效条款，说明合规成本、豁免条件及后续升级与缓和两条分支路径。',
-    companyFocus: '从扫描覆盖标的中选择受政策许可、合规门槛或采购规则影响的代表公司，拆解短期（1–90天）和中长期（91–365天）订单与股价/估值影响机制；若缺乏公司级依据则如实保留待定或留空。',
+    companyFocus: '从扫描覆盖标的中选择受政策许可、合规门槛或采购规则影响的代表公司，拆解短期（1–90天）和中长期（91–365天）订单、收入与估值逻辑（定性）的影响机制；若缺乏公司级依据则如实保留待定或留空。',
   },
   industry: {
     roleTitle: '产业链传导与定价权分析师',
@@ -7283,7 +7513,7 @@ const AGENT_ROLE_CHARTERS = {
   },
   history: {
     roleTitle: '历史周期与样本对比分析师',
-    mission: critiqueRoles.history + ' 对比历史上可核查的同类技术管制、人事变动或供应链冲击，梳理短期脉冲期（1–90天）与中长期兑现期（91–365天）的基本面和股价/估值分化节奏，并在 `reasoning.difference` 说明本次在产能、库存或制度上的结构差异；若无可比先例可选 `insufficient`。',
+    mission: critiqueRoles.history + ' 对比历史上可核查的同类技术管制、人事变动或供应链冲击，梳理短期脉冲期（1–90天）与中长期兑现期（91–365天）的基本面分化与市场反应节奏（定性描述，不写涨跌幅），并在 `reasoning.difference` 说明本次在产能、库存或制度上的结构差异；若无可比先例可选 `insufficient`。',
     companyFocus: '选择在历史周期中有可比参照的代表公司，说明短中长期基本面分化条件与样本边界。',
   },
   conspiracy: {
@@ -7469,10 +7699,10 @@ function buildPerspectiveWorkerPrompt({
     '【多智能体工作流 · 阶段 2/3：独立视角因果推演】',
     '你担任【' + charter.roleTitle + '】，本次负责从 `' + perspectiveId + '`（' + title + '）单一视角开展独立、有依据的分析，与其他分析师互不干扰。',
     '视角职责：' + charter.mission,
-    '个股与股价/估值传导分析要求：' + charter.companyFocus,
+    '个股经营与估值逻辑分析要求（估值只做定性描述）：' + charter.companyFocus,
     '证据与置信度原则：',
     '- 有本轮扫描原文与URL直接佐证时使用 `supportMode:"documented"`；依赖题设或行业传导假设时使用 `supportMode:"conditional"` 并写明成立前提；材料不足以支持判断时如实选用 `supportMode:"insufficient"` 并说明缺口。',
-    '- 不编造任何未见披露的数据、百分比涨跌幅或目标股价。',
+    '- 不编造任何未见披露的数据、百分比涨跌幅或目标股价；不写股价或市值空间、估值倍数修复区间（例如“股价看高20%”“估值修复至15倍”），界面会把这类数字标为“模型推测·未核”。',
     ...(userThesis ? [
       '',
       '【用户指定推演前提 / 纠偏分支】：',
@@ -7565,6 +7795,7 @@ function buildSynthesisStagePrompt({
       '复核要求：',
       '- 每家正式榜单（bullish / bearish）公司须在 `logicReview.companyExposures`（单家也可用 `exposureQuote` / `exposureAnchor`）提供题设明确敞口原句，或题设与本轮已核披露（scope=exposure）共有的具体地区/产品/客户锚点。',
       '- 若某家公司缺乏直接敞口依据，可通过 `logicReview.changes` 将其从 `bullish`/`bearish` 移入 `scenarioCandidates`（若移出后正式榜单均为空，则 `netDirection` 填 `"undetermined"`）。',
+      '- 如需修订视角，在 `logicReview.changes.perspectives` 中按 id 只写要改的字段，未写字段宿主沿用原稿；无需修订时不要提交 `perspectives`。',
       '请调用 `' + RESULT_TOOL + '` 提交复核对象：',
       JSON.stringify({
         result: {
@@ -7608,7 +7839,7 @@ function buildSynthesisStagePrompt({
     '首席策略官核心职责（保持短句、白话、不堆缩写，表达中性专业）：',
     '1. 前提审查（`premiseAudit`）：',
     '   逐一审查各视角核心前提：',
-    '   - 若某视角推理缺环或与证据矛盾，将 `verdict` 设为 `"corrected"`，指出原因并给出修正后的传导方向；如需改写某个视角，可在 `perspectives` 中仅提交该视角的完整新对象，未改动的视角直接省略，宿主会自动合并冻结稿。',
+    '   - 若某视角推理缺环或与证据矛盾，将 `verdict` 设为 `"corrected"`，指出原因并给出修正后的传导方向；如需改写某个视角，在 `perspectives` 数组中只放该视角的修订对象 `{id, 要改的字段}`（如只改 `narrative`/`reasoning`/`critique`），未写的字段（`title`、`confidence`、`mechanisms`、`affectedTickers`、`companyImpacts`）由宿主从冻结稿保留；未改动的视角不要抄进来。',
     '   - 若某视角前提扎实，将 `verdict` 设为 `"adopted"` 或 `"partially_adopted"`，补充上下游壁垒、可替代性与验证指标。',
     '2. 正式榜单与情景推演区分级（允许空榜，空榜本身就是有效结论）：',
     '   - **正式榜单（`bullish` / `bearish`）**：仅限本轮 24 个展示候选内、且具备对应敞口依据或合规条件观察基础的证券。中/高置信必须附本轮可定位的公司敞口披露（`evidence` 中 `scope:"exposure"`）；若仅为条件推论须标 `confidence:"low"` 并写清 `dataGaps` 与 `falsifiers`。没有符合护栏要求的标的时，`bullish` 和 `bearish` 直接填 `[]`。',
@@ -7617,8 +7848,13 @@ function buildSynthesisStagePrompt({
     '   - **禁止直接编造最终数字**：不要填写股价涨跌幅预测；所有顺逆风（`regimeAlignment`）、估值扩张上限（`multipleCap`）、拥挤提示（`crowdedBeforeEvent`）、盈利桥区间（`deltaRevenuePct` / `deltaGrossProfitPct`）与结构化影响分均由宿主代码计算。模型只需填写 `impactTier`（`"strong"` | `"medium"` | `"weak"`）、`shockType`（`"S"` | `"P"` | `"L"`）、`regimeNote` 以及有出处的 `earningsBridge` 结构化假设。',
     '工具调用格式说明：',
     '   - 调用 `' + RESULT_TOOL + '` 时顶层仅传唯一的 `{ "result": { ... } }` 对象，勿在顶层平铺其他字段。',
-    '   - 未改写的视角请省略 `perspectives` 字段，由宿主自动保留阶段 2 已冻结的 5 份视角。',
+    '   - 未改写的视角请省略 `perspectives` 字段，由宿主自动保留阶段 2 已冻结的 5 份视角。默认做法是不提交 `perspectives`，前提修正写进 `premiseAudit` 即可。',
+    '   - 确需修订视角时，所写字段须符合格式：`narrative` 为 1..2000 字字符串；`confidence` 只能是 "high" | "medium" | "low"；`mechanisms` 为最多 8 条、每条不超过 600 字的字符串数组（不是对象数组）；`affectedTickers` 为证券代码字符串数组。不要用 null 或空字符串占位。',
     ...(retryHint ? ['', '上一次提交草稿失败原因（请逐项修正后重交）：' + retryHint, ''] : []),
+    ...(retryHint && retryHint.includes('视角格式错误') ? [
+      '视角格式错误的修正办法：本次直接删去 `perspectives` 字段，沿用阶段 2 冻结稿；如果确实要改，只对该视角提交 `{id, 要改的字段}`，并按上面的字段格式填写。',
+      '',
+    ] : []),
     '',
     '请调用 `' + RESULT_TOOL + '` 提交报告草稿（若正式榜单非空，宿主返回 `stage="review"` 与 `reviewTicket` 后请继续完成上榜公司复核；若两个正式榜单均为空，通过校验后直接完成）：',
     '```json',
@@ -7722,7 +7958,8 @@ function buildSynthesisStagePrompt({
     '2. 所填 `ticker`、`name`、`market` 须与扫描回执或全链列表一致。',
     '3. `summary.horizonDays` 填 `' + (horizon ?? '90') + '`（整数）；`factChecks` 若未查到外部新闻，仅写 `status:"hypothetical", citations:[]` 的简洁白话前提，不写入系统内部检索状态术语。',
     '4. 若正式榜单非空，收到 `stage="review"` 与 `reviewTicket` 后继续提交 `logicReview`，直至 `ok:true`。',
-    cutoff ? '5. 历史回看截至日：' + cutoff + '，不使用晚于该日的资料。' : '',
+    '5. 摘要、机制、壁垒与公司理由中不写股价涨跌幅、目标价、市值空间或估值倍数区间（例如“股价看高20%”“估值修复至15倍”）；谈估值只做定性描述。界面会把这类数字标为“模型推测·未核”。',
+    cutoff ? '6. 历史回看截至日：' + cutoff + '，不使用晚于该日的资料。' : '',
     '',
     '【原始事件原文（原样保留在 result.event）】',
     JSON.stringify({ event }),
@@ -7736,7 +7973,7 @@ return { PERSPECTIVE_TOOL, PERSPECTIVE_META_KIND, MULTI_AGENT_PIPELINE_MODE, MUL
 })();
 
 /* src/client/panel/meta.js */
-const clientModule24 = (() => {
+const clientModule27 = (() => {
 const { RESULT_META_KIND, readPremiseAudit, readVerificationPlan, validateResult } = clientModule11;
 const { readEarningsBridge } = clientModule7;
 const { readMacroRegime } = clientModule8;
@@ -7857,7 +8094,7 @@ return { readResultMeta };
 })();
 
 /* src/shared/result-arguments.js */
-const clientModule25 = (() => {
+const clientModule28 = (() => {
 const { readLogicReview, requiresLogicReview } = clientModule6;
 
 const maxChars = 768 * 1024
@@ -8031,7 +8268,7 @@ return { unpackResultArguments };
 })();
 
 /* src/client/panel/multi-agent.js */
-const clientModule26 = (() => {
+const clientModule29 = (() => {
 // 多智能体（1+4+1+1 靶向红蓝对抗）前端编排器：
 // 1) 阶段1：主会话执行一次统一扫描与证据冻结（scan_only:true），默认暂停展示「题意确认」卡；
 // 2) 阶段2：最多 3 并发队列执行 4 个独立视角（industry、politics、history、conspiracy）；
@@ -8041,7 +8278,7 @@ const { PERSPECTIVE_IDS, PERSPECTIVE_TITLES, RESULT_TOOL, SCAN_TOOL } = clientMo
 const { explicitResearchHorizonDays } = clientModule1;
 const { requiresDeepDeduction, requiresLogicReview } = clientModule6;
 const { readMacroRegime } = clientModule8;
-const { MULTI_AGENT_LAUNCH_ORDER, MULTI_AGENT_MAX_CONCURRENCY, MULTI_AGENT_PIPELINE_MODE, PERSPECTIVE_TOOL, buildAdversarialRedTeamInput, buildPerspectiveWorkerPrompt, buildScanStagePrompt, buildSynthesisStagePrompt, readPerspectiveReceiptMeta } = clientModule23;
+const { MULTI_AGENT_LAUNCH_ORDER, MULTI_AGENT_MAX_CONCURRENCY, MULTI_AGENT_PIPELINE_MODE, PERSPECTIVE_TOOL, buildAdversarialRedTeamInput, buildPerspectiveWorkerPrompt, buildScanStagePrompt, buildSynthesisStagePrompt, readPerspectiveReceiptMeta } = clientModule26;
 const { readGovernanceDisclosures } = clientModule14;
 const { readIndustryMap } = clientModule12;
 const { readPublicResearch } = clientModule13;
@@ -8071,9 +8308,9 @@ const STANCE_LABELS = {
 }
 
 const CONFIDENCE_LABELS = {
-  high: '把握高',
-  medium: '把握中',
-  low: '供参考',
+  high: '证据高',
+  medium: '证据中',
+  low: '证据低',
 }
 
 const DIR_LABELS = {
@@ -8159,10 +8396,9 @@ function summarizePerspectiveTakeaway(receipt, id, companyNames) {
 
 function humanizeTurnError(reason) {
   if (typeof reason !== 'string' || !reason.trim()) return ''
-  if (/supportMode|sourceRef|countercase|mechanism|confidenceBasis|citations|logicReview|premiseAudit|summary 不合法|公司分期记录|critique/u.test(reason)) {
-    return '部分字段格式或引用校验未通过（请点击「开始预测」重跑一次，系统会自动衔接重试）。'
-  }
-  return reason
+  // Keep the raw validator text: the panel shows a plain-language summary and
+  // folds this text into 技术详情 so it can be copied into a bug report.
+  return reason.trim()
 }
 
 function initialSnapshotState(maxConcurrency, userThesis = '') {
@@ -8227,6 +8463,7 @@ async function runMultiAgentPrediction({
   requestId,
   boundRequest,
   userThesis = '',
+  resume = null,
   skipConfirmation = false,
   maxConcurrency = MULTI_AGENT_MAX_CONCURRENCY,
   signal,
@@ -8238,6 +8475,7 @@ async function runMultiAgentPrediction({
   onAccept,
   onUpdate,
   onRenew,
+  onStage3Ready,
   finish,
   fail,
 }) {
@@ -8301,6 +8539,32 @@ async function runMultiAgentPrediction({
     })
   }
 
+  const resultsById = new Map()
+  let scanFinishedAt = Date.now()
+  // Resume: stages 1–2 already finished in this coordinator session; rerun only stage 3.
+  const resumed = Boolean(resume && resume.requestId === requestId && resume.event === text && resume.scanState &&
+    resume.results && PERSPECTIVE_IDS.every(id => resume.results[id]?.perspective))
+  if (resumed) {
+    scanState = resume.scanState
+    scanFinishedAt = resume.scanFinishedAt ?? scanFinishedAt
+    for (const id of PERSPECTIVE_IDS) resultsById.set(id, resume.results[id])
+    for (const [key, item] of Object.entries(resume.multiAgent?.agents ?? {})) {
+      if (ma.agents[key]) ma.agents[key] = { ...ma.agents[key], ...item, ...(item.companyHints && { companyHints: [...item.companyHints] }) }
+    }
+    ma.agents.scan.status = 'done'
+    for (const id of PERSPECTIVE_IDS) ma.agents[id].status = 'done'
+    ma.agents.synthesizer = { ...ma.agents.synthesizer, status: 'queued' }
+    onAccept()
+    onUpdate({
+      industryMap: scanState.verifiedMap,
+      governanceDisclosures: scanState.scannedDisclosures,
+      publicResearch: scanState.scannedResearch,
+      macroRegime: scanState.macroRegime,
+      scanConfirmation: scanState.scanConfirmation,
+    })
+  }
+
+  if (!resumed) {
   // Stage 0: Unified Scan on Coordinator Session
   ma.agents.scan.status = 'running'
   latestContext = { lastFailure: '', stageLabel: '阶段1 统一扫描' }
@@ -8410,6 +8674,7 @@ async function runMultiAgentPrediction({
   if (signal.aborted) return
 
   ma.agents.scan.status = 'done'
+  scanFinishedAt = Date.now()
   const docCount = scanState.scannedResearch?.documents?.length ?? 0
   ma.agents.scan.summary = scanState.scanSummary + (docCount > 0 ? ' 已核对 ' + docCount + ' 篇公开报道。' : '')
   onUpdate({
@@ -8436,7 +8701,7 @@ async function runMultiAgentPrediction({
   const onParentAbort = () => workerController.abort()
   signal.addEventListener('abort', onParentAbort, { once: true })
 
-  const resultsById = new Map()
+  resultsById.clear()
   const runWorkerAttempt = async (perspectiveId, attempt, redTeamTargets) => {
     const suffix = attempt > 1 ? '-try' + attempt : ''
     const workerSessionId = coordinatorSessionId + '-lens-' + perspectiveId + suffix
@@ -8580,6 +8845,8 @@ async function runMultiAgentPrediction({
 
   if (signal.aborted) return
 
+  }
+
   // Stage 3: Synthesizer + Two-Phase LogicReview on Coordinator Session
   const perspectivesById = Object.fromEntries(PERSPECTIVE_IDS.map(id => [id, resultsById.get(id).perspective]))
   const lowConfidenceHypotheses = resultsById.get('conspiracy')?.lowConfidenceHypotheses ?? []
@@ -8589,11 +8856,53 @@ async function runMultiAgentPrediction({
 
   ma.stage = 'synthesis'
   ma.agents.synthesizer.status = 'running'
-  latestContext = { lastFailure: '', stageLabel: '阶段3 主裁决合成' }
+  latestContext = { lastFailure: resumed ? (resume.lastFailure || '') : '', stageLabel: '阶段3 主裁决合成' }
+
+  let reviewTicket = resumed ? (resume.reviewTicket ?? null) : null
+  let reviewTicketAt = resumed ? (resume.reviewTicketAt ?? null) : null
+  let lastStage3IgnoreTurn = resumed ? (resume.lastStage3IgnoreTurn ?? scanState.scanTurn) : scanState.scanTurn
+  if (reviewTicket) {
+    ma.stage = 'review'
+    ma.agents.synthesizer.status = 'review'
+  }
   publish()
 
-  let reviewTicket = null
-  let lastStage3IgnoreTurn = scanState.scanTurn
+  // If stage 3 fails (validation, timeout, lost turn), the panel keeps the five
+  // frozen lenses and can rerun stage 3 alone while the host snapshot is alive.
+  const buildSynthesisDegraded = () => ({
+    degraded: true,
+    unsaveable: true,
+    stage: 'synthesis',
+    requestId,
+    event: text,
+    researchCutoff: cutoff ?? null,
+    perspectives: PERSPECTIVE_IDS.map(id => perspectivesById[id]).filter(Boolean),
+    scenarioCandidates: [],
+    lowConfidence: lowConfidenceHypotheses,
+    dataGaps: [],
+    macroRegime: scanState.macroRegime ?? null,
+    industryMap: scanState.verifiedMap ?? null,
+    publicResearch: scanState.scannedResearch ?? null,
+    governanceDisclosures: scanState.scannedDisclosures ?? [],
+    unresolvedReason: '五路分析已完成，但主裁决（总结报告）没有通过校验。',
+    unresolvedProblems: [String(latestContext.lastFailure || '').slice(0, 380)].filter(Boolean),
+  })
+  const buildSynthesisResume = () => ({
+    requestId,
+    event: text,
+    thesis,
+    scanState,
+    scanFinishedAt,
+    results: Object.fromEntries(PERSPECTIVE_IDS.map(id => [id, resultsById.get(id)])),
+    reviewTicket,
+    reviewTicketAt,
+    lastStage3IgnoreTurn,
+    lastFailure: latestContext.lastFailure,
+    multiAgent: cloneMultiAgent(ma),
+    // Host frozen scan lives 120 min from the scan; a review ticket lives 30 min from issue.
+    expiresAt: Math.min(scanFinishedAt + 115 * 60000, reviewTicketAt ? reviewTicketAt + 28 * 60000 : Infinity),
+  })
+  onStage3Ready?.(() => ({ degraded: buildSynthesisDegraded(), resume: buildSynthesisResume() }))
   let finalReport = null
   let pendingDegradedResult = null
 
@@ -8618,7 +8927,7 @@ async function runMultiAgentPrediction({
           macroRegime: scanState.macroRegime,
           industries: scanState.industries,
           userThesis: thesis,
-          retryHint: synthAttempt > 1 ? latestContext.lastFailure : '',
+          retryHint: synthAttempt > 1 || resumed ? latestContext.lastFailure : '',
           reviewTicket,
         }),
         signal,
@@ -8706,6 +9015,7 @@ async function runMultiAgentPrediction({
               return { errorCode: cutoff ? 'EP_CUTOFF' : 'EP_OUTPUT', errorMessage: '未收到与资料日期一致的草稿复核回执。' }
             }
             reviewTicket = ticket
+            reviewTicketAt = Date.now()
             latestContext.lastFailure = ''
             latestContext.stageLabel = '阶段3 复核上榜公司'
             ma.stage = 'review'
@@ -8743,6 +9053,10 @@ async function runMultiAgentPrediction({
     } catch (err) {
       if (pendingDegradedResult && err) err.degradedResult = pendingDegradedResult
       if (synthAttempt >= 3 || err?.fatalNoRetry || err?.aborted || err?.errorCode === 'EP_SESSION' || err?.errorCode === 'EP_CUTOFF') {
+        if (err && !err.aborted) {
+          ma.agents.synthesizer.status = 'error'
+          onUpdate({ multiAgent: cloneMultiAgent(ma) })
+        }
         throw err
       }
     }
@@ -8772,7 +9086,7 @@ return { formatBoardCompanyLabel, isHypotheticalScenario, runMultiAgentPredictio
 })();
 
 /* src/client/panel/session-controller.js */
-const clientModule27 = (() => {
+const clientModule30 = (() => {
 const { buildPredictionPrompt, researchHorizonProblem, RESULT_TOOL, SCAN_TOOL, SCAN_META_KIND, validateSubmission } = clientModule11;
 const { readIndustryMap } = clientModule12;
 const { researchCutoff } = clientModule0;
@@ -8780,12 +9094,12 @@ const { perspectiveReasoningProblems, readPerspectiveCompanyImpacts, requiresImp
 const { requiresPerspectiveCritique } = clientModule10;
 const { DEEP_REQUEST_PREFIX, LOGIC_REQUEST_PREFIX, logicReviewProblems, requiresDeepDeduction, requiresLogicReview } = clientModule6;
 const { readMacroRegime } = clientModule8;
-const { MULTI_AGENT_MAX_CONCURRENCY } = clientModule23;
+const { MULTI_AGENT_MAX_CONCURRENCY } = clientModule26;
 const { publicRequestMode, readPublicResearch } = clientModule13;
-const { readResultMeta } = clientModule24;
+const { readResultMeta } = clientModule27;
 const { readGovernanceDisclosures } = clientModule14;
-const { unpackResultArguments } = clientModule25;
-const { runMultiAgentPrediction } = clientModule26;
+const { unpackResultArguments } = clientModule28;
+const { runMultiAgentPrediction } = clientModule29;
 
 function scanProgress(meta, requestId) {
   if (meta?.kind !== SCAN_META_KIND || (meta.request_id ?? meta.requestId) !== requestId ||
@@ -8921,7 +9235,7 @@ function createPredictionSession(sessions, {
   const list = sessions?.list
   const available = typeof sessions?.create === 'function' && typeof sessions.retain === 'function' &&
     typeof list?.getSnapshot === 'function' && typeof list.subscribe === 'function'
-  const blank = { available, sessionId: '', phase: 'idle', progress: '', reviewing: false, awaitingConfirmation: false, scanConfirmation: null, degradedResult: null, macroRegime: null, multiAgent: null, error: null, errorKind: null, requestId: '', event: '', result: null, industryMap: null, researchCutoff: null, publicResearch: null, governanceDisclosures: [] }
+  const blank = { available, sessionId: '', phase: 'idle', progress: '', reviewing: false, awaitingConfirmation: false, scanConfirmation: null, degradedResult: null, synthesisResume: null, macroRegime: null, multiAgent: null, error: null, errorKind: null, requestId: '', event: '', result: null, industryMap: null, researchCutoff: null, publicResearch: null, governanceDisclosures: [] }
   const listeners = new Set()
   let state = { ...blank }
   let active = null
@@ -9215,7 +9529,7 @@ function createPredictionSession(sessions, {
     })
   }
 
-  function send(event, { verifyPublic, multiAgent, userThesis, skipConfirmation = false } = {}) {
+  function send(event, { verifyPublic, multiAgent, userThesis, skipConfirmation = false, resume = null } = {}) {
     const text = typeof event === 'string' ? event.trim() : ''
     const thesis = typeof userThesis === 'string' ? userThesis.trim().slice(0, 1200) : ''
     if (disposed || active || !text || text.length > 4000) return Promise.resolve(false)
@@ -9229,7 +9543,8 @@ function createPredictionSession(sessions, {
     const mode = typeof verifyPublic === 'boolean' ? (verifyPublic ? 'web' : 'local') : null
     const retryId = !dedicated?.confirmed && dedicated?.pendingEvent === text && dedicated.pendingMode === mode && !thesis && !multiAgent
       ? dedicated.boundRequestId : null
-    try { requestId = retryId || makeId(mode, multiAgent) } catch { /* Handled as an invalid request ID below. */ }
+    const resumeId = multiAgent && resume && resume.event === text && typeof resume.requestId === 'string' ? resume.requestId : null
+    try { requestId = resumeId || retryId || makeId(mode, multiAgent) } catch { /* Handled as an invalid request ID below. */ }
     if (typeof requestId !== 'string' || !/^[A-Za-z0-9_-]{1,96}$/.test(requestId)) {
       update({ phase: 'error', errorKind: 'EP_SESSION', error: '无法生成本次预测的请求标识。', multiAgent: null, requestId: '', event: text, result: null, industryMap: null, publicResearch: null, governanceDisclosures: [] })
       return Promise.resolve(false)
@@ -9245,6 +9560,7 @@ function createPredictionSession(sessions, {
       const receipt = Promise.withResolvers()
       let timer, done = false, accepted = false
       let confirmWaiter = null
+      let stage3Snapshot = null
       let timeoutDetail = { lastFailure: '', stageLabel: '阶段1 统一扫描', reviewTicket: null }
       const coordinatorId = 'session-event-predict-' + requestId
       dedicated = { id: coordinatorId, boundRequestId: boundRequest, pendingEvent: text, pendingMode: mode, listed: false, confirmed: true, creation: null, submittedEvent: text }
@@ -9272,7 +9588,16 @@ function createPredictionSession(sessions, {
         receipt.resolve(accepted)
         update({ ...patch, reviewing: false, awaitingConfirmation: false })
       }
-      const fail = (code, message, extra = {}) => finish({ phase: 'error', errorKind: code, error: String(message).slice(0, 512), result: null, degradedResult: extra.degradedResult ?? null })
+      const fail = (code, message, extra = {}) => {
+        // Once stage 2 is done, any later failure keeps the five lenses and a stage-3 resume point.
+        const partial = code !== 'EP_CANCEL' && stage3Snapshot ? stage3Snapshot() : null
+        const resumable = partial && !['EP_REVIEW_UNRESOLVED', 'EP_CUTOFF'].includes(code)
+        finish({
+          phase: 'error', errorKind: code, error: String(message).slice(0, 512), result: null,
+          degradedResult: extra.degradedResult ?? partial?.degraded ?? null,
+          synthesisResume: resumable ? partial.resume : null,
+        })
+      }
       active = {
         cancel: () => finish({ phase: 'canceled', errorKind: 'EP_CANCEL', error: '已停止等待本次预测。', result: null, degradedResult: null }),
         returnToEdit: () => finish({ phase: 'idle', errorKind: null, error: null, progress: '', multiAgent: null, scanConfirmation: null, result: null, degradedResult: null }),
@@ -9289,7 +9614,7 @@ function createPredictionSession(sessions, {
 
       update({
         phase: 'creating', sessionId: coordinatorId, progress: '', reviewing: false, awaitingConfirmation: false,
-        scanConfirmation: null, degradedResult: null, macroRegime: null, multiAgent: null,
+        scanConfirmation: null, degradedResult: null, synthesisResume: null, macroRegime: null, multiAgent: null,
         error: null, errorKind: null, result: null, industryMap: null, publicResearch: null,
         governanceDisclosures: [], researchCutoff: cutoff, requestId, event: text,
       })
@@ -9301,6 +9626,7 @@ function createPredictionSession(sessions, {
         requestId,
         boundRequest,
         userThesis: thesis,
+        resume,
         skipConfirmation: Boolean(skipConfirmation),
         maxConcurrency: multiAgentConcurrency,
         signal: owned.signal,
@@ -9334,6 +9660,7 @@ function createPredictionSession(sessions, {
         },
         onUpdate(patch) { update(patch) },
         onRenew(detail) { renew(detail) },
+        onStage3Ready(snapshot) { stage3Snapshot = snapshot },
         finish,
         fail,
       }).catch(err => {
@@ -9606,7 +9933,7 @@ function createPredictionSession(sessions, {
     async function submit() {
       try {
         renew()
-        update({ phase: 'creating', progress: '', reviewing: false, awaitingConfirmation: false, scanConfirmation: null, degradedResult: null, macroRegime: null, multiAgent: null, error: null, errorKind: null, result: null, industryMap: null, publicResearch: null, governanceDisclosures: [], researchCutoff: cutoff, requestId, event: text })
+        update({ phase: 'creating', progress: '', reviewing: false, awaitingConfirmation: false, scanConfirmation: null, degradedResult: null, synthesisResume: null, macroRegime: null, multiAgent: null, error: null, errorKind: null, result: null, industryMap: null, publicResearch: null, governanceDisclosures: [], researchCutoff: cutoff, requestId, event: text })
         if (done) return
         const sessionId = await ensureSession(boundRequest, text, mode)
         if (done) return
@@ -9675,6 +10002,16 @@ function createPredictionSession(sessions, {
 
   return {
     send,
+    // Rerun stage 3 only, reusing the frozen scan and five lenses of the failed run.
+    rerunSynthesis() {
+      const resume = state.synthesisResume
+      if (disposed || active || !resume || state.phase !== 'error') return Promise.resolve(false)
+      if (now() > (resume.expiresAt ?? 0)) {
+        update({ synthesisResume: null, error: '中间结果已过期，无法只重跑主裁决，请重新开始预测。' })
+        return Promise.resolve(false)
+      }
+      return send(resume.event, { multiAgent: true, userThesis: resume.thesis, skipConfirmation: true, resume })
+    },
     confirmScan() {
       return Boolean(active?.confirmScan?.())
     },
@@ -9715,8 +10052,8 @@ return { createPredictionSession };
 /* src/client/index.js */
 (() => {
 const { PLUGIN_NAME, PANEL_ID, PANEL_KEY, PANEL_TITLE } = clientModule11;
-const { createPanel } = clientModule22;
-const { createPredictionSession } = clientModule27;
+const { createPanel } = clientModule25;
+const { createPredictionSession } = clientModule30;
 
 window.__ModuleLoader__.load({
   id: PLUGIN_NAME,

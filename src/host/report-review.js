@@ -4,6 +4,7 @@ import { companyImpactPassages } from '../shared/impact-periods.js'
 import { requiresDeepDeduction } from '../shared/logic-review.js'
 import { requiresImpactHorizons } from '../shared/perspective-reasoning.js'
 import { requiresPerspectiveCritique } from '../shared/perspective-critique.js'
+import { mergePerspectivePatch } from '../shared/contract.js'
 
 const editable = new Set(['summary', 'perspectives', 'bullish', 'bearish', 'scenarioCandidates', 'premiseAudit', 'userThesis', 'lowConfidence', 'falsifiers', 'openQuestions', 'verificationPlan', 'dataGaps', 'disclaimers', 'factChecks'])
 const fail = message => { throw new SlError('EP_REVIEW', message) }
@@ -71,9 +72,9 @@ function prompts(report) {
   const cumulative = passages.some(p => terminal.test(p.text)) ? terminal : /累计|脉冲式|影响有限|基本消退/u
   return [
     ...(requiresPerspectiveCritique(report.request_id) ? [{id:'criticalLenses',prompt:
-      '复核五个视角是否各自展开了有血有肉、不可互换的推演：政治关注决定权与合规/博弈代价，产业链关注供需瓶颈、替代成本与利润再分配，历史拆解周期演变与结构差异，非主流检验二阶预期差与统计/渠道盲区，反方提出最硬对冲与反证。若任一视角偏干瘪或互相重复，通过 changes.perspectives 充实其 narrative、reasoning 与 critique。'}] : []),
+      '复核五个视角是否各自展开了有血有肉、不可互换的推演：政治关注决定权与合规/博弈代价，产业链关注供需瓶颈、替代成本与利润再分配，历史拆解周期演变与结构差异，非主流检验二阶预期差与统计/渠道盲区，反方提出最硬对冲与反证。若任一视角偏干瘪或互相重复，通过 changes.perspectives 提交 {id, narrative?, reasoning?, critique?}，只写要改的字段，未写字段宿主沿用原稿；五个视角都合格时不要提交 changes.perspectives。'}] : []),
     ...(requiresImpactHorizons(report.request_id) ? [{id:'companyHorizons',prompt:
-      '逐家公司复核短（1–90天）与中长（91–365天）两期研判是否足够详尽具体：是否覆盖了上中下游关键代表公司（通常 4–8 家），写清主营敞口、量价与毛利弹性、履约时滞、对冲缓冲及可核验指标 watch？指数有本轮披露依据时是否附上了 citations？完善时通过 changes.perspectives 提交完整视角。'}] : []),
+      '逐家公司复核短（1–90天）与中长（91–365天）两期研判是否足够详尽具体：是否覆盖了上中下游关键代表公司（通常 4–8 家），写清主营敞口、量价与毛利弹性、履约时滞、对冲缓冲及可核验指标 watch？指数有本轮披露依据时是否附上了 citations？完善时通过 changes.perspectives 按 id 只提交该视角的 companyImpacts（及确需改动的字段），未写字段宿主沿用原稿。'}] : []),
     { id: 'netTest', prompt: excerpt(net, passages[0]) +
       '哪项证据把行业变化传到公司的合并经营结果？逐项核实实际单价、可售数量、履约及新增成本。全国业务规模不能证明当地可增量承接，公司总量平稳也可能掩盖局部损失。用事件前已完整结束的基期或未受影响的同期业务作对照；尚待发布的记录标为待查。' },
     { id: 'recoveryTest', prompt: excerpt(/(?:[0-9一二三四五六七八九十两]+[–—~～至到-]?)\s*(?:周|天|个月)内|需(?:要)?数月验证|消退|恢复正常|收敛|快速回补/u) +
@@ -193,14 +194,16 @@ export function createReportReview({ now = Date.now, ticket = randomUUID, capaci
         lensChanges = keyed.map(([, value]) => value)
         result.perspectives = lensChanges
       }
-      if (Array.isArray(lensChanges) && Array.isArray(base.perspectives) &&
-          lensChanges.length < base.perspectives.length) {
+      if (Array.isArray(lensChanges) && Array.isArray(base.perspectives)) {
         const byId = new Map(lensChanges.map(lens => [lens?.id, lens]))
         if (!byId.size || byId.size !== lensChanges.length ||
             [...byId.keys()].some(id => !base.perspectives.some(lens => lens?.id === id))) {
-          return invalidPatch('局部视角修订需要至少一个原有视角的唯一 id，并提供该视角的完整新内容。')
+          return invalidPatch('局部视角修订需要至少一个原有视角的唯一 id，并只写要修改的字段。')
         }
-        result.perspectives = base.perspectives.map(lens => byId.get(lens?.id) ?? lens)
+        const empty = lensChanges.find(lens => !lens || Object.keys(lens).every(key => key === 'id' || key === 'title'))
+        if (empty) return invalidPatch('视角格式错误：' + empty?.id + '（修订未包含任何内容字段）')
+        // Merge each revision onto the draft lens so omitted fields (title/confidence/mechanisms…) are kept.
+        result.perspectives = base.perspectives.map(lens => byId.has(lens?.id) ? mergePerspectivePatch(lens, byId.get(lens.id)) : lens)
       }
       let digest
       try { digest = keyOf(result) } catch (error) {

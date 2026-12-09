@@ -7,7 +7,7 @@
 **An evidence-grounded industry-chain event impact research plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), powered by a `4+1` targeted red-blue multi-agent pipeline.**
 
 [![简体中文](https://img.shields.io/badge/lang-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-843044.svg)](README.md) [![English](https://img.shields.io/badge/lang-English-34454f.svg)](README.en.md)
-[![version](https://img.shields.io/badge/version-0.6.0-24604e.svg)](package.json) [![dsh](https://img.shields.io/badge/DSH-%3E%3D0.2.0%20%3C0.3.0-23313b.svg)](package.json) [![license](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
+[![version](https://img.shields.io/badge/version-0.6.1-24604e.svg)](package.json) [![dsh](https://img.shields.io/badge/DSH-%3E%3D0.2.0%20%3C0.3.0-23313b.svg)](package.json) [![license](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
 
 </div>
 
@@ -36,6 +36,12 @@
   - Prominent amber **Hypothesis Scenario Banner** on both report top and home card whenever public search reads 0 articles, formal rankings are empty with scenario candidates only, or no perspective is `documented`;
   - Default **Company × Perspective Matrix** (`Politics / Industry / History / Adversarial × Short / Long Term`) highlighting **Perspective Divergence (`视角分歧`)** with expandable cell citations and a Card View toggle;
   - Reworked company tags (`▲/▼ + Name + Strength Tier + Evidence Grade + Regime/Crowded Icons`, numeric scores shown only in detail tables), persisted **Red-Up / Green-Up** color toggle, `Cmd/Ctrl + Enter` submit, degraded view on unresolved review (blocked from saving to history), and history `tier: "evidence" | "scenario"` badges.
+- **Resumable Synthesis & Plain-Language Errors (v0.6.1)**:
+  - Once all five perspectives finish, a failed or timed-out synthesis keeps the five perspectives on screen and offers **Rerun synthesis only**, reusing the frozen scan and perspectives (intermediate state kept ~2 hours);
+  - Errors lead with a plain-language summary and next step; raw validator output is folded under **Technical details** with a copy button (error code + request ID);
+  - Perspective revisions in the synthesis stage are merged field-by-field onto the frozen stage-2 perspectives, fixing `视角格式错误：politics/industry/…` when a model submits partial objects.
+- **Price-Claim Guardrail (v0.6.1)**: Prompts no longer ask for price/valuation numbers; model-written `priceRange` is dropped by the host; phrases like "股价看高 X%", "估值修复至 N 倍" or target prices are flagged inline as **模型推测·未核**, and uncited business figures get a **数字未附出处** badge.
+- **Unified Metrics & Colors (v0.6.1)**: Two metrics only—**Impact strength** (strong/medium/weak; −100..+100 score in detail tables, not a price move) and **Evidence support** (high/medium/low; 0–100 per horizon, not a probability). Red/green now mean price direction only; status uses teal and perspective colors avoid red/green.
 - **Local Transaction Persistence & Post-Facto Review**: Stores up to 50 reports in `IndexedDB` with cross-window `BroadcastChannel` sync (auto-migrating legacy `localStorage` data), plus built-in **Operational Fact Follow-Up** ledgers and **26 archived / manual relative market return benchmarks**.
 
 ---

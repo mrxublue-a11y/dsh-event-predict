@@ -31,6 +31,9 @@ const suites = [
   'host.test.mjs',
   'client.test.mjs',
   'v060.test.mjs',
+  'price-claims.test.mjs',
+  'error-copy.test.mjs',
+  'metric-labels.test.mjs',
 ]
 
 const directory = new URL('.', import.meta.url)

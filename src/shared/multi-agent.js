@@ -17,7 +17,7 @@ export const AGENT_ROLE_CHARTERS = {
   politics: {
     roleTitle: '政治与监管博弈分析师',
     mission: critiqueRoles.politics + ' 避免只复述新闻，需交代底层决策与执行机制：区分政策草案、过渡窗口与正式生效条款，说明合规成本、豁免条件及后续升级与缓和两条分支路径。',
-    companyFocus: '从扫描覆盖标的中选择受政策许可、合规门槛或采购规则影响的代表公司，拆解短期（1–90天）和中长期（91–365天）订单与股价/估值影响机制；若缺乏公司级依据则如实保留待定或留空。',
+    companyFocus: '从扫描覆盖标的中选择受政策许可、合规门槛或采购规则影响的代表公司，拆解短期（1–90天）和中长期（91–365天）订单、收入与估值逻辑（定性）的影响机制；若缺乏公司级依据则如实保留待定或留空。',
   },
   industry: {
     roleTitle: '产业链传导与定价权分析师',
@@ -26,7 +26,7 @@ export const AGENT_ROLE_CHARTERS = {
   },
   history: {
     roleTitle: '历史周期与样本对比分析师',
-    mission: critiqueRoles.history + ' 对比历史上可核查的同类技术管制、人事变动或供应链冲击，梳理短期脉冲期（1–90天）与中长期兑现期（91–365天）的基本面和股价/估值分化节奏，并在 `reasoning.difference` 说明本次在产能、库存或制度上的结构差异；若无可比先例可选 `insufficient`。',
+    mission: critiqueRoles.history + ' 对比历史上可核查的同类技术管制、人事变动或供应链冲击，梳理短期脉冲期（1–90天）与中长期兑现期（91–365天）的基本面分化与市场反应节奏（定性描述，不写涨跌幅），并在 `reasoning.difference` 说明本次在产能、库存或制度上的结构差异；若无可比先例可选 `insufficient`。',
     companyFocus: '选择在历史周期中有可比参照的代表公司，说明短中长期基本面分化条件与样本边界。',
   },
   conspiracy: {
@@ -212,10 +212,10 @@ export function buildPerspectiveWorkerPrompt({
     '【多智能体工作流 · 阶段 2/3：独立视角因果推演】',
     '你担任【' + charter.roleTitle + '】，本次负责从 `' + perspectiveId + '`（' + title + '）单一视角开展独立、有依据的分析，与其他分析师互不干扰。',
     '视角职责：' + charter.mission,
-    '个股与股价/估值传导分析要求：' + charter.companyFocus,
+    '个股经营与估值逻辑分析要求（估值只做定性描述）：' + charter.companyFocus,
     '证据与置信度原则：',
     '- 有本轮扫描原文与URL直接佐证时使用 `supportMode:"documented"`；依赖题设或行业传导假设时使用 `supportMode:"conditional"` 并写明成立前提；材料不足以支持判断时如实选用 `supportMode:"insufficient"` 并说明缺口。',
-    '- 不编造任何未见披露的数据、百分比涨跌幅或目标股价。',
+    '- 不编造任何未见披露的数据、百分比涨跌幅或目标股价；不写股价或市值空间、估值倍数修复区间（例如“股价看高20%”“估值修复至15倍”），界面会把这类数字标为“模型推测·未核”。',
     ...(userThesis ? [
       '',
       '【用户指定推演前提 / 纠偏分支】：',
@@ -308,6 +308,7 @@ export function buildSynthesisStagePrompt({
       '复核要求：',
       '- 每家正式榜单（bullish / bearish）公司须在 `logicReview.companyExposures`（单家也可用 `exposureQuote` / `exposureAnchor`）提供题设明确敞口原句，或题设与本轮已核披露（scope=exposure）共有的具体地区/产品/客户锚点。',
       '- 若某家公司缺乏直接敞口依据，可通过 `logicReview.changes` 将其从 `bullish`/`bearish` 移入 `scenarioCandidates`（若移出后正式榜单均为空，则 `netDirection` 填 `"undetermined"`）。',
+      '- 如需修订视角，在 `logicReview.changes.perspectives` 中按 id 只写要改的字段，未写字段宿主沿用原稿；无需修订时不要提交 `perspectives`。',
       '请调用 `' + RESULT_TOOL + '` 提交复核对象：',
       JSON.stringify({
         result: {
@@ -351,7 +352,7 @@ export function buildSynthesisStagePrompt({
     '首席策略官核心职责（保持短句、白话、不堆缩写，表达中性专业）：',
     '1. 前提审查（`premiseAudit`）：',
     '   逐一审查各视角核心前提：',
-    '   - 若某视角推理缺环或与证据矛盾，将 `verdict` 设为 `"corrected"`，指出原因并给出修正后的传导方向；如需改写某个视角，可在 `perspectives` 中仅提交该视角的完整新对象，未改动的视角直接省略，宿主会自动合并冻结稿。',
+    '   - 若某视角推理缺环或与证据矛盾，将 `verdict` 设为 `"corrected"`，指出原因并给出修正后的传导方向；如需改写某个视角，在 `perspectives` 数组中只放该视角的修订对象 `{id, 要改的字段}`（如只改 `narrative`/`reasoning`/`critique`），未写的字段（`title`、`confidence`、`mechanisms`、`affectedTickers`、`companyImpacts`）由宿主从冻结稿保留；未改动的视角不要抄进来。',
     '   - 若某视角前提扎实，将 `verdict` 设为 `"adopted"` 或 `"partially_adopted"`，补充上下游壁垒、可替代性与验证指标。',
     '2. 正式榜单与情景推演区分级（允许空榜，空榜本身就是有效结论）：',
     '   - **正式榜单（`bullish` / `bearish`）**：仅限本轮 24 个展示候选内、且具备对应敞口依据或合规条件观察基础的证券。中/高置信必须附本轮可定位的公司敞口披露（`evidence` 中 `scope:"exposure"`）；若仅为条件推论须标 `confidence:"low"` 并写清 `dataGaps` 与 `falsifiers`。没有符合护栏要求的标的时，`bullish` 和 `bearish` 直接填 `[]`。',
@@ -360,8 +361,13 @@ export function buildSynthesisStagePrompt({
     '   - **禁止直接编造最终数字**：不要填写股价涨跌幅预测；所有顺逆风（`regimeAlignment`）、估值扩张上限（`multipleCap`）、拥挤提示（`crowdedBeforeEvent`）、盈利桥区间（`deltaRevenuePct` / `deltaGrossProfitPct`）与结构化影响分均由宿主代码计算。模型只需填写 `impactTier`（`"strong"` | `"medium"` | `"weak"`）、`shockType`（`"S"` | `"P"` | `"L"`）、`regimeNote` 以及有出处的 `earningsBridge` 结构化假设。',
     '工具调用格式说明：',
     '   - 调用 `' + RESULT_TOOL + '` 时顶层仅传唯一的 `{ "result": { ... } }` 对象，勿在顶层平铺其他字段。',
-    '   - 未改写的视角请省略 `perspectives` 字段，由宿主自动保留阶段 2 已冻结的 5 份视角。',
+    '   - 未改写的视角请省略 `perspectives` 字段，由宿主自动保留阶段 2 已冻结的 5 份视角。默认做法是不提交 `perspectives`，前提修正写进 `premiseAudit` 即可。',
+    '   - 确需修订视角时，所写字段须符合格式：`narrative` 为 1..2000 字字符串；`confidence` 只能是 "high" | "medium" | "low"；`mechanisms` 为最多 8 条、每条不超过 600 字的字符串数组（不是对象数组）；`affectedTickers` 为证券代码字符串数组。不要用 null 或空字符串占位。',
     ...(retryHint ? ['', '上一次提交草稿失败原因（请逐项修正后重交）：' + retryHint, ''] : []),
+    ...(retryHint && retryHint.includes('视角格式错误') ? [
+      '视角格式错误的修正办法：本次直接删去 `perspectives` 字段，沿用阶段 2 冻结稿；如果确实要改，只对该视角提交 `{id, 要改的字段}`，并按上面的字段格式填写。',
+      '',
+    ] : []),
     '',
     '请调用 `' + RESULT_TOOL + '` 提交报告草稿（若正式榜单非空，宿主返回 `stage="review"` 与 `reviewTicket` 后请继续完成上榜公司复核；若两个正式榜单均为空，通过校验后直接完成）：',
     '```json',
@@ -465,7 +471,8 @@ export function buildSynthesisStagePrompt({
     '2. 所填 `ticker`、`name`、`market` 须与扫描回执或全链列表一致。',
     '3. `summary.horizonDays` 填 `' + (horizon ?? '90') + '`（整数）；`factChecks` 若未查到外部新闻，仅写 `status:"hypothetical", citations:[]` 的简洁白话前提，不写入系统内部检索状态术语。',
     '4. 若正式榜单非空，收到 `stage="review"` 与 `reviewTicket` 后继续提交 `logicReview`，直至 `ok:true`。',
-    cutoff ? '5. 历史回看截至日：' + cutoff + '，不使用晚于该日的资料。' : '',
+    '5. 摘要、机制、壁垒与公司理由中不写股价涨跌幅、目标价、市值空间或估值倍数区间（例如“股价看高20%”“估值修复至15倍”）；谈估值只做定性描述。界面会把这类数字标为“模型推测·未核”。',
+    cutoff ? '6. 历史回看截至日：' + cutoff + '，不使用晚于该日的资料。' : '',
     '',
     '【原始事件原文（原样保留在 result.event）】',
     JSON.stringify({ event }),

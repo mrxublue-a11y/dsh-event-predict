@@ -47,9 +47,9 @@ const STANCE_LABELS = {
 }
 
 const CONFIDENCE_LABELS = {
-  high: '把握高',
-  medium: '把握中',
-  low: '供参考',
+  high: '证据高',
+  medium: '证据中',
+  low: '证据低',
 }
 
 const DIR_LABELS = {
@@ -135,10 +135,9 @@ function summarizePerspectiveTakeaway(receipt, id, companyNames) {
 
 function humanizeTurnError(reason) {
   if (typeof reason !== 'string' || !reason.trim()) return ''
-  if (/supportMode|sourceRef|countercase|mechanism|confidenceBasis|citations|logicReview|premiseAudit|summary 不合法|公司分期记录|critique/u.test(reason)) {
-    return '部分字段格式或引用校验未通过（请点击「开始预测」重跑一次，系统会自动衔接重试）。'
-  }
-  return reason
+  // Keep the raw validator text: the panel shows a plain-language summary and
+  // folds this text into 技术详情 so it can be copied into a bug report.
+  return reason.trim()
 }
 
 function initialSnapshotState(maxConcurrency, userThesis = '') {
@@ -203,6 +202,7 @@ export async function runMultiAgentPrediction({
   requestId,
   boundRequest,
   userThesis = '',
+  resume = null,
   skipConfirmation = false,
   maxConcurrency = MULTI_AGENT_MAX_CONCURRENCY,
   signal,
@@ -214,6 +214,7 @@ export async function runMultiAgentPrediction({
   onAccept,
   onUpdate,
   onRenew,
+  onStage3Ready,
   finish,
   fail,
 }) {
@@ -277,6 +278,32 @@ export async function runMultiAgentPrediction({
     })
   }
 
+  const resultsById = new Map()
+  let scanFinishedAt = Date.now()
+  // Resume: stages 1–2 already finished in this coordinator session; rerun only stage 3.
+  const resumed = Boolean(resume && resume.requestId === requestId && resume.event === text && resume.scanState &&
+    resume.results && PERSPECTIVE_IDS.every(id => resume.results[id]?.perspective))
+  if (resumed) {
+    scanState = resume.scanState
+    scanFinishedAt = resume.scanFinishedAt ?? scanFinishedAt
+    for (const id of PERSPECTIVE_IDS) resultsById.set(id, resume.results[id])
+    for (const [key, item] of Object.entries(resume.multiAgent?.agents ?? {})) {
+      if (ma.agents[key]) ma.agents[key] = { ...ma.agents[key], ...item, ...(item.companyHints && { companyHints: [...item.companyHints] }) }
+    }
+    ma.agents.scan.status = 'done'
+    for (const id of PERSPECTIVE_IDS) ma.agents[id].status = 'done'
+    ma.agents.synthesizer = { ...ma.agents.synthesizer, status: 'queued' }
+    onAccept()
+    onUpdate({
+      industryMap: scanState.verifiedMap,
+      governanceDisclosures: scanState.scannedDisclosures,
+      publicResearch: scanState.scannedResearch,
+      macroRegime: scanState.macroRegime,
+      scanConfirmation: scanState.scanConfirmation,
+    })
+  }
+
+  if (!resumed) {
   // Stage 0: Unified Scan on Coordinator Session
   ma.agents.scan.status = 'running'
   latestContext = { lastFailure: '', stageLabel: '阶段1 统一扫描' }
@@ -386,6 +413,7 @@ export async function runMultiAgentPrediction({
   if (signal.aborted) return
 
   ma.agents.scan.status = 'done'
+  scanFinishedAt = Date.now()
   const docCount = scanState.scannedResearch?.documents?.length ?? 0
   ma.agents.scan.summary = scanState.scanSummary + (docCount > 0 ? ' 已核对 ' + docCount + ' 篇公开报道。' : '')
   onUpdate({
@@ -412,7 +440,7 @@ export async function runMultiAgentPrediction({
   const onParentAbort = () => workerController.abort()
   signal.addEventListener('abort', onParentAbort, { once: true })
 
-  const resultsById = new Map()
+  resultsById.clear()
   const runWorkerAttempt = async (perspectiveId, attempt, redTeamTargets) => {
     const suffix = attempt > 1 ? '-try' + attempt : ''
     const workerSessionId = coordinatorSessionId + '-lens-' + perspectiveId + suffix
@@ -556,6 +584,8 @@ export async function runMultiAgentPrediction({
 
   if (signal.aborted) return
 
+  }
+
   // Stage 3: Synthesizer + Two-Phase LogicReview on Coordinator Session
   const perspectivesById = Object.fromEntries(PERSPECTIVE_IDS.map(id => [id, resultsById.get(id).perspective]))
   const lowConfidenceHypotheses = resultsById.get('conspiracy')?.lowConfidenceHypotheses ?? []
@@ -565,11 +595,53 @@ export async function runMultiAgentPrediction({
 
   ma.stage = 'synthesis'
   ma.agents.synthesizer.status = 'running'
-  latestContext = { lastFailure: '', stageLabel: '阶段3 主裁决合成' }
+  latestContext = { lastFailure: resumed ? (resume.lastFailure || '') : '', stageLabel: '阶段3 主裁决合成' }
+
+  let reviewTicket = resumed ? (resume.reviewTicket ?? null) : null
+  let reviewTicketAt = resumed ? (resume.reviewTicketAt ?? null) : null
+  let lastStage3IgnoreTurn = resumed ? (resume.lastStage3IgnoreTurn ?? scanState.scanTurn) : scanState.scanTurn
+  if (reviewTicket) {
+    ma.stage = 'review'
+    ma.agents.synthesizer.status = 'review'
+  }
   publish()
 
-  let reviewTicket = null
-  let lastStage3IgnoreTurn = scanState.scanTurn
+  // If stage 3 fails (validation, timeout, lost turn), the panel keeps the five
+  // frozen lenses and can rerun stage 3 alone while the host snapshot is alive.
+  const buildSynthesisDegraded = () => ({
+    degraded: true,
+    unsaveable: true,
+    stage: 'synthesis',
+    requestId,
+    event: text,
+    researchCutoff: cutoff ?? null,
+    perspectives: PERSPECTIVE_IDS.map(id => perspectivesById[id]).filter(Boolean),
+    scenarioCandidates: [],
+    lowConfidence: lowConfidenceHypotheses,
+    dataGaps: [],
+    macroRegime: scanState.macroRegime ?? null,
+    industryMap: scanState.verifiedMap ?? null,
+    publicResearch: scanState.scannedResearch ?? null,
+    governanceDisclosures: scanState.scannedDisclosures ?? [],
+    unresolvedReason: '五路分析已完成，但主裁决（总结报告）没有通过校验。',
+    unresolvedProblems: [String(latestContext.lastFailure || '').slice(0, 380)].filter(Boolean),
+  })
+  const buildSynthesisResume = () => ({
+    requestId,
+    event: text,
+    thesis,
+    scanState,
+    scanFinishedAt,
+    results: Object.fromEntries(PERSPECTIVE_IDS.map(id => [id, resultsById.get(id)])),
+    reviewTicket,
+    reviewTicketAt,
+    lastStage3IgnoreTurn,
+    lastFailure: latestContext.lastFailure,
+    multiAgent: cloneMultiAgent(ma),
+    // Host frozen scan lives 120 min from the scan; a review ticket lives 30 min from issue.
+    expiresAt: Math.min(scanFinishedAt + 115 * 60000, reviewTicketAt ? reviewTicketAt + 28 * 60000 : Infinity),
+  })
+  onStage3Ready?.(() => ({ degraded: buildSynthesisDegraded(), resume: buildSynthesisResume() }))
   let finalReport = null
   let pendingDegradedResult = null
 
@@ -594,7 +666,7 @@ export async function runMultiAgentPrediction({
           macroRegime: scanState.macroRegime,
           industries: scanState.industries,
           userThesis: thesis,
-          retryHint: synthAttempt > 1 ? latestContext.lastFailure : '',
+          retryHint: synthAttempt > 1 || resumed ? latestContext.lastFailure : '',
           reviewTicket,
         }),
         signal,
@@ -682,6 +754,7 @@ export async function runMultiAgentPrediction({
               return { errorCode: cutoff ? 'EP_CUTOFF' : 'EP_OUTPUT', errorMessage: '未收到与资料日期一致的草稿复核回执。' }
             }
             reviewTicket = ticket
+            reviewTicketAt = Date.now()
             latestContext.lastFailure = ''
             latestContext.stageLabel = '阶段3 复核上榜公司'
             ma.stage = 'review'
@@ -719,6 +792,10 @@ export async function runMultiAgentPrediction({
     } catch (err) {
       if (pendingDegradedResult && err) err.degradedResult = pendingDegradedResult
       if (synthAttempt >= 3 || err?.fatalNoRetry || err?.aborted || err?.errorCode === 'EP_SESSION' || err?.errorCode === 'EP_CUTOFF') {
+        if (err && !err.aborted) {
+          ma.agents.synthesizer.status = 'error'
+          onUpdate({ multiAgent: cloneMultiAgent(ma) })
+        }
         throw err
       }
     }

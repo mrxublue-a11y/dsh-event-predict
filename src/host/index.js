@@ -20,7 +20,7 @@ export function resolveDataDir(config = {}) {
 
 export function createService(config = {}, getWeb = () => undefined) {
   const dataDir = resolveDataDir(config)
-  const snapshots = createScanSnapshots()
+  const snapshots = createScanSnapshots({ ttlMs: 120 * 60000 })
   const inFlight = new Map()
   async function scanRequest(args, exec, publicMode) {
     let views, precedents

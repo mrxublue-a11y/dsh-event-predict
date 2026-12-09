@@ -1,6 +1,7 @@
 import {
   PERSPECTIVE_IDS,
   PERSPECTIVE_TITLES,
+  companyStrengthTier,
   companyTagDescriptor,
   directionToneClass,
   evaluateEvidenceBanner,
@@ -23,6 +24,8 @@ import {
   realMetric,
 } from '../../shared/regime-rules.js'
 import { formatPctInterval, readEarningsBridge } from '../../shared/earnings-bridge.js'
+import { PRICE_CLAIM_NOTE, hasConcreteFigure, splitPriceClaims } from '../../shared/price-claims.js'
+import { EVIDENCE_NAME, IMPACT_NAME, METRIC_LEGEND, evidenceChip, evidenceIndexText, evidenceLevel, impactChip } from '../../shared/metric-labels.js'
 import { createIndustryMap } from './industry-map.js'
 import { createPublicResearchView } from './public-research.js'
 import { createGovernanceDisclosures } from './governance-disclosures.js'
@@ -46,6 +49,17 @@ const REGIME_ICONS = {
 const SCENARIO_SECTION_TITLE = '情景推演 · AI 初稿，未经证据复核，不进入榜单与命中统计'
 const unverifiedNote = '未证实，不进入公司排序'
 const dash = value => value == null || value === '' ? '—' : value
+
+// Mark model-written stock-price / valuation targets inline as unverified.
+function flagText(h, text) {
+  if (typeof text !== 'string') return text
+  const parts = splitPriceClaims(text)
+  if (!parts.some(part => part.flagged)) return text
+  return parts.map((part, i) => part.flagged
+    ? h('mark', { key: i, className: 'ep-price-flag', 'data-price-claim': '', title: PRICE_CLAIM_NOTE },
+      part.text, h('sup', { className: 'ep-price-flag-tag' }, '模型推测·未核'))
+    : part.text)
+}
 
 function fmtScore(score) {
   if (!Number.isFinite(score)) return '—'
@@ -82,8 +96,8 @@ export function renderCompanyTag(h, row, {
   const labelParts = [
     desc.arrow,
     desc.name,
-    desc.strengthTier ? '强度' + desc.strengthTier : null,
-    desc.evidenceBadge,
+    desc.strengthTier ? impactChip(desc.strengthTier) : null,
+    desc.evidenceBadge ? '依据' + desc.evidenceBadge : null,
     regimeInfo ? '水位' + (REGIME_ALIGNMENT_LABELS[desc.regimeAlignment] || regimeInfo.short) : null,
     desc.crowdedBeforeEvent ? '事件前行业拥挤' : null,
   ].filter(Boolean)
@@ -105,7 +119,7 @@ export function renderCompanyTag(h, row, {
     h('span', { className: 'ep-tag-arrow', 'aria-hidden': true }, desc.arrow),
     h('strong', { className: 'ep-tag-name' }, desc.name),
     desc.strengthTier
-      ? h('span', { className: 'ep-tag-strength', 'data-strength-tier': desc.strengthTier }, desc.strengthTier)
+      ? h('span', { className: 'ep-tag-strength', 'data-strength-tier': desc.strengthTier, title: IMPACT_NAME }, impactChip(desc.strengthTier))
       : null,
     h('span', { className: 'ep-tag-evidence', 'data-evidence-grade': desc.evidenceBadge }, desc.evidenceBadge),
     regimeInfo
@@ -179,28 +193,28 @@ function renderNarrativeContent(h, rawText) {
         items.length >= 2
           ? h('ul', { className: 'ep-narrative-steps' }, items.map((item, j) => {
               const split = /^((?:第[1-9一二三四五六七八]步[^：\n]{0,18}|[①②③④⑤⑥⑦]|[（(]?[1-6][）)])[：:、\s]*)(.+)$/su.exec(item)
-              return h('li', { key: j }, split ? [h('strong', { key: 'k' }, split[1].replace(/[：:\s]+$/u, '') + ' · '), split[2]] : item)
+              return h('li', { key: j }, split ? [h('strong', { key: 'k' }, split[1].replace(/[：:\s]+$/u, '') + ' · '), flagText(h, split[2])] : flagText(h, item))
             }))
-          : h('p', null, items[0] || sec.body))
+          : h('p', null, flagText(h, items[0] || sec.body)))
     }))
   }
   const paragraphs = text.split(/\n{1,}/u).map(s => s.trim()).filter(Boolean)
   if (paragraphs.length >= 2) {
-    return h('div', { className: 'ep-narrative-paragraphs' }, paragraphs.map((p, idx) => h('p', { key: idx, className: 'ep-lens-narrative' }, p)))
+    return h('div', { className: 'ep-narrative-paragraphs' }, paragraphs.map((p, idx) => h('p', { key: idx, className: 'ep-lens-narrative' }, flagText(h, p))))
   }
-  return h('p', { className: 'ep-lens-narrative' }, text)
+  return h('p', { className: 'ep-lens-narrative' }, flagText(h, text))
 }
 
 function renderImpactReason(h, why) {
   if (typeof why !== 'string' || !why.trim()) return dash(why)
   const parts = why.trim().split(/(?:^|[；;\s])(?=[1-4][）)]|[①②③④])/gu)
     .map(s => s.replace(/^[；;。\s]+/u, '').trim()).filter(Boolean)
-  if (parts.length < 2) return why
+  if (parts.length < 2) return flagText(h, why)
   return h('ul', { className: 'ep-impact-bullets' }, parts.map((item, i) => {
     const m = /^([1-4][）)]|[①②③④])\s*([^：:\n]{2,18}[：:])?(.+)$/su.exec(item)
     return h('li', { key: i }, m
-      ? [h('strong', { key: 'h' }, m[1] + (m[2] ? ' ' + m[2] : ' ')), m[3].trim()]
-      : item)
+      ? [h('strong', { key: 'h' }, m[1] + (m[2] ? ' ' + m[2] : ' ')), flagText(h, m[3].trim())]
+      : flagText(h, item))
   }))
 }
 
@@ -421,7 +435,7 @@ export function renderScenarioSection(h, scenarioCandidates, { perspectives = []
                     renderCompanyTag(h, row, { isScenario: true, perspectives, colorScheme }),
                     h('span', { className: 'ep-mono ep-quiet-text' }, row.ticker, row.market ? ' · ' + row.market : ''),
                     row.shockType ? h('span', { className: 'ep-tag' }, SHOCK_TYPE_LABELS[row.shockType] || row.shockType) : null),
-                  h('p', null, h('strong', null, '推演机制 · '), dash(row.mechanism)),
+                  h('p', null, h('strong', null, '推演机制 · '), flagText(h, dash(row.mechanism))),
                   row.regimeNote ? h('p', { className: 'ep-quiet-text' }, h('strong', null, '宏观水位 · '), row.regimeNote) : null,
                   row.watch ? h('p', { className: 'ep-quiet-text' }, h('strong', null, '跟踪指标 · '), row.watch) : null)
               ))),
@@ -499,7 +513,7 @@ export function createResultView(React) {
     const sideDir = key === 'bullish' ? 'bull' : 'bear'
     const scoreTone = directionToneClass(sideDir, colorScheme)
     const table = (companies, label) => h('table', { 'aria-label': label },
-      h('thead', null, h('tr', null, ['代码', '名称', '市场', '影响机制', '观察指标', '公司依据', '影响分'].map(labelText =>
+      h('thead', null, h('tr', null, ['代码', '名称', '市场', '影响机制', '观察指标', '公司依据', IMPACT_NAME].map(labelText =>
         h('th', { key: labelText, scope: 'col' }, labelText)
       ))),
       h('tbody', null, companies.map((row, index) =>
@@ -508,19 +522,21 @@ export function createResultView(React) {
           h('td', { className: 'ep-name' }, dash(row.name),
             row.needsVerify ? h('p', { className: 'ep-quiet-text' }, '待核验 · ', dash(row.verifyReason)) : null),
           h('td', { className: 'ep-mono ep-market' }, dash(row.market)),
-          h('td', { className: 'ep-mechanism', 'data-label': '影响机制' }, dash(row.mechanism),
-            row.moat ? h('p', { className: 'ep-company-moat' }, h('strong', null, '壁垒与定价权 · '), row.moat) : null,
-            row.priceRange ? h('p', { className: 'ep-company-price' }, h('strong', null, '股价情景空间 · '), row.priceRange) : null,
+          h('td', { className: 'ep-mechanism', 'data-label': '影响机制' }, flagText(h, dash(row.mechanism)),
+            row.moat ? h('p', { className: 'ep-company-moat' }, h('strong', null, '壁垒与定价权 · '), flagText(h, row.moat)) : null,
+            row.priceRange ? h('p', { className: 'ep-company-price', 'data-legacy-price-range': '', title: PRICE_CLAIM_NOTE },
+              h('strong', null, '股价情景空间（旧版·模型推测·未核） · '), row.priceRange) : null,
             h('div', { className: 'ep-lens-links' }, perspectives.filter(p => p.id !== 'conspiracy' && row.perspectives?.includes(p.id) &&
               (deepMode || p.companyImpacts?.some(impact => impact.ticker === row.ticker.toUpperCase())))
               .map(p => jumpTo(p.title, '[data-perspective-id="' + p.id + '"]', true, p.id, row.ticker)))),
           h('td', { className: 'ep-watch', 'data-label': '观察指标', title: row.watch ? undefined : '尚缺观察指标' }, dash(row.watch)),
           h('td', { className: 'ep-proof', 'data-label': '公司依据' },
             companyEvidence(row),
-            h('p', { className: 'ep-quiet-text' }, '方向置信度 · ', confidenceLabels[row.confidence] || '未评定'),
+            h('p', { className: 'ep-quiet-text' }, EVIDENCE_NAME + ' · ', evidenceLevel(row.confidence)),
             ...renderRowRegimeAndBridge(row)
           ),
-          h('td', { className: 'ep-score ep-mono ' + scoreTone }, fmtScore(row.score))
+          h('td', { className: 'ep-score ' + scoreTone, 'data-label': IMPACT_NAME },
+            h('strong', null, companyStrengthTier(row.score) || '—'), ' ', h('span', { className: 'ep-mono ep-quiet-text' }, fmtScore(row.score)))
         )
       ))
     )
@@ -557,10 +573,13 @@ export function createResultView(React) {
       h('div', { className: 'ep-impact-head' },
         h('h4', null, impactPeriods[period]),
         h('span', { className: 'ep-impact-direction ' + tone }, (directionSymbols[impact.direction] || '') + ' ' + horizonDirections[impact.direction]),
-        h('span', { className: 'ep-impact-confidence' }, '信心指数 ', h('strong', { className: 'ep-mono' },
-          impact.confidenceIndex === null || impact.confidenceIndex === undefined ? '待评定' : impact.confidenceIndex + '/100'))),
+        h('span', { className: 'ep-impact-confidence' }, EVIDENCE_NAME + ' ', h('strong', { className: 'ep-mono' },
+          evidenceIndexText(impact.confidenceIndex, { withName: false }))),
+        !impact.citations?.length && hasConcreteFigure(impact.why)
+          ? h('span', { className: 'ep-uncited-badge', 'data-uncited-figure': '', title: '理由里有具体数字，但这一期限没有附依据原文，请自行核对出处。' }, '数字未附出处')
+          : null),
       h('p', null, h('strong', null, '为什么 · '), renderImpactReason(h, impact.why)),
-      impact.confidenceBasis ? h('p', null, h('strong', null, '信心依据 · '), impact.confidenceBasis) : null,
+      impact.confidenceBasis ? h('p', null, h('strong', null, '支持度依据 · '), impact.confidenceBasis) : null,
       impact.watch ? h('p', null, h('strong', null, '怎么验证 · '), impact.watch) : null,
       impact.citations?.length ? h('details', { className: 'ep-impact-sources' },
         h('summary', null, '依据原文 · ', impact.citations.length),
@@ -694,7 +713,7 @@ export function createResultView(React) {
           MATRIX_LENS_SHORT[lensId],
           periodShort[period],
           horizonDirections[cell.direction] || '方向待定',
-          Number.isFinite(cell.confidenceIndex) ? '信心指数 ' + cell.confidenceIndex : '信心指数待评定',
+          evidenceIndexText(cell.confidenceIndex),
         ].join(' ')
         return h('td', { key: cellKey, className: 'ep-matrix-cell' },
           h('button', {
@@ -765,9 +784,9 @@ export function createResultView(React) {
               h('span', { className: 'ep-lens-mode ' + directionToneClass(cell.direction, colorScheme) },
                 (directionSymbols[cell.direction] || '') + ' ' + horizonDirections[cell.direction]),
               h('span', { className: 'ep-mono ep-quiet-text' },
-                '信心指数 ', Number.isFinite(cell.confidenceIndex) ? cell.confidenceIndex + '/100' : '待评定')),
+                evidenceIndexText(cell.confidenceIndex))),
             h('p', null, h('strong', null, '理由 · '), renderImpactReason(h, cell.why)),
-            cell.confidenceBasis ? h('p', null, h('strong', null, '信心依据 · '), cell.confidenceBasis) : null,
+            cell.confidenceBasis ? h('p', null, h('strong', null, '支持度依据 · '), cell.confidenceBasis) : null,
             cell.watch ? h('p', null, h('strong', null, '核验指标 · '), cell.watch) : null,
             cell.citations?.length ? h('ul', { className: 'ep-matrix-citations' },
               cell.citations.map((cite, idx) => h('li', { key: cite.sourceRef + '-' + idx },
@@ -802,11 +821,11 @@ export function createResultView(React) {
                 h('div', { className: 'ep-stock-head' },
                   h('div', { className: 'ep-stock-identity' },
                     h('span', { className: 'ep-stock-dir-badge ' + tone },
-                      (row.direction === 'bear' ? '▼ 利空 ' : '▲ 利好 ') + fmtScore(row.score)),
+                      (row.direction === 'bear' ? '▼ 利空' : '▲ 利好') + (companyStrengthTier(row.score) ? ' · ' + impactChip(companyStrengthTier(row.score)) : '')),
                     h('strong', null, dash(row.name)),
                     h('span', { className: 'ep-mono ep-ticker' }, dash(row.ticker)))),
                 h('div', { className: 'ep-stock-body' },
-                  h('p', null, h('strong', null, '影响机制 · '), dash(row.mechanism)),
+                  h('p', null, h('strong', null, '影响机制 · '), flagText(h, dash(row.mechanism))),
                   row.watch ? h('p', { className: 'ep-quiet-text' }, h('strong', null, '观察指标 · '), row.watch) : null))
             }))
           : null)
@@ -873,7 +892,7 @@ export function createResultView(React) {
             h('div', { className: 'ep-stock-identity' },
               rankedRow
                 ? h('span', { className: 'ep-stock-dir-badge ' + directionToneClass(rankedRow.direction, colorScheme) },
-                    (rankedRow.direction === 'bull' ? '▲ 利好 ' : '▼ 利空 ') + fmtScore(rankedRow.score))
+                    (rankedRow.direction === 'bull' ? '▲ 利好' : '▼ 利空') + (companyStrengthTier(rankedRow.score) ? ' · ' + impactChip(companyStrengthTier(rankedRow.score)) : ''))
                 : h('span', { className: 'ep-stock-dir-badge ' + dirTone },
                     stockDir === 'bull' ? '▲ 偏多' : stockDir === 'bear' ? '▼ 偏空' : '◆ 待定'),
               h('strong', null, info?.name || rankedRow?.name || ticker),
@@ -887,8 +906,9 @@ export function createResultView(React) {
               h('span', { className: 'ep-quiet-text' }, entries.length, ' 个视角 · 点击展开/收起'))),
           h('div', { className: 'ep-stock-body' },
             rankedRow && (rankedRow.moat || rankedRow.priceRange) ? h('div', { className: 'ep-stock-thesis' },
-              rankedRow.moat ? h('p', { key: 'moat' }, h('strong', null, '壁垒与定价权 · '), rankedRow.moat) : null,
-              rankedRow.priceRange ? h('p', { key: 'price' }, h('strong', null, '股价情景空间 · '), rankedRow.priceRange) : null) : null,
+              rankedRow.moat ? h('p', { key: 'moat' }, h('strong', null, '壁垒与定价权 · '), flagText(h, rankedRow.moat)) : null,
+              rankedRow.priceRange ? h('p', { key: 'price', 'data-legacy-price-range': '', title: PRICE_CLAIM_NOTE },
+                h('strong', null, '股价情景空间（旧版·模型推测·未核） · '), rankedRow.priceRange) : null) : null,
             h('div', { className: 'ep-stock-lenses' }, entries.map(({ perspective, impact }) =>
               h('section', { key: perspective.id, className: 'ep-stock-lens', 'data-lens-id': perspective.id },
                 h('div', { className: 'ep-stock-lens-head' },
@@ -928,7 +948,7 @@ export function createResultView(React) {
       h('summary', null,
         h('span', null, perspective?.title || PERSPECTIVE_TITLES[id]),
         argument ? h('span', { className: 'ep-lens-mode', 'data-mode': argument.supportMode }, reasoningModes[argument.supportMode]) : null,
-        h('span', { className: 'ep-quiet-text' }, '置信度', dash(confidenceLabels[perspective?.confidence])),
+        h('span', { className: 'ep-quiet-text' }, evidenceChip(perspective?.confidence)),
         speculative ? h('span', { className: 'ep-badge' }, unverifiedNote) : null,
         !speculative && perspective?.companyImpacts?.length ? h('span', { className: 'ep-quiet-text' }, '公司理由 · ', perspective.companyImpacts.length) : null,
         critique ? h('span', { className: 'ep-critique-preview' }, perspective.narrative?.replace(/^【[^】]{1,28}】\s*/u, '')) : null
@@ -1025,10 +1045,10 @@ export function createResultView(React) {
           row.name + '《' + source.document + '》', source.page ? ' · 第 ' + source.page + ' 页' : ''),
         h('p', null, '定位片段　', h('q', null, source.locator)))
     }
-    const grade = confidenceLabels[summary.confidence] || '未评定'
+    const grade = evidenceLevel(summary.confidence)
     return h('details', { className: 'ep-rating', 'data-confidence-explanation': '' },
       h('summary', null,
-        h('strong', null, '经营判断置信度'),
+        h('strong', null, '整体' + EVIDENCE_NAME),
         h('span', { className: 'ep-rating-grade' }, grade),
         h('span', { className: 'ep-rating-toggle' }, '评级依据')),
       summary.confidenceRationale
@@ -1041,7 +1061,7 @@ export function createResultView(React) {
         showSource(disclosures[0]),
         disclosures.length > 1 ? h('details', null, h('summary', null, '其余 ', disclosures.length - 1, ' 家公司披露'),
           disclosures.slice(1).map(showSource)) : null) : null,
-      h('p', { className: 'ep-quiet-text' }, '这个等级评估现有材料对经营判断的支持程度。高置信需要能定位到具体公司的披露、清楚的传导路径和可以推翻判断的条件。市场定价未评估，股价表现和预测命中率需另行验证。'))
+      h('p', { className: 'ep-quiet-text' }, '证据支持度评估现有材料对经营判断的支持程度，不是概率或命中率。“高”需要能定位到具体公司的披露、清楚的传导路径和可以推翻判断的条件。市场定价未评估，股价表现和预测命中率需另行验证。'))
   }
 
   function verificationCard(result) {
@@ -1283,14 +1303,15 @@ export function createResultView(React) {
             h('summary', { 'aria-label': '阅读完整判断' },
               calculation ? h('span', { className: 'ep-section-label ep-model-label' }, '模型研究摘要') : null,
               h('span', { className: 'ep-overview-toggle' }, '阅读完整判断')),
-            h('p', null, dash(summary.overall)))),
+            h('p', null, flagText(h, dash(summary.overall))))),
 
         // F0.3 #3: 四格指标（净方向 / 窗口 / 置信度 / 水位顺逆风）
         h('dl', { key: 'four-metrics', className: 'ep-summary-meta ep-four-metrics', 'data-four-metrics': '' },
           h('div', { key: 'net' }, h('dt', null, '净方向'), h('dd', null, netDirText)),
           h('div', { key: 'win' }, h('dt', null, '窗口'), h('dd', { className: 'ep-mono' }, summary.horizonDays ? summary.horizonDays + ' 天' : '—')),
-          h('div', { key: 'conf' }, h('dt', null, '置信度'), h('dd', null, confidenceLabels[summary.confidence] || '—')),
+          h('div', { key: 'conf' }, h('dt', null, EVIDENCE_NAME), h('dd', null, evidenceLevel(summary.confidence))),
           h('div', { key: 'regime' }, h('dt', null, '水位顺逆风'), h('dd', null, regimeMetricText))),
+        h('p', { key: 'metric-legend', className: 'ep-quiet-text ep-metric-legend', 'data-metric-legend': '' }, METRIC_LEGEND),
 
         // F0.3 #4: 宏观水位卡
         renderMacroRegimeCard(h, result.macroRegime),
@@ -1367,9 +1388,9 @@ export function createResultView(React) {
         h('p', { className: 'ep-quiet-text' }, result.pipelineMode === 'multi-agent-4+1'
           ? (deepMode
             ? '四位专家先沿多步因果独立推演、反方靶向挑刺，最后由总策略师审查核心前提并划分正式榜单与情景推演区。'
-            : '由五位独立视角 Agent 分别推演（产业与政治先定主论点，反方 Agent 靶向证伪，最后由主裁决官综合定榜），信心指数最高 100。')
+            : '由五位独立视角分别推演（产业与政治先定主论点，反方靶向证伪，最后由主裁决综合定榜）；每期判断附证据支持度（0–100）。')
           : firstCompanyLens
-            ? '信心指数衡量证据对该期限经营判断的支持程度，最高 100。'
+            ? '证据支持度（0–100）衡量材料对该期限经营判断的支持程度，不是概率。'
             : '五个视角来自同一次分析。多次引用同一份材料，只计一份依据。'),
         h('nav', { className: 'ep-perspective-nav', 'data-perspectives-nav': '', 'aria-label': '五视角快速切换导航' },
           PERSPECTIVE_IDS.map(id => h('button', {
@@ -1397,7 +1418,7 @@ export function createResultView(React) {
         h('div', { className: 'ep-companies-head' },
           h('div', null,
             h('h2', { className: 'ep-section-heading' }, '公司影响'),
-            h('p', { className: 'ep-quiet-text' }, '影响分（−100 至 +100）由代码根据结构化强度与依据计算，仅在详情展示，不代表涨跌幅或概率。')),
+            h('p', { className: 'ep-quiet-text' }, METRIC_LEGEND)),
           hasMatrixData ? h('div', { className: 'ep-view-switcher', role: 'group', 'aria-label': '公司影响视图切换' },
             h('button', {
               type: 'button',
